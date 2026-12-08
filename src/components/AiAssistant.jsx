@@ -3,7 +3,7 @@ import { ArrowUp, Mic, MicOff } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { answer } from '../lib/ai-assistant.js';
 import {
-  askServerAi, buildAiContext, classifyAiTask, fetchAiUsage, parseAiOutput,
+  askServerAi, budgetLine, buildAiContext, fetchAiUsage, parseAiOutput, relayAvailable, relayTask,
 } from '../lib/ai-relay.js';
 import { captureSupport } from '../lib/smart-capture.js';
 import { Toggle } from './ui.jsx';
@@ -51,7 +51,11 @@ export default function AiAssistant() {
   // The relay needs a signed-in backend household and an API key on the
   // server; it is never offered to under-18 accounts, and never in the demo
   // sandbox — the relay would bill the real household for a demo question.
-  const relayUnlocked = Boolean(app.hasTool?.('assistant')) && !app.youth?.on && !app.isDemoMode;
+  const relayUnlocked = relayAvailable({
+    hasAssistantTool: app.hasTool?.('assistant'),
+    youth: app.youth,
+    demo: app.isDemoMode,
+  });
 
   const refreshUsage = () => {
     setUsageLoading(true);
@@ -81,7 +85,7 @@ export default function AiAssistant() {
     setThinking(true);
     // Nutrition and health questions are always answered on-device, even
     // with the server switched on — they never leave the browser.
-    const task = relayUnlocked && serverOn ? classifyAiTask(question) : null;
+    const task = relayTask({ question, consented: serverOn, available: relayUnlocked });
     if (!task) {
       const note = relayUnlocked && serverOn
         ? '\n\n(Answered on this device — nutrition and health questions never leave it.)'
@@ -198,11 +202,9 @@ export default function AiAssistant() {
             <p className="text-[0.6875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
               {usageLoading
                 ? 'Checking household budget…'
-                : usage?.error
-                  ? usage.error
-                  : usage
-                    ? `${(usage.used + usage.reserved).toLocaleString()} of ${usage.limit.toLocaleString()} tokens used this month`
-                    : 'Sends your question with meal, pantry and list names only. Health questions stay on-device.'}
+                : usage
+                  ? budgetLine(usage)
+                  : 'Sends your question with meal, pantry and list names only. Health questions stay on-device.'}
             </p>
           </div>
           <Toggle label="Server AI (uses household budget)" on={serverOn} onChange={toggleServer} />
