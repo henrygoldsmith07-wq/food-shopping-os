@@ -359,7 +359,7 @@ describe('service worker caching is explicit and safe', () => {
     await install();
     const needed = [
       '/_next/static/chunks/main-abc123.js',
-      '/_next/static/chunks/app-def456.js',
+      '/_next/static/chunks/app-def456.js?dpl=release',
     ];
     // The stored shell and the two scripts it needs are the oldest entries,
     // which is exactly what an oldest-first trim removes first.
@@ -381,5 +381,18 @@ describe('service worker caching is explicit and safe', () => {
     for (const url of needed) {
       expect(await assets.match(`https://forq.test${url}`)).toBeTruthy();
     }
+  });
+
+  it('pins the shell it keeps, not a previous version\'s', async () => {
+    // An upgrade installs beside the previous version's cache, and
+    // `caches.match` searches caches in creation order.
+    const previous = await worker.caches.open(`forq-shell-${PREVIOUS}`);
+    await previous.put('/', new FakeResponse('<script src="/_next/static/chunks/old-111.js"></script>'));
+
+    worker.run('install', makeRequest('/sw.js'));
+    await worker.settle();
+
+    const assets = await worker.caches.open(`forq-assets-${CURRENT}`);
+    expect(await assets.match('https://forq.test/_next/static/chunks/old-111.js')).toBeFalsy();
   });
 });

@@ -84,7 +84,9 @@ const isCacheableAsset = (request) => {
 
 /** The scripts the stored shell names, and therefore cannot hydrate without. */
 const shellAssetPaths = async () => {
-  const shell = await caches.match('/');
+  // Read the shell this worker keeps. `caches.match` searches every cache in
+  // creation order, so it can return a previous version's document.
+  const shell = await (await caches.open(SHELL_CACHE)).match('/');
   if (!shell) return new Set();
   try {
     return new Set((await shell.text()).match(SHELL_ASSET) || []);
@@ -124,7 +126,12 @@ const trimCache = async (cacheName, maxEntries) => {
   const keys = await cache.keys();
   if (keys.length <= maxEntries) return;
   const pinned = await shellAssetPaths();
-  const evictable = keys.filter((key) => !pinned.has(new URL(key.url).pathname));
+  // A deployed asset can carry a query string (`?dpl=…`), so identity is the
+  // path plus the query — comparing pathnames alone would unpin it.
+  const evictable = keys.filter((key) => {
+    const url = new URL(key.url);
+    return !pinned.has(`${url.pathname}${url.search}`);
+  });
   for (let i = 0; i < evictable.length - maxEntries; i += 1) {
     await cache.delete(evictable[i]);
   }
