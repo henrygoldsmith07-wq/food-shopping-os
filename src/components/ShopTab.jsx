@@ -202,7 +202,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
       <ListConflictCard app={app} />
       {/* Five views don't fit a 320px phone on one line, so this scrolls. Stores is a parked tool. */}
       {!shoppingMode && <div className="hero-gradient pt-1 pb-3">
-        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade px-5 rise rise-1">
+        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade px-5">
           {[['list', 'List', ShoppingCart], ['history', 'Shops', Receipt], ['prices', 'Prices', TrendingUp], ...((app.hasTool?.('live-prices') ?? false) ? [['stores', 'Stores', Building2]] : []), ['budget', 'Budget', Banknote]].map(([k, label, Icon]) => (
             <Chip key={k} active={view === k} onClick={() => {
               setView(k);
@@ -231,9 +231,9 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
 
           {/* Which shop you're walking round: its aisles, in your order */}
           {(stores.length > 0 || list.length > 0) && (
-            <Section className="rise rise-1">
+            <Section className="">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+                <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
                   <MapPin size={12} /> Shopping at
                 </p>
                 {known && <Pill tone="good">your route, learned</Pill>}
@@ -255,7 +255,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                 <button
                   type="button"
                   onClick={openRouteEditor}
-                  className="press mt-1.5 rounded-full border px-3 py-1.5 text-[0.71875rem] font-extrabold"
+                  className="press mt-1.5 rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                 >
                   <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><MapPin size={12} /> Edit this store's route</span>
@@ -269,13 +269,13 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
             </Section>
           )}
 
-          <Section className="rise rise-2">
+          <Section className="">
             {/* Four across at normal text; the tracks are sized in rem, so large
                 text drops them to two rather than spilling the labels sideways. */}
             <div className="grid grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] gap-2.5 mb-3">
               <button
                 onClick={() => setAdding((v) => !v)}
-                className="press col-span-2 rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press col-span-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={adding ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
@@ -288,21 +288,21 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               {!shoppingMode && <>
               <button
                 onClick={() => setSheet('scan')}
-                className="press rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><ScanLine size={14} /> Scan</span>
               </button>
               <button
                 onClick={() => setSheet('offers')}
-                className="press rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: app.offers.length ? 'var(--accent)' : 'var(--line)', color: app.offers.length ? 'var(--accent)' : 'var(--ink)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Tag size={14} /> Offers{app.offers.length ? ` (${app.offers.length})` : ''}</span>
               </button>
               <button
                 onClick={voiceAdd}
-                className="press rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Mic size={14} /> Voice</span>
@@ -313,7 +313,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               {app.hasTool('receipt') && (
               <button
                 onClick={() => setSheet('receipt')}
-                className="press col-span-2 rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press col-span-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Receipt size={14} /> Read a receipt</span>
@@ -322,7 +322,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               {!shoppingMode && (
               <button
                 onClick={() => setSheet('csv')}
-                className="press rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
               >
                 <span className="inline-flex items-center gap-1.5"><FileUp size={14} /> Import receipts</span>
@@ -334,10 +334,10 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
           </Section>
 
           {app.shops.length > 0 && (!shoppingMode || repeatedLastShop) && (
-            <Section className="rise rise-2">
+            <Section className="">
               <button
                 onClick={repeatLastShop}
-                className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+                className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: repeatedLastShop ? 'var(--good)' : 'var(--line)', color: repeatedLastShop ? 'var(--good)' : 'var(--ink)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
@@ -352,7 +352,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
           {!shoppingMode && <RestockSection items={app.restock} store={store} />}
 
           {staplesDue.length > 0 && !shoppingMode && (
-            <Section className="rise rise-2" title="Due soon — you buy these on a rhythm">
+            <Section className="" title="Due soon — you buy these on a rhythm">
               <p className="text-[0.75rem] font-semibold mb-2.5" style={{ color: 'var(--muted)' }}>
                 Read off your own shop history — how often you actually restock, not a guess.
               </p>
@@ -363,7 +363,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                     onClick={() => app.addToList({ name: staple.name, emoji: staple.emoji, qty: '', store })}>
                     <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
                       {staple.emoji} {staple.name}
-                      <span className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                      <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                         {staple.since} days · every ~{staple.cadence}
                       </span>
                     </span>
@@ -371,7 +371,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                 ))}
               </div>
               {staples.length > staplesDue.length && (
-                <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                   {staples.length - staplesDue.length} more tracked staple{staples.length - staplesDue.length === 1 ? '' : 's'} not due yet.
                 </p>
               )}
@@ -379,7 +379,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
           )}
 
           {app.favouriteShopping.length > 0 && !shoppingMode && (
-            <Section className="rise rise-2" title="Favourites">
+            <Section className="" title="Favourites">
               <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade -mx-5 px-5">
                 {app.favouriteShopping.map((item) => (
                   <Chip key={shoppingNameKey(item.name)} onClick={() => app.addToList({ ...item, store: store || item.store })}>
@@ -401,7 +401,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
           />}
 
           {visibleList.length === 0 ? (
-            <Section className="rise rise-2">
+            <Section className="">
               <Card className="text-center py-10">
                 <ShoppingCart size={30} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
                 <p className="font-bold">{heldCount ? 'Nothing for today’s trip' : store ? `Nothing assigned to ${store}` : 'Nothing on the list yet'}</p>
@@ -413,7 +413,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               </Card>
             </Section>
           ) : (
-            <Section className="rise rise-2" title={shoppingMode ? `${visibleList.length - ticked} items to go` : 'Your list'}>
+            <Section className="" title={shoppingMode ? `${visibleList.length - ticked} items to go` : 'Your list'}>
               <BulkListActions ticked={ticked} />
               <ListTotalBar items={visibleList} evidence={priceEvidence} />
               <div className="space-y-4">
@@ -444,7 +444,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               </div>
               <button
                 onClick={() => setSheet('export')}
-                className="press mt-3 w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+                className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
               >
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Copy size={14} /> Copy the list as text</span>

@@ -41,7 +41,7 @@ export default function BulkListActions({ ticked }) {
   return (
     <Card className="!p-3 space-y-2" style={{ borderColor: 'var(--accent)' }}>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[0.78125rem] font-extrabold">{ticked ? `${ticked} ticked` : 'All ticked items handled.'}</p>
+        <p className="text-[0.8125rem] font-extrabold">{ticked ? `${ticked} ticked` : 'All ticked items handled.'}</p>
         <button
           onClick={undo}
           className="press inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
@@ -69,7 +69,7 @@ export default function BulkListActions({ ticked }) {
           </button>
         </div>
       )}
-      {notice && <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{notice}</p>}
+      {notice && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{notice}</p>}
     </Card>
   );
 }

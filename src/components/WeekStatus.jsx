@@ -13,10 +13,10 @@ export function WeekStatusCard({ manager, onOpenWeekLoop }) {
   return (
     <section aria-label="Week status">
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           Week status
         </p>
-        <p className="mt-1 text-[1.0625rem] font-extrabold tracking-tight">{manager.statusLine}</p>
+        <p className="mt-1 text-[1.125rem] font-extrabold tracking-tight">{manager.statusLine}</p>
         {manager.summary.length > 0 && (
           <ul className="mt-1.5 space-y-1">
             {manager.summary.map((line) => (
@@ -29,7 +29,7 @@ export function WeekStatusCard({ manager, onOpenWeekLoop }) {
         <button
           type="button"
           onClick={() => (onOpenWeekLoop ? onOpenWeekLoop(null) : undefined)}
-          className="press mt-2.5 text-[0.78125rem] font-extrabold"
+          className="press mt-2.5 text-[0.8125rem] font-extrabold"
           style={{ color: 'var(--accent)' }}
         >
           Start the week →
@@ -55,11 +55,11 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
     <section aria-label="Needs attention">
       <Card>
         <div className="flex items-baseline justify-between">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Needs attention
           </p>
           {manager.quiet && !coldStart && (
-            <span className="inline-flex items-center gap-1 text-[0.71875rem] font-extrabold" style={{ color: 'var(--good)' }}>
+            <span className="inline-flex items-center gap-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--good)' }}>
               <Check size={13} strokeWidth={3} /> All clear
             </span>
           )}
@@ -68,7 +68,7 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
         {manager.quiet ? (
           <div className="mt-2">
             <p className="text-[0.9375rem] font-extrabold">Nothing needs attention.</p>
-            <p className="mt-0.5 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               You’re sorted for tonight. Forq will surface the next thing worth doing here.
             </p>
           </div>
@@ -79,7 +79,7 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
                 <button
                   type="button"
                   onClick={() => goTab?.(exception.goTab)}
-                  className="press flex w-full items-start gap-2.5 rounded-2xl border p-3 text-left"
+                  className="press flex w-full items-start gap-2.5 rounded-xl border p-3 text-left"
                   style={{
                     borderColor: exception.severity === 'warn' ? 'var(--warn)' : 'var(--line)',
                     background: exception.severity === 'warn' ? 'color-mix(in srgb, var(--warn) 8%, transparent)' : 'var(--card)',
@@ -94,14 +94,14 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
                         200% text the column it lands in is narrower than its
                         longest word, so it must be allowed to break mid-word
                         rather than run past the card. */}
-                    <span className="block text-[0.84375rem] font-extrabold [overflow-wrap:anywhere]">{exception.title}</span>
+                    <span className="block text-[0.9375rem] font-extrabold [overflow-wrap:anywhere]">{exception.title}</span>
                     {exception.detail && (
-                      <span className="mt-0.5 block text-[0.71875rem] font-semibold leading-snug [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
+                      <span className="mt-0.5 block text-[0.75rem] font-semibold leading-snug [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                         {exception.detail}
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 text-[0.71875rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+                  <span className="shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
                     {exception.actionLabel || 'Open'}
                   </span>
                 </button>
@@ -113,10 +113,10 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
         {/* Cold start: nothing tracked and nothing listed — the empty states
             lead straight into value instead of showing zeros. */}
         {coldStart && (
-          <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
             <button type="button" onClick={openPantry} className="press w-full text-left">
-              <span className="block text-[0.875rem] font-extrabold">Nothing tracked yet</span>
-              <span className="mt-0.5 block text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+              <span className="block text-[0.9375rem] font-extrabold">Nothing tracked yet</span>
+              <span className="mt-0.5 block text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                 Add a few ingredients and Forq can stop buying things you already own.
               </span>
             </button>

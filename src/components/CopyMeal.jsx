@@ -49,7 +49,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
       </div>
 
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
           Add to which meal today
         </p>
         <MealPicker value={target} onChange={setTarget} />
@@ -84,7 +84,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
                   </div>
                   <button
                     onClick={() => copy(m.key)}
-                    className="press inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-[0.78125rem] font-extrabold"
+                    className="press inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.8125rem] font-extrabold"
                     style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                   >
                     <Copy size={13} /> Copy
@@ -120,7 +120,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       onClick={() => { app.applyTemplate(t.id, target); setDone(`${t.name} added to ${mealLabel(target)}`); }}
-                      className="press inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-[0.78125rem] font-extrabold"
+                      className="press inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.8125rem] font-extrabold"
                       style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                     >
                       <Layers size={13} /> Use
@@ -153,7 +153,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
           <Card className="space-y-3">
             <div>
               <p className="font-extrabold text-[0.9375rem]">Save a meal as a template</p>
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Turn what you logged today into a one-tap meal.
               </p>
             </div>
@@ -163,7 +163,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
               onChange={(e) => setTemplateName(e.target.value)}
               placeholder={`My ${mealLabel(saveFrom).toLowerCase()}`}
               aria-label="Template name"
-              className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+              className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
               style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
             />
             <button
@@ -173,7 +173,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
                 setTemplateName('');
                 setDone('Template saved');
               }}
-              className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+              className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               {todaysMeal.length
@@ -186,7 +186,7 @@ export default function CopyMeal({ defaultMeal, initialMode = 'previous', onDone
 
       <button
         onClick={onDone}
-        className="press w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+        className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
         style={{ borderColor: 'var(--line)' }}
       >
         Back to the diary

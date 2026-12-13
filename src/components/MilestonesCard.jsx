@@ -32,7 +32,7 @@ export default function MilestonesCard() {
             style={{ color: milestone.done ? 'var(--good)' : 'var(--ink)' }}
           >
             <span
-              className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border text-[0.5625rem]"
+              className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border text-[0.75rem]"
               style={milestone.done
                 ? { background: 'var(--good)', borderColor: 'var(--good)', color: 'var(--card)' }
                 : { borderColor: 'var(--line)', color: 'transparent' }}

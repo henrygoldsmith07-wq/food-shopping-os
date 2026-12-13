@@ -116,7 +116,7 @@ export default function PrivacyPanel({
           <ShieldCheck size={20} className="mt-0.5 shrink-0" />
           <div>
             <p className="font-extrabold text-[0.9375rem]">Local-first, with optional services</p>
-            <p className="mt-1 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               No account is required. Signing in copies the selected household to Forq’s server so it can sync.
               Health entries are part of that household copy.
             </p>
@@ -131,8 +131,8 @@ export default function PrivacyPanel({
       {youth.on && (
         <Card className="space-y-3">
           <div>
-            <p className="font-extrabold text-[0.90625rem]">Under-18 privacy</p>
-            <p className="mt-1 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="font-extrabold text-[0.9375rem]">Under-18 privacy</p>
+            <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               {YOUTH_COPY.consent}
             </p>
           </div>
@@ -142,19 +142,19 @@ export default function PrivacyPanel({
             <li>{YOUTH_COPY.sharing}</li>
           </ul>
           <div className="flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-            <p className="text-[0.78125rem] font-bold">
+            <p className="text-[0.8125rem] font-bold">
               {youth.consentGiven ? `Accepted ${app.youthConsent.acceptedAt}` : 'Not yet accepted'}
             </p>
             <button
               type="button"
               onClick={() => app.setYouthConsent(youth.consentGiven ? null : {})}
-              className="press rounded-2xl border px-3 py-2 text-[0.75rem] font-extrabold"
+              className="press rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
               style={{ borderColor: youth.consentGiven ? 'var(--line)' : 'var(--accent)', color: youth.consentGiven ? 'var(--muted)' : 'var(--accent)' }}
             >
               {youth.consentGiven ? 'Withdraw' : 'Accept'}
             </button>
           </div>
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_SIGNPOST}</p>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_SIGNPOST}</p>
         </Card>
       )}
 
@@ -163,7 +163,7 @@ export default function PrivacyPanel({
       <Card className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-extrabold text-[0.90625rem]">Help improve Forq</p>
+            <p className="font-extrabold text-[0.9375rem]">Help improve Forq</p>
             <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               Optional product insights count screens and completed planning, shopping and cooking steps.
               They never include food names, health values, recipe text or prices, and stay on this device until you sign in.
@@ -192,7 +192,7 @@ export default function PrivacyPanel({
           </button>
         </div>
         {analyticsConsent && (
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             When signed in, Forq uploads daily counts to your household record so the product team can see which journeys work.
             Turning this off clears the pending queue.
           </p>
@@ -202,7 +202,7 @@ export default function PrivacyPanel({
       <Card className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-extrabold text-[0.90625rem]">Share with Pulse</p>
+            <p className="font-extrabold text-[0.9375rem]">Share with Pulse</p>
             <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               Pulse, the personal evidence engine in this ecosystem, can read your planning, cooking and shopping
               history when both apps are served from one origin. Nothing leaves this device; the switch just decides
@@ -230,7 +230,7 @@ export default function PrivacyPanel({
           </button>
         </div>
         {pulseShared && (
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Off by default. Turning it off refuses Pulse immediately — its connector checks this flag before reading
             anything, and your Forq data is never deleted or moved.
           </p>
@@ -245,9 +245,9 @@ export default function PrivacyPanel({
           <Card key={section.id}>
             <div className="flex items-center gap-2">
               <Icon size={17} />
-              <h3 className="font-extrabold text-[0.90625rem]">{section.title}</h3>
+              <h3 className="font-extrabold text-[0.9375rem]">{section.title}</h3>
             </div>
-            <p className="mt-2 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mt-2 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               {section.summary}
             </p>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -259,7 +259,7 @@ export default function PrivacyPanel({
 
       <Card className="space-y-3" style={{ borderColor: confirming ? 'var(--danger)' : 'var(--line)' }}>
         <div>
-          <p className="font-extrabold text-[0.90625rem]">Delete the server household</p>
+          <p className="font-extrabold text-[0.9375rem]">Delete the server household</p>
           <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
             This permanently deletes the synced household, member access, invitations, coach links, audit events, queued reminders and uploaded receipts.
             It does not erase this browser’s local copy or your sign-in-provider account.
@@ -295,7 +295,7 @@ export default function PrivacyPanel({
               type="button"
               onClick={() => setConfirming(false)}
               disabled={deleting}
-              className="press rounded-2xl border px-3 py-3 text-[0.8125rem] font-extrabold disabled:opacity-50"
+              className="press rounded-xl border px-3 py-3 text-[0.8125rem] font-extrabold disabled:opacity-50"
               style={{ borderColor: 'var(--line)' }}
             >
               Keep server copy
@@ -305,7 +305,7 @@ export default function PrivacyPanel({
             type="button"
             onClick={() => (confirming ? deleteServerCopy() : setConfirming(true))}
             disabled={!canDelete || deleting}
-            className={`press rounded-2xl border px-3 py-3 text-[0.8125rem] font-extrabold disabled:opacity-50 ${confirming ? '' : 'col-span-2'}`}
+            className={`press rounded-xl border px-3 py-3 text-[0.8125rem] font-extrabold disabled:opacity-50 ${confirming ? '' : 'col-span-2'}`}
             style={{ borderColor: 'var(--danger)', color: 'var(--danger)' }}
           >
             <span className="inline-flex items-center gap-1.5">

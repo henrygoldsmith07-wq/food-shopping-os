@@ -118,7 +118,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         <Card className="text-center py-8">
           <Package size={28} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
           <p className="font-bold">Pantry editing is off for {app.activeMember?.name}.</p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>An adult can change this under household permissions.</p>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>An adult can change this under household permissions.</p>
         </Card>
       </div>
     );
@@ -131,25 +131,28 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         message={removed ? `${removed.name} removed from your pantry.` : ''}
         onUndo={removed ? undoRemove : null}
       />
-      <div className="grid grid-cols-3 gap-2.5">
+      {/* Receipt-ticket rows (docs/DESIGN.md): the pantry position worked
+          out like a receipt instead of three boxed KPI cards. */}
+      <Card className="!p-3 space-y-1.5">
         {[
           [gbp(pantryValue(app.pantry), { always: true }), 'pantry value'],
           [app.pantry.length, 'items tracked'],
           [expiring.length, 'use soon'],
         ].map(([v, label]) => (
-          <Card key={label} className="!p-3 text-center">
-            <p className="text-[1.0625rem] font-extrabold">{v}</p>
-            <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-          </Card>
+          <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+            <span>{label}</span>
+            <span className="ticket-leader" aria-hidden="true" />
+            <span className="ticket-value font-extrabold">{v}</span>
+          </p>
         ))}
-      </div>
+      </Card>
 
       {!empty && <PantryIntelligenceCard onPlanItem={onPlan} />}
 
       <div className="grid grid-cols-2 gap-2.5">
         <button
           onClick={() => { setAdding((v) => !v); setCapturing(false); setScanning(false); setStocking(false); }}
-          className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={adding ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -158,7 +161,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         </button>
         <button
           onClick={() => { setCapturing((v) => !v); setAdding(false); setScanning(false); setStocking(false); }}
-          className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={capturing ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -168,7 +171,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
       </div>
       <button
         onClick={() => { setScanning((v) => !v); setAdding(false); setCapturing(false); setStocking(false); }}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
         style={scanning ? { borderColor: 'var(--line)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -177,7 +180,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
       </button>
       <button
         onClick={() => { setStocking((v) => !v); setAdding(false); setCapturing(false); setScanning(false); }}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
         style={stocking
           ? { borderColor: 'var(--line)', color: 'var(--muted)' }
           : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
@@ -200,7 +203,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
       {app.pantry.length > 1 && (
         <button
           onClick={() => { app.consolidatePantry(); onNotice?.('Quantities consolidated'); }}
-          className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+          className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           Consolidate matching quantities
@@ -214,7 +217,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         <Section title="Use-by dates" className="!px-0">
           {buckets.map((bucket) => (
             <div key={bucket.id} className="mb-2.5">
-              <p className="mb-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: bucket.id === 'gone' ? 'var(--danger)' : 'var(--faint)' }}>
+              <p className="mb-1.5 text-[0.75rem] font-bold" style={{ color: bucket.id === 'gone' ? 'var(--danger)' : 'var(--faint)' }}>
                 {bucket.label} · {bucket.items.length}
               </p>
               <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
@@ -222,8 +225,8 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                   <div key={item.id} className="flex items-center gap-3 p-3">
                     <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-[0.875rem] truncate">{item.name}</p>
-                      <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                      <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
+                      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                         {pantryUncertaintyLabel(item, app.day)}{days !== null ? ` · ${expiryStatus(days).label}` : ''}{item.cost > 0 ? ` · ${gbp(item.cost, { always: true })}` : ''}
                       </p>
                     </div>
@@ -275,7 +278,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search your pantry…"
             aria-label="Search pantry"
-            className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+            className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
 
@@ -372,7 +375,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
           {app.pantry.some((p) => p.low) && (
             <button
               onClick={() => app.addToList(app.pantry.filter((p) => p.low).map((p) => ({ name: p.name, emoji: p.emoji, qty: p.qty })))}
-              className="press w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+              className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
             >
               <span className="inline-flex items-center gap-1.5">
@@ -391,7 +394,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>By location</p>
+                  <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>By location</p>
                   {analytics.byLocation.slice(0, 4).map((row) => (
                     <p key={row.label} className="mt-1 flex justify-between text-[0.75rem] font-semibold">
                       <span>{row.label}</span><span>{row.count}</span>
@@ -399,7 +402,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                   ))}
                 </div>
                 <div>
-                  <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>By category</p>
+                  <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>By category</p>
                   {analytics.byCategory.slice(0, 4).map((row) => (
                     <p key={row.label} className="mt-1 flex justify-between text-[0.75rem] font-semibold">
                       <span>{row.label}</span><span>{row.count}</span>
@@ -412,7 +415,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
 
           <button
             onClick={() => app.set({ autoUsePantry: !app.autoUsePantry })}
-            className="press w-full flex items-center gap-3 rounded-2xl border p-3.5 text-left"
+            className="press w-full flex items-center gap-3 rounded-xl border p-3.5 text-left"
             style={{ borderColor: app.autoUsePantry ? 'var(--accent)' : 'var(--line)' }}
           >
             <span
@@ -424,7 +427,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               <Check size={13} strokeWidth={3} />
             </span>
             <span>
-              <span className="block font-bold text-[0.875rem]">Auto-remove cooked ingredients</span>
+              <span className="block font-bold text-[0.9375rem]">Auto-remove cooked ingredients</span>
               <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Completing a recipe removes matching inventory rows.
               </span>

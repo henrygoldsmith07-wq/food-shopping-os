@@ -31,7 +31,7 @@ export default function StoreIntegrations() {
 
   return (
     <>
-      <Section className="rise rise-1" title="UK retailers">
+      <Section className="" title="UK retailers">
         <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 pb-1">
           {RETAILERS.map((retailer) => (
             <Chip
@@ -45,7 +45,7 @@ export default function StoreIntegrations() {
         </div>
       </Section>
 
-      <Section className="rise rise-1">
+      <Section className="">
         <Card>
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -69,11 +69,11 @@ export default function StoreIntegrations() {
               <ExternalButton href={selected.shopUrl} primary>Browse {selected.name} groceries</ExternalButton>
             )}
           </div>
-          <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: fallbackPlan.preferred?.unavailable ? 'var(--warn)' : 'var(--line)', background: 'var(--card-2)' }}>
-            <p className="text-[0.71875rem] font-extrabold">
+          <div className="mt-3 rounded-xl border p-3" style={{ borderColor: fallbackPlan.preferred?.unavailable ? 'var(--warn)' : 'var(--line)', background: 'var(--card-2)' }}>
+            <p className="text-[0.75rem] font-extrabold">
               {fallbackPlan.preferred?.unavailable ? 'Retailer unavailable' : 'Retailer fallback ready'}
             </p>
-            <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{fallbackPlan.reason}</p>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{fallbackPlan.reason}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {fallbackPlan.fallback && (
                 <ExternalButton href={fallbackPlan.fallback.searchUrl} primary>
@@ -95,7 +95,7 @@ export default function StoreIntegrations() {
         </Card>
       </Section>
 
-      <Section className="rise rise-2" title={`Your list at ${selected.name}`}>
+      <Section className="" title={`Your list at ${selected.name}`}>
         {basket.rows.length === 0 ? (
           <Card className="text-center py-8">
             <PackageSearch size={28} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
@@ -111,7 +111,7 @@ export default function StoreIntegrations() {
                 Recorded prices for {basket.covered} of {basket.of} item{basket.of === 1 ? '' : 's'}
                 {basket.covered > 0 && ` · ${gbp(basket.total, { always: true })}`}
               </p>
-              <p className="mt-0.5 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 This total uses your latest recorded {selected.name} prices, not a live feed.
               </p>
             </div>
@@ -119,8 +119,8 @@ export default function StoreIntegrations() {
               <div key={row.id || row.name} data-retailer-item className="p-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-bold text-[0.84375rem] truncate">{row.name}</p>
-                    <p className="text-[0.71875rem] font-semibold" style={{ color: row.price === null ? 'var(--faint)' : 'var(--good)' }}>
+                    <p className="font-bold text-[0.9375rem] truncate">{row.name}</p>
+                    <p className="text-[0.75rem] font-semibold" style={{ color: row.price === null ? 'var(--faint)' : 'var(--good)' }}>
                       {row.price === null ? 'No recorded price' : `${gbp(row.price, { always: true })} recorded`}
                     </p>
                 </div>
@@ -129,7 +129,7 @@ export default function StoreIntegrations() {
                       href={row.searchUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="press inline-flex items-center gap-1 text-[0.71875rem] font-bold"
+                      className="press inline-flex items-center gap-1 text-[0.75rem] font-bold"
                       style={{ color: 'var(--accent)' }}
                     >
                       Open retailer site <ExternalLink size={11} />
@@ -142,9 +142,9 @@ export default function StoreIntegrations() {
         )}
       </Section>
 
-      <Section className="rise rise-2" title="Offers">
+      <Section className="" title="Offers">
         <Card>
-          <p className="flex items-center gap-2 font-bold text-[0.84375rem]">
+          <p className="flex items-center gap-2 font-bold text-[0.9375rem]">
             <Tag size={15} /> {savedOffers.length
               ? `${savedOffers.length} saved offer${savedOffers.length === 1 ? '' : 's'} can apply`
               : `No saved ${selected.name} offers`}
@@ -158,20 +158,20 @@ export default function StoreIntegrations() {
               ))}
             </ul>
           )}
-          <p className="mt-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             Official offers can change. Open the retailer page before relying on one.
           </p>
         </Card>
       </Section>
 
-      <Section className="rise rise-2" title="Delivery & collection">
+      <Section className="" title="Delivery & collection">
         <Card className="flex items-start gap-3">
           <Truck size={18} className="shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} />
           <div>
-            <p className="font-bold text-[0.84375rem]">
+            <p className="font-bold text-[0.9375rem]">
               {canDeliver ? 'Check slots and postcode availability' : 'No direct full-basket grocery delivery'}
             </p>
-            <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {canDeliver
                 ? `${selected.name} confirms the products, substitutions, delivery charge and available times at checkout.`
                 : `${selected.name} products can be browsed here, but the weekly shop is completed in store.`}

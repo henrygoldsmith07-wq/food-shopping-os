@@ -47,7 +47,7 @@ function Screening() {
   return (
     <div className="space-y-2.5 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
       <div>
-        <p className="font-extrabold text-[0.875rem] inline-flex items-center gap-1.5">
+        <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
           <ShieldQuestion size={15} /> Before a weight-loss target
         </p>
         <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -57,7 +57,7 @@ function Screening() {
       </div>
       {RESTRICTIVE_SCREENING.map(({ id, question }) => (
         <div key={id} className="flex items-start justify-between gap-3">
-          <p className="text-[0.78125rem] font-semibold">{question}</p>
+          <p className="text-[0.8125rem] font-semibold">{question}</p>
           <div className="flex shrink-0 gap-1.5">
             {['no', 'yes'].map((value) => (
               <Chip
@@ -93,7 +93,7 @@ function Screening() {
 export function TargetPreview({ safety, preview }) {
   return (
     <Card>
-      <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
         {safety.personalised ? 'That works out as' : 'Not enough to work one out'}
       </p>
       {safety.personalised ? (
@@ -101,10 +101,10 @@ export function TargetPreview({ safety, preview }) {
           <div>
             {/* A band, not a figure to the calorie — the equation behind it is
                 an estimate and the display should look like one. */}
-            <p className="text-[1.5rem] font-extrabold leading-none">
+            <p className="text-[1.375rem] font-extrabold leading-none">
               {safety.range.low.toLocaleString()}–{safety.range.high.toLocaleString()}
             </p>
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               kcal a day · planning at {safety.kcal.toLocaleString()}
             </p>
           </div>
@@ -112,13 +112,13 @@ export function TargetPreview({ safety, preview }) {
             {[['Protein', preview.protein], ['Carbs', preview.carbs], ['Fat', preview.fat]].map(([label, v]) => (
               <div key={label}>
                 <p className="text-[0.9375rem] font-extrabold leading-none">{v}g</p>
-                <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
+                <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Forq needs {safety.missing.join(', ')} before it sets a calorie target, and it would
           rather say so than show you a number that is really about somebody else. You can add
           them here or later under Goals.
@@ -153,16 +153,16 @@ export default function TargetSafetyCard() {
     <Card className="space-y-3">
       <div>
         <p className="font-extrabold text-[0.9375rem]">How this target was checked</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           An estimate from an equation, held inside limits — not a prescription.
         </p>
       </div>
 
       {safety.personalised ? (
         <div>
-          <p className="text-[1.5rem] font-extrabold leading-none">
+          <p className="text-[1.375rem] font-extrabold leading-none">
             {safety.range.low.toLocaleString()}–{safety.range.high.toLocaleString()}
-            <span className="text-[0.875rem]"> kcal a day</span>
+            <span className="text-[0.9375rem]"> kcal a day</span>
           </p>
           <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Forq plans against {safety.kcal.toLocaleString()} kcal, the middle of that band.
@@ -172,10 +172,10 @@ export default function TargetSafetyCard() {
         </div>
       ) : (
         <div>
-          <p className="font-extrabold text-[0.875rem]" style={{ color: 'var(--danger)' }}>
+          <p className="font-extrabold text-[0.9375rem]" style={{ color: 'var(--danger)' }}>
             No calorie target yet
           </p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Forq will not build one from what it has. Still needed:{' '}
             {safety.missing.map((key) => FIELD_LABEL[key] || key).join(', ')}.
           </p>
@@ -196,14 +196,14 @@ export default function TargetSafetyCard() {
 
       {pending && (
         <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-          <p className="text-[0.78125rem] font-semibold">
+          <p className="text-[0.8125rem] font-semibold">
             {safety.proposedKcal
               ? `Confirming sets ${safety.proposedRange.low.toLocaleString()}–${safety.proposedRange.high.toLocaleString()} kcal a day, about ${safety.deficit.proposedWeeklyKg} kg a week. Until then Forq plans at ${safety.kcal.toLocaleString()}.`
               : 'This target is waiting on you.'}
           </p>
           <button
             onClick={() => app.confirmTarget()}
-            className="press w-full rounded-2xl py-2.5 text-[0.8125rem] font-extrabold"
+            className="press w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-1.5">

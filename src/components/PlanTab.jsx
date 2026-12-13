@@ -123,7 +123,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
         </div>
       ) : (
         <div className="hero-gradient px-5 pt-1 pb-3">
-          <p className="text-[0.84375rem] font-semibold rise rise-1" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {stats.meals
               ? `${stats.meals} meal${stats.meals === 1 ? '' : 's'} planned · about ${gbp(stats.cost, { always: true })} for ${effectivePeople} this month`
               : 'Tap any slot to plan a meal, or let the generator fill the week.'}
@@ -131,7 +131,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
         </div>
       )}
 
-      <Section className="rise rise-1">
+      <Section className="">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex gap-2">
             {/* These switch the calendar's range, so they say what they switch.
@@ -165,7 +165,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             <button
               onClick={() => { setOffset(0); clearRangeStatus(); }}
               aria-label={offset ? `Back to this ${view === 'week' ? 'week' : 'month'}` : rangeLabel}
-              className="tap press min-w-0 rounded-full px-3 py-1.5 text-[0.78125rem] font-extrabold"
+              className="tap press min-w-0 rounded-full px-3 py-1.5 text-[0.8125rem] font-extrabold"
               style={{ background: offset ? 'var(--card-2)' : 'transparent', color: offset ? 'var(--ink)' : 'var(--faint)' }}
             >
               {offset ? 'Today' : rangeLabel}
@@ -181,18 +181,18 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
           </div>
         </div>
         {offset !== 0 && (
-          <p className="mb-2 text-[0.78125rem] font-bold" style={{ color: 'var(--muted)' }}>{rangeLabel}</p>
+          <p className="mb-2 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>{rangeLabel}</p>
         )}
         <PlanRepeatLastWeek dates={week} />
         {view === 'week' && <WeekTemplates dates={week} />}
         {justPlanned && <JustPlannedOffer key={justPlanned.id} meal={byId(justPlanned.id)?.name} missing={justPlanned.rows.length} onAdd={() => app.addToList(justPlanned.rows)} onGo={() => goTab?.('shop')} onDismiss={() => setJustPlanned(null)} />}
         {moving && (
           <Card className="!p-3 mb-2.5 flex items-center justify-between gap-2" style={{ borderColor: 'var(--accent)' }}>
-            <p className="text-[0.78125rem] font-bold inline-flex items-center gap-1.5">
+            <p className="text-[0.8125rem] font-bold inline-flex items-center gap-1.5">
               <Move size={14} style={{ color: 'var(--accent)' }} />
               Moving {byId((app.plan[moving.date] || {})[moving.slot])?.name} — tap where it goes
             </p>
-            <button onClick={() => setMoving(null)} className="press text-[0.78125rem] font-extrabold" style={{ color: 'var(--muted)' }}>
+            <button onClick={() => setMoving(null)} className="press text-[0.8125rem] font-extrabold" style={{ color: 'var(--muted)' }}>
               Cancel
             </button>
           </Card>
@@ -227,7 +227,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
 
         <CalendarAvailability dates={dates} />
         {prepSteps.length > 0 && (
-          <Section className="mt-4 rise" title="Prep checklist">
+          <Section className="mt-4" title="Prep checklist">
             <Card className="!p-3 space-y-2">
               <div className="flex items-center justify-between">
                 <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--muted)' }}>
@@ -236,7 +236,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
                 {prep.complete > 0 && (
                   <button
                     type="button"
-                    className="text-[0.7rem] font-extrabold"
+                    className="text-[0.75rem] font-extrabold"
                     style={{ color: 'var(--muted)' }}
                     onClick={() => setPrepDone([])}
                   >
@@ -271,7 +271,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
                             {step.label}
                           </span>
                           {step.detail && (
-                            <span className="block text-[0.7rem] font-semibold" style={{ color: 'var(--faint)' }}>{step.detail}</span>
+                            <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>{step.detail}</span>
                           )}
                         </span>
                       </button>
@@ -283,24 +283,29 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
           </Section>
         )}
         {stats.meals > 0 && (
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {[
-              ['Meals', stats.meals],
-              ['Cost', gbp(stats.cost, { always: true })],
-              ['Kcal/day', stats.kcalPerDay || '—'],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-xl py-2 text-center" style={{ background: 'var(--card-2)' }}>
-                <p className="text-[0.9375rem] font-extrabold">{value}</p>
-                <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-              </div>
-            ))}
-          </div>
+          <Card className="mt-3 !p-3">
+            {/* Receipt-ticket rows (docs/DESIGN.md): week totals worked out
+                like a receipt, not three boxed KPI tiles. */}
+            <div className="space-y-1.5">
+              {[
+                ['Meals', stats.meals],
+                ['Cost', gbp(stats.cost, { always: true })],
+                ['Kcal/day', stats.kcalPerDay || '—'],
+              ].map(([label, value]) => (
+                <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+                  <span>{label}</span>
+                  <span className="ticket-leader" aria-hidden="true" />
+                  <span className="ticket-value font-extrabold">{value}</span>
+                </p>
+              ))}
+            </div>
+          </Card>
         )}
         {stats.meals > 0 && (
           <div className="mt-3 space-y-2">
             <button
               onClick={sendToList}
-              className="press w-full rounded-2xl border py-3 text-[0.875rem] font-extrabold"
+              className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={addedToList ? { borderColor: 'var(--good)', color: 'var(--good)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
             >
               <span className="inline-flex items-center gap-2">
@@ -315,7 +320,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             {onOpenWeekLoop && (
               <button
                 onClick={() => onOpenWeekLoop(view === 'month' ? 'plan' : 'list')}
-                className="press w-full rounded-2xl border py-3 text-[0.875rem] font-extrabold"
+                className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', color: 'var(--accent)' }}
               >
                 <span className="inline-flex items-center gap-2">
@@ -326,7 +331,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             <button
               onClick={exportCalendar}
               aria-label={`Add ${view} to calendar`}
-              className="press w-full rounded-2xl border py-3 text-[0.875rem] font-extrabold"
+              className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               <span className="inline-flex items-center gap-2">
@@ -350,10 +355,10 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
           </div>
         )}
       </Section>
-      <Section className="rise rise-2">
+      <Section className="">
         <button
           onClick={() => setShowGenerator((v) => !v)}
-          className="press w-full rounded-2xl border py-3 text-[0.875rem] font-extrabold"
+          className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={showGenerator ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-2">
@@ -362,7 +367,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
         </button>
       </Section>
       {showGenerator && (
-        <Section className="rise">
+        <Section className="">
           <PlanGenerator
             weekDates={view === 'week' ? week : thisWeekDates} monthDates={month}
             openRecipe={openRecipe} goTab={goTab}
@@ -371,14 +376,14 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
         </Section>
       )}
       {app.leftovers.length > 0 && (
-        <Section title="Leftovers" className="rise rise-2">
+        <Section title="Leftovers" className="">
           <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
             {app.leftovers.map((item) => (
               <div key={item.id} className="flex items-center gap-3 p-3">
                 <Snowflake size={16} style={{ color: 'var(--muted)' }} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-[0.875rem] truncate">{item.name}</p>
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {item.portions} portion{item.portions === 1 ? '' : 's'} · best by {shortDate(item.expiry)}
                   </p>
                 </div>
@@ -393,7 +398,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             ))}
           </Card>
           {covered.length > 0 && (
-            <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {covered.length} planned meal{covered.length === 1 ? '' : 's'} already covered — the shopping list skips {covered.length === 1 ? 'it' : 'them'}.
             </p>
           )}
@@ -401,24 +406,24 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
       )}
       {/* Secondary planning depth folds away: the week, the generator and
           what is in the fridge come first. */}
-      <details className="mx-5 rise rise-2">
-        <summary className="flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+      <details className="mx-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
           More planning tools
-          <span className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>signals · what-if · batch cooking</span>
+          <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>signals · what-if · batch cooking</span>
         </summary>
         <div className="-mx-5 mt-4 space-y-6">
       <PlanningSignals app={app} openRecipe={openRecipe} />
-      <Section title="What-if planning" className="rise rise-2">
+      <Section title="What-if planning" className="">
         <PlanSimulator />
       </Section>
       {batches.length > 0 && (
-        <Section title="Batch cooking" className="rise rise-2">
+        <Section title="Batch cooking" className="">
           <Card className="space-y-3">
             {batches.map(({ recipe, cookOn, covers, portions, batches: n, saves }) => (
               <div key={recipe.id} className="flex items-start gap-3">
                 <FoodArt recipe={recipe} className="h-11 w-11 shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-[0.875rem]">{recipe.name}</p>
+                  <p className="font-bold text-[0.9375rem]">{recipe.name}</p>
                   <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     Cook {n > 1 ? `${n} batches ` : ''}on {dayLabel(cookOn)} — {portions} portions, covering {covers.length} more meal{covers.length === 1 ? '' : 's'}.
                   </p>
@@ -451,14 +456,14 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
                 onCook={(recipe) => { setOpenDay(null); setMoving(null); setDragging(null); openRecipe?.(recipe, { startCooking: true }); }}
               />
             ))}
-            <p className="pt-1 text-[0.78125rem] font-semibold inline-flex items-center gap-1.5" style={{ color: 'var(--muted)' }}>
+            <p className="pt-1 text-[0.8125rem] font-semibold inline-flex items-center gap-1.5" style={{ color: 'var(--muted)' }}>
               <Info size={13} /> Drag a meal in the week view to move it, or use its grip to pick it up.
             </p>
           </div>
         )}
       </Sheet>
       {view === 'month' && !stats.meals && (
-        <Section className="rise">
+        <Section className="">
           <Card className="flex items-center gap-3 !p-3">
             <CalendarDays size={18} style={{ color: 'var(--muted)' }} />
             <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>

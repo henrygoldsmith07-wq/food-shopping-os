@@ -37,7 +37,7 @@ function PermissionCard() {
   return (
     <Card className="space-y-2.5">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5">
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5">
           {granted ? <Bell size={15} /> : <BellOff size={15} style={{ color: 'var(--muted)' }} />}
           Notifications
         </p>
@@ -46,21 +46,21 @@ function PermissionCard() {
         </Pill>
       </div>
       {support.reason && (
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{support.reason}</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{support.reason}</p>
       )}
       {support.supported && support.permission === 'default' && (
         <button
           onClick={ask}
-          className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+          className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           Allow notifications
         </button>
       )}
-      <div className="rounded-2xl p-3 space-y-1.5" style={{ background: 'var(--card-2)' }}>
-        <p className="text-[0.78125rem] font-semibold">{NOTIFY_TRUTH.open}</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.closed}</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.caughtUp}</p>
+      <div className="rounded-xl p-3 space-y-1.5" style={{ background: 'var(--card-2)' }}>
+        <p className="text-[0.8125rem] font-semibold">{NOTIFY_TRUTH.open}</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.closed}</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.caughtUp}</p>
       </div>
     </Card>
   );
@@ -80,17 +80,17 @@ function CalendarCard() {
 
   return (
     <Card className="space-y-2.5">
-      <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><CalendarArrowDown size={15} /> Send to your calendar</p>
-      <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.calendar}</p>
+      <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><CalendarArrowDown size={15} /> Send to your calendar</p>
+      <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{NOTIFY_TRUTH.calendar}</p>
       <button
         onClick={send}
         disabled={!events}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
         style={{ borderColor: 'var(--line)' }}
       >
         {events ? `Download ${events} repeating alarm${events === 1 ? '' : 's'}` : 'Nothing switched on to send'}
       </button>
-      {done && <p className="text-[0.78125rem] font-semibold">{done}</p>}
+      {done && <p className="text-[0.8125rem] font-semibold">{done}</p>}
     </Card>
   );
 }
@@ -105,10 +105,10 @@ function SuggestionsCard() {
 
   return (
     <Card className="space-y-2.5">
-      <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><Sparkles size={15} /> From your own records</p>
+      <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Sparkles size={15} /> From your own records</p>
       {suggestions.map((s) => (
-        <div key={s.key} className="rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
-          <p className="text-[0.84375rem] font-bold inline-flex items-center gap-1.5">
+        <div key={s.key} className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
+          <p className="text-[0.9375rem] font-bold inline-flex items-center gap-1.5">
             <Glyph e={s.emoji} size={13} /> {s.label} · {s.times.join(', ')}
           </p>
           <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{s.why}</p>
@@ -116,7 +116,7 @@ function SuggestionsCard() {
       ))}
       <button
         onClick={() => app.addSuggestedReminders(suggestions)}
-        className="press w-full rounded-2xl py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         {suggestions.length === 1 ? 'Set it up' : `Set up all ${suggestions.length}`}
@@ -133,7 +133,7 @@ function NotificationPresetsCard() {
   return (
     <Card className="space-y-2.5">
       <div>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5">
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5">
           <BellRing size={15} /> Notification presets
         </p>
         <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -145,13 +145,13 @@ function NotificationPresetsCard() {
           <button
             key={preset.key}
             onClick={() => app.addSuggestedReminders([preset])}
-            className="press rounded-2xl p-3 text-left"
+            className="press rounded-xl p-3 text-left"
             style={{ background: 'var(--card-2)' }}
           >
             <span className="text-[0.8125rem] font-extrabold inline-flex items-center gap-1.5">
               <Glyph e={preset.emoji} size={13} /> {kindBy[preset.kind].label}
             </span>
-            <span className="mt-0.5 block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {scheduleLabel(preset)}
             </span>
           </button>
@@ -159,7 +159,7 @@ function NotificationPresetsCard() {
       </div>
       <button
         onClick={() => app.addSuggestedReminders(presets)}
-        className="press w-full rounded-2xl py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         {presets.length === 1 ? 'Set it up' : `Set up all ${presets.length}`}
@@ -177,14 +177,14 @@ export function DueList({ compact = false }) {
 
   return (
     <Card className="space-y-2.5">
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
         Due now
       </p>
       {due.map(({ reminder, stamp, time, lateBy }) => (
-        <div key={`${reminder.id}-${time}`} className="rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
+        <div key={`${reminder.id}-${time}`} className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[0.875rem] font-extrabold inline-flex items-center gap-1.5">
+              <p className="text-[0.9375rem] font-extrabold inline-flex items-center gap-1.5">
                 <Glyph e={kindBy[reminder.kind]?.emoji || '🔔'} size={14} /> {reminder.label}
               </p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -231,7 +231,7 @@ function MissedCard() {
   return (
     <Card className="space-y-2">
       <div className="flex items-center justify-between">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           While Forq was closed
         </p>
         <button onClick={app.markRemindersSeen} className="press text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
@@ -326,8 +326,8 @@ export default function RemindersPanel() {
             <div key={reminder.id} className="flex items-center gap-3 p-3">
               <Glyph e={kindBy[reminder.kind]?.emoji || '🔔'} size={18} style={{ color: 'var(--muted)' }} />
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[0.84375rem] truncate">{reminder.label}</p>
-                <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="font-bold text-[0.9375rem] truncate">{reminder.label}</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {scheduleLabel(reminder)} · {nextLabel(reminder, app.now)}
                 </p>
               </div>
@@ -345,7 +345,7 @@ export default function RemindersPanel() {
 
       <button
         onClick={() => setAdding(true)}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-1.5"><Plus size={15} /> New reminder</span>

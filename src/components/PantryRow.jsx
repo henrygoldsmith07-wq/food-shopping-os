@@ -51,17 +51,17 @@ export default function PantryRow({ item: p, app, onRemove, onCorrect }) {
       <div className="flex items-center gap-3 p-3" style={{ borderColor: 'var(--line)' }}>
         <Glyph e={p.emoji} name={p.name} size={22} style={{ color: 'var(--muted)' }} />
         <div className="min-w-0 flex-1">
-          <p className="font-bold text-[0.875rem] truncate">{p.name}</p>
+          <p className="font-bold text-[0.9375rem] truncate">{p.name}</p>
           {/* "Opened" is worth saying; "Unopened" is not. Every item starts
               unopened, so printing it put the same dead word on every row and
               pushed the location and shop out of a line that truncates. */}
-          <p className="text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
             {[quantityRangeLabel(p), p.opened ? 'Opened' : null, p.location, p.store].filter(Boolean).join(' · ') || p.cat}
           </p>
           {fresh.kind !== 'unknown' && (
-            <p className="text-[0.65625rem] font-semibold" style={{ color: 'var(--muted)' }}>{fresh.label}</p>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{fresh.label}</p>
           )}
-          <p className="text-[0.65625rem] font-bold" style={{ color: confidence.requiresConfirmation ? 'var(--warn)' : 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: confidence.requiresConfirmation ? 'var(--warn)' : 'var(--faint)' }}>
             {pantryUncertaintyLabel(p, app.day)}
           </p>
         </div>

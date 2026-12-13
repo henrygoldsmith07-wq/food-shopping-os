@@ -162,7 +162,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
       {mode !== 'paste' && <RecipeImportSource mode={mode} onRead={onRead} />}
 
       <label className="block">
-        <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           {fetched ? 'What was read — check it before importing' : 'Recipe text'}
         </span>
         <textarea
@@ -171,21 +171,21 @@ export default function RecipeImport({ defaultMeal, onDone }) {
           rows={7}
           placeholder={'Recipe title\nServes 4\n400g chicken breast\n200g rice\nMethod steps…'}
           aria-label="Recipe text"
-          className="mt-1 w-full rounded-2xl border px-4 py-3 text-[0.84375rem] font-semibold outline-none resize-none"
+          className="mt-1 w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none resize-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
       </label>
       {mode === 'paste' && (
         <button
           onClick={() => setText(SAMPLE)}
-          className="press inline-flex items-center gap-1.5 text-[0.78125rem] font-bold"
+          className="press inline-flex items-center gap-1.5 text-[0.8125rem] font-bold"
           style={{ color: 'var(--accent)' }}
         >
           <ClipboardPaste size={13} /> Use an example
         </button>
       )}
       {mode === 'paste' && (
-        <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Page source or Recipe JSON-LD works here too — it is parsed on your device. {PRIVACY_COPY.recipeImport}
         </p>
       )}
@@ -193,7 +193,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
       <button
         onClick={run}
         disabled={!text.trim()}
-        className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-2">
@@ -204,20 +204,20 @@ export default function RecipeImport({ defaultMeal, onDone }) {
       {error && <Pill tone="danger">{error}</Pill>}
 
       {result && (
-        <div className="space-y-4 rise">
+        <div className="space-y-4">
           <Card>
             <p className="font-extrabold text-[1rem] leading-tight">{result.title}</p>
-            <p className="mt-0.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {result.domain ? `From ${result.domain} · ` : ''}makes {result.servings} servings
               {result.matchedCount !== undefined && ` · ${result.matchedCount}/${result.ingredients.length} ingredients matched`}
             </p>
             {fetched ? (
-              <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: fetched.attribution.exact ? 'var(--good)' : 'var(--warn)' }}>
+              <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: fetched.attribution.exact ? 'var(--good)' : 'var(--warn)' }}>
                 {fetched.attribution.line}
                 {fetched.attribution.exact ? '' : ' · check the amounts against the original'}
               </p>
             ) : importFormat === 'schema.org' ? (
-              <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--good)' }}>
+              <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--good)' }}>
                 Structured recipe data parsed on your device · source link kept
               </p>
             ) : null}
@@ -228,23 +228,23 @@ export default function RecipeImport({ defaultMeal, onDone }) {
                 of dropping it in an isolated library. */}
             {importContext && (
               <div className="mt-3 pt-3 border-t space-y-1" style={{ borderColor: 'var(--line)' }}>
-                <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   You already have {importContext.coverage.have} of {importContext.coverage.total} ingredients.
                 </p>
                 {importContext.missingCount > 0 && (
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {importContext.missingCost > 0
                       ? `About £${importContext.missingCost.toFixed(2)} to buy`
                       : `${importContext.missingCount} to buy`}
                   </p>
                 )}
                 {importContext.openDay && (
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--accent)' }}>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--accent)' }}>
                     Best fit: {new Date(`${importContext.openDay}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long' })}
                   </p>
                 )}
                 {importContext.expiring.length > 0 && (
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--warn)' }}>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
                     Uses your {importContext.expiring.slice(0, 2).join(' and ')} before it goes off
                   </p>
                 )}
@@ -254,14 +254,14 @@ export default function RecipeImport({ defaultMeal, onDone }) {
               <Pill tone="warn">Nothing matched the local food catalogue, so logging is paused. You can still save the recipe or shop its ingredients.</Pill>
             )}
             <div className="mt-3 flex items-center justify-between">
-              <span className="text-[0.78125rem] font-bold">Servings eaten</span>
+              <span className="text-[0.8125rem] font-bold">Servings eaten</span>
               <Stepper label="servings eaten" value={servings} onChange={setServings} min={1} max={6} />
             </div>
           </Card>
 
           <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
             {result.ingredients.slice(0, 14).map((ing, i) => (
-              <div key={`${ing.name}-${i}`} className="flex items-center gap-3 p-3 text-[0.84375rem]">
+              <div key={`${ing.name}-${i}`} className="flex items-center gap-3 p-3 text-[0.9375rem]">
                 <span className="flex-1 font-semibold truncate">{ing.line}</span>
                 {ing.food
                   ? <Pill tone="good">{ing.grams} g · {ing.food.name}</Pill>
@@ -272,7 +272,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
 
           {/* Keep it as a recipe you can cook and plan, not just a food to log */}
           <Card className="space-y-2.5">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Keep it as a recipe</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Keep it as a recipe</p>
             <input
               value={fetched ? url : link}
               onChange={(e) => (fetched ? setUrl(e.target.value) : setLink(e.target.value))}
@@ -296,7 +296,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
                 setKept(true);
               }}
               disabled={kept}
-              className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-60"
+              className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-60"
               style={kept
                 ? { borderColor: 'var(--good)', color: 'var(--good)' }
                 : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
@@ -313,7 +313,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
             <button
               onClick={() => { app.addCustomFood(result.food); setSaved(true); }}
               disabled={saved || !canLog}
-              className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold disabled:opacity-60"
+              className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
               style={{ borderColor: saved ? 'var(--good)' : 'var(--line)', color: saved ? 'var(--good)' : 'var(--ink)' }}
             >
               <span className="inline-flex items-center gap-1.5">
@@ -335,7 +335,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
                   setListed(true);
                 }}
                 disabled={listed}
-                className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold disabled:opacity-60"
+                className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
                 style={{ borderColor: listed ? 'var(--good)' : 'var(--line)', color: listed ? 'var(--good)' : 'var(--ink)' }}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -347,7 +347,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
           <button
             onClick={log}
             disabled={!canLog}
-            className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
+            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             {canLog ? `Log ${servings} serving${servings === 1 ? '' : 's'} · ${macros.kcal} kcal` : 'Add a matched ingredient to log'}

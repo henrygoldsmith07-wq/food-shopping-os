@@ -36,17 +36,17 @@ export default function WasteCauseCard() {
 
   return (
     <Card className="mt-2 !p-3">
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
         Your waste, by cause
       </p>
-      <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
         You’ve binned {app.wasted.count} item{app.wasted.count === 1 ? '' : 's'}, worth{' '}
         {gbp(app.wasted.cost, { always: true })} at what you paid
         {app.wasted.worst?.cost > 0 && ` — the priciest was ${app.wasted.worst.name}`}.
       </p>
       <div className="mt-2 space-y-1.5">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center justify-between gap-2 text-[0.78125rem] font-bold">
+          <div key={row.label} className="flex items-center justify-between gap-2 text-[0.8125rem] font-bold">
             <span style={{ color: 'var(--muted)' }}>{row.label}</span>
             <span>
               {row.count} item{row.count === 1 ? '' : 's'}
@@ -76,7 +76,7 @@ export default function WasteCauseCard() {
         </p>
       )}
       {insight && (
-        <p className="mt-2 text-[0.78125rem] font-semibold leading-snug" style={{ color: 'var(--accent)' }}>
+        <p className="mt-2 text-[0.8125rem] font-semibold leading-snug" style={{ color: 'var(--accent)' }}>
           {insight}
         </p>
       )}

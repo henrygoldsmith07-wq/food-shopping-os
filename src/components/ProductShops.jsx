@@ -28,18 +28,18 @@ export default function ProductShops({ product }) {
   return (
     <div className="mt-2.5">
       <div className="flex items-baseline justify-between gap-2 mb-1.5">
-        <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
           Same item, {product.shops} shops
         </p>
         {product.lastSeen && (
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             read {product.lastSeen}
           </p>
         )}
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-[0.6875rem]">
+        <table className="w-full text-left text-[0.75rem]">
           <thead>
             <tr style={{ color: 'var(--faint)' }}>
               <th scope="col" className="pb-1 font-bold">Shop</th>
@@ -81,12 +81,12 @@ export default function ProductShops({ product }) {
       </div>
 
       {ticketMisleads && bestValue && cheapest && (
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--warn)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
           {`${cheapest.retailer} has the cheaper ticket, but ${bestValue.retailer} is better value per amount${product.margin ? ` by ${product.margin}%` : ''} — the sizes are different.`}
         </p>
       )}
       {mixedScales && (
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           These sizes are on different scales (by weight against by count), so they are listed by
           price and not ranked by value.
         </p>

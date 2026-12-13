@@ -54,7 +54,7 @@ export function AddItem({ onAdd }) {
         onKeyDown={(e) => e.key === 'Enter' && submit()}
         placeholder="Add to the list…"
         aria-label="Item name"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       {duplicate && (
@@ -66,14 +66,14 @@ export function AddItem({ onAdd }) {
       )}
       <div className="grid grid-cols-2 gap-2.5">
         <label className="block">
-          <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Amount</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Amount</span>
           <input
             ref={amountInput}
             value={qty}
             onChange={(e) => setQty(e.target.value)}
             placeholder="2, 500 g…"
             aria-label="Amount"
-            className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </label>
@@ -103,7 +103,7 @@ export function AddItem({ onAdd }) {
         onChange={(e) => setNote(e.target.value)}
         placeholder="Note, e.g. semi-skimmed"
         aria-label="Item note"
-        className="w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="flex gap-2">
@@ -113,7 +113,7 @@ export function AddItem({ onAdd }) {
       <button
         onClick={submit}
         disabled={name.trim().length < 2 || duplicate?.kind === 'exact'}
-        className="press w-full rounded-2xl py-2.5 text-[0.84375rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-2.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-1.5"><Plus size={15} /> Add item</span>
@@ -146,7 +146,7 @@ export function AddItem({ onAdd }) {
           >
             Add {parsePastedList(pasted).length || ''} items to the list
           </button>
-          <p className="text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             Quantities like “2 pints of milk” or “6 eggs” are picked up; category headers and tick boxes are skipped; everything else stays as written and can be edited after. Switching from Mealime? It offers no export — copy the printed list (or your staples) and paste it here.
           </p>
         </div>
@@ -169,16 +169,16 @@ export function FinishShop({ items, store: initial, onDone }) {
   return (
     <div className="px-5 pb-10 space-y-4">
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Ticked off</p>
-        <p className="text-[1.625rem] font-extrabold">{items.filter((i) => i.checked).length} items</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Ticked off</p>
+        <p className="text-[1.75rem] font-extrabold">{items.filter((i) => i.checked).length} items</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Estimated {gbp(suggested, { always: true })} — put in what you actually paid.
         </p>
       </Card>
 
       {carryOverSummary(items) && (
         <Card>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Not found this trip</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Not found this trip</p>
           <p className="mt-1 text-[0.8125rem] font-semibold">{carryOverSummary(items)}</p>
           {[...new Set(outOfStockRows(items).map(affectedMeals).filter(Boolean))].length > 0 && (
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -189,13 +189,13 @@ export function FinishShop({ items, store: initial, onDone }) {
       )}
 
       <label className="block">
-        <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Where</span>
+        <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Where</span>
         <input
           value={store}
           onChange={(e) => setStore(e.target.value)}
           placeholder="Shop name"
           aria-label="Shop name"
-          className="mt-1 w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+          className="mt-1 w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
       </label>
@@ -209,7 +209,7 @@ export function FinishShop({ items, store: initial, onDone }) {
 
       <button
         onClick={() => setToPantry((v) => !v)}
-        className="press w-full flex items-center gap-3 rounded-2xl border p-3.5 text-left"
+        className="press w-full flex items-center gap-3 rounded-xl border p-3.5 text-left"
         style={{ borderColor: toPantry ? 'var(--accent)' : 'var(--line)' }}
       >
         <span
@@ -221,7 +221,7 @@ export function FinishShop({ items, store: initial, onDone }) {
           <Check size={13} strokeWidth={3} />
         </span>
         <span>
-          <span className="block font-bold text-[0.875rem]">Put these in the pantry</span>
+          <span className="block font-bold text-[0.9375rem]">Put these in the pantry</span>
           <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             You can add use-by dates afterwards.
           </span>
@@ -230,7 +230,7 @@ export function FinishShop({ items, store: initial, onDone }) {
 
       {toPantry && plan.rows.length > 0 && (
         <Card>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Where it goes ({SHOP_LOCATION_CHOICES.map((l) => `${plan.counts[l]} ${l.toLowerCase()}`).join(', ')})
           </p>
           <ul className="mt-2 space-y-2">
@@ -254,7 +254,7 @@ export function FinishShop({ items, store: initial, onDone }) {
           if (toPantry) recordProductEvent('pantry_reconciled', { count: items.filter((i) => i.checked).length }, undefined, app);
           onDone();
         }}
-        className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+        className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-2"><Receipt size={16} /> Record this shop</span>

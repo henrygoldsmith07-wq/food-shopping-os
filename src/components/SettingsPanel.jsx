@@ -64,10 +64,10 @@ export default function SettingsPanel() {
 
   return (
     <div className="space-y-5">
-      <Section title="Appearance" className="rise rise-1">
+      <Section title="Appearance" className="">
         <Card className="space-y-4">
           <div>
-            <p id="theme-label" className="font-bold text-[0.875rem]">Theme</p>
+            <p id="theme-label" className="font-bold text-[0.9375rem]">Theme</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Match phone follows your phone&apos;s light or dark setting</p>
             {/* A three-way choice, not a dark-mode switch: the default follows the phone. */}
             <div role="radiogroup" aria-labelledby="theme-label" className="mt-2 grid grid-cols-3 gap-1 rounded-xl border p-1" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
@@ -103,7 +103,7 @@ export default function SettingsPanel() {
             </div>
           </div>
           <div>
-            <p className="font-bold text-[0.875rem] mb-2">Accent colour</p>
+            <p className="font-bold text-[0.9375rem] mb-2">Accent colour</p>
             <div className="flex flex-wrap gap-3">
               {ACCENTS.map(([id, hex]) => (
                 <button
@@ -144,7 +144,7 @@ export default function SettingsPanel() {
 
       <BackendPanel />
 
-      <Section title="Privacy & data" className="rise rise-2">
+      <Section title="Privacy & data" className="">
         <Card className="space-y-3">
           <DemoHouseholdEntry />
           <StorageHealth />
@@ -152,13 +152,13 @@ export default function SettingsPanel() {
             Browser storage is not encrypted. Anyone with access to this browser profile can
             access it. Export a backup before clearing site data or changing devices.
           </p>
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Your local copy contains {Object.keys(app.log).length} logged day{Object.keys(app.log).length === 1 ? '' : 's'},
             {' '}{app.pantry.length} pantry item{app.pantry.length === 1 ? '' : 's'}, {app.shops.length} recorded shop{app.shops.length === 1 ? '' : 's'}, {' '}{app.cooked.length} meal{app.cooked.length === 1 ? '' : 's'} cooked.
           </p>
           <button
             type="button" onClick={() => setPrivacyOpen(true)}
-            className="press w-full rounded-2xl border px-4 py-3 text-left text-[0.84375rem] font-extrabold"
+            className="press w-full rounded-xl border px-4 py-3 text-left text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
             Privacy, storage &amp; deletion
@@ -166,14 +166,14 @@ export default function SettingsPanel() {
           <div className="grid grid-cols-3 gap-2.5">
             <button
               onClick={exportData}
-              className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+              className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: 'var(--line)' }}
             >
               <span className="inline-flex items-center gap-1.5"><Download size={15} /> Export</span>
             </button>
             <button
               onClick={() => importRef.current?.click()}
-              className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+              className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: 'var(--line)' }}
             >
               <span className="inline-flex items-center gap-1.5"><Upload size={15} /> Restore</span>
@@ -188,7 +188,7 @@ export default function SettingsPanel() {
             />
             <button
               onClick={() => (confirmReset ? app.reset() : setConfirmReset(true))}
-              className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+              className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: confirmReset ? 'var(--danger)' : 'var(--line)', color: confirmReset ? 'var(--danger)' : 'var(--ink)' }}
             >
               <span className="inline-flex items-center gap-1.5">

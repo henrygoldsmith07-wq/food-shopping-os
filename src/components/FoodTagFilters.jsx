@@ -36,7 +36,7 @@ export default function FoodTagFilters({
   return (
     <div className="mb-3 space-y-2.5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
           <SlidersHorizontal size={12} aria-hidden="true" /> Sort
         </span>
         <label className="sr-only" htmlFor="live-price-sort">Sort priced items by</label>
@@ -55,7 +55,7 @@ export default function FoodTagFilters({
           <button
             type="button"
             onClick={onClear}
-            className="press inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.6875rem] font-bold"
+            className="press inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.75rem] font-bold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             <X size={11} aria-hidden="true" /> Clear {selected.length} filter{selected.length === 1 ? '' : 's'}
@@ -65,7 +65,7 @@ export default function FoodTagFilters({
             the state change is already announced, and the app caps live regions
             precisely to stop them multiplying like this. */}
         {shown !== total && (
-          <span className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {shown} of {total} shown
           </span>
         )}
@@ -73,7 +73,7 @@ export default function FoodTagFilters({
 
       {rest.map((group) => (
         <div key={group.group}>
-          <p className="mb-1 text-[0.65625rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="mb-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
             {GROUP_LABELS[group.group] || group.group}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -92,7 +92,7 @@ export default function FoodTagFilters({
 
       {allergens && (
         <div>
-          <p className="mb-1 text-[0.65625rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="mb-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
             Hide items that may contain
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -107,7 +107,7 @@ export default function FoodTagFilters({
               </Chip>
             ))}
           </div>
-          <p className="mt-1 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             Matched on the product name, so it can only warn — it can never promise an item is free of anything.
           </p>
         </div>

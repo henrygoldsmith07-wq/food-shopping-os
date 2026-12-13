@@ -16,7 +16,7 @@ export default function WeekBudgetGuard({ dates, people }) {
   return (
     <div className="px-5">
       <Card className="!p-3 space-y-2" label="Over your weekly budget">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <PiggyBank size={13} /> Over your weekly budget
         </p>
         <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>

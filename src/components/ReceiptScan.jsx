@@ -99,7 +99,7 @@ export default function ReceiptScan({ onDone }) {
   return (
     <div className="px-5 pb-10 space-y-4">
       <Card className="space-y-3">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {support.receiptText
             ? 'This browser can read text from a receipt photo on-device. The result is still checked against the printed total before you keep it.'
             : 'This browser has no native receipt OCR. Paste text from your shop’s app or an emailed receipt; the parser and total check still work.'}
@@ -120,7 +120,7 @@ export default function ReceiptScan({ onDone }) {
         <button
           onClick={() => fileRef.current?.click()}
           disabled={!support.receiptText}
-          className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
+          className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--line)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Camera size={14} /> Scan receipt photo</span>
@@ -132,13 +132,13 @@ export default function ReceiptScan({ onDone }) {
           rows={7}
           placeholder="Paste the receipt"
           aria-label="Receipt text"
-          className="w-full rounded-2xl border px-3 py-2.5 text-[0.75rem] font-mono outline-none"
+          className="w-full rounded-xl border px-3 py-2.5 text-[0.75rem] font-mono outline-none"
           style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <div className="flex gap-2">
           <button
             onClick={() => { setText(SAMPLE); setResult(null); setItems([]); setOcrStatus(''); }}
-            className="press rounded-2xl border px-3 py-2 text-[0.78125rem] font-extrabold"
+            className="press rounded-xl border px-3 py-2 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Example
@@ -146,20 +146,20 @@ export default function ReceiptScan({ onDone }) {
           <button
             onClick={read}
             disabled={!text.trim()}
-            className="press flex-1 rounded-2xl border py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
+            className="press flex-1 rounded-xl border py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
             style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
           >
             <span className="inline-flex items-center gap-1.5"><ReceiptText size={14} /> Read it</span>
           </button>
         </div>
-        {result?.error && <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--danger)' }}>{result.error}</p>}
+        {result?.error && <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>{result.error}</p>}
       </Card>
 
       {result && items.length > 0 && (
         <>
           <Card>
             <div className="flex items-center justify-between">
-              <p className="font-bold text-[0.875rem]">
+              <p className="font-bold text-[0.9375rem]">
                 {items.length} item{items.length === 1 ? '' : 's'}
                 {result.store && ` · ${result.store}`}
               </p>
@@ -170,7 +170,7 @@ export default function ReceiptScan({ onDone }) {
               Check the recognised lines, then edit or remove anything that is wrong before adding it. Saving also records this shop in your spending history.
             </p>
             {hasPrintedTotal && (
-              <p className="mt-0.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Items come to {gbp(itemTotal, { always: true })}; the receipt says{' '}
                 {gbp(result.printedTotal, { always: true })}.
                 {balanced ? ' That matches, so the parse is sound.' : ' They differ — something was misread, so check before you keep it.'}
@@ -179,7 +179,7 @@ export default function ReceiptScan({ onDone }) {
             <div className="mt-2 divide-y" style={{ borderColor: 'var(--line)' }}>
               {items.map((item, i) => (
                 <div key={i} className="grid grid-cols-[minmax(0,1fr)_4.25rem_4.5rem_auto] items-end gap-2 py-2">
-                  <label className="min-w-0 text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+                  <label className="min-w-0 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
                     Item
                     <input
                       value={item.name}
@@ -189,7 +189,7 @@ export default function ReceiptScan({ onDone }) {
                       style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     />
                   </label>
-                  <label className="text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+                  <label className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
                     Qty
                     <input
                       type="text"
@@ -201,7 +201,7 @@ export default function ReceiptScan({ onDone }) {
                       style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     />
                   </label>
-                  <label className="text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+                  <label className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
                     Price
                     <input
                       type="text"
@@ -241,7 +241,7 @@ export default function ReceiptScan({ onDone }) {
 
           {result.unread.length > 0 && (
             <Card className="!p-3">
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold mb-1" style={{ color: 'var(--faint)' }}>
                 Couldn’t read {result.unread.length} line{result.unread.length === 1 ? '' : 's'}
               </p>
               {result.unread.slice(0, 5).map((line, i) => (
@@ -262,7 +262,7 @@ export default function ReceiptScan({ onDone }) {
           <button
             onClick={addToPantry}
             disabled={hasBlankItem || hasInvalidNumber || !canEditPantry}
-            className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+            className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             {canEditPantry ? `Add ${items.length} to the pantry` : 'Pantry permission required'}

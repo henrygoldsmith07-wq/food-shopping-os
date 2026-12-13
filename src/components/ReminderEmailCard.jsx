@@ -51,14 +51,14 @@ export default function ReminderEmailCard() {
       <div className="flex items-start gap-3">
         <Mail size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
         <div className="min-w-0 flex-1">
-          <p className="font-bold text-[0.84375rem]">Morning email</p>
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="font-bold text-[0.9375rem]">Morning email</p>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Each morning, today’s reminders with their times, what’s planned, what’s on the list and what to use up — sent to {status.email}. The one reminder that reaches you with Forq closed.
           </p>
         </div>
         <Toggle label="Morning reminder email" on={status.on} onChange={toggle} />
       </div>
-      {error && <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
+      {error && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
     </Card>
   );
 }

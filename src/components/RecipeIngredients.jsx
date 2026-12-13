@@ -35,7 +35,7 @@ export default function RecipeIngredients({
 
   return (
     <>
-      <Card className="rise rise-2">
+      <Card className="">
         <ServingsControl
           servings={servings}
           base={original.servings || 1}
@@ -49,7 +49,7 @@ export default function RecipeIngredients({
           </button>
         )}
         <div className="my-3 flex items-center justify-between">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Ingredients</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Ingredients</p>
           <Pill tone={havePantry === recipe.ingredients.length ? 'good' : 'accent'}>
             <Package size={12} /> You have {havePantry} of {recipe.ingredients.length}
           </Pill>
@@ -59,7 +59,7 @@ export default function RecipeIngredients({
             {metric.on ? 'Showing metric (≈) · show as written' : 'US measures · show in metric'}
           </button>
         )}
-        <p className="mb-1.5 flex items-center justify-between gap-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mb-1.5 flex items-center justify-between gap-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           <span>{gatheredCount ? `${gatheredCount} of ${recipe.ingredients.length} out on the counter` : 'Tap an ingredient once it’s out on the counter.'}</span>
           {gatheredCount > 0 && (
             <button type="button" onClick={clearGathered} className="press min-h-[44px] px-2 font-extrabold" style={{ color: 'var(--accent)' }}>Clear ticks</button>
@@ -75,7 +75,7 @@ export default function RecipeIngredients({
                   onClick={() => toggleGathered(ing.name)}
                   aria-pressed={out}
                   aria-label={`${ing.qty ? `${ing.qty} ` : ''}${ing.name}${has(ing) ? ', in your pantry' : ', not in your pantry'}${out ? ', out on the counter' : ''}`}
-                  className="press flex min-h-[44px] w-full items-center justify-between gap-2 text-left text-[0.875rem]"
+                  className="press flex min-h-[44px] w-full items-center justify-between gap-2 text-left text-[0.9375rem]"
                 >
                   <span className={cx('font-semibold inline-flex items-center gap-2', (out || has(ing)) && 'opacity-60', out && 'line-through')}>
                     {has(ing)
@@ -93,7 +93,7 @@ export default function RecipeIngredients({
           <button
             onClick={addMissing}
             disabled={!canShop}
-            className="press mt-3 w-full rounded-2xl py-2.5 text-[0.8125rem] font-extrabold border disabled:opacity-60"
+            className="press mt-3 w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold border disabled:opacity-60"
             style={!canShop
               ? { borderColor: 'var(--line)', color: 'var(--muted)' }
               : addedMissing
@@ -114,7 +114,7 @@ export default function RecipeIngredients({
             {missing.map((ingredient) => {
               const read = pantryRead(ingredient);
               return (
-                <p key={ingredient.name} className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p key={ingredient.name} className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {explainPantryShortfall({
                     name: ingredient.name,
                     needQty: ingredient.qty,
@@ -130,8 +130,8 @@ export default function RecipeIngredients({
       </Card>
 
       {dislikeSwaps.length > 0 && app.prefs?.dislikes?.length > 0 && (
-        <Card className="rise rise-2" style={{ borderColor: 'var(--warn)' }}>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--warn)' }}>
+        <Card className="" style={{ borderColor: 'var(--warn)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>
             Someone in the house won't eat
           </p>
           <div className="mt-2 space-y-2">
@@ -141,7 +141,7 @@ export default function RecipeIngredients({
                 <button
                   type="button"
                   onClick={() => onSwapDislike(ingredient, options[0])}
-                  className="press rounded-full border px-3 py-1.5 text-[0.71875rem] font-extrabold"
+                  className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--accent)' }}
                 >
                   Swap for {options[0].name}

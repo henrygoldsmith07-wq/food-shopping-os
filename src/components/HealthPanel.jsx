@@ -58,7 +58,7 @@ function HealthySwapsView() {
   return (
     <>
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Instead of</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Instead of</p>
         <p className="mt-1 text-[1.125rem] font-extrabold">{recent.name}</p>
         <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Every suggestion below improves a measured nutrient per calorie and respects your dietary filters.
@@ -68,7 +68,7 @@ function HealthySwapsView() {
         <Card key={swap.food.id}>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-extrabold text-[0.875rem]">{swap.food.name}</p>
+              <p className="font-extrabold text-[0.9375rem]">{swap.food.name}</p>
               <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{swap.why}</p>
             </div>
             <Pill tone={swap.kcalDiff <= 0 ? 'good' : 'muted'}>
@@ -106,7 +106,7 @@ function BodyView() {
   return (
     <>
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Take a reading</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Take a reading</p>
         <div className="mt-2 flex gap-2 overflow-x-auto no-scrollbar">
           {MEASUREMENTS.map((m) => (
             <Chip key={m.key} active={key === m.key} onClick={() => { setKey(m.key); setValue(''); }}>{m.label}</Chip>
@@ -119,7 +119,7 @@ function BodyView() {
           <button
             onClick={save}
             disabled={!Number(value)}
-            className="press rounded-2xl px-5 py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+            className="press rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Log
@@ -148,7 +148,7 @@ function BodyView() {
             <Card>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>BMI</p>
+                  <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>BMI</p>
                   <p className="text-[1.375rem] font-extrabold">{summary.bmi.value}</p>
                 </div>
                 <Pill tone={summary.bmi.tone}>{summary.bmi.label}</Pill>
@@ -163,7 +163,7 @@ function BodyView() {
               assessment rather than a number this app can band. */}
           {!app.youth.bodyComparisons && (
             <Card className="space-y-2">
-              <p className="font-extrabold text-[0.875rem]">No BMI band here</p>
+              <p className="font-extrabold text-[0.9375rem]">No BMI band here</p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_COPY.measurement}</p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_SIGNPOST}</p>
             </Card>
@@ -184,9 +184,9 @@ function BodyView() {
               <Card key={m.key} className="!p-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{m.label}</p>
+                    <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{m.label}</p>
                     <p className="text-[1.125rem] font-extrabold">{reading.value} {m.unit}</p>
-                    <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate(reading.date)}</p>
+                    <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate(reading.date)}</p>
                   </div>
                   {trend ? (
                     <div className="text-right">
@@ -194,7 +194,7 @@ function BodyView() {
                         {trend.direction === 'up' ? <TrendingUp size={14} /> : trend.direction === 'down' ? <TrendingDown size={14} /> : null}
                         {trend.change > 0 ? '+' : ''}{trend.change} {m.unit}
                       </p>
-                      <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                         over {trend.spanDays} days · {trend.readings} readings
                       </p>
                     </div>
@@ -244,16 +244,16 @@ function PhotosCard() {
   return (
     <Card>
       <div className="flex items-center justify-between">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Progress photos</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Progress photos</p>
         <Pill tone="muted">{app.photos.length}/{PHOTO_LIMIT}</Pill>
       </div>
-      <label className="press mt-2 flex items-center justify-center gap-2 rounded-2xl border py-3 text-[0.84375rem] font-extrabold cursor-pointer"
+      <label className="press mt-2 flex items-center justify-center gap-2 rounded-xl border py-3 text-[0.9375rem] font-extrabold cursor-pointer"
         style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
         <Camera size={15} /> {busy ? 'Shrinking…' : 'Add a photo'}
         <input type="file" accept="image/*" onChange={pick} className="hidden" aria-label="Add a progress photo" />
       </label>
       {failed && (
-        <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--danger)' }}>
+        <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>
           That image couldn’t be read here. Nothing was saved.
         </p>
       )}
@@ -272,7 +272,7 @@ function PhotosCard() {
               >
                 <Trash2 size={11} />
               </button>
-              <p className="mt-1 text-[0.65625rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
+              <p className="mt-1 text-[0.75rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
                 {prettyDate(p.date)}
               </p>
             </div>
@@ -311,7 +311,7 @@ function VitalsView() {
       </div>
 
       <Card className="space-y-3">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           New {vital.label.toLowerCase()} reading ({vital.unit})
         </p>
         <div className="grid grid-cols-2 gap-2.5">
@@ -329,7 +329,7 @@ function VitalsView() {
         <button
           onClick={save}
           disabled={!vital.fields.every((f) => Number(values[f.key]) > 0)}
-          className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+          className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           Save reading
@@ -348,10 +348,10 @@ function VitalsView() {
             return (
               <div key={reading.id} className="flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
-                  <p className="font-bold text-[0.875rem]">
+                  <p className="font-bold text-[0.9375rem]">
                     {vital.fields.map((f) => reading.values[f.key]).filter((n) => n !== undefined).join(' / ')} {vital.unit}
                   </p>
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate(reading.date)}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate(reading.date)}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {category && <Pill tone={category.tone}>{category.label}</Pill>}
@@ -391,7 +391,7 @@ export default function HealthPanel() {
         <Card className="py-8 text-center">
           <HeartPulse size={24} className="mx-auto" />
           <p className="mt-2 font-extrabold text-[0.9375rem]">Health access is off</p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             An adult can enable this separately under household permissions.
           </p>
         </Card>
@@ -404,7 +404,7 @@ export default function HealthPanel() {
         <Card className="py-8 text-center">
           <HeartPulse size={24} className="mx-auto" />
           <p className="mt-2 font-extrabold text-[0.9375rem]">Health data is locked</p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Open Privacy, storage &amp; deletion and unlock the encrypted health vault first.
           </p>
         </Card>

@@ -69,7 +69,7 @@ export default function MonidProvenance({ results = [] }) {
   if (!runs.length) {
     if (!status?.configured) return null;
     return (
-      <p className="mt-2.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-2.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         Monid is connected{balanceKnown ? ` · ${status.balance} credits of balance left` : ''} —
         it is only asked when the shops alone cannot price an item.
       </p>
@@ -78,7 +78,7 @@ export default function MonidProvenance({ results = [] }) {
 
   return (
     <div className="mt-2.5">
-      <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
         <span className="inline-flex items-center gap-1">
           <Database size={11} aria-hidden="true" /> Paid data provenance
         </span>
@@ -86,20 +86,20 @@ export default function MonidProvenance({ results = [] }) {
 
       <ul className="mt-1 space-y-1">
         {priced.map((run) => (
-          <li key={run.name} className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <li key={run.name} className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {run.name}: Monid ({run.provider || 'unknown endpoint'}) returned {run.rows}
             {' '}price{run.rows === 1 ? '' : 's'} — marked <Pill tone="accent">paid data</Pill> in the
             ranking above, not merged with the scraped rows.
           </li>
         ))}
         {missed.map((run) => (
-          <li key={run.name} className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <li key={run.name} className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             {run.name}: Monid {describe(run)}.
           </li>
         ))}
       </ul>
 
-      <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         {monidLabel}
         {balanceKnown ? ` · ${status.balance} credits left in the Monid balance` : ''}
         {status && !balanceKnown && status.configured !== false ? ' · balance unknown' : ''}
@@ -118,7 +118,7 @@ export default function MonidProvenance({ results = [] }) {
       <MonidWeek totals={totals} days={days} />
 
       {status?.configured === false && (
-        <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--warn)' }}>
+        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
           Monid reports as unconfigured on this deployment now. Rows marked “paid data” were paid
           for when they were fetched; the balance they drew down is not visible from here.
         </p>
@@ -145,7 +145,7 @@ function MonidWeek({ totals, days }) {
   // zero fills, where a rate would be a fabrication. The words carry the rate.
   return (
     <div className="mt-1 flex items-baseline gap-2">
-      <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         {parts.join(' · ')}.
       </p>
       <Sparkline points={days.map((entry) => entry.filled)} width={84} height={20} color="var(--accent)" />

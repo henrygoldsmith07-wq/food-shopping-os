@@ -35,9 +35,9 @@ export default function ShopChecks({ app }) {
   };
 
   return (
-    <Section title={`Check before you shop · ${checks.length}`} className="rise rise-2">
+    <Section title={`Check before you shop · ${checks.length}`} className="">
       <Card className="space-y-3">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Your pantry might already cover these. A quick look in the cupboard could save buying them twice.
         </p>
         <ul className="space-y-3" aria-label="Items to check in your pantry">
@@ -47,13 +47,13 @@ export default function ShopChecks({ app }) {
                 <ClipboardCheck size={13} aria-hidden="true" style={{ color: 'var(--warn)' }} />
                 {check.name}{check.qty ? ` · buy ${check.qty}` : ''}
               </p>
-              <p className="mt-0.5 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{check.reason}</p>
+              <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{check.reason}</p>
               <div className="mt-2 flex gap-2">
                 {canConfirm && (
                   <button
                     type="button"
                     onClick={() => answer(check, 'have')}
-                    className="press min-h-[44px] flex-1 rounded-xl border px-3 text-[0.78125rem] font-extrabold"
+                    className="press min-h-[44px] flex-1 rounded-xl border px-3 text-[0.8125rem] font-extrabold"
                     style={{ borderColor: 'var(--good)', color: 'var(--good)' }}
                     aria-label={`Got enough ${check.name}: take it off the list`}
                   >Got enough</button>
@@ -61,7 +61,7 @@ export default function ShopChecks({ app }) {
                 <button
                   type="button"
                   onClick={() => answer(check, 'buy')}
-                  className="press min-h-[44px] flex-1 rounded-xl border px-3 text-[0.78125rem] font-extrabold"
+                  className="press min-h-[44px] flex-1 rounded-xl border px-3 text-[0.8125rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
                   aria-label={`Buy ${check.name}: keep it on the list`}
                 >Buy it</button>

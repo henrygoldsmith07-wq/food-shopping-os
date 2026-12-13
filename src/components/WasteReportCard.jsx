@@ -20,10 +20,10 @@ export default function WasteReportCard() {
   return (
     <section className="px-5" aria-label="Weekly waste report">
       <Card className="!p-3 space-y-1.5" label="Weekly waste report">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <Trash2 size={13} /> Waste this week
         </p>
-        <p className="text-[0.875rem] font-extrabold">{headline}{trend ? ` · ${trend}` : ''}</p>
+        <p className="text-[0.9375rem] font-extrabold">{headline}{trend ? ` · ${trend}` : ''}</p>
         {r.topReason && (
           <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Mostly {String(reasonLabel(r.topReason.reason)).toLowerCase()} ({r.topReason.count}).

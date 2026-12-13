@@ -53,7 +53,7 @@ export default function ReminderForm({ editing, onDone }) {
     <div className="space-y-4">
       {!editing && (
         <Card>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>What is it about?</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What is it about?</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {REMINDER_KINDS.map((k) => (
               <Chip key={k.key} active={kind === k.key} onClick={() => pickKind(k.key)}>
@@ -61,20 +61,20 @@ export default function ReminderForm({ editing, onDone }) {
               </Chip>
             ))}
           </div>
-          <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{kindBy[kind].blurb}.</p>
+          <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{kindBy[kind].blurb}.</p>
         </Card>
       )}
 
       <Card className="space-y-3">
         <label className="block">
-          <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>What should it say?</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What should it say?</span>
           <input
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder={DEFAULT_TEXT[kind]}
             aria-label="Reminder text"
             maxLength={60}
-            className="mt-1 w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="mt-1 w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </label>
@@ -87,7 +87,7 @@ export default function ReminderForm({ editing, onDone }) {
       </Card>
 
       <Card className="space-y-3">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>At what times?</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>At what times?</p>
         <div className="flex flex-wrap gap-2">
           {cleanTimes(times).map((t) => (
             <button
@@ -101,7 +101,7 @@ export default function ReminderForm({ editing, onDone }) {
             </button>
           ))}
           {!cleanTimes(times).length && (
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>No times yet — add at least one.</p>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>No times yet — add at least one.</p>
           )}
         </div>
         <div className="flex gap-2">
@@ -110,13 +110,13 @@ export default function ReminderForm({ editing, onDone }) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             aria-label="New time"
-            className="flex-1 rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="flex-1 rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
           <button
             onClick={addTime}
             disabled={minutesOf(draft) === null || times.length >= MAX_TIMES}
-            className="press rounded-2xl border px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
+            className="press rounded-xl border px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
             style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
           >
             <span className="inline-flex items-center gap-1.5"><Plus size={14} /> Add</span>
@@ -125,7 +125,7 @@ export default function ReminderForm({ editing, onDone }) {
       </Card>
 
       <Card className="space-y-3">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>On which days?</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>On which days?</p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {REPEATS.map((r) => (
             <Chip key={r.key} active={repeat === r.key} onClick={() => setRepeat(r.key)}>{r.label}</Chip>
@@ -149,7 +149,7 @@ export default function ReminderForm({ editing, onDone }) {
       <button
         onClick={save}
         disabled={!ready}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-1.5">

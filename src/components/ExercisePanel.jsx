@@ -36,7 +36,7 @@ function LogWorkout() {
 
   return (
     <Card className="space-y-3">
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>What did you do?</p>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What did you do?</p>
       <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {WORKOUT_TYPES.map((t) => (
           <Chip key={t.key} active={type === t.key} onClick={() => { setType(t.key); setExtras({}); }}>
@@ -68,7 +68,7 @@ function LogWorkout() {
         {INTENSITIES.find((i) => i.key === intensity).blurb}.
       </p>
 
-      <div className="rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
+      <div className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
         {estimate ? (
           <>
             <p className="text-[1rem] font-extrabold">≈ {estimate} kcal</p>
@@ -78,7 +78,7 @@ function LogWorkout() {
             </p>
           </>
         ) : (
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Add your weight (Body, or under Goals) and this can estimate the burn. Without one it
             would be inventing a body, so it doesn’t.
           </p>
@@ -88,7 +88,7 @@ function LogWorkout() {
       <button
         onClick={save}
         disabled={!Number(minutes)}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -110,8 +110,8 @@ function ImportWorkouts() {
 
   return (
     <Card className="space-y-3">
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>From your health app</p>
-      <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>From your health app</p>
+      <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
         A web app can’t read HealthKit, Health Connect or a watch directly — those are native
         permissions, and no button here could change that. What every one of them can do is export
         a file, so paste that in and this reads it.
@@ -128,13 +128,13 @@ function ImportWorkouts() {
         rows={5}
         placeholder={'date,type,minutes,distance,calories'}
         aria-label="Workout export"
-        className="w-full rounded-2xl border px-3 py-2.5 text-[0.75rem] font-mono outline-none"
+        className="w-full rounded-xl border px-3 py-2.5 text-[0.75rem] font-mono outline-none"
         style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="flex gap-2">
         <button
           onClick={() => setText(SAMPLE)}
-          className="press rounded-2xl border px-3 py-2 text-[0.78125rem] font-extrabold"
+          className="press rounded-xl border px-3 py-2 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           Example
@@ -142,14 +142,14 @@ function ImportWorkouts() {
         <button
           onClick={read}
           disabled={!text.trim()}
-          className="press flex-1 rounded-2xl border py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
+          className="press flex-1 rounded-xl border py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Upload size={14} /> Read the file</span>
         </button>
       </div>
 
-      {result?.error && <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--danger)' }}>{result.error}</p>}
+      {result?.error && <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>{result.error}</p>}
       {result?.workouts?.length > 0 && (
         <>
           <p className="text-[0.8125rem] font-semibold">
@@ -158,7 +158,7 @@ function ImportWorkouts() {
           </p>
           <button
             onClick={() => { app.importWorkouts(result.workouts); setResult(null); setText(''); }}
-            className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+            className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-1.5"><Import size={15} /> Add them</span>
@@ -184,9 +184,9 @@ export default function ExercisePanel() {
   return (
     <div className="px-5 pb-10 space-y-4">
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>This week</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>This week</p>
         {week.sessions === 0 ? (
-          <p className="mt-1 text-[0.84375rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Nothing logged this week. Everything here counts sessions you recorded — there is no
             step counter behind it.
           </p>
@@ -199,7 +199,7 @@ export default function ExercisePanel() {
                 {week.minutes} min{week.kcal > 0 && ` · ≈ ${week.kcal.toLocaleString()} kcal`}
               </span>
             </p>
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {week.days} day{week.days === 1 ? '' : 's'} active
               {week.distanceKm > 0 && ` · ${week.distanceKm} km`}
               {streak > 1 && ` · ${streak}-day streak`}
@@ -225,7 +225,7 @@ export default function ExercisePanel() {
         {app.youth.exerciseEatBack && (
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="font-bold text-[0.875rem]">Count exercise calories</p>
+              <p className="font-bold text-[0.9375rem]">Count exercise calories</p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Add today’s estimated burn to your target
               </p>
@@ -233,8 +233,8 @@ export default function ExercisePanel() {
             <Toggle label="Count exercise calories" on={app.countExerciseKcal} onChange={() => app.setCountExerciseKcal(!app.countExerciseKcal)} />
           </div>
         )}
-        <div className="mt-3 rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
-          <p className="text-[0.84375rem] font-bold">
+        <div className="mt-3 rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
+          <p className="text-[0.9375rem] font-bold">
             Today: {activity.base.toLocaleString()} kcal
             {activity.counted && activity.burned > 0 && ` + ${activity.burned} = ${activity.adjusted.toLocaleString()}`}
           </p>
@@ -252,10 +252,10 @@ export default function ExercisePanel() {
             <div key={w.id} className="flex items-center gap-3 p-3">
               <Glyph e={workoutBy[w.type]?.emoji || '🤸'} size={18} style={{ color: 'var(--muted)' }} />
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[0.84375rem] truncate">
+                <p className="font-bold text-[0.9375rem] truncate">
                   {workoutBy[w.type]?.label || w.type} · {w.minutes} min
                 </p>
-                <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {prettyDate(w.date)}
                   {w.distanceKm ? ` · ${w.distanceKm} km` : ''}
                   {w.source === 'import' ? ' · imported' : ''}

@@ -145,7 +145,7 @@ export default function LivePriceHistory({ entry }) {
 
   if (best.length === 1) {
     return (
-      <p className="mt-2.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-2.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         First check recorded at {gbp(best[0].price, { always: true })}. Check again another day and a price trend appears here.
       </p>
     );
@@ -154,7 +154,7 @@ export default function LivePriceHistory({ entry }) {
   return (
     <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-extrabold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
           <TrendingUp size={12} aria-hidden="true" /> Price over time
         </p>
         <Pill tone={trend.direction === 'up' ? 'danger' : trend.direction === 'down' ? 'good' : 'muted'}>
@@ -167,22 +167,22 @@ export default function LivePriceHistory({ entry }) {
       </div>
 
       {usual && usual.of > 1 && (
-        <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {usual.retailer} has been cheapest {usual.wins} of {usual.of} checks.
         </p>
       )}
 
       {shops.length > 0 && (
         <>
-          <p className="mt-3 mb-1.5 text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="mt-3 mb-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
             Each shop, cheapest average first
           </p>
           <div className="grid grid-cols-2 gap-x-3 gap-y-2">
             {shops.map((shop) => (
               <div key={shop.retailerId} className="min-w-0">
-                <p className="truncate text-[0.71875rem] font-bold">{shop.retailer}</p>
+                <p className="truncate text-[0.75rem] font-bold">{shop.retailer}</p>
                 <ShopSparkline points={shop.points} />
-                <p className="text-[0.65625rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
+                <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
                   {gbp(shop.latest, { always: true })}
                   {shop.changePct !== null && shop.changePct !== 0 && (
                     <span style={{ color: shop.changePct > 0 ? 'var(--danger)' : 'var(--good)' }}>
@@ -203,13 +203,13 @@ export default function LivePriceHistory({ entry }) {
             Every recorded check for this item: date, cheapest price, and the shop that had it.
           </caption>
           <thead>
-            <tr className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <tr className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               <th className="px-2 py-1 font-bold">Date</th>
               <th className="px-2 py-1 font-bold">Cheapest</th>
               <th className="px-2 py-1 font-bold">Shop</th>
             </tr>
           </thead>
-          <tbody className="text-[0.71875rem] font-semibold">
+          <tbody className="text-[0.75rem] font-semibold">
             {best.map((point) => (
               <tr key={point.date} className="border-t" style={{ borderColor: 'var(--line)' }}>
                 <td className="whitespace-nowrap px-2 py-1.5">

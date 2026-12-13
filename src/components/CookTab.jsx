@@ -35,17 +35,17 @@ export default function CookTab({ openRecipe, goTab }) {
     <div className="px-5 pt-5 pb-6 space-y-3">
       {rows.length === 0 && (
         <Card className="!p-5 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: 'var(--card-2)', color: 'var(--faint)' }}>
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: 'var(--card-2)', color: 'var(--faint)' }}>
             <ChefHat size={22} />
           </div>
           <p className="mt-3 text-[1rem] font-extrabold">Nothing planned to cook today</p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Plan a meal and it will be waiting here, ready to start.
           </p>
           <button
             type="button"
             onClick={() => goTab('plan')}
-            className="press mx-auto mt-4 inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[0.875rem] font-extrabold"
+            className="press mx-auto mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <Plus size={16} /> Plan something
@@ -56,11 +56,11 @@ export default function CookTab({ openRecipe, goTab }) {
       {rows.map(({ label, recipe }) => (
         <Card key={label} className="!p-0 overflow-hidden">
           <div className="flex items-center gap-3 p-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-[1.4rem]" style={{ background: 'var(--card-2)' }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-[1.375rem]" style={{ background: 'var(--card-2)' }}>
               <RecipeGlyph recipe={recipe} size={24} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
               <p className="truncate text-[0.9375rem] font-extrabold">{recipe.name}</p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 <Clock size={11} className="inline" /> {formatCookTime(recipe.time)}
@@ -72,7 +72,7 @@ export default function CookTab({ openRecipe, goTab }) {
               type="button"
               aria-label={`Start cooking ${recipe.name}`}
               onClick={() => openRecipe(recipe, { startCooking: true })}
-              className="press inline-flex shrink-0 items-center gap-1 rounded-2xl px-3.5 py-2.5 text-[0.78125rem] font-extrabold"
+              className="press inline-flex shrink-0 items-center gap-1 rounded-xl px-3.5 py-2.5 text-[0.8125rem] font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               Start cooking <ChevronRight size={14} />

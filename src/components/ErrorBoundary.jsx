@@ -39,14 +39,14 @@ export default class ErrorBoundary extends Component {
           </div>
           <div className="flex flex-wrap gap-2">
             <button
-              className="press inline-flex items-center gap-1.5 rounded-2xl px-4 py-3 text-[0.8125rem] font-extrabold"
+              className="press inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold"
               style={{ background: 'var(--ink)', color: 'var(--bg)' }}
               onClick={this.tryAgain}
             >
               <RotateCcw size={14} /> Try again
             </button>
             <button
-              className="press inline-flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+              className="press inline-flex items-center gap-1.5 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
               style={{ borderColor: 'var(--line)' }}
               onClick={() => window.location.reload()}
             >
@@ -54,7 +54,7 @@ export default class ErrorBoundary extends Component {
             </button>
             {this.readSavedData() && (
               <button
-                className="press inline-flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="press inline-flex items-center gap-1.5 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                 onClick={this.downloadSavedData}
               >

@@ -53,13 +53,13 @@ export function NoShopAnswered() {
   return (
     <Card className="mb-2 !p-3">
       <p className="text-[0.8125rem] font-bold">No shop answered this time.</p>
-      <p className="mt-1 text-[0.6875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+      <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
         This is normal, not a malfunction: some grocers only price after a store or
         postcode is chosen, some block automated readers, and one refuses them in
         robots.txt — which Forq honours. An empty result is reported as empty rather
         than filled in, because a made-up price looks exactly like a real one.
       </p>
-      <p className="mt-1 text-[0.6875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+      <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
         What still works: your recorded receipt prices, each item&apos;s retailer links
         below for checking the shelf by hand, and “Check community prices” for dated
         observations where the shops stay silent.
@@ -208,7 +208,7 @@ export default function LivePriceCheck({
 
   return (
     <>
-      <Section className="rise rise-1" title="Live shop prices">
+      <Section className="" title="Live shop prices">
         <p className="text-[0.75rem] font-semibold mb-3" style={{ color: 'var(--muted)' }}>
           Read from each shop’s public search page at the moment you ask — not a
           retailer feed, and not a quote. Every item on your list is checked, and
@@ -220,7 +220,7 @@ export default function LivePriceCheck({
             type="button"
             onClick={() => run(false)}
             disabled={busy || !items.length || offlineMode || !isOnline}
-            className="press rounded-2xl px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
+            className="press rounded-xl px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -232,7 +232,7 @@ export default function LivePriceCheck({
             <button
               type="button"
               onClick={stop}
-              className="press rounded-2xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
+              className="press rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
               style={{ borderColor: 'var(--line)' }}
             >
               <span className="inline-flex items-center gap-1.5"><X size={13} aria-hidden="true" /> Stop</span>
@@ -242,7 +242,7 @@ export default function LivePriceCheck({
             <button
               type="button"
               onClick={() => run(true)}
-              className="press rounded-2xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
+              className="press rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
               style={{ borderColor: 'var(--line)' }}
             >
               <span className="inline-flex items-center gap-1.5"><RefreshCw size={13} aria-hidden="true" /> Ignore cache</span>
@@ -258,7 +258,7 @@ export default function LivePriceCheck({
                 setHistory({});
                 setError('');
               }}
-              className="press rounded-2xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
+              className="press rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-bold"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               Clear cache & history
@@ -276,7 +276,7 @@ export default function LivePriceCheck({
                 style={{ width: `${pct}%`, background: 'var(--accent)', transition: 'width 300ms ease' }}
               />
             </div>
-            <p role="status" className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p role="status" className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Checked {progress.done} of {progress.total} — a few shops at a time, one request each, so none get hammered.
             </p>
           </div>
@@ -294,7 +294,7 @@ export default function LivePriceCheck({
 
         {state && !busy && (
           <>
-            <p className="text-[0.6875rem] font-semibold mb-2" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold mb-2" style={{ color: 'var(--muted)' }}>
               {priced.length} of {entries.length} item{entries.length === 1 ? '' : 's'} priced
               {coverage.pct !== null ? ` · ${coverage.pct}%` : ''}
               {state.fromCache ? ` · ${state.fromCache} from the 3h cache` : ''}
@@ -314,7 +314,7 @@ export default function LivePriceCheck({
                 <p className="text-[0.8125rem] font-bold" style={{ color: 'var(--warn)' }}>
                   Monid is paused — its balance dropped below the floor during this check.
                 </p>
-                <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   The shops were still read normally; only the paid lookups that cover
                   what shops miss stopped. Top up at app.monid.ai — the next balance
                   read re-enables the rung. Nothing was charged while paused.
@@ -326,7 +326,7 @@ export default function LivePriceCheck({
                 <p className="text-[0.8125rem] font-bold" style={{ color: 'var(--warn)' }}>
                   Every shop was blocked before the request reached it.
                 </p>
-                <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   A proxy, firewall or VPN on this connection answered instead of the shops —
                   so this is not a price result and none of these retailers refused you. On a
                   different network the same check should behave completely differently.
@@ -337,13 +337,13 @@ export default function LivePriceCheck({
               <NoShopAnswered />
             )}
             {coverage.unpriced > 0 && !coverage.networkBlocked && (
-              <p className="text-[0.6875rem] font-semibold mb-2" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-semibold mb-2" style={{ color: 'var(--faint)' }}>
                 {coverage.unpriced} unpriced —{' '}
                 {coverage.reasons.map((row) => `${row.count} × ${row.label}`).join(' · ')}
               </p>
             )}
             {coverage.broadened > 0 && (
-              <p className="text-[0.6875rem] font-semibold mb-2" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-semibold mb-2" style={{ color: 'var(--faint)' }}>
                 {coverage.broadened} found only after widening the search — worth checking against the shelf.
               </p>
             )}
@@ -379,8 +379,8 @@ export default function LivePriceCheck({
                     <Card key={item.id || item.name} className="!p-3.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="font-bold text-[0.875rem] truncate">{item.name}</p>
-                          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                          <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
+                          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                             {entry.error
                               ? entry.error
                               : `${entry.shopsAnswered} of ${entry.shopsChecked} shops answered`}
@@ -395,11 +395,11 @@ export default function LivePriceCheck({
                             <p className="font-extrabold text-[1rem] tabular-nums">
                               {gbp(bestValue?.price ?? entry.best.price, { always: true })}
                             </p>
-                            <p className="text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+                            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
                               {bestValue?.retailer || entry.best.retailer}
                             </p>
                             {bestValue?.unit && (
-                              <p className="text-[0.6875rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
+                              <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
                                 {gbp(bestValue.unit.value, { always: true })}
                                 {bestValue.unit.dim === 'count' ? ` ${bestValue.unit.unit}` : ` / ${bestValue.unit.unit}`}
                               </p>
@@ -419,12 +419,12 @@ export default function LivePriceCheck({
 
                       {entry.unanswered?.length > 0 && (
                         <details className="mt-2">
-                          <summary className="text-[0.6875rem] font-bold cursor-pointer" style={{ color: 'var(--muted)' }}>
+                          <summary className="text-[0.75rem] font-bold cursor-pointer" style={{ color: 'var(--muted)' }}>
                             {entry.unanswered.length} shop{entry.unanswered.length === 1 ? '' : 's'} could not be priced
                           </summary>
                           <ul className="mt-1.5 space-y-1">
                             {entry.unanswered.map((shop) => (
-                              <li key={shop.retailerId} className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                              <li key={shop.retailerId} className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                                 {/* Still a link. The shop declined our reader,
                                     not the person holding the phone. */}
                                 {shop.url ? (
@@ -458,14 +458,14 @@ export default function LivePriceCheck({
             )}
 
             {usedAi && (
-              <p className="mt-2.5 inline-flex items-start gap-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--warn)' }}>
+              <p className="mt-2.5 inline-flex items-start gap-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
                 <AlertTriangle size={13} className="mt-px shrink-0" aria-hidden="true" />
                 Some prices were read off the page by AI because the shop published no structured price data. Treat those as a hint and confirm at the shelf.
               </p>
             )}
             <MonidProvenance results={entries.map(([key, entry]) => ({ name: entry.name || key, ...entry }))} />
             {stats.products > 0 && (
-              <p className="mt-2.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-2.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Catalogue: {stats.products} product{stats.products === 1 ? '' : 's'} across{' '}
                 {stats.retailers} shop{stats.retailers === 1 ? '' : 's'} · {stats.rows} shop price
                 {stats.rows === 1 ? '' : 's'} recorded · {stats.comparable} sold at more than one
@@ -473,7 +473,7 @@ export default function LivePriceCheck({
                 national price or an average.
               </p>
             )}
-            <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
               Source: each shop’s own search page via <code className="font-mono">/api/integrations/scrape-prices</code> · robots.txt honoured · signed in, 60 requests/h · cached 3h · history kept on this device only.
             </p>
           </>

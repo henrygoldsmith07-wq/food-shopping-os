@@ -18,7 +18,7 @@ export default function ThawAheadCard() {
   return (
     <div className="px-5">
       <Card className="!p-3 space-y-2" label="Thaw ahead">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <Snowflake size={13} /> Thaw ahead
         </p>
         <ul className="space-y-1.5">
@@ -28,7 +28,7 @@ export default function ThawAheadCard() {
               <li key={row.item.id} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[0.8125rem] font-extrabold">{row.item.name}</span>
-                  <span className="block truncate text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {thawed ? `In the fridge · use within ${THAWED_DAYS[row.item.cat] ?? 3} days` : `Frozen · ${row.recipe.name} ${when(row.daysAway)}`}
                   </span>
                 </span>

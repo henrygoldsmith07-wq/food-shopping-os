@@ -61,7 +61,7 @@ export default function RecipeFolders({ recipes = [], selected = ALL_RECIPES, on
             onClick={() => { app.renameRecipeFolder(editing, draft); setEditing(null); }}
             disabled={!canRename}
             aria-label="Save folder name"
-            className="press rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+            className="press rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <Check size={14} strokeWidth={3} />
@@ -89,7 +89,7 @@ export default function RecipeFolders({ recipes = [], selected = ALL_RECIPES, on
           <button
             onClick={() => { app.createRecipeFolder(name); setName(''); }}
             disabled={!canCreate}
-            className="press rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+            className="press rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-1.5"><FolderPlus size={14} /> New folder</span>
@@ -98,7 +98,7 @@ export default function RecipeFolders({ recipes = [], selected = ALL_RECIPES, on
       )}
 
       {name.trim().length > 0 && !canCreate && !editing && (
-        <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {folders.length >= FOLDER_LIMIT
             ? `${FOLDER_LIMIT} folders is as many as the bar can usefully show.`
             : 'You already have a folder with that name.'}
@@ -107,7 +107,7 @@ export default function RecipeFolders({ recipes = [], selected = ALL_RECIPES, on
 
       {current && !editing && (
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <p className="min-w-0 truncate text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="min-w-0 truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {current.recipeIds.length === 0
               ? 'Empty — open a recipe and file it here.'
               : `${current.recipeIds.length} recipe${current.recipeIds.length === 1 ? '' : 's'} filed here.`}
@@ -134,7 +134,7 @@ export default function RecipeFolders({ recipes = [], selected = ALL_RECIPES, on
       )}
 
       {current && (
-        <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           Deleting a folder leaves its recipes in your library, unfiled.
         </p>
       )}
@@ -154,8 +154,8 @@ export function RecipeFolderPicker({ recipeId }) {
 
   return (
     <div>
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Folder</p>
-      <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Folder</p>
+      <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         {home ? `Filed in ${home.name}.` : 'Not filed yet. A recipe lives in one folder at a time.'}
       </p>
       {folders.length > 0 && (
@@ -184,7 +184,7 @@ export function RecipeFolderPicker({ recipeId }) {
         <button
           onClick={() => { app.createRecipeFolder(name, recipeId); setName(''); }}
           disabled={!folderNameAvailable(folders, name) || folders.length >= FOLDER_LIMIT}
-          className="press shrink-0 rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+          className="press shrink-0 rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><FolderPlus size={14} /> File it here</span>

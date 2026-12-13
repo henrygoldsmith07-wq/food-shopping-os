@@ -15,7 +15,7 @@ export default function PredictionCorrection({ predictionType, predictionKey, pr
 
   return (
     <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-      <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
       <div className="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label={label}>
         {PREDICTION_CORRECTION_OPTIONS.map((option) => {
           const active = selected === option.value;
@@ -38,7 +38,7 @@ export default function PredictionCorrection({ predictionType, predictionKey, pr
           );
         })}
       </div>
-      {selected !== null && <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>Thanks — this corrects Forq and teaches your household pattern.</p>}
+      {selected !== null && <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Thanks — this corrects Forq and teaches your household pattern.</p>}
     </div>
   );
 }

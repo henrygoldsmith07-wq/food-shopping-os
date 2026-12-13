@@ -6,9 +6,9 @@ export default function ShoppingProgress({ total, checked, minutesLeft = null })
   const done = total > 0 && checked === total;
 
   return (
-    <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: done ? 'var(--good)' : 'var(--line)', background: 'var(--card-2)' }}>
+    <div className="mt-3 rounded-xl border p-3" style={{ borderColor: done ? 'var(--good)' : 'var(--line)', background: 'var(--card-2)' }}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Shopping progress</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Shopping progress</p>
         <p className="text-[0.75rem] font-extrabold tabular-nums" style={{ color: done ? 'var(--good)' : 'var(--ink)' }}>{checked}/{total}</p>
       </div>
       <div

@@ -164,23 +164,18 @@ export default function Onboarding() {
   }, [step, app, body]);
 
   return (
-    <main
-      className="min-h-screen px-4 py-5 sm:px-6 sm:py-7 lg:px-10"
-      style={{
-        background: 'radial-gradient(ellipse at 12% 4%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 38%), radial-gradient(ellipse at 94% 94%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 34%), var(--bg)',
-      }}
-    >
+    <main className="min-h-screen px-4 py-5 sm:px-6 sm:py-7 lg:px-10">
       <div className="mx-auto grid min-h-[calc(100vh-2.5rem)] w-full max-w-6xl gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] lg:gap-12">
         <OnboardingShowcase ideaCards={ideaCards} compact={step > 0} />
         <section className="flex min-w-0 flex-col justify-center py-1 lg:py-6">
           <div
-            className="w-full rounded-[1.75rem] border p-5 sm:p-7 lg:p-8"
+            className="w-full rounded-3xl border p-5 sm:p-7 lg:p-8"
             style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 96%, transparent)', boxShadow: '0 28px 90px color-mix(in srgb, var(--ink) 9%, transparent)' }}
           >
             <div className="mb-7">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>Step {step + 1} <span style={{ color: 'var(--faint)' }}>/ 3</span></p>
-                <p className="text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>{currentStep.label}</p>
+                <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Step {step + 1} <span style={{ color: 'var(--faint)' }}>/ 3</span></p>
+                <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{currentStep.label}</p>
               </div>
               <div className="grid grid-cols-3 gap-1.5" role="progressbar" aria-label={`Onboarding: step ${step + 1} of 3`} aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
                 {[0, 1, 2].map((index) => (
@@ -190,11 +185,11 @@ export default function Onboarding() {
             </div>
 
             <header className="mb-6">
-              <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: 'var(--faint)' }}>{currentStep.note}</p>
+              <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>{currentStep.note}</p>
               {/* h2: the page's one h1 is the product promise in the landing intro. */}
-              <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[1.75rem] font-black tracking-[-0.045em] leading-tight sm:text-[2rem]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
+              <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[1.75rem] font-black leading-tight sm:text-[2.25rem]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
               <p className="sr-only" role="status">{`Step ${step + 1} of 3`}</p>
-              <p className="mt-2 max-w-xl text-[0.875rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
+              <p className="mt-2 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
             </header>
 
             <div className="space-y-4">
@@ -206,13 +201,13 @@ export default function Onboarding() {
                 Age and budget are asked last, optional, and explained. */}
             <Card className="flex items-center justify-between">
               <div>
-                <p className="font-bold text-[0.875rem]">People you cook for</p>
-                <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>Including you — scales the shopping list</p>
+                <p className="font-bold text-[0.9375rem]">People you cook for</p>
+                <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>Including you — scales the shopping list</p>
               </div>
               <Stepper value={household} onChange={setHousehold} min={1} max={10} />
             </Card>
             <Card>
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
                 How you eat
               </p>
               <div className="flex flex-wrap gap-2">
@@ -230,7 +225,7 @@ export default function Onboarding() {
                 Optional, and only used for nutrition targets. Leave it blank and Forq stays as it is.
               </p>
               {youth && (
-                <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
+                <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
                   <p className="text-[0.8125rem] font-extrabold">Forq is set up for under-18s</p>
                   <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     <li>{YOUTH_COPY.targets}</li>
@@ -256,9 +251,9 @@ export default function Onboarding() {
         )}
 
         {step === 2 && entryGoal === 'pantry' && (
-          <div className="rounded-[1.5rem] border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'linear-gradient(145deg, var(--accent-soft), color-mix(in srgb, var(--card) 92%, transparent))' }}>
+          <div className="rounded-3xl border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                 <Package size={18} />
               </span>
               <div>
@@ -268,9 +263,9 @@ export default function Onboarding() {
                 </p>
               </div>
             </div>
-            <div className="mt-4 rounded-2xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-              <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.12em]" style={{ color: 'var(--faint)' }}>Your next step</p>
-              <p className="mt-1 text-[0.875rem] font-extrabold">Add one cupboard or fridge item</p>
+            <div className="mt-4 rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+              <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>Your next step</p>
+              <p className="mt-1 text-[0.9375rem] font-extrabold">Add one cupboard or fridge item</p>
               <p className="mt-1 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>Then plan a meal to see what you can make before you shop.</p>
             </div>
           </div>
@@ -287,7 +282,7 @@ export default function Onboarding() {
               onMore={() => setStarterRound((round) => round + 1)}
             />
 
-            <div className="rounded-[1.35rem] border p-4 sm:p-5" style={{ borderColor: 'var(--line)', background: 'linear-gradient(145deg, var(--accent-soft), color-mix(in srgb, var(--card) 92%, transparent))' }}>
+            <div className="rounded-3xl border p-4 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <div className="flex items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                   <ShoppingCart size={16} />
@@ -307,12 +302,12 @@ export default function Onboarding() {
                           </div>
                         ))}
                         {firstSession.shoppingList.length > 4 && (
-                          <p className="pt-0.5 text-[0.6875rem] font-bold" style={{ color: 'var(--accent)' }}>
+                          <p className="pt-0.5 text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
                             + {firstSession.shoppingList.length - 4} more ingredients
                           </p>
                         )}
                       </div>
-                      <p className="mt-2 text-[0.65625rem] font-medium leading-relaxed" style={{ color: 'var(--faint)' }}>
+                      <p className="mt-2 text-[0.75rem] font-medium leading-relaxed" style={{ color: 'var(--faint)' }}>
                         Quantities scale to your household. Pantry stock has not been checked yet.
                       </p>
                     </>
@@ -329,12 +324,12 @@ export default function Onboarding() {
               type="button"
               onClick={() => setShowPersonalisation((value) => !value)}
               aria-expanded={showPersonalisation}
-              className="press flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left"
+              className="press flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left"
               style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
             >
               <span>
-                <span className="block text-[0.84375rem] font-extrabold">Personalise nutrition</span>
-                <span className="block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>Optional goals, body metrics and cycle tracking</span>
+                <span className="block text-[0.9375rem] font-extrabold">Personalise nutrition</span>
+                <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Optional goals, body metrics and cycle tracking</span>
               </span>
               <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
             </button>
@@ -342,7 +337,7 @@ export default function Onboarding() {
             {showPersonalisation && (
               <>
             <div>
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
                 What are you aiming for?
               </p>
               <div className="flex gap-2 overflow-x-auto no-scrollbar">
@@ -350,7 +345,7 @@ export default function Onboarding() {
                   <Chip key={g.id} active={chosenGoal === g.id} onClick={() => setGoal(g.id)}>{g.label}</Chip>
                 ))}
               </div>
-              <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {BODY_GOALS.find((g) => g.id === chosenGoal).blurb}
               </p>
               {youth && (
@@ -365,7 +360,7 @@ export default function Onboarding() {
                 <NumberField label="Your weight" value={weightKg} onChange={setWeightKg} suffix="kg" step={0.5} />
                 <NumberField label="Your height" value={heightCm} onChange={setHeightCm} suffix="cm" step={1} />
                 <div>
-                  <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Sex</span>
+                  <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Sex</span>
                   <div className="mt-1 flex gap-1.5 overflow-x-auto no-scrollbar">
                     {SEXES.map((s) => (
                       <Chip key={s.id} active={sex === s.id} onClick={() => setSex(s.id)}>{s.label}</Chip>
@@ -374,7 +369,7 @@ export default function Onboarding() {
                 </div>
               </div>
               {estimated ? (
-                <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   That estimates your maintenance at <strong>{estimated.toLocaleString()} kcal</strong>
                   {' '}(Mifflin-St Jeor, lightly active). Change the activity level under Goals any time.
                 </p>
@@ -392,7 +387,7 @@ export default function Onboarding() {
             <Card>
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-bold text-[0.875rem]">Track your cycle</p>
+                  <p className="font-bold text-[0.9375rem]">Track your cycle</p>
                   <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     Adds a page under Health for periods and symptoms
                   </p>
@@ -420,8 +415,8 @@ export default function Onboarding() {
                 pantry-first, which does not show the recipe/nutrition block. */}
             {step === 2 && youth && (
               <Card className="space-y-2.5" style={{ borderColor: youthConsent ? 'var(--accent)' : 'var(--line)' }}>
-                <p className="font-extrabold text-[0.90625rem]">Before you start</p>
-                <p className="text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+                <p className="font-extrabold text-[0.9375rem]">Before you start</p>
+                <p className="text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {YOUTH_COPY.consent}
                 </p>
                 <ul className="list-disc space-y-1 pl-4 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -440,11 +435,11 @@ export default function Onboarding() {
             )}
       </div>
 
-      <div className="mt-7 flex gap-2.5 rise rise-2">
+      <div className="mt-7 flex gap-2.5">
         {step > 0 && (
           <button
             onClick={() => setStep(step - 1)}
-            className="press min-h-12 rounded-2xl border px-5 py-3.5 text-[0.875rem] font-extrabold"
+            className="press min-h-12 rounded-xl border px-5 py-3.5 text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
           >
             Back
@@ -455,7 +450,7 @@ export default function Onboarding() {
           onClick={() => (step === 2 ? finish() : setStep(step + 1))}
           disabled={step === 2 && youth && !youthConsent}
           aria-describedby={step === 2 ? 'onboarding-next-action' : undefined}
-          className="press flex min-h-12 flex-1 items-center justify-center rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-50"
+          className="press flex min-h-12 flex-1 items-center justify-center rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-50"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: '0 10px 24px color-mix(in srgb, var(--accent) 22%, transparent)' }}
         >
           <span className="inline-flex items-center gap-2">
@@ -463,7 +458,7 @@ export default function Onboarding() {
               <>
                 <Check size={16} strokeWidth={3} />
                 <span>Start using Forq</span>
-                <span aria-hidden="true" className="ml-1 rounded-full border px-2 py-1 text-[0.6875rem]" style={{ borderColor: 'color-mix(in srgb, var(--on-accent) 36%, transparent)' }}>
+                <span aria-hidden="true" className="ml-1 rounded-full border px-2 py-1 text-[0.75rem]" style={{ borderColor: 'color-mix(in srgb, var(--on-accent) 36%, transparent)' }}>
                   {goalFinish.actionLabel}
                 </span>
               </>
@@ -475,7 +470,7 @@ export default function Onboarding() {
       {step === 2 && <p id="onboarding-next-action" className="sr-only">{goalFinish.description}</p>}
 
       {step === 2 && !youth && (
-        <p className="mt-3 text-center text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-3 text-center text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           Nutrition setup is optional. You can change these choices later.
         </p>
       )}
@@ -484,7 +479,7 @@ export default function Onboarding() {
 
       {step === 0 && <OnboardingRecovery />}
 
-          <p className="mt-4 text-center text-[0.6875rem] font-semibold lg:hidden" style={{ color: 'var(--faint)' }}>
+          <p className="mt-4 text-center text-[0.75rem] font-semibold lg:hidden" style={{ color: 'var(--faint)' }}>
             Private by default · No account needed · Sync is optional
           </p>
         </section>

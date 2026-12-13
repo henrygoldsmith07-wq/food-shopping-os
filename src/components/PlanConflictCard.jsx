@@ -18,7 +18,7 @@ export default function PlanConflictCard({ app }) {
   return (
     <Section title={`Plan conflicts · ${conflicts.length}`} className="!px-0">
       <Card className="space-y-3">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Two devices planned these slots differently. Keep the meal that is right; the other is discarded.
         </p>
         {conflicts.slice(0, 8).map((conflict) => (
@@ -28,24 +28,24 @@ export default function PlanConflictCard({ app }) {
               {conflict.date} · {conflict.slot}
             </p>
             <div className="mt-1.5 space-y-1">
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 This device — {recipeName(conflict.mine?.recipeId)}
               </p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Household — {recipeName(conflict.theirs?.recipeId)}
               </p>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 onClick={() => app.resolvePlanConflict(conflict.id, 'mine')}
-                className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 Keep this device's
               </button>
               <button
                 onClick={() => app.resolvePlanConflict(conflict.id, 'theirs')}
-                className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
               >
                 Keep household's

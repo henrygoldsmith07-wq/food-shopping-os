@@ -76,9 +76,9 @@ export default function OffersPanel() {
   return (
     <div className="px-5 pb-10 space-y-5">
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>On your list</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>On your list</p>
         <p className="mt-0.5 text-[1.375rem] font-extrabold">{gbp(offerSaved, { always: true })} <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>from offers</span></p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {app.offers.length === 0
             ? 'No offers yet. Nothing here is fetched from a shop — add the ones you actually have.'
             : offerLines.length === 0
@@ -95,7 +95,7 @@ export default function OffersPanel() {
       {/* Coupon & rewards vault */}
       <Card className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}><Gift size={13} /> Coupon & rewards vault</p>
+          <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}><Gift size={13} /> Coupon & rewards vault</p>
           {app.couponVault.active > 0 && <Pill tone="faint">{app.couponVault.active} active</Pill>}
         </div>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -103,7 +103,7 @@ export default function OffersPanel() {
         </p>
 
         {/* Photo assist */}
-        <div className="rounded-2xl border p-3 flex items-center gap-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+        <div className="rounded-xl border p-3 flex items-center gap-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPhoto} aria-label="Photograph a coupon" />
           <button
             onClick={() => fileRef.current?.click()}
@@ -113,7 +113,7 @@ export default function OffersPanel() {
           >
             <Camera size={14} /> {ocrBusy ? 'Reading…' : 'Photo → draft'}
           </button>
-          <span className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>or type below</span>
+          <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>or type below</span>
           {ocrBusy && <ScanLine size={14} className="animate-pulse" style={{ color: 'var(--muted)' }} />}
         </div>
         {ocrNote && <p className="text-[0.75rem] font-semibold rounded-xl border px-3 py-2" style={{ borderColor: 'var(--line)', color: 'var(--muted)', background: 'var(--card)' }}>{ocrNote}</p>}
@@ -125,19 +125,19 @@ export default function OffersPanel() {
               const hit = couponHits.find((h) => h.coupon.id === coupon.id);
               const programme = LOYALTY_PROGRAMMES.find((p) => p.id === coupon.programme);
               return (
-                <div key={coupon.id} className="rounded-2xl border px-3 py-2.5 flex items-start gap-2.5" style={{ borderColor: coupon.used ? 'var(--line)' : expiry.urgent ? 'var(--warn)' : 'var(--line)', background: coupon.used ? 'var(--card-2)' : 'var(--card)', opacity: coupon.used ? 0.72 : 1 }}>
+                <div key={coupon.id} className="rounded-xl border px-3 py-2.5 flex items-start gap-2.5" style={{ borderColor: coupon.used ? 'var(--line)' : expiry.urgent ? 'var(--warn)' : 'var(--line)', background: coupon.used ? 'var(--card-2)' : 'var(--card)', opacity: coupon.used ? 0.72 : 1 }}>
                   <Ticket size={15} className="mt-0.5 shrink-0" style={{ color: coupon.used ? 'var(--faint)' : 'var(--muted)' }} />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold text-[0.8125rem] truncate">{coupon.label} {coupon.used && <span className="font-semibold" style={{ color: 'var(--muted)' }}>· used</span>}</p>
-                    <p className="text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+                    <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                       {coupon.match ? `matches “${coupon.match}”` : programme ? programme.label : coupon.kind} {coupon.store ? `· ${coupon.store}` : ''} {coupon.code ? `· ${coupon.code}` : ''}
                     </p>
-                    {coupon.expiry && <p className="text-[0.71875rem] font-semibold" style={{ color: expiry.tone === 'danger' ? 'var(--danger)' : expiry.tone === 'warn' ? 'var(--warn)' : 'var(--muted)' }}>{expiry.label}</p>}
+                    {coupon.expiry && <p className="text-[0.75rem] font-semibold" style={{ color: expiry.tone === 'danger' ? 'var(--danger)' : expiry.tone === 'warn' ? 'var(--warn)' : 'var(--muted)' }}>{expiry.label}</p>}
                     <p className="mt-1">
                       {hit
                         ? <Pill tone="good">matches {hit.hits.length} on list: {hit.hits.slice(0, 2).join(', ')}{hit.hits.length > 2 ? ` +${hit.hits.length - 2}` : ''}</Pill>
                         : <Pill tone="faint">no list match yet</Pill>}
-                      {coupon.source === 'photo-ocr' && <span className="ml-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>photo-OCR draft</span>}
+                      {coupon.source === 'photo-ocr' && <span className="ml-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>photo-OCR draft</span>}
                     </p>
                   </div>
                   <div className="flex gap-1 shrink-0">
@@ -153,13 +153,13 @@ export default function OffersPanel() {
         )}
 
         <div className="pt-2 border-t space-y-2.5" style={{ borderColor: 'var(--line)' }}>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Add to vault</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Add to vault</p>
           <input
             value={draftCoupon.label}
             onChange={(e) => setDraftCoupon((d) => ({ ...d, label: e.target.value }))}
             placeholder="What it says — “£1 off pasta” or “Double Nectar points”"
             aria-label="Coupon description"
-            className="w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
           <div className="flex gap-1.5 flex-wrap">
@@ -169,13 +169,13 @@ export default function OffersPanel() {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Coupon match</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Coupon match</span>
               <input
                 value={draftCoupon.match}
                 onChange={(e) => setDraftCoupon((d) => ({ ...d, match: e.target.value }))}
                 placeholder="pasta"
                 aria-label="Coupon match"
-                className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
@@ -193,7 +193,7 @@ export default function OffersPanel() {
               onChange={(e) => setDraftCoupon((d) => ({ ...d, store: e.target.value }))}
               placeholder="Which shop (optional)"
               aria-label="Coupon shop"
-              className="w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+              className="w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
               style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
             />
             <input
@@ -201,17 +201,17 @@ export default function OffersPanel() {
               onChange={(e) => setDraftCoupon((d) => ({ ...d, code: e.target.value }))}
               placeholder="Code (optional)"
               aria-label="Coupon code"
-              className="w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+              className="w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
               style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Loyalty programme</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Loyalty programme</span>
               <select
                 value={draftCoupon.programme || ''}
                 onChange={(e) => setDraftCoupon((d) => ({ ...d, programme: e.target.value || '' }))}
-                className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               >
                 <option value="">None</option>
@@ -220,13 +220,13 @@ export default function OffersPanel() {
               </select>
             </label>
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Expiry (optional)</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Expiry (optional)</span>
               <input
                 type="date"
                 value={draftCoupon.expiry}
                 onChange={(e) => setDraftCoupon((d) => ({ ...d, expiry: e.target.value }))}
                 aria-label="Coupon expiry"
-                className="mt-1 w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
@@ -234,12 +234,12 @@ export default function OffersPanel() {
           <button
             onClick={addCoupon}
             disabled={draftCoupon.label.trim().length < 2 || (!draftCoupon.match.trim() && draftCoupon.kind !== 'points' && draftCoupon.kind !== 'freebie')}
-            className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+            className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-1.5"><Plus size={15} /> Add to vault</span>
           </button>
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Vault items never invent savings — they only match your list by name and flag expiry. Photo is on-device only via TextDetector; falls back to typing when unavailable.
           </p>
         </div>
@@ -253,12 +253,12 @@ export default function OffersPanel() {
               <Card key={offer.id} className="flex items-start gap-3 !p-3">
                 <Tag size={16} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-[0.875rem]">{offer.label}</p>
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <p className="font-bold text-[0.9375rem]">{offer.label}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     matches “{offer.match}”{offer.store ? ` · ${offer.store}` : ''}
                   </p>
                   {offer.expiry && (
-                    <p className="text-[0.71875rem] font-semibold" style={{ color: offer.expiry < app.day ? 'var(--danger)' : 'var(--muted)' }}>
+                    <p className="text-[0.75rem] font-semibold" style={{ color: offer.expiry < app.day ? 'var(--danger)' : 'var(--muted)' }}>
                       {offer.expiry < app.day ? 'Expired' : 'Expires'} {offer.expiry}
                     </p>
                   )}
@@ -281,13 +281,13 @@ export default function OffersPanel() {
       )}
 
       <Card className="space-y-3">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Add an offer</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Add an offer</p>
         <input
           value={draftOffer.label}
           onChange={(e) => setDraftOffer((d) => ({ ...d, label: e.target.value }))}
           placeholder={`What it says — “${offerKind.hint} pasta”`}
           aria-label="Offer description"
-          className="w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+          className="w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <div className="flex gap-2">
@@ -297,13 +297,13 @@ export default function OffersPanel() {
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <label className="block">
-            <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Applies to</span>
+            <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Applies to</span>
             <input
               value={draftOffer.match}
               onChange={(e) => setDraftOffer((d) => ({ ...d, match: e.target.value }))}
               placeholder="pasta"
               aria-label="Applies to"
-              className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+              className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
               style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
             />
           </label>
@@ -320,24 +320,24 @@ export default function OffersPanel() {
           onChange={(e) => setDraftOffer((d) => ({ ...d, store: e.target.value }))}
           placeholder="Which shop (optional)"
           aria-label="Offer shop"
-          className="w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+          className="w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <label className="block">
-          <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Expiry date (optional)</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Expiry date (optional)</span>
           <input
             type="date"
             value={draftOffer.expiry}
             onChange={(e) => setDraftOffer((d) => ({ ...d, expiry: e.target.value }))}
             aria-label="Offer expiry date"
-            className="mt-1 w-full rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="mt-1 w-full rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </label>
         <button
           onClick={addOffer}
           disabled={draftOffer.label.trim().length < 2 || !draftOffer.match.trim()}
-          className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+          className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Plus size={15} /> Add offer</span>

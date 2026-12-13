@@ -14,8 +14,8 @@ function IntegrationStatus({ integrations = {} }) {
   const entries = Object.entries(integrations);
   if (!entries.length) return null;
   return (
-    <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
-      <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: 'var(--muted)' }}>
+    <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+      <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>
         Connected services
       </p>
       <div className="mt-2 grid gap-2">
@@ -26,7 +26,7 @@ function IntegrationStatus({ integrations = {} }) {
               : <CircleAlert size={15} aria-hidden="true" style={{ color: 'var(--muted)' }} />}
             <div className="min-w-0 flex-1">
               <p className="font-bold">{integration.label}</p>
-              <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {integration.detail}
               </p>
             </div>
@@ -84,16 +84,16 @@ function BackendPanelContent({ backend }) {
         <IntegrationStatus integrations={backend.integrations} />
 
         {aiUsage && (
-          <div className="rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <div className="rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-[0.75rem] font-extrabold">AI relay allowance</p>
-              <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>{aiUsage.month}</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{aiUsage.month}</span>
             </div>
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {(aiUsage.used + aiUsage.reserved).toLocaleString()} of {aiUsage.limit.toLocaleString()} tokens reserved or used
             </p>
             <Meter value={aiUsage.used + aiUsage.reserved} max={aiUsage.limit} height={5} />
-            <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
               {aiUsage.remaining.toLocaleString()} remaining this month. Prompts and responses are not stored in this usage record.
             </p>
           </div>
@@ -103,7 +103,7 @@ function BackendPanelContent({ backend }) {
           <div className="grid gap-2">
             {backend.providers?.google && (
               <button
-                className="press rounded-2xl px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="press rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ background: 'var(--ink)', color: 'var(--bg)' }}
                 onClick={() => signIn('google', { callbackUrl: '/' })}
               >
@@ -112,7 +112,7 @@ function BackendPanelContent({ backend }) {
             )}
             {backend.providers?.apple && (
               <button
-                className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
                 onClick={() => signIn('apple', { callbackUrl: '/' })}
               >
@@ -121,7 +121,7 @@ function BackendPanelContent({ backend }) {
             )}
             {backend.providers?.microsoft && (
               <button
-                className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
                 onClick={() => signIn('azure-ad', { callbackUrl: '/' })}
               >
@@ -130,7 +130,7 @@ function BackendPanelContent({ backend }) {
             )}
             {backend.providers?.dev && (
               <button
-                className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
                 onClick={() => signIn('dev', { callbackUrl: '/', name: session?.user?.name || 'Preview user' })}
               >
@@ -164,7 +164,7 @@ function BackendPanelContent({ backend }) {
               </label>
             )}
             <button
-              className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+              className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
               style={{ borderColor: 'var(--line)' }}
               onClick={() => signOut({ callbackUrl: '/' })}
             >
@@ -174,7 +174,7 @@ function BackendPanelContent({ backend }) {
         )}
 
         {!backend?.enabled && backend && (
-          <p className="text-[0.6875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
             The backend is not configured on this deployment. Your on-device data still works normally.
           </p>
         )}

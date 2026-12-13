@@ -35,14 +35,14 @@ export default function ShoppingExport({ text }) {
         value={text}
         rows={12}
         aria-label="List as text"
-        className="w-full rounded-2xl border p-3 text-[0.78125rem] font-semibold outline-none"
+        className="w-full rounded-xl border p-3 text-[0.8125rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={copy}
-          className="press rounded-2xl py-3 text-[0.875rem] font-extrabold"
+          className="press rounded-xl py-3 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--card-2)', color: 'var(--ink)' }}
           aria-label="Copy shopping list"
         >
@@ -51,7 +51,7 @@ export default function ShoppingExport({ text }) {
         <button
           type="button"
           onClick={share}
-          className="press rounded-2xl py-3 text-[0.875rem] font-extrabold"
+          className="press rounded-xl py-3 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           aria-label="Share shopping list"
         >

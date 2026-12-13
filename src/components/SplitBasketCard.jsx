@@ -10,7 +10,7 @@ export default function SplitBasketCard({ rows = [] }) {
   if (!split.worthIt) return null;
   return (
     <Card className="!p-3.5 mt-2.5 space-y-2" label="Split across shops">
-      <p className="flex items-center gap-1.5 text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="flex items-center gap-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
         <Split size={12} /> Split the shop
       </p>
       <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -25,7 +25,7 @@ export default function SplitBasketCard({ rows = [] }) {
           </li>
         ))}
       </ul>
-      <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         Priced from your checks and receipts only. It is a second trip, so it is your call.
       </p>
     </Card>

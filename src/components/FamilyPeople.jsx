@@ -37,7 +37,7 @@ export default function PeopleView() {
       <Card>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Cooking for</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Cooking for</p>
             <p className="mt-0.5 text-[0.9375rem] font-extrabold">
               {app.members.length
                 ? `${app.members.length} ${app.members.length === 1 ? 'person' : 'people'} · ${app.portions} portion${app.portions === 1 ? '' : 's'} a meal`
@@ -46,7 +46,7 @@ export default function PeopleView() {
           </div>
           {app.activeMember && <Pill tone="accent">{app.childMode ? 'under-18 mode' : 'profile'}: {app.activeMember.name}</Pill>}
         </div>
-        <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {app.planDiets.length ? `Plans follow: ${app.planDiets.join(' · ')}.` : 'No shared dietary patterns set.'}
         </p>
         {app.activeMember && (
@@ -71,7 +71,7 @@ export default function PeopleView() {
                 value={member.name}
                 onChange={(event) => app.updateMember(member.id, { name: event.target.value })}
                 aria-label={`Name for ${member.name}`}
-                className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-[0.875rem] font-bold outline-none"
+                className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-[0.9375rem] font-bold outline-none"
                 style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
               <button
@@ -112,21 +112,21 @@ export default function PeopleView() {
             </div>
 
             <div className="flex items-center justify-between">
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Portions</p>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Portions</p>
               <Stepper label={`portions for ${member.name}`} value={member.portions} onChange={(value) => app.updateMember(member.id, { portions: value })} min={0.5} max={4} />
             </div>
 
             <div>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Permissions</p>
+              <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Permissions</p>
               {member.role === 'child' && (
-                <p className="mb-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="mb-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {YOUTH_COPY.sharing}
                 </p>
               )}
               <div className="space-y-2">
                 {PERMISSIONS.map(([key, label]) => (
                   <div key={key} className="flex items-center justify-between">
-                    <span className="text-[0.78125rem] font-semibold capitalize">Can {label}</span>
+                    <span className="text-[0.8125rem] font-semibold capitalize">Can {label}</span>
                     <Toggle
                       on={permissions[key]}
                       onChange={() => app.toggleMemberPermission(member.id, key)}
@@ -135,7 +135,7 @@ export default function PeopleView() {
                   </div>
                 ))}
                 <div className="flex items-center justify-between">
-                  <span className="text-[0.78125rem] font-semibold">Household notifications</span>
+                  <span className="text-[0.8125rem] font-semibold">Household notifications</span>
                   <Toggle
                     on={member.notifications !== false}
                     onChange={() => app.updateMember(member.id, { notifications: member.notifications === false })}
@@ -146,7 +146,7 @@ export default function PeopleView() {
             </div>
 
             <div>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Eats</p>
+              <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Eats</p>
               <div className="flex flex-wrap gap-2">
                 {DIET_PATTERNS.filter((diet) => diet.kind !== 'macro').map((diet) => (
                   <Chip
@@ -186,7 +186,7 @@ export default function PeopleView() {
       })}
 
       <Card className="space-y-2.5">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
           <Users size={13} /> Add someone
         </p>
         <div className="flex gap-2">
@@ -196,7 +196,7 @@ export default function PeopleView() {
             onKeyDown={(event) => event.key === 'Enter' && add()}
             placeholder="Name"
             aria-label="New household member"
-            className="min-w-0 flex-1 rounded-xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+            className="min-w-0 flex-1 rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
           <button
@@ -215,8 +215,8 @@ export default function PeopleView() {
 function AllergenSection({ title, note, options, selected, onToggle }) {
   return (
     <div>
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-0.5" style={{ color: 'var(--faint)' }}>{title}</p>
-      <p className="mb-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{note}</p>
+      <p className="text-[0.75rem] font-bold mb-0.5" style={{ color: 'var(--faint)' }}>{title}</p>
+      <p className="mb-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{note}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <Chip
@@ -242,8 +242,8 @@ function DislikeSection({ member, onAdd, onRemove }) {
   };
   return (
     <div>
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-0.5" style={{ color: 'var(--faint)' }}>Dislikes</p>
-      <p className="mb-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="text-[0.75rem] font-bold mb-0.5" style={{ color: 'var(--faint)' }}>Dislikes</p>
+      <p className="mb-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         Things {member.name} doesn’t enjoy — dishes get ranked down, not removed.
       </p>
       <div className="flex flex-wrap gap-2">

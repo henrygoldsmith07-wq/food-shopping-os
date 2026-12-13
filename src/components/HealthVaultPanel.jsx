@@ -32,7 +32,7 @@ export default function HealthVaultPanel({ app: suppliedApp = null }) {
       <div className="flex items-start gap-3">
         {app.healthVault.unlocked ? <LockOpen size={19} /> : <Lock size={19} />}
         <div>
-          <p className="font-extrabold text-[0.90625rem]">Encrypted health vault</p>
+          <p className="font-extrabold text-[0.9375rem]">Encrypted health vault</p>
           <p className="mt-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
             Health, body, cycle and lab records are removed from the main localStorage record and encrypted with AES-GCM.
             The passphrase never leaves this device.

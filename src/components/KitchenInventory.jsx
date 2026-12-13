@@ -157,7 +157,7 @@ export default function KitchenInventory({ onDone }) {
         rows={6}
         placeholder={'half a bag of spinach\n2 tins of chopped tomatoes\n400g chicken breast'}
         aria-label="What is in your kitchen"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.84375rem] font-semibold outline-none resize-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none resize-none"
         style={field}
       />
 
@@ -165,7 +165,7 @@ export default function KitchenInventory({ onDone }) {
         <button
           onClick={listen}
           disabled={!Recognition || listening || Boolean(busy)}
-          className="press rounded-2xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: listening ? 'var(--accent)' : 'var(--line)', color: listening ? 'var(--accent)' : 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -175,7 +175,7 @@ export default function KitchenInventory({ onDone }) {
         <button
           onClick={() => fileRef.current?.click()}
           disabled={Boolean(busy)}
-          className="press rounded-2xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Camera size={13} /> Snap a shelf</span>
@@ -183,7 +183,7 @@ export default function KitchenInventory({ onDone }) {
         <button
           onClick={() => { setText(EXAMPLE); read(EXAMPLE); }}
           disabled={Boolean(busy)}
-          className="press rounded-2xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl border py-2.5 text-[0.75rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           Use an example
@@ -192,7 +192,7 @@ export default function KitchenInventory({ onDone }) {
       <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={onFile} className="hidden" aria-label="Photo of your shelf" />
 
       {!Recognition && (
-        <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           This browser has no speech recognition, so the microphone is off. Typing and pasting work
           the same way.
         </p>
@@ -202,7 +202,7 @@ export default function KitchenInventory({ onDone }) {
         <button
           onClick={() => read(text)}
           disabled={!text.trim() || Boolean(busy)}
-          className="press rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           Read my list
@@ -210,7 +210,7 @@ export default function KitchenInventory({ onDone }) {
         <button
           onClick={() => assist({ text }, 'Tidying the list…')}
           disabled={!text.trim() || Boolean(busy)}
-          className="press rounded-2xl border py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -219,7 +219,7 @@ export default function KitchenInventory({ onDone }) {
         </button>
       </div>
 
-      {busy && <p role="status" className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{busy}</p>}
+      {busy && <p role="status" className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{busy}</p>}
       {error && <Pill tone="danger">{error}</Pill>}
       {note && !error && (
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>{note}</p>
@@ -233,14 +233,14 @@ export default function KitchenInventory({ onDone }) {
       {rows.length > 0 && (
         <>
           <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Check before it goes in
             </p>
             <Pill tone="accent">{summary.line}</Pill>
           </div>
 
           {summary.withoutAmounts > 0 && (
-            <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {summary.withoutAmounts} item{summary.withoutAmounts === 1 ? ' has' : 's have'} no amount.
               {' '}They still count as things you have — the pantry just won’t promise there is enough
               for a recipe until you say how much.
@@ -256,7 +256,7 @@ export default function KitchenInventory({ onDone }) {
                     value={row.name}
                     onChange={(event) => update(index, { name: event.target.value })}
                     aria-label={`Name of item ${index + 1}`}
-                    className="min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[0.875rem] font-bold outline-none"
+                    className="min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[0.9375rem] font-bold outline-none"
                     style={field}
                   />
                   <Pill tone={row.matched ? 'good' : 'warn'}>{row.matched ? 'recognised' : 'confirm'}</Pill>
@@ -295,7 +295,7 @@ export default function KitchenInventory({ onDone }) {
           </Card>
 
           <div>
-            <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="mb-2 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Put it all in
             </p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
@@ -317,7 +317,7 @@ export default function KitchenInventory({ onDone }) {
 
           <button
             onClick={save}
-            className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Add {rows.length} item{rows.length === 1 ? '' : 's'} to the pantry
@@ -325,14 +325,14 @@ export default function KitchenInventory({ onDone }) {
         </>
       )}
 
-      <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         {PRIVACY_COPY.kitchenInventory}
       </p>
 
       {onDone && rows.length === 0 && added > 0 && (
         <button
           onClick={onDone}
-          className="press w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+          className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={{ borderColor: 'var(--line)' }}
         >
           Back to the pantry

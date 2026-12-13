@@ -19,7 +19,7 @@ export default function FreezeRescueCard() {
   return (
     <div className="px-5">
       <Card className="!p-3 space-y-2" label="Freeze before it goes off">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <Snowflake size={13} /> Freeze before it goes off
         </p>
         <ul className="space-y-1.5">
@@ -30,7 +30,7 @@ export default function FreezeRescueCard() {
               <li key={item.id} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[0.8125rem] font-extrabold">{item.name}</span>
-                  <span className="block truncate text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {frozen ? 'In the freezer' : `Goes off ${when(left)} · keeps about ${FROZEN_DAYS[item.cat] ?? 90} days frozen`}
                   </span>
                 </span>

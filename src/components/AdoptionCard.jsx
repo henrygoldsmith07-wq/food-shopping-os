@@ -46,7 +46,7 @@ export default function AdoptionCard({ goTab }) {
             <X size={14} />
           </button>
         </div>
-        <p className="mt-1 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+        <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
           {parts.length ? `${parts.join(' · ')} — from the example week. Demo receipts stayed behind.` : 'From the example week. Demo receipts stayed behind.'}
         </p>
         <div className="mt-2 flex gap-2">

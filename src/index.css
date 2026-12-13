@@ -438,6 +438,18 @@ select { font-size: 1rem !important; }
 
 .press { transition: transform 120ms ease, opacity 120ms ease; }
 .press:active { transform: scale(0.97); }
+
+/* Receipt ticket rows (the signature move, docs/DESIGN.md): a dotted
+   leader joins a label to its figure so the working-out is visible.
+   Static by design: readable with no scripts, still under reduced
+   motion, and the value keeps tabular figures when it counts. */
+.ticket-row { display: flex; align-items: baseline; gap: 0.5rem; }
+.ticket-leader {
+  flex: 1 1 auto; min-width: 1.5rem;
+  border-bottom: 2px dotted var(--line);
+  transform: translateY(-0.2em);
+}
+.ticket-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
   .press:hover { transform: translateY(-1px); }
 }

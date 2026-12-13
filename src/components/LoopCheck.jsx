@@ -19,16 +19,16 @@ export default function LoopCheck({ goTab }) {
   };
 
   return (
-    <section className="px-5 rise rise-1" aria-label="Loop check">
+    <section className="px-5" aria-label="Loop check">
       <Card className="!p-4">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
           <Repeat size={12} /> Keep the loop closed
         </p>
         <div className="mt-2.5 space-y-3">
           {issues.map((issue) => (
             <div key={issue.id} className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[0.875rem] font-bold" style={issue.severity === 'warn' ? { color: 'var(--warn)' } : undefined}>
+                <p className="text-[0.9375rem] font-bold" style={issue.severity === 'warn' ? { color: 'var(--warn)' } : undefined}>
                   {issue.title}
                 </p>
                 <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{issue.detail}</p>
@@ -36,7 +36,7 @@ export default function LoopCheck({ goTab }) {
               {issue.fix ? (
                 <button
                   onClick={() => runFix(issue.fix)}
-                  className="press shrink-0 rounded-xl border px-3 py-2 text-[0.71875rem] font-extrabold"
+                  className="press shrink-0 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
                 >
                   {issue.fix.label}
@@ -44,7 +44,7 @@ export default function LoopCheck({ goTab }) {
               ) : issue.goTab ? (
                 <button
                   onClick={() => goTab(issue.goTab)}
-                  className="press shrink-0 rounded-xl border px-3 py-2 text-[0.71875rem] font-extrabold"
+                  className="press shrink-0 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                 >
                   Plan →

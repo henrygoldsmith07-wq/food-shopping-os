@@ -32,7 +32,7 @@ export default function HouseholdAudit() {
   return (
     <div className="space-y-3">
       <Card>
-        <p className="inline-flex items-center gap-2 font-extrabold text-[0.875rem]"><History size={15} /> Server audit trail</p>
+        <p className="inline-flex items-center gap-2 font-extrabold text-[0.9375rem]"><History size={15} /> Server audit trail</p>
         <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Read-only record of who changed which area. Sensitive values are never copied into the audit log.
         </p>
@@ -40,7 +40,7 @@ export default function HouseholdAudit() {
       {events.map((event) => (
         <Card key={event.id} className="!p-3">
           <p className="text-[0.8125rem] font-bold">{event.actorName} {actionLabel(event)}</p>
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             {new Date(event.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}
             {event.version ? ` · version ${event.version}` : ''}
           </p>

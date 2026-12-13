@@ -31,12 +31,12 @@ const MicroRow = ({ row }) => (
       <div className="flex-1">
         <Meter value={row.pct} max={100} color={toneColour(row.tone)} height={5} />
       </div>
-      <span className="w-14 shrink-0 text-right text-[0.6875rem] font-bold" style={{ color: toneColour(row.tone) }}>
+      <span className="w-14 shrink-0 text-right text-[0.75rem] font-bold" style={{ color: toneColour(row.tone) }}>
         {row.value === null ? 'no data' : `${row.pct}%`}
       </span>
     </div>
     {row.status === 'excess' && (
-      <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--danger)' }}>
+      <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>
         Past the {formatAmount(row.key, row.upper)} upper level for a day.
       </p>
     )}
@@ -50,11 +50,11 @@ const GapCard = ({ gap }) => (
       <p className="font-extrabold text-[0.9375rem]">{gap.label}</p>
       <Pill tone={gap.tone}>{statusLabel(gap.status)} · {gap.pct}%</Pill>
     </div>
-    <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+    <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
       {deficiencyAdvice(gap)}
     </p>
     {gap.shortDays > 1 && (
-      <p className="text-[0.71875rem] font-bold" style={{ color: 'var(--warn)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>
         Short on {gap.shortDays} logged days this week.
       </p>
     )}
@@ -63,7 +63,7 @@ const GapCard = ({ gap }) => (
         {gap.sources.map((source) => (
           <span
             key={source.id}
-            className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[0.71875rem] font-bold"
+            className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-bold"
             style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
           >
             <Glyph e={source.emoji} name={source.name} size={14} style={{ color: 'var(--muted)' }} />
@@ -81,7 +81,7 @@ const TrendRow = ({ nutrient }) => (
   <div className="py-2">
     <div className="flex items-baseline justify-between gap-2">
       <span className="text-[0.8125rem] font-bold truncate">{nutrient.label}</span>
-      <span className="shrink-0 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <span className="shrink-0 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         {nutrient.average === null
           ? 'nothing logged'
           : `${nutrient.averagePct}% average · short ${nutrient.shortDays}/${nutrient.loggedDays}`}
@@ -162,7 +162,7 @@ export default function MicronutrientPanel() {
           <button
             key={key}
             onClick={() => setTab(key)}
-            className="press flex-1 rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+            className="press flex-1 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={tab === key
               ? { borderColor: 'var(--accent)', color: 'var(--accent)', background: 'var(--accent-soft)' }
               : { borderColor: 'var(--line)', color: 'var(--muted)' }}
@@ -185,7 +185,7 @@ export default function MicronutrientPanel() {
           ) : (
             <div className="space-y-2.5">
               {gaps.map((gap) => <GapCard key={gap.key} gap={gap} />)}
-              <p className="px-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+              <p className="px-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                 <Apple size={11} className="inline" /> Food sources only, ranked by an ordinary serving.
                 Forq does not recommend supplements.
               </p>
@@ -206,7 +206,7 @@ export default function MicronutrientPanel() {
             <>
               {trend.persistentGaps.length > 0 && (
                 <Card className="mb-3">
-                  <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+                  <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                     <CalendarRange size={13} /> Keeps coming back
                   </p>
                   <p className="mt-1.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>

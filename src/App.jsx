@@ -84,7 +84,7 @@ function StorageRecovery() {
         <div className="grid gap-2">
           {app.storageIssue.raw && (
             <button
-              className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+              className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
               style={{ borderColor: 'var(--line)' }}
               onClick={() => downloadFile('forq-unreadable-data.json', app.storageIssue.raw, 'application/json')}
             >
@@ -92,7 +92,7 @@ function StorageRecovery() {
             </button>
           )}
           <button
-            className="press rounded-2xl px-4 py-3 text-[0.8125rem] font-extrabold"
+            className="press rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold"
             style={{ background: 'var(--ink)', color: 'var(--bg)' }}
             onClick={() => fileRef.current?.click()}
           >
@@ -334,14 +334,17 @@ function Shell({ initialTab = 'home' }) {
 
   return (
     <div className="app-shell min-h-screen" style={{ background: 'var(--bg)' }}>
-      <DemoBanner />
-      {!online && (
-        <div role="status" className="mx-auto max-w-3xl border-b px-5 py-2 text-center text-xs font-bold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
-          Offline mode — your changes stay on this device{['ready', 'live', 'reconnecting'].includes(app.cloudStatus?.kind) ? ' and will sync when you reconnect' : ''}.
-        </div>
-      )}
-
+      {/* Banner and offline strip live inside the workspace: at desktop
+          width .app-shell is a two-column grid (sidebar + workspace), so a
+          direct child here would strand them in the sidebar column and
+          stretch over the screen (docs/DESIGN.md failure log). */}
       <div className="app-workspace">
+        <DemoBanner />
+        {!online && (
+          <div role="status" className="mx-auto max-w-3xl border-b px-5 py-2 text-center text-xs font-bold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
+            Offline mode — your changes stay on this device{['ready', 'live', 'reconnecting'].includes(app.cloudStatus?.kind) ? ' and will sync when you reconnect' : ''}.
+          </div>
+        )}
         <AppHeader
           tab={activeTab}
           onProfile={() => setProfileOpen(true)}
@@ -353,7 +356,7 @@ function Shell({ initialTab = 'home' }) {
           if (event.target === event.currentTarget) event.currentTarget.scrollIntoView({ block: 'start' });
         }}>
           {app.storageIssue && (
-            <div role="alert" className="mx-5 mt-4 flex items-start gap-2 rounded-2xl border p-3" style={{ borderColor: 'var(--warn)' }}>
+            <div role="alert" className="mx-5 mt-4 flex items-start gap-2 rounded-xl border p-3" style={{ borderColor: 'var(--warn)' }}>
               <AlertTriangle size={16} className="mt-0.5 shrink-0" style={{ color: 'var(--warn)' }} />
               <p className="text-[0.75rem] font-semibold leading-relaxed">{app.storageIssue.message}</p>
             </div>
@@ -473,7 +476,7 @@ function Shell({ initialTab = 'home' }) {
       {notice && (
         <div
           role="status"
-          className="app-toast fixed left-1/2 bottom-40 z-[70] -translate-x-1/2 rounded-full px-4 py-2 text-[0.78125rem] font-extrabold"
+          className="app-toast fixed left-1/2 bottom-40 z-[70] -translate-x-1/2 rounded-full px-4 py-2 text-[0.8125rem] font-extrabold"
           style={{ background: 'var(--ink)', color: 'var(--bg)', boxShadow: 'var(--shadow-lg)' }}
         >
           {notice}

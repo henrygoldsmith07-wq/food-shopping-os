@@ -19,14 +19,14 @@ export default function BatchCookCard({ dates }) {
   return (
     <div className="px-5">
       <Card className="!p-3 space-y-2" label="Batch-cook day">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <ChefHat size={13} /> Cook these together
         </p>
         <ul className="space-y-2">
           {pairs.map((p) => (
             <li key={p.id}>
               <span className="block text-[0.8125rem] font-extrabold">{p.recipes.map((r) => r.recipe.name).join(' + ')}</span>
-              <span className="block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Both use {p.shared.slice(0, 4).join(', ').toLowerCase()}
                 {p.minutesSaved ? ` · prep once, save about ${p.minutesSaved} min` : ''}
               </span>
@@ -34,7 +34,7 @@ export default function BatchCookCard({ dates }) {
                 {open === p.id ? 'Hide session plan' : 'Show session plan'}
               </button>
               {open === p.id && (
-                <ol className="list-decimal pl-4 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <ol className="list-decimal pl-4 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {(buildBatchSession(p)?.steps || []).map((s, i) => (
                     <li key={`${i}-${s.text}`}><b>{s.recipe}</b>: {s.text}{s.mins ? ` (${s.mins} min, hands-free)` : ''}</li>
                   ))}

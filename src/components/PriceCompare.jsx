@@ -97,7 +97,7 @@ export default function PriceCompare() {
 
   return (
     <>
-      <Section className="rise rise-1" title="This list, shop by shop">
+      <Section className="" title="This list, shop by shop">
         {stores.length === 0 ? (
           <Card className="text-center py-8">
             <Store size={28} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
@@ -112,7 +112,7 @@ export default function PriceCompare() {
             {stores.map((row) => (
               <Card key={row.store} className="flex items-center justify-between !p-3.5">
                 <div className="min-w-0">
-                  <p className="font-bold text-[0.90625rem] truncate">{row.store}</p>
+                  <p className="font-bold text-[0.9375rem] truncate">{row.store}</p>
                   <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     prices known for {row.covered} of {row.of} item{row.of === 1 ? '' : 's'}
                   </p>
@@ -134,17 +134,17 @@ export default function PriceCompare() {
       </Section>
 
       {app.shoppingList.length > 0 && (
-        <Section className="rise rise-1">
+        <Section className="">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="text-[0.9375rem] font-bold tracking-tight">Price evidence on your list</h2>
-              <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>Receipt changes and like-for-like unit values</p>
+              <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Receipt changes and like-for-like unit values</p>
             </div>
             <button
               type="button"
               onClick={() => setShowEvidence((value) => !value)}
               aria-expanded={showEvidence}
-              className="press rounded-xl border px-3 py-2 text-[0.71875rem] font-extrabold"
+              className="press rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
               style={{ borderColor: 'var(--line)', color: 'var(--accent)' }}
             >
               {showEvidence ? 'Hide' : 'Show'}
@@ -163,10 +163,10 @@ export default function PriceCompare() {
                   return (
                     <div key={item.id} className="p-3">
                       <div className="flex items-center justify-between gap-3">
-                        <p className="min-w-0 truncate font-bold text-[0.84375rem]">{item.name}</p>
+                        <p className="min-w-0 truncate font-bold text-[0.9375rem]">{item.name}</p>
                         <Pill tone={tone}>{insight.price?.label || 'No price'}</Pill>
                       </div>
-                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                         {insight.priceExpectation?.observations >= 3 && <span>{insight.priceExpectation.label} · {insight.priceExpectation.decision}</span>}
                         {change?.status === 'tracked' && change.pct !== null
                           ? <span style={{ color: change.direction === 'up' ? 'var(--danger)' : change.direction === 'down' ? 'var(--good)' : 'var(--muted)' }}>{change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '·'} {Math.abs(change.pct)}% since the previous receipt</span>
@@ -179,7 +179,7 @@ export default function PriceCompare() {
                   );
                 })}
               </Card>
-              <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+              <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                 Confidence separates recorded receipts from entered, observed and estimated prices. Unit comparisons never cross mass, volume or count scales.
               </p>
             </>
@@ -205,7 +205,7 @@ export default function PriceCompare() {
         onChecked={() => setPriceEpoch((value) => value + 1)}
       />
       ) : (
-        <Section className="rise rise-1" title="Live retailer prices">
+        <Section className="" title="Live retailer prices">
           <Card className="text-center py-6">
             <p className="font-bold">Live prices are a parked tool</p>
             <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -216,16 +216,16 @@ export default function PriceCompare() {
         </Section>
       )}
 
-      <Section className="rise rise-1" title="Community observed prices">
+      <Section className="" title="Community observed prices">
         <p className="text-[0.75rem] font-semibold mb-3" style={{ color: 'var(--muted)' }}>
           Honest, dated observations from Open Prices — people who shopped and reported what they paid. Not a live supermarket feed; dates and staleness are shown so you can judge.
         </p>
         <div className="flex gap-2 mb-3">
-          <button type="button" onClick={fetchObserved} disabled={observedBusy || !app.shoppingList.length || app.shoppingPreferences?.offlineMode} className="press rounded-2xl px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+          <button type="button" onClick={fetchObserved} disabled={observedBusy || !app.shoppingList.length || app.shoppingPreferences?.offlineMode} className="press rounded-xl px-4 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
             <span className="inline-flex items-center gap-1.5"><Search size={14} /> {app.shoppingPreferences?.offlineMode ? 'Offline mode' : observedBusy ? 'Checking…' : observed ? 'Check again' : 'Check community prices for this list'}</span>
           </button>
           {observed && (
-            <button type="button" onClick={() => { clearObservedPriceCache(); setObserved(null); }} className="press rounded-2xl border px-4 text-[0.8125rem] font-bold" style={{ borderColor: 'var(--line)' }}>Clear cache</button>
+            <button type="button" onClick={() => { clearObservedPriceCache(); setObserved(null); }} className="press rounded-xl border px-4 text-[0.8125rem] font-bold" style={{ borderColor: 'var(--line)' }}>Clear cache</button>
           )}
         </div>
         {!observed && !observedBusy && (
@@ -240,7 +240,7 @@ export default function PriceCompare() {
         {observed?.error && <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>{observed.error}</p>}
         {observed && !observed.error && (
           <>
-            <p className="text-[0.6875rem] font-semibold mb-2" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold mb-2" style={{ color: 'var(--muted)' }}>
               {Object.keys(observed.byKey).length} item{Object.keys(observed.byKey).length === 1 ? '' : 's'} with an observation{observed.fromCache ? ` · ${observed.fromCache} from 24h cache` : ''} · checked {new Date(observed.checkedAt).toLocaleString('en-GB')} — community observed, not live.
             </p>
             {Object.keys(observed.byKey).length === 0 ? (
@@ -256,8 +256,8 @@ export default function PriceCompare() {
                   return (
                     <div key={item.id} className="flex items-center justify-between gap-3 p-3">
                       <div className="min-w-0">
-                        <p className="font-bold text-[0.875rem] truncate">{item.name}</p>
-                        <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                        <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
+                        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                           {entry?.store || 'Shop not named'}{entry?.location ? ` · ${entry.location}` : ''}
                         </p>
                       </div>
@@ -268,7 +268,7 @@ export default function PriceCompare() {
                             <Pill tone={tone}>{stale?.label || 'observed'}</Pill>
                           </>
                         ) : (
-                          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{entry?.error || 'No observation'}</p>
+                          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{entry?.error || 'No observation'}</p>
                         )}
                       </div>
                     </div>
@@ -276,7 +276,7 @@ export default function PriceCompare() {
                 })}
               </Card>
             )}
-            <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
               Source: Open Prices (community observed) via <code className="font-mono">/api/integrations/prices</code> · 30 rows max per lookup · authenticated, 120/h · cached 24h on device · old rows are dated and may be out of date.
             </p>
           </>
@@ -284,13 +284,13 @@ export default function PriceCompare() {
       </Section>
 
       {savings.length > 0 && (
-        <Section className="rise rise-2" title="Cheaper elsewhere, going by your receipts">
+        <Section className="" title="Cheaper elsewhere, going by your receipts">
           <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
             {savings.map((s) => (
               <div key={s.name} className="flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
-                  <p className="font-bold text-[0.875rem] truncate">{s.name}</p>
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <p className="font-bold text-[0.9375rem] truncate">{s.name}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     you’ve paid {gbp(s.best, { always: true })} at {s.store}
                   </p>
                 </div>
@@ -303,7 +303,7 @@ export default function PriceCompare() {
 
       <PriceGraphs history={history} />
 
-      <Section className="rise rise-2" title="All tracked products — latest snapshot">
+      <Section className="" title="All tracked products — latest snapshot">
         {history.length === 0 ? (
           <Card className="text-center py-8">
             <TrendingUp size={28} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
@@ -318,14 +318,14 @@ export default function PriceCompare() {
               <Card key={p.name}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-extrabold text-[0.90625rem] flex items-center gap-1.5">
+                    <p className="font-extrabold text-[0.9375rem] flex items-center gap-1.5">
                       <Glyph e={p.emoji} name={p.name} size={15} style={{ color: 'var(--muted)' }} /> {p.name}
                     </p>
                     <p className="text-[0.8125rem] font-bold mt-0.5">
                       {gbp(p.latest, { always: true })}
                       {p.change !== null && (
                         <span
-                          className="ml-1.5 text-[0.71875rem] font-bold"
+                          className="ml-1.5 text-[0.75rem] font-bold"
                           style={{ color: p.change > 0 ? 'var(--danger)' : p.change < 0 ? 'var(--good)' : 'var(--faint)' }}
                         >
                           {p.change > 0 ? `▲ ${gbp(p.change, { always: true })}` : p.change < 0 ? `▼ ${gbp(-p.change, { always: true })}` : '· flat'}

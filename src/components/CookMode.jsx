@@ -35,7 +35,7 @@ function Timer({ mins, state, onChange }) {
   return (
     <button
       onClick={() => (done ? onChange({ left: mins * 60, running: false }) : onChange({ left, running: !running }))}
-      className="press mt-4 inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[0.9375rem] font-extrabold tabular-nums"
+      className="press mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold tabular-nums"
       style={done
         ? { background: 'color-mix(in srgb, var(--good) 15%, transparent)', color: 'var(--good)' }
         : running
@@ -218,17 +218,17 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
           onDismiss={(key) => setTimers((t) => { const next = { ...t }; delete next[key]; return next; })}
         />
         {wakeState === 'active' && (
-          <p className="mt-2 inline-flex items-center gap-1 text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-2 inline-flex items-center gap-1 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
             <Lightbulb size={12} /> Screen stays awake while you cook
           </p>
         )}
       </div>
 
       {finished ? (
-        <div className="flex flex-1 flex-col items-center justify-center px-8 text-center rise">
+        <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
           <PartyPopper size={56} strokeWidth={1.4} style={{ color: 'var(--accent)' }} />
-          <h2 className="mt-4 text-[1.5rem] font-extrabold">Chef’s kiss!</h2>
-          <p className="mt-2 text-[0.90625rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <h2 className="mt-4 text-[1.375rem] font-extrabold">Chef’s kiss!</h2>
+          <p className="mt-2 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {app.hasTool?.('gamification')
               ? <>+60 XP · cooking streak: {app.streak} days.<br />Nutrition logged to today’s totals.</>
               : <>Saved. Nutrition logged to today’s totals.</>}
@@ -236,10 +236,10 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
 
           {pantryEvent && (
             <Card className="mt-5 w-full !p-3 text-left" style={{ borderColor: pantryEvent.shortfalls?.length ? 'var(--warn)' : 'var(--line)' }}>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: pantryEvent.shortfalls?.length ? 'var(--warn)' : 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold" style={{ color: pantryEvent.shortfalls?.length ? 'var(--warn)' : 'var(--faint)' }}>
                 Pantry deduction
               </p>
-              <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {pantryEvent.explanation}
               </p>
               {pantryEvent.shortfalls?.length > 0 && (
@@ -254,7 +254,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
               )}
               <CookGiveBack event={pantryEvent} onGiveBack={app.giveBackCookUse} />
               {pantryEvent.confirmationNeeded?.length > 0 && (
-                <p className="mt-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {pantryEvent.confirmationNeeded.length} low-confidence item{pantryEvent.confirmationNeeded.length === 1 ? '' : 's'} need checking in the pantry.
                 </p>
               )}
@@ -275,7 +275,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
                   max={recipe.servings - 1}
                 />
               </div>
-              <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {spare > 0
                   ? `${spare} portion${spare === 1 ? '' : 's'} of ${recipe.name} in the fridge — the next plan uses them before buying again.`
                   : 'Nothing saved for later — adjust if some is left.'}
@@ -283,7 +283,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
               {spare > 0 && leftoverSlots.length > 0 && (
                 <button
                   onClick={() => app.planLeftoverMeals(recipe, leftoverSlots)}
-                  className="press mt-2 w-full rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold"
+                  className="press mt-2 w-full rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold"
                   style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                 >
                   Plan {leftoverSlots.map((x) => `${x.slot} ${x.date.slice(5)}`).join(' + ')} as leftovers
@@ -295,21 +295,21 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
                 </p>
               )}
               {spare > 0 && (
-                <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                   Source: cooked {recipe.name} just now · {spare} saved · best before use-by on the leftover row.
                 </p>
               )}
             </Card>
           )}
 
-          <button onClick={onClose} className="press mt-6 rounded-2xl px-8 py-3.5 font-extrabold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+          <button onClick={onClose} className="press mt-6 rounded-xl px-8 py-3.5 font-extrabold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
             Back to my day
           </button>
         </div>
       ) : (
         <>
           <div
-            className="flex flex-1 flex-col justify-center px-7 rise"
+            className="flex flex-1 flex-col justify-center px-7"
             key={step}
             onTouchStart={(event) => setTouchStart({ x: event.touches[0].clientX, y: event.touches[0].clientY })}
             onTouchEnd={(event) => {
@@ -318,7 +318,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
               if (direction) go(direction);
             }}
           >
-            <p className="text-[0.8125rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>Step {step + 1}</p>
+            <p className="text-[0.8125rem] font-extrabold" style={{ color: 'var(--accent)' }}>Step {step + 1}</p>
             <StepText
               text={s.text}
               ingredients={recipe.ingredients || []}
@@ -340,7 +340,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => setAuto((v) => !v)}
-                className="press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.78125rem] font-extrabold"
+                className="press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8125rem] font-extrabold"
                 style={auto
                   ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
                   : { borderColor: 'var(--line)', color: 'var(--muted)' }}
@@ -352,7 +352,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
                   href={videoUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.78125rem] font-extrabold"
+                  className="press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8125rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                 >
                   <ExternalLink size={13} /> Watch the original
@@ -361,12 +361,12 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {canSpeak() && (
-                <button type="button" onClick={() => setReadAloud((v) => !v)} aria-pressed={readAloud} className="press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-[0.78125rem] font-extrabold" style={readAloud ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}>
+                <button type="button" onClick={() => setReadAloud((v) => !v)} aria-pressed={readAloud} className="press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-extrabold" style={readAloud ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}>
                   <Volume2 size={13} /> {readAloud ? 'Reading steps aloud' : 'Read steps aloud'}
                 </button>
               )}
               {canListen() && (
-                <button type="button" onClick={() => setListening((v) => !v)} aria-pressed={listening} className="press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-[0.78125rem] font-extrabold" style={listening && voice === 'listening' ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}>
+                <button type="button" onClick={() => setListening((v) => !v)} aria-pressed={listening} className="press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-extrabold" style={listening && voice === 'listening' ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}>
                   <Mic size={13} /> {voice === 'blocked' ? 'Microphone blocked' : listening ? 'Listening: “next”, “back”, “repeat”, “start timer”' : 'Voice control'}
                 </button>
               )}
@@ -379,14 +379,14 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
             <button
               onClick={() => { setAuto(false); setStep(Math.max(0, step - 1)); }}
               disabled={step === 0}
-              className="press flex-1 rounded-2xl py-4 font-extrabold disabled:opacity-35"
+              className="press flex-1 rounded-xl py-4 font-extrabold disabled:opacity-35"
               style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
             >
               ‹ Back
             </button>
             <button
               onClick={() => (last ? finish() : setStep(step + 1))}
-              className="press flex-[2] rounded-2xl py-4 font-extrabold"
+              className="press flex-[2] rounded-xl py-4 font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               <span className="inline-flex items-center gap-1.5">

@@ -9,7 +9,7 @@ export default function ClearRangeControl({ confirm, onArm, onCancel, onConfirm,
         <button
           type="button"
           onClick={onCancel}
-          className="press shrink-0 rounded-2xl border px-4 py-2.5 text-[0.8125rem] font-extrabold"
+          className="press shrink-0 rounded-xl border px-4 py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           Cancel
@@ -18,7 +18,7 @@ export default function ClearRangeControl({ confirm, onArm, onCancel, onConfirm,
       <button
         type="button"
         onClick={confirm ? onConfirm : onArm}
-        className="press flex-1 rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+        className="press flex-1 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
         style={confirm
           ? { borderColor: 'var(--danger)', color: 'var(--danger)' }
           : { borderColor: 'var(--line)', color: 'var(--muted)' }}

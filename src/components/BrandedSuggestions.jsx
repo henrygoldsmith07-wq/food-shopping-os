@@ -47,11 +47,11 @@ export default function BrandedSuggestions({ suggestions = [], disabled = false 
   };
 
   return (
-    <div className="mt-2.5 rounded-2xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
-      <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+    <div className="mt-2.5 rounded-xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+      <p className="inline-flex items-center gap-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
         <Sparkles size={12} aria-hidden="true" /> Try a named product
       </p>
-      <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         Shops can price a specific product far more often than a general one. Your list is not changed.
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -61,7 +61,7 @@ export default function BrandedSuggestions({ suggestions = [], disabled = false 
             type="button"
             onClick={() => price(suggestion)}
             disabled={Boolean(busy) || disabled}
-            className="press rounded-full border px-3 py-1.5 text-[0.71875rem] font-bold disabled:opacity-50"
+            className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-bold disabled:opacity-50"
             style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
           >
             {busy === suggestion.id ? 'Checking…' : suggestion.name}
@@ -69,20 +69,20 @@ export default function BrandedSuggestions({ suggestions = [], disabled = false 
         ))}
       </div>
 
-      {error && <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
+      {error && <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
 
       {result && !error && (
         <div className="mt-2 border-t pt-2" style={{ borderColor: 'var(--line)' }}>
-          <p className="text-[0.71875rem] font-bold">{result.suggestion.name}</p>
+          <p className="text-[0.75rem] font-bold">{result.suggestion.name}</p>
           {result.entry.best ? (
-            <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               <span className="font-extrabold" style={{ color: 'var(--ink)' }}>
                 {gbp(result.entry.best.price, { always: true })}
               </span>
               {' at '}{result.entry.best.retailer} · {result.entry.shopsAnswered} of {result.entry.shopsChecked} shops answered
             </p>
           ) : (
-            <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               <Pill tone="muted">no price either</Pill>
               {' '}Most UK shops only price after a store or postcode is chosen.
             </p>

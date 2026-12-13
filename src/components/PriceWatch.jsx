@@ -24,25 +24,25 @@ export default function PriceWatch({
   const moved = [...rises, ...falls];
 
   return (
-    <Section className="rise rise-1" title="Price watch">
+    <Section className="" title="Price watch">
       <Card className="!p-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-bold text-[0.875rem]">Check once a day</p>
-            <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="font-bold text-[0.9375rem]">Check once a day</p>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Re-checks your list when you open Forq and a day has passed. Off by default,
               because checking nine shops is not something to start doing on your behalf.
             </p>
           </div>
           <Toggle on={dailyEnabled} onChange={onToggleDaily} label="Check prices once a day" />
         </div>
-        <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           {busy ? 'Checking now…' : dueLabel} {dailyEnabled && lastCheckLabel(settings)}
         </p>
       </Card>
 
       {summary.tracked > 0 && (
-        <p className="mt-2.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-2.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Watching {summary.tracked} item{summary.tracked === 1 ? '' : 's'} ·{' '}
           {summary.rises} up · {summary.falls} down · {summary.steady} steady
           {summary.watching > 0 && ` · ${summary.watching} needs a second check`}
@@ -58,7 +58,7 @@ export default function PriceWatch({
               <Card key={`${movement.kind}-${movement.name}`} className="!p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 font-bold text-[0.875rem]">
+                    <p className="flex items-center gap-1.5 font-bold text-[0.9375rem]">
                       <Icon
                         size={14}
                         aria-hidden="true"
@@ -66,10 +66,10 @@ export default function PriceWatch({
                       />
                       <span className="truncate">{movement.name}</span>
                     </p>
-                    <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                    <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                       {movementSentence(movement)}
                     </p>
-                    <p className="mt-0.5 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                    <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                       {gbp(movement.baseline, { always: true })} → {gbp(movement.latest, { always: true })}
                       {' · '}{movement.checks} checks since {movement.since}
                       {' · '}{movement.provenance}
@@ -94,7 +94,7 @@ export default function PriceWatch({
       )}
 
       {moved.length > 0 && (
-        <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           Measured against the median of earlier checks, using the same thresholds as your
           receipt alerts — tune them under Budget. These are shop pages Forq read, not receipts.
         </p>

@@ -27,7 +27,7 @@ export default function FoodTags({ tags = [], limit = 0 }) {
         </li>
       ))}
       {rest > 0 && (
-        <li className="text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <li className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           +{rest} more
         </li>
       )}

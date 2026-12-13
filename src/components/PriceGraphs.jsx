@@ -29,7 +29,7 @@ function PriceTimeline({ points }) {
     const p = points[0];
     return (
       <div className="space-y-2">
-        <div className="rounded-2xl border px-3 py-8 text-center" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+        <div className="rounded-xl border px-3 py-8 text-center" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           <p className="font-extrabold text-[1.125rem]">{gbp(p.price, { always: true })}</p>
           <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {formatDateShort(p.date)}{p.store ? ` · ${p.store}` : ''} — one receipt so far. Add another shop to see a trend.
@@ -103,13 +103,13 @@ function PriceTimeline({ points }) {
         <table className="w-full text-left border-collapse">
           <caption className="sr-only">Receipts for this product — date, price, shop. Your receipts only.</caption>
           <thead>
-            <tr className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <tr className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               <th className="px-2 py-1 font-bold">Date</th>
               <th className="px-2 py-1 font-bold">Price</th>
               <th className="px-2 py-1 font-bold">Shop</th>
             </tr>
           </thead>
-          <tbody className="text-[0.78125rem] font-semibold">
+          <tbody className="text-[0.8125rem] font-semibold">
             {points.map((p) => (
               <tr key={`${p.date}-${p.price}-${p.store}`} className="border-t" style={{ borderColor: 'var(--line)' }}>
                 <td className="px-2 py-1.5 whitespace-nowrap">{formatDateShort(p.date)}<span className="sr-only"> {p.date}</span></td>
@@ -148,7 +148,7 @@ function PriceByShop({ points }) {
   if (byStore.length === 1) {
     const r = byStore[0];
     return (
-      <div className="rounded-2xl border px-3 py-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+      <div className="rounded-xl border px-3 py-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
         <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Only bought at <strong style={{ color: 'var(--ink)' }}>{r.store}</strong> so far ({r.count} receipt{r.count === 1 ? '' : 's'} · avg {gbp(r.avg, { always: true })}). Buy it elsewhere to compare shops.
         </p>
@@ -168,8 +168,8 @@ function PriceByShop({ points }) {
           return (
             <div key={row.store} className="space-y-1">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[0.78125rem] font-bold truncate">{row.store}</span>
-                <span className="text-[0.78125rem] font-extrabold shrink-0">
+                <span className="text-[0.8125rem] font-bold truncate">{row.store}</span>
+                <span className="text-[0.8125rem] font-extrabold shrink-0">
                   {gbp(row.avg, { always: true })} <span className="font-semibold" style={{ color: 'var(--muted)' }}>avg</span>
                 </span>
               </div>
@@ -184,7 +184,7 @@ function PriceByShop({ points }) {
                   }}
                 />
               </div>
-              <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {row.count} receipt{row.count === 1 ? '' : 's'} · {gbp(row.min, { always: true })}–{gbp(row.max, { always: true })} · latest {gbp(row.latest, { always: true })}
                 {isCheapest && <span className="ml-1.5 inline-flex align-middle"><Pill tone="good">cheapest avg</Pill></span>}
               </p>
@@ -192,7 +192,7 @@ function PriceByShop({ points }) {
           );
         })}
       </div>
-      <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         Bars compare average price you actually paid at each shop — not a live price. Narrow range = shop prices were steady.
       </p>
     </div>
@@ -222,19 +222,19 @@ export default function PriceGraphs({ history }) {
   }
 
   return (
-    <Section className="rise rise-2">
+    <Section className="">
       <button
         type="button"
         onClick={() => setShowGraphs((value) => !value)}
         aria-expanded={showGraphs}
-        className="press flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left"
+        className="press flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left"
         style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
       >
         <span>
           <span className="block text-[0.9375rem] font-bold tracking-tight">Price graphs — your receipts only</span>
-          <span className="mt-0.5 block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>Open dated trends and shop comparisons</span>
+          <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Open dated trends and shop comparisons</span>
         </span>
-        <span className="shrink-0 text-[0.71875rem] font-extrabold" style={{ color: 'var(--accent)' }}>{showGraphs ? 'Hide' : 'Show'}</span>
+        <span className="shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>{showGraphs ? 'Hide' : 'Show'}</span>
       </button>
 
       {showGraphs && (
@@ -272,14 +272,14 @@ export default function PriceGraphs({ history }) {
 
                 <div className="space-y-4">
                   <div>
-                    <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide flex items-center gap-1.5 mb-2" style={{ color: 'var(--faint)' }}>
+                    <p className="text-[0.75rem] font-extrabold flex items-center gap-1.5 mb-2" style={{ color: 'var(--faint)' }}>
                       <TrendingUp size={12} /> Over time
                     </p>
                     <PriceTimeline points={points} />
                   </div>
 
                   <div className="pt-3 border-t" style={{ borderColor: 'var(--line)' }}>
-                    <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide flex items-center gap-1.5 mb-2.5" style={{ color: 'var(--faint)' }}>
+                    <p className="text-[0.75rem] font-extrabold flex items-center gap-1.5 mb-2.5" style={{ color: 'var(--faint)' }}>
                       <Store size={12} /> By shop
                     </p>
                     <PriceByShop points={points} />

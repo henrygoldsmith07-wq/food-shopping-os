@@ -16,7 +16,7 @@ export default function YouthNotice() {
   if (!app.youth.on) return null;
 
   return (
-    <Section title="Under-18 mode" className="rise rise-1">
+    <Section title="Under-18 mode" className="">
       <Card className="space-y-2">
         <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_COPY.mode}</p>
         <ul className="list-disc space-y-1 pl-4 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>

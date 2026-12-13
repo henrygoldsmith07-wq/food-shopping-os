@@ -169,7 +169,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
       </div>
 
       <div className="px-5 -mt-6 relative space-y-4">
-        <Card className="rise">
+        <Card className="">
           <div className="flex items-start justify-between gap-2">
             <h1 className="text-[1.25rem] font-extrabold leading-tight">{recipe.name}</h1>
             <Pill tone="accent">{nutrition.kind === 'estimated' ? '≈' : ''}{recipe.kcal} kcal</Pill>
@@ -178,7 +178,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
             {recipe.cuisine} · serves {recipe.servings} · {gbp(recipe.costPerServing, { always: true })}/serving
           </p>
           {recipe.sharedBy && (
-            <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Shared with you by {recipe.sharedBy}.
             </p>
           )}
@@ -190,7 +190,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
           </div>
           {app.householdAccess.recipes && (
             <div className="mt-3 pt-3 border-t flex items-center justify-between gap-3" style={{ borderColor: 'var(--line)' }}>
-              <p className="text-[0.78125rem] font-bold">{rating ? `Your rating: ${rating}/5` : 'Not rated yet'}</p>
+              <p className="text-[0.8125rem] font-bold">{rating ? `Your rating: ${rating}/5` : 'Not rated yet'}</p>
               <div className="flex gap-1" aria-label="Your recipe rating">
                 {[1, 2, 3, 4, 5].map((score) => (
                   <button
@@ -209,7 +209,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
           <RecipeJournal app={app} recipeId={original.id} />
           <div className="mt-2"><ConflictPills recipe={recipe} diets={app.planDiets} /></div>
           <Card className="mt-3 !p-3" style={{ background: 'var(--card-2)' }}>
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Why this fits your kitchen tonight</p>
+            <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Why this fits your kitchen tonight</p>
             <RecommendationExplanation explanation={detailExplanation} compact />
           </Card>
           {videoUrl && (
@@ -235,7 +235,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
             </a>
           )}
           {isMine && (recipe.imported || recipe.source) && (
-            <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
               Imported {recipe.importedAt ? new Date(recipe.importedAt).toLocaleDateString('en-GB') : ''}
               {recipe.confidence === 'partial' ? ' · parsed partially — check ingredients and method' : ' · parsed from the source'}
               {recipe.provenance?.author ? ` · by ${recipe.provenance.author}` : ''}
@@ -246,7 +246,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
           {isMine && (
             <button
               onClick={() => { app.removeRecipe(original.id); onClose(); }}
-              className="press mt-3 inline-flex items-center gap-1.5 text-[0.78125rem] font-extrabold"
+              className="press mt-3 inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold"
               style={{ color: 'var(--muted)' }}
             >
               <Trash2 size={13} /> Remove from my recipes
@@ -255,10 +255,10 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
         </Card>
 
         {app.householdAccess.recipes && (
-          <Card className="rise rise-1 space-y-4">
+          <Card className="space-y-4">
             <RecipeFolderPicker recipeId={original.id} />
             <div className="border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Collections</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Collections</p>
             {app.recipeCollections.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-2">
                 {app.recipeCollections.map((collection) => {
@@ -294,7 +294,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
                   setCollectionName('');
                 }}
                 disabled={collectionName.trim().length < 2}
-                className="press shrink-0 rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+                className="press shrink-0 rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
                 style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               >
                 <span className="inline-flex items-center gap-1.5"><FolderPlus size={14} /> Create collection</span>
@@ -314,12 +314,12 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
         )}
 
         {/* Nutrition per serving, with the full breakdown a tap away */}
-        <Card className="rise rise-1">
+        <Card className="">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Per serving</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Per serving</p>
             <button
               onClick={() => setShowNutrition((v) => !v)}
-              className="press text-[0.78125rem] font-extrabold inline-flex items-center gap-1.5"
+              className="press text-[0.8125rem] font-extrabold inline-flex items-center gap-1.5"
               style={{ color: 'var(--accent)' }}
             >
               <ChartColumn size={13} /> {showNutrition ? 'Hide breakdown' : 'Full breakdown'}
@@ -331,21 +331,24 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
             <Ring value={recipe.carbs} max={90} size={68} color="var(--nutrition-carbs)" label={`${recipe.carbs}g`} sub="carbs" />
             <Ring value={recipe.fat} max={40} size={68} color="var(--nutrition-fat)" label={`${recipe.fat}g`} sub="fat" />
           </div>
-          <p className="mt-3 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             {nutrition.label}
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          {/* Receipt-ticket score rows (docs/DESIGN.md): the same three
+              scores, worked out like a receipt instead of three boxes. */}
+          <div className="mt-4 space-y-1.5">
             {[
               ['Health', recipe.healthScore, '💚'],
               ['Protein', recipe.proteinScore, '💪'],
               ['Planet', recipe.envScore, '🌍'],
             ].map(([label, score, glyph]) => (
-              <div key={label} className="rounded-xl py-2" style={{ background: 'var(--card-2)' }}>
-                <p className="text-[0.9375rem] font-extrabold inline-flex items-center gap-1.5">
-                  <Glyph e={glyph} size={14} style={{ color: 'var(--muted)' }} /> {score}
-                </p>
-                <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label} score</p>
-              </div>
+              <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+                <span className="inline-flex items-center gap-1.5">
+                  <Glyph e={glyph} size={14} style={{ color: 'var(--muted)' }} /> {label} score
+                </span>
+                <span className="ticket-leader" aria-hidden="true" />
+                <span className="ticket-value font-extrabold">{score}</span>
+              </p>
             ))}
           </div>
           {showNutrition && (
@@ -376,12 +379,12 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
         <SwapPanel recipe={base} onSwap={swap} />
 
         {/* Put it in the plan on a chosen day */}
-        <Card className="rise rise-2">
+        <Card className="">
           <button
             onClick={() => setScheduling((v) => !v)}
             className="press flex w-full items-center justify-between"
           >
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Schedule</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Schedule</p>
             <span className="text-[0.8125rem] font-extrabold inline-flex items-center gap-1.5" style={{ color: 'var(--accent)' }}>
               <CalendarPlus size={14} /> {scheduling ? 'Close' : 'Add to my plan'}
             </span>
@@ -422,7 +425,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
                   setScheduled(`${when.slot} on ${new Date(`${when.date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}`);
                   setScheduling(false);
                 }}
-                className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+                className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
                 style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               >
                 Put it in the plan
@@ -432,14 +435,14 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
         </Card>
 
         {/* Steps preview */}
-        <Card className="rise rise-3">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--faint)' }}>
+        <Card className="">
+          <p className="text-[0.75rem] font-bold mb-3" style={{ color: 'var(--faint)' }}>
             Method · {recipe.steps.length} steps
           </p>
           <ol className="space-y-2.5">
             {shown.steps.map((s, i) => (
-              <li key={i} className="flex gap-3 text-[0.84375rem]">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-extrabold" style={{ background: 'var(--accent-soft)', color: 'var(--accent-deep)' }}>
+              <li key={i} className="flex gap-3 text-[0.9375rem]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-extrabold" style={{ background: 'var(--accent-soft)', color: 'var(--accent-deep)' }}>
                   {i + 1}
                 </span>
                 <span className="font-medium leading-snug" style={{ color: 'var(--muted)' }}>
@@ -459,7 +462,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
 
         <button
           onClick={() => setCooking(true)}
-          className="press w-full rounded-2xl py-4 text-[1rem] font-extrabold rise rise-3"
+          className="press w-full rounded-xl py-4 text-[1rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: 'var(--shadow-lg)' }}
         >
           <span className="inline-flex items-center gap-2"><ChefHat size={18} /> Start cooking mode</span>

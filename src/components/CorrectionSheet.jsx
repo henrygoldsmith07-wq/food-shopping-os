@@ -49,10 +49,10 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
               key={correction.id}
               type="button"
               onClick={() => run(correction)}
-              className="press flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left"
+              className="press flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left"
               style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
             >
-              <span className="text-[0.84375rem] font-extrabold">{correction.label}</span>
+              <span className="text-[0.9375rem] font-extrabold">{correction.label}</span>
               {correction.needsValue ? (
                 <PenLine size={15} style={{ color: 'var(--faint)' }} />
               ) : (
@@ -63,7 +63,7 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
         </div>
 
         {pending && (
-          <div className="mt-4 rounded-2xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
+          <div className="mt-4 rounded-xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
             <p className="text-[0.8125rem] font-extrabold">{pending.label}</p>
             <div className="mt-2 flex gap-2">
               <input
@@ -72,7 +72,7 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
                 onKeyDown={(e) => e.key === 'Enter' && runPending()}
                 placeholder={pending.kind === 'expiry' ? 'YYYY-MM-DD' : pending.kind === 'price' ? '£' : 'Amount'}
                 aria-label={pending.label}
-                className="flex-1 rounded-xl border px-3 py-2 text-[0.875rem] font-semibold outline-none"
+                className="flex-1 rounded-xl border px-3 py-2 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
                 autoFocus
               />
@@ -89,7 +89,7 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
         )}
 
         {status && (
-          <p role="status" className="mt-3 text-[0.78125rem] font-semibold" style={{ color: 'var(--accent)' }}>
+          <p role="status" className="mt-3 text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>
             {status}
           </p>
         )}

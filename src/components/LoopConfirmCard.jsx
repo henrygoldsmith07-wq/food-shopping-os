@@ -40,7 +40,7 @@ export default function LoopConfirmCard({ goTab }) {
   return (
     <section className="px-5" aria-label="Confirm the week">
       <Card className="!p-4">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
           <ListChecks size={12} /> Quick check
         </p>
         <div className="mt-2.5 space-y-3">
@@ -48,7 +48,7 @@ export default function LoopConfirmCard({ goTab }) {
             <div key={proposal.id} className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[0.8125rem] font-extrabold leading-snug">{proposal.description}</p>
-                <p className="text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>
+                <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                   One tap closes the loop — it teaches next week's plan.
                 </p>
               </div>
@@ -56,7 +56,7 @@ export default function LoopConfirmCard({ goTab }) {
                 <button
                   type="button"
                   onClick={() => resolve(proposal, true)}
-                  className="press inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-[0.71875rem] font-extrabold"
+                  className="press inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-[0.75rem] font-extrabold"
                   style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                   aria-label={`Yes — ${proposal.description}`}
                 >
@@ -65,7 +65,7 @@ export default function LoopConfirmCard({ goTab }) {
                 <button
                   type="button"
                   onClick={() => resolve(proposal, false)}
-                  className="press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-[0.71875rem] font-extrabold"
+                  className="press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                   aria-label={`No — ${proposal.description}`}
                 >
@@ -80,14 +80,14 @@ export default function LoopConfirmCard({ goTab }) {
                 <p className="text-[0.8125rem] font-extrabold leading-snug">
                   {listTopUp.length} item{listTopUp.length === 1 ? '' : 's'} the plan needs aren't on your list
                 </p>
-                <p className="truncate text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {listTopUp.slice(0, 3).map((r) => r.name).join(', ')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={addTopUp}
-                className="press shrink-0 rounded-xl border px-2.5 py-2 text-[0.71875rem] font-extrabold"
+                className="press shrink-0 rounded-xl border px-2.5 py-2 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 Add them

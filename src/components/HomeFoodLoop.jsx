@@ -12,11 +12,11 @@ import { Card, Pill } from './ui.jsx';
  */
 export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, openPantry }) {
   return (
-    <section className="px-5 rise rise-1" aria-labelledby="food-loop-title">
+    <section className="px-5" aria-labelledby="food-loop-title">
       <Card className="!p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p id="food-loop-title" className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p id="food-loop-title" className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               This week’s food loop
             </p>
             <p className="mt-1 text-[1rem] font-extrabold tracking-tight">
@@ -35,31 +35,27 @@ export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, open
             <span>Week progress</span>
             <span style={{ color: 'var(--muted)' }}>{foodLoop.steps.filter((step) => step.done).length}/3 complete</span>
           </summary>
-          {/* Three equal cells stay available on demand, rather than competing with today's action. */}
-          <div className="mt-2 grid grid-cols-3 gap-2" aria-label="Weekly plan, shop and cook progress">
+          {/* Receipt-ticket rows (docs/DESIGN.md): week progress worked out
+              line by line on demand, rather than three equal KPI cells
+              competing with today's action. */}
+          <div className="mt-2 space-y-1.5" aria-label="Weekly plan, shop and cook progress">
             {foodLoop.steps.map((step) => (
-              <div
-                key={step.id}
-                className="min-w-0 rounded-xl border px-2.5 py-2 text-center"
-                style={{
-                  borderColor: step.done ? 'var(--good)' : 'var(--line)',
-                  background: step.done ? 'color-mix(in srgb, var(--good) 8%, transparent)' : 'var(--card-2)',
-                }}
-              >
-                <p className="text-[0.75rem] font-extrabold [overflow-wrap:anywhere]">{step.done ? '✓ ' : ''}{step.label}</p>
-                <p className="text-[0.65625rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
+              <p key={step.id} className="ticket-row text-[0.8125rem] font-bold">
+                <span style={{ color: step.done ? 'var(--good)' : 'var(--ink)' }}>{step.done ? '✓ ' : ''}{step.label}</span>
+                <span className="ticket-leader" aria-hidden="true" />
+                <span className="ticket-value font-semibold" style={{ color: 'var(--muted)' }}>
                   {step.id === 'plan' ? `${foodLoop.plannedMeals} meal${foodLoop.plannedMeals === 1 ? '' : 's'}`
                     : step.id === 'shop' ? `${foodLoop.shops} shop${foodLoop.shops === 1 ? '' : 's'}`
                       : foodLoop.plannedMeals ? `${Math.min(foodLoop.cookedMeals, foodLoop.plannedMeals)} of ${foodLoop.plannedMeals} cooked` : `${foodLoop.cookedMeals} cooked`}
-                </p>
-              </div>
+                </span>
+              </p>
             ))}
           </div>
         </details>
         <button
           type="button"
           onClick={() => goTab(foodLoop.next === 'shop' ? 'shop' : 'plan')}
-          className="press mt-3 w-full rounded-xl px-3.5 py-2.5 text-[0.78125rem] font-extrabold"
+          className="press mt-3 w-full rounded-xl px-3.5 py-2.5 text-[0.8125rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           {foodLoop.next === 'plan' ? 'Plan this week'

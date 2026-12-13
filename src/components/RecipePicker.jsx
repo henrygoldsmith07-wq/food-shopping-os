@@ -42,11 +42,11 @@ export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQu
         onChange={(e) => setQuery(e.target.value)}
         placeholder={`Search ${app.safeRecipes.length} recipes…`}
         aria-label="Search recipes"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {list.length} {anyMeal || query ? 'recipes' : `${slot} recipes`}{app.planDiets.length ? ' that fit your diet' : ''}
         </p>
         <div className="flex gap-2">
@@ -57,7 +57,7 @@ export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQu
       {hasMeal && (
         <button
           onClick={onClear}
-          className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+          className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1.5"><X size={14} /> Clear this slot</span>
@@ -76,8 +76,8 @@ export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQu
             >
               <FoodArt recipe={r} className="h-11 w-11 shrink-0 rounded-xl" />
               <span className="min-w-0 flex-1">
-                <span className="block font-bold text-[0.875rem] truncate">{r.name}</span>
-                <span className="block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block font-bold text-[0.9375rem] truncate">{r.name}</span>
+                <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {formatCookTime(r.time)} · {gbp(r.costPerServing, { always: true })}/serving · {r.protein}g protein
                 </span>
               </span>

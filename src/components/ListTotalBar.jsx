@@ -13,7 +13,7 @@ export default function ListTotalBar({ items, evidence }) {
   const about = totals.estimated ? 'about ' : '';
   return (
     <div
-      className="sticky top-0 z-10 -mx-1 mb-3 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 backdrop-blur"
+      className="sticky top-0 z-10 -mx-1 mb-3 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 backdrop-blur"
       style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 92%, transparent)' }}
       data-testid="list-total-bar"
     >
@@ -21,7 +21,7 @@ export default function ListTotalBar({ items, evidence }) {
         <p className="text-[1.125rem] font-extrabold leading-tight tabular-nums">
           {about}{gbp(totals.total, { always: true })}
         </p>
-        <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {totals.left} item{totals.left === 1 ? '' : 's'} left
           {totals.unpriced > 0 ? ` · ${totals.unpriced} not priced yet` : ''}
         </p>
@@ -30,7 +30,7 @@ export default function ListTotalBar({ items, evidence }) {
         <p className="inline-flex items-center gap-1 text-[0.8125rem] font-extrabold tabular-nums" style={{ color: totals.inTrolley > 0 ? 'var(--good)' : 'var(--muted)' }}>
           <ShoppingCart size={14} /> {gbp(totals.inTrolley, { always: true })}
         </p>
-        <p className="text-[0.71875rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
           {about}{gbp(totals.toGo, { always: true })} to go
         </p>
       </div>
@@ -43,7 +43,7 @@ export function AisleHeading({ aisle, items, evidence }) {
   const allDone = items.every((i) => i.checked);
   const totals = listTotals(items, evidence);
   return (
-    <p className="mb-2 text-[0.75rem] font-bold uppercase tracking-wide flex items-center gap-2" style={{ color: allDone ? 'var(--good)' : 'var(--faint)' }}>
+    <p className="mb-2 text-[0.75rem] font-bold flex items-center gap-2" style={{ color: allDone ? 'var(--good)' : 'var(--faint)' }}>
       {aisle} {allDone && '✓'}
       {totals.total > 0 && (
         <span className="ml-auto normal-case tracking-normal tabular-nums" data-testid="aisle-subtotal">

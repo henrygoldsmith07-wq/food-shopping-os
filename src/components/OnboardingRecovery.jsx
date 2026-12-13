@@ -20,7 +20,7 @@ export default function OnboardingRecovery() {
   };
 
   return (
-        <div className="mt-4 rounded-2xl border p-4 text-center" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+        <div className="mt-4 rounded-xl border p-4 text-center" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
           <button
             className="press min-h-11 px-4 py-2 text-[0.8125rem] font-extrabold"
             style={{ color: 'var(--accent)' }}
@@ -28,7 +28,7 @@ export default function OnboardingRecovery() {
           >
             <span className="inline-flex items-center gap-1.5"><FlaskConical size={14} /> Explore an example week first</span>
           </button>
-          <p className="mt-0.5 px-6 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-0.5 px-6 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             A fully stocked demo kitchen — plan, list, receipts. Nothing is saved and your own start is untouched.
           </p>
           <div className="mt-3 border-t pt-2" style={{ borderColor: 'var(--line)' }}>

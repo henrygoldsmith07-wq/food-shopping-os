@@ -78,8 +78,8 @@ export const FoodRow = ({ food, onPick, right }) => {
       <button onClick={() => onPick(food)} className="press flex flex-1 items-center gap-3 min-w-0 text-left">
         <Glyph e={food.emoji} name={food.name} size={20} style={{ color: 'var(--muted)' }} />
         <span className="min-w-0 flex-1">
-          <span className="block font-bold text-[0.875rem] truncate">{food.name}</span>
-          <span className="block text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+          <span className="block font-bold text-[0.9375rem] truncate">{food.name}</span>
+          <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
             {food.brand ? `${food.brand} · ` : ''}{serving.label} · {macros.protein}g protein
           </span>
           {clashes.length > 0 && (
@@ -87,8 +87,8 @@ export const FoodRow = ({ food, onPick, right }) => {
           )}
         </span>
         <span className="text-right shrink-0">
-          <span className="block font-extrabold text-[0.875rem]">{macros.kcal}</span>
-          <span className="block text-[0.625rem] font-bold uppercase" style={{ color: 'var(--faint)' }}>kcal</span>
+          <span className="block font-extrabold text-[0.9375rem]">{macros.kcal}</span>
+          <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>kcal</span>
         </span>
       </button>
       {right || (
@@ -121,7 +121,7 @@ function QuickAddPanel({ defaultMeal, onDone }) {
     <Card className="space-y-3">
       <div>
         <p className="font-extrabold text-[0.9375rem]">Quick add calories</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           No food, no searching — just the number. Macros are optional.
         </p>
       </div>
@@ -142,7 +142,7 @@ function QuickAddPanel({ defaultMeal, onDone }) {
       <button
         disabled={kcal <= 0}
         onClick={() => { app.logEntry(buildQuickEntry({ ...v, meal })); onDone(); }}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         Add {kcal || 0} kcal
@@ -180,7 +180,7 @@ function CustomFoodForm({ onCreated }) {
     <Card className="space-y-3">
       <div>
         <p className="font-extrabold text-[0.9375rem]">Create a custom food</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Nutrition per serving, straight off the packet.
         </p>
       </div>
@@ -189,7 +189,7 @@ function CustomFoodForm({ onCreated }) {
         onChange={(e) => field('name')(e.target.value)}
         placeholder="Name (e.g. Mum’s lasagne)"
         aria-label="Custom food name"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <input
@@ -197,7 +197,7 @@ function CustomFoodForm({ onCreated }) {
         onChange={(e) => field('brand')(e.target.value)}
         placeholder="Brand (optional)"
         aria-label="Brand (optional)"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="grid grid-cols-2 gap-2.5">
@@ -215,7 +215,7 @@ function CustomFoodForm({ onCreated }) {
 
       <button
         onClick={() => setShowAll((v) => !v)}
-        className="press inline-flex items-center gap-1.5 text-[0.78125rem] font-bold"
+        className="press inline-flex items-center gap-1.5 text-[0.8125rem] font-bold"
         style={{ color: 'var(--accent)' }}
       >
         {showAll ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -242,7 +242,7 @@ function CustomFoodForm({ onCreated }) {
       )}
       <button
         onClick={submit}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         Save food
@@ -298,7 +298,7 @@ export default function AddFood({
           <button
             key={id}
             onClick={() => onCapture(id)}
-            className="press shrink-0 inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-[0.78125rem] font-bold"
+            className="press shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-3 text-[0.8125rem] font-bold"
             style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
           >
             <Icon size={14} /> {label}
@@ -306,7 +306,7 @@ export default function AddFood({
         ))}
         <button
           onClick={() => setPanel(panel === 'quick' ? null : 'quick')}
-          className="press shrink-0 inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-[0.78125rem] font-bold"
+          className="press shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-3 text-[0.8125rem] font-bold"
           style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
         >
           <Zap size={14} /> Quick add
@@ -317,14 +317,14 @@ export default function AddFood({
       {panel === 'custom' && <CustomFoodForm onCreated={() => { setPanel(null); setTab('mine'); }} />}
 
       <div className="flex gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border px-4 py-3" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border px-4 py-3" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
           <Search size={16} style={{ color: 'var(--faint)' }} />
           <input
             value={query}
             onChange={(e) => { setQuery(e.target.value); setTab('search'); }}
             placeholder="Search foods, brands and menus…"
             aria-label="Search foods"
-            className="w-full bg-transparent text-[0.875rem] font-semibold outline-none"
+            className="w-full bg-transparent text-[0.9375rem] font-semibold outline-none"
             style={{ color: 'var(--ink)' }}
           />
         </div>
@@ -333,7 +333,7 @@ export default function AddFood({
           onClick={() => setFiltersOpen((open) => !open)}
           aria-label={`Food filters${activeFilterCount ? `, ${activeFilterCount} active` : ''}`}
           aria-expanded={filtersOpen}
-          className="press relative grid w-[46px] shrink-0 place-items-center rounded-2xl border"
+          className="press relative grid w-[46px] shrink-0 place-items-center rounded-xl border"
           style={{
             background: activeFilterCount ? 'var(--accent-soft)' : 'var(--card)',
             borderColor: activeFilterCount ? 'var(--accent)' : 'var(--line)',
@@ -343,7 +343,7 @@ export default function AddFood({
           <SlidersHorizontal size={17} />
           {activeFilterCount > 0 && (
             <span
-              className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[0.625rem] font-black"
+              className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[0.75rem] font-black"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               aria-hidden="true"
             >
@@ -357,7 +357,7 @@ export default function AddFood({
         <div
           role="group"
           aria-labelledby="food-filter-heading"
-          className="rounded-2xl border p-3.5"
+          className="rounded-xl border p-3.5"
           style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
         >
           <div className="flex items-center justify-between gap-3">
@@ -374,7 +374,7 @@ export default function AddFood({
             )}
           </div>
 
-          <p className="mt-3 text-[0.625rem] font-black uppercase tracking-[0.12em]" style={{ color: 'var(--faint)' }}>Nutrition</p>
+          <p className="mt-3 text-[0.75rem] font-black" style={{ color: 'var(--faint)' }}>Nutrition</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {[
               ['highProtein', '15g+ protein'],
@@ -399,7 +399,7 @@ export default function AddFood({
             ))}
           </div>
 
-          <p className="mt-4 text-[0.625rem] font-black uppercase tracking-[0.12em]" style={{ color: 'var(--faint)' }}>Food type</p>
+          <p className="mt-4 text-[0.75rem] font-black" style={{ color: 'var(--faint)' }}>Food type</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {CATEGORY_FILTERS.map((option) => {
               const active = filters.category === option.id;
@@ -422,7 +422,7 @@ export default function AddFood({
             })}
           </div>
 
-          <p className="mt-3 text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-3 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             {list.length} {list.length === 1 ? 'food' : 'foods'} shown
           </p>
         </div>
@@ -445,7 +445,7 @@ export default function AddFood({
       {tab === 'mine' && (
         <button
           onClick={() => setPanel(panel === 'custom' ? null : 'custom')}
-          className="press w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+          className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Plus size={15} /> New custom food</span>
@@ -484,12 +484,12 @@ export default function AddFood({
       {tab === 'search' && !query && (
         <button
           onClick={() => onCapture('barcode')}
-          className="press w-full flex items-center justify-between rounded-2xl border p-4"
+          className="press w-full flex items-center justify-between rounded-xl border p-4"
           style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
         >
           <span className="text-left">
-            <span className="block font-bold text-[0.875rem]">Got the packet in your hand?</span>
-            <span className="block text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>Scanning the barcode is two taps.</span>
+            <span className="block font-bold text-[0.9375rem]">Got the packet in your hand?</span>
+            <span className="block text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>Scanning the barcode is two taps.</span>
           </span>
           <ChevronRight size={16} style={{ color: 'var(--faint)' }} />
         </button>

@@ -51,47 +51,47 @@ export default function PantryAddForm() {
         onKeyDown={(e) => e.key === 'Enter' && save()}
         placeholder="What did you put away?"
         aria-label="Item name"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         The name is enough for now. Add an amount or use-by date only when you have it.
       </p>
-      <details open={detailsOpen} onToggle={(event) => setDetailsOpen(event.currentTarget.open)} className="rounded-2xl border p-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+      <details open={detailsOpen} onToggle={(event) => setDetailsOpen(event.currentTarget.open)} className="rounded-xl border p-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
         <summary className="cursor-pointer list-none text-[0.75rem] font-extrabold">Add details <span className="font-semibold" style={{ color: 'var(--muted)' }}>· optional</span></summary>
         <div className="mt-3 space-y-3">
           <div className="grid grid-cols-2 gap-2.5">
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Amount</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Amount</span>
               <input
                 value={draft.qty}
                 onChange={(e) => field('qty')(e.target.value)}
                 placeholder="500 g, 2 tins…"
                 aria-label="Amount"
-                className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
             <NumberField label="Cost" value={draft.cost} onChange={field('cost')} suffix="£" step={0.5} />
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Use by</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Use by</span>
               <input
                 type="date"
                 value={draft.expiry}
                 onChange={(e) => field('expiry')(e.target.value)}
                 aria-label="Use by"
-                className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Where from</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Where from</span>
               <input
                 value={draft.store}
                 onChange={(e) => field('store')(e.target.value)}
                 placeholder="Shop"
                 aria-label="Where from"
-                className="mt-1 w-full rounded-2xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
@@ -121,7 +121,7 @@ export default function PantryAddForm() {
       <button
         onClick={save}
         disabled={draft.name.trim().length < 2}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         Add to pantry

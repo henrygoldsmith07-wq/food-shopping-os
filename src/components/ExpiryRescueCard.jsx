@@ -25,7 +25,7 @@ function DinnerRescue() {
   return (
     <div className="px-5">
       <Card className="!p-3 space-y-2" label="Rescue food going off">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <Leaf size={13} /> Rescue food going off
         </p>
         <ul className="space-y-1.5">
@@ -36,7 +36,7 @@ function DinnerRescue() {
               <li key={row.recipe.id} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[0.8125rem] font-extrabold">{row.recipe.name}</span>
-                  <span className="block truncate text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     Uses up {row.used.slice(0, 3).join(', ')}{row.used.length > 3 ? ' + more' : ''}
                   </span>
                 </span>

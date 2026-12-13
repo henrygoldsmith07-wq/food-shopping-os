@@ -142,7 +142,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
         <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
           <Check size={16} /> Your week is in the plan
         </p>
-        <p className="text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
           {acceptedMealCount > 0
             ? `${acceptedMealCount} dinner${acceptedMealCount === 1 ? '' : 's'} saved. The shopping list has been updated from your plan — pantry already subtracted.`
             : eatingOut.size > 0
@@ -161,7 +161,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             <Sparkles size={16} />
           </span>
-          <h2 className="text-[1.0625rem] font-extrabold tracking-tight">Your week is ready</h2>
+          <h2 className="text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
         </div>
 
         <ul className="space-y-1">
@@ -172,10 +172,10 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           <div className="min-w-0">
-            <p className="text-[0.78125rem] font-extrabold">Cooking for {proposal.portions}</p>
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-extrabold">Cooking for {proposal.portions}</p>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {peopleOverride ? 'Saved with your plan when accepted' : 'Follows your recorded cooks'}
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
             and each names its trade-off up front. Choosing one rebuilds the
             week and says, in sentences, what it gains and gives up. */}
         <div>
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Optimise this week for
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -209,7 +209,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                     ? 'Back to your usual week.'
                     : `The week now leans towards ${chosen.label.toLowerCase()}.`);
                 }}
-                className="press rounded-full border px-3 py-1.5 text-[0.71875rem] font-extrabold"
+                className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
                 style={{
                   borderColor: strategyId === option.id ? 'var(--accent)' : 'var(--line)',
                   background: strategyId === option.id ? 'var(--accent-soft)' : 'transparent',
@@ -220,18 +220,18 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-[0.71875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1.5 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
             {strategy.tradeOff}
           </p>
           {comparison?.lines.length > 0 && (
             <div
               role="note"
               aria-label="What this week trades off"
-              className="mt-2 rounded-2xl border px-3 py-2"
+              className="mt-2 rounded-xl border px-3 py-2"
               style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
             >
               {comparison.lines.map((line) => (
-                <p key={line} className="text-[0.71875rem] font-bold leading-relaxed" style={{ color: 'var(--muted)' }}>
+                <p key={line} className="text-[0.75rem] font-bold leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {line}
                 </p>
               ))}
@@ -264,8 +264,8 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   >
                     <FoodArt recipe={recipe} className="h-10 w-10 shrink-0 rounded-xl" />
                     <span className="min-w-0">
-                      <span className="block text-[0.875rem] font-extrabold truncate">{recipe.name}</span>
-                      <span className="block text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+                      <span className="block text-[0.9375rem] font-extrabold truncate">{recipe.name}</span>
+                      <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                         {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/serving
                       </span>
                     </span>
@@ -281,7 +281,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   type="button"
                   onClick={() => regenerateMeal(date)}
                   disabled={isLocked || isOut}
-                  className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold disabled:opacity-40"
+                  className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold disabled:opacity-40"
                   style={{ borderColor: 'var(--line)' }}
                 >
                   <RefreshCw size={11} className="mr-1 inline" /> Swap
@@ -290,7 +290,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   type="button"
                   onClick={() => toggleLock(date)}
                   aria-pressed={isLocked}
-                  className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                  className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                   style={{
                     borderColor: isLocked ? 'var(--accent)' : 'var(--line)',
                     color: isLocked ? 'var(--accent)' : 'var(--muted)',
@@ -304,7 +304,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   disabled={isLocked}
                   title={isLocked ? 'Unlock this dinner before marking it as eating out.' : undefined}
                   aria-pressed={isOut}
-                  className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold disabled:opacity-40"
+                  className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold disabled:opacity-40"
                   style={{
                     borderColor: isOut ? 'var(--accent)' : 'var(--line)',
                     color: isOut ? 'var(--accent)' : 'var(--muted)',
@@ -326,7 +326,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
         <button
           type="button"
           onClick={acceptWeek}
-          className="press flex-1 rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press flex-1 rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           Accept week <ArrowRight size={15} className="ml-1 inline" />
@@ -334,7 +334,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
         <button
           type="button"
           onClick={() => { setSeed((s) => s + 7); setStatus('A different week — everything except locked meals changed.'); }}
-          className="press rounded-2xl border px-4 py-3.5 text-[0.8125rem] font-extrabold"
+          className="press rounded-xl border px-4 py-3.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <X size={14} className="mr-1 inline" /> Not this week

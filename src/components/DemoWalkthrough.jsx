@@ -112,11 +112,11 @@ export default function DemoWalkthrough({ onNavigate }) {
         <div className="flex items-start gap-2">
           <FlaskConical size={18} className="mt-0.5 shrink-0" style={{ color: 'var(--warn)' }} />
           <div className="min-w-0 flex-1">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--warn)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>
               {DEMO_LABEL} · step {step + 1} of {DEMO_WALKTHROUGH.length}
             </p>
             <p aria-live="polite" className="mt-0.5 text-[0.9375rem] font-extrabold">{current.title}</p>
-            <p className="mt-1 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               {current.blurb}
             </p>
             {note && (
@@ -152,7 +152,7 @@ export default function DemoWalkthrough({ onNavigate }) {
             <Check size={14} strokeWidth={3} /> Use this week as my starting plan
           </span>
         </button>
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Copies the 7 dinners + pantry staples into your real kitchen, rebased to this week. Meals you already planned are kept. Demo receipts stay behind.
         </p>
         <div className="mt-3 flex gap-2">
@@ -183,7 +183,7 @@ export default function DemoWalkthrough({ onNavigate }) {
             </span>
           </button>
         </div>
-        <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           {DEMO_BANNER}
         </p>
       </Card>
@@ -199,11 +199,11 @@ export function DemoHouseholdEntry() {
     <button
       type="button"
       onClick={app.enterDemoMode}
-      className="press w-full rounded-2xl border px-4 py-3 text-left text-[0.84375rem] font-extrabold"
+      className="press w-full rounded-xl border px-4 py-3 text-left text-[0.9375rem] font-extrabold"
       style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
     >
       Explore the demo household
-      <span className="mt-0.5 block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         A fully stocked example week — plan, list, receipts. Nothing is saved and your own data is untouched.
       </span>
     </button>

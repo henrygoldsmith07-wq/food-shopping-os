@@ -11,7 +11,7 @@ import { Card, Section } from './ui.jsx';
  */
 export default function ShopHistory({ shops }) {
   return (
-    <Section className="rise rise-1" title="Shops you’ve recorded">
+    <Section className="" title="Shops you’ve recorded">
       {shops.length === 0 ? (
         <Card className="text-center py-10">
           <Receipt size={30} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
@@ -26,11 +26,11 @@ export default function ShopHistory({ shops }) {
           {[...shops].reverse().map((s) => (
             <Card key={s.id} className="flex items-center justify-between !p-3.5">
               <div className="min-w-0">
-                <p className="font-bold text-[0.90625rem] truncate">
+                <p className="font-bold text-[0.9375rem] truncate">
                   {s.store}
                   {s.imported && (
                     <span
-                      className="ml-2 inline-block rounded-full px-1.5 align-middle text-[0.625rem] font-bold"
+                      className="ml-2 inline-block rounded-full px-1.5 align-middle text-[0.75rem] font-bold"
                       style={{ background: 'var(--card-2)', color: 'var(--muted)' }}
                     >
                       Imported

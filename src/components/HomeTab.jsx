@@ -225,11 +225,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       <section className="px-5" aria-label="Tonight's meal">
         <Card className="!p-0 overflow-hidden">
           <div className="px-4 pt-3 pb-1 flex items-baseline justify-between">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               {!planLed ? 'Tonight — from what you have' : planState.mode === 'cooked' ? 'Tonight — done' : 'Tonight — on your plan'}
             </p>
             {tonightExplanation && planState.mode !== 'cooked' && (
-              <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--accent)' }}>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
                 {tonightExplanation.coverage.pct}% in your kitchen
               </span>
             )}
@@ -267,11 +267,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                     style={{ borderColor: 'var(--line)' }}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+                      <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                         Alternative
                       </span>
                       <span className="block text-[0.8125rem] font-extrabold truncate">{tonightAlternative.recipe.name}</span>
-                      <span className="block text-[0.6875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+                      <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                         {tonightAlternative.explanation?.coverage?.pct ?? 0}% in your kitchen · {formatCookTime(tonightAlternative.recipe.time)}
                       </span>
                     </span>
@@ -286,7 +286,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                   </ul>
                 )}
                 {tonightConfidence && tonightConfidence !== 'high' && (
-                  <p className="mt-1.5 text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>
+                  <p className="mt-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                     {tonightConfidence === 'low' ? 'Low confidence — based on limited evidence.' : 'Medium confidence.'}
                   </p>
                 )}
@@ -296,7 +296,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                       type="button"
                       onClick={() => acceptTonight(planLed ? { recipe: planState.recipe, confidence: 'high' } : tonight)}
                       className="press flex-1 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
-                      style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+                      // One bright action per screen: while the lead card
+                      // above carries a filled action, Tonight stays outlined.
+                      style={(leading?.cta || leading?.id === 'plan-week')
+                        ? { border: '1px solid var(--accent)', color: 'var(--accent)' }
+                        : { background: 'var(--accent)', color: 'var(--on-accent)' }}
                     >
                       {planLed ? 'Start cooking' : 'Cook this tonight'}
                     </button>
@@ -324,13 +328,13 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
             </>
           ) : (
             <div className="px-4 pb-4">
-              <p className="text-[0.875rem] font-bold">Nothing to suggest yet</p>
-              <p className="mt-0.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.9375rem] font-bold">Nothing to suggest yet</p>
+              <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Plan a meal or add pantry items — tonight’s pick appears here with its reasons.
               </p>
               <button
                 type="button" onClick={() => goTab('plan')}
-                className="press mt-2 text-[0.78125rem] font-extrabold" style={{ color: 'var(--accent)' }}
+                className="press mt-2 text-[0.8125rem] font-extrabold" style={{ color: 'var(--accent)' }}
               >
                 Plan tonight →
               </button>
@@ -349,32 +353,36 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
         onDo={runDecisionNow}
         onAlternative={runDecisionAlternative}
         onDismiss={dismissDecision}
+        quietPrimary={Boolean(leading?.cta || leading?.id === 'plan-week')}
       />
 
       {/* Today's planned slots, compact */}
-      <Section title="Today’s meals" action="Full plan →" onAction={() => goTab('plan')} className="rise rise-2">
-        <div className="space-y-2.5">
-          {MEAL_SLOTS.map(({ key, label }) => {
+      <Section title="Today’s meals" action="Full plan →" onAction={() => goTab('plan')}>
+        {/* One divided list, not a box per row: the day reads as a single
+            written-down plan (docs/DESIGN.md), rows stay real buttons. */}
+        <Card className="!p-0 overflow-hidden">
+          {MEAL_SLOTS.map(({ key, label }, index) => {
             const r = todayPlan[key] ? byId(todayPlan[key]) : null;
-            return r ? (
-              <Card key={key} onClick={() => openRecipe(r)} className="flex items-center gap-3 !p-3">
-                <FoodArt recipe={r} className="h-12 w-12 rounded-xl shrink-0" px={24} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>{label}</p>
-                  <p className="font-bold text-[0.875rem] truncate">{r.name}</p>
-                </div>
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => (r ? openRecipe(r) : goTab('plan'))}
+                className="press flex w-full items-center gap-3 px-3 py-3 text-left"
+                style={index > 0 ? { borderTop: '1px solid var(--line)' } : undefined}
+              >
+                {r && <FoodArt recipe={r} className="h-12 w-12 rounded-xl shrink-0" px={24} />}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.75rem] font-bold" style={{ color: r ? 'var(--accent)' : 'var(--faint)' }}>{label}</span>
+                  <span className="block truncate text-[0.9375rem] font-bold" style={r ? undefined : { color: 'var(--muted)' }}>
+                    {r ? r.name : 'Nothing planned — tap to choose'}
+                  </span>
+                </span>
                 <ChevronRight size={16} style={{ color: 'var(--faint)' }} />
-              </Card>
-            ) : (
-              <Card key={key} className="flex items-center gap-3 !p-3" onClick={() => goTab('plan')}>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-                  <p className="font-semibold text-[0.875rem]" style={{ color: 'var(--muted)' }}>Nothing planned — tap to choose</p>
-                </div>
-              </Card>
+              </button>
             );
           })}
-        </div>
+        </Card>
       </Section>
 
       {/* 3 — Week status + needs attention, from the one Week Manager
@@ -401,7 +409,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       {widgets.has('reminders') && app.remindersDue?.length > 0 && (
         <section className="px-5" aria-label="Reminders due">
           <Card>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Reminders due</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Reminders due</p>
             <ul className="mt-2 space-y-1.5">
               {app.remindersDue.slice(0, 3).map(({ reminder, time }) => (
                 <li key={`${reminder.id}-${time}`} className="text-[0.8125rem] font-semibold">
@@ -414,10 +422,10 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       )}
 
       {widgets.has('log') && (
-        <Section className="rise rise-2">
+        <Section className="">
           <Card onClick={() => goLog()}>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Food diary</p>
-            <p className="mt-1 font-bold text-[0.875rem]">
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Food diary</p>
+            <p className="mt-1 font-bold text-[0.9375rem]">
               {app.entries.length ? `${app.entries.length} logged today` : 'Nothing logged today'}
             </p>
           </Card>
@@ -443,11 +451,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       */}
       <details className="home-more group">
         <summary
-          className="mx-5 flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="mx-5 flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           Explore more
-          <span className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Autopilot, setup and your weekly report
           </span>
         </summary>

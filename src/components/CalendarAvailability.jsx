@@ -62,7 +62,7 @@ export default function CalendarAvailability({ dates }) {
 
   return (
     <div className="mt-3 space-y-2">
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
         Calendar availability
       </p>
       <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -76,7 +76,7 @@ export default function CalendarAvailability({ dates }) {
           value={provider}
           onChange={(event) => setProvider(event.target.value)}
           aria-label="Calendar provider"
-          className="min-w-0 flex-1 basis-48 rounded-2xl border px-3 py-2.5 text-[0.8125rem] font-bold"
+          className="min-w-0 flex-1 basis-48 rounded-xl border px-3 py-2.5 text-[0.8125rem] font-bold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)', color: 'var(--ink)' }}
         >
           <option value="google">Google Calendar</option>
@@ -86,7 +86,7 @@ export default function CalendarAvailability({ dates }) {
           type="button"
           onClick={importAvailability}
           disabled={reading}
-          className="press min-w-0 grow rounded-2xl border px-3 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
+          className="press min-w-0 grow rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -106,7 +106,7 @@ export default function CalendarAvailability({ dates }) {
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={reading}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
         style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -114,11 +114,11 @@ export default function CalendarAvailability({ dates }) {
         </span>
       </button>
       {busyInRange.length > 0 && (
-        <div className="rounded-2xl border px-3 py-2" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+        <div className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
             {busyInRange.length} busy evening{busyInRange.length === 1 ? '' : 's'} in this range
           </p>
-          <p className="text-[0.7rem] font-semibold mt-0.5" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-semibold mt-0.5" style={{ color: 'var(--faint)' }}>
             {busyInRange.map((b) => b.date).join(' · ')}
           </p>
           <button

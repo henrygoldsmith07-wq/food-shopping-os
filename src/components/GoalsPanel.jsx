@@ -44,7 +44,7 @@ function MaintenanceCard() {
     <Card className="space-y-3">
       <div>
         <p className="font-extrabold text-[0.9375rem]">Maintenance calories</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Everything else is worked out from this. Give your stats and Forq estimates it
           (Mifflin-St Jeor), or just type the number you already know.
         </p>
@@ -56,7 +56,7 @@ function MaintenanceCard() {
         <NumberField label="Height" value={bodyField('heightCm')} onChange={bodyChange('heightCm')} onBlur={bodyBlur('heightCm')} suffix="cm" step={1} />
         <NumberField label="Age" value={bodyField('age')} onChange={bodyChange('age')} onBlur={bodyBlur('age')} suffix="yrs" step={1} />
         <div>
-          <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Sex</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Sex</span>
           <div className="mt-1 flex gap-1.5 overflow-x-auto no-scrollbar">
             {SEXES.map((s) => (
               <Chip key={s.id} active={body.sex === s.id} onClick={() => app.setBody({ sex: s.id })}>{s.label}</Chip>
@@ -66,7 +66,7 @@ function MaintenanceCard() {
       </div>
 
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-1.5" style={{ color: 'var(--faint)' }}>Activity</p>
+        <p className="text-[0.75rem] font-bold mb-1.5" style={{ color: 'var(--faint)' }}>Activity</p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {ACTIVITY_LEVELS.map((a) => (
             <Chip key={a.id} active={body.activity === a.id} onClick={() => app.setBody({ activity: a.id })}>{a.label}</Chip>
@@ -102,7 +102,7 @@ function MaintenanceCard() {
 
       <div className="flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
         <div className="min-w-0">
-          <p className="font-bold text-[0.875rem]">Track your cycle</p>
+          <p className="font-bold text-[0.9375rem]">Track your cycle</p>
           <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {app.trackCycle
               ? 'A page under Health for periods and symptoms'
@@ -131,7 +131,7 @@ function MacroCard() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-extrabold text-[0.9375rem]">Daily targets</p>
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {custom
               ? 'Yours — nothing recalculates them.'
               : generic
@@ -141,7 +141,7 @@ function MacroCard() {
         </div>
         <button
           onClick={() => app.setTargetMode(custom ? 'auto' : 'custom')}
-          className="press shrink-0 rounded-2xl border px-3 py-2 text-[0.78125rem] font-extrabold"
+          className="press shrink-0 rounded-xl border px-3 py-2 text-[0.8125rem] font-extrabold"
           style={custom
             ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
             : { borderColor: 'var(--line)' }}
@@ -193,7 +193,7 @@ function WeeklyCard() {
     <Card className="space-y-3">
       <div>
         <p className="font-extrabold text-[0.9375rem]">Weekly target</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Judge the week rather than the day. Leave it at seven times your daily target,
           or set your own.
         </p>
@@ -273,7 +273,7 @@ export default function GoalsPanel() {
 
       {/* Dietary patterns */}
       <Section title="How you eat" className="!px-0">
-        <p className="-mt-1 mb-2.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="-mt-1 mb-2.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Pick as many as apply. Macro patterns reshape your split; the rest filter recipes
           and flag foods that clash.
         </p>
@@ -287,7 +287,7 @@ export default function GoalsPanel() {
             {app.diets.map((id) => {
               const d = DIET_PATTERNS.find((x) => x.id === id);
               return d ? (
-                <p key={id} className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p key={id} className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   <b style={{ color: 'var(--ink)' }}>{d.label}</b> — {d.blurb}
                 </p>
               ) : null;
@@ -302,10 +302,10 @@ export default function GoalsPanel() {
       {app.youth.weeklyCompensation ? <WeeklyCard /> : (
         <Card className="space-y-2">
           <p className="font-extrabold text-[0.9375rem]">No weekly calorie budget</p>
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {YOUTH_COPY.weekly}
           </p>
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {YOUTH_COPY.balance}
           </p>
         </Card>
@@ -314,7 +314,7 @@ export default function GoalsPanel() {
       {/* Show the working */}
       <button
         onClick={() => setShowWorking((v) => !v)}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
         style={{ borderColor: 'var(--line)' }}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -322,7 +322,7 @@ export default function GoalsPanel() {
         </span>
       </button>
       {showWorking && (
-        <Card className="space-y-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <Card className="space-y-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           <p>
             <b style={{ color: 'var(--ink)' }}>1.</b> Maintenance
             {app.body?.weightKg && app.body?.heightCm && app.body?.age
@@ -356,7 +356,7 @@ export default function GoalsPanel() {
 
       {app.youth.on && (
         <Card className="!py-3">
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_SIGNPOST}</p>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{YOUTH_SIGNPOST}</p>
         </Card>
       )}
 
@@ -370,7 +370,7 @@ export default function GoalsPanel() {
       {app.targetMode === 'custom' && (
         <button
           onClick={() => app.resetTargets()}
-          className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+          className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1.5"><Check size={14} /> Recalculate from my goal</span>

@@ -54,7 +54,7 @@ export default function ReceiptCsvImport({ onDone }) {
         <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           They count like any recorded shop — price memory and analytics included.
         </p>
-        <button onClick={onDone} className="press mt-3.5 rounded-2xl px-5 py-3 text-[0.84375rem] font-extrabold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+        <button onClick={onDone} className="press mt-3.5 rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
           Done
         </button>
       </Card>
@@ -74,13 +74,13 @@ export default function ReceiptCsvImport({ onDone }) {
         spellCheck={false}
         placeholder={RECEIPT_CSV_TEMPLATE}
         aria-label="Receipt CSV"
-        className="w-full rounded-2xl border p-3 font-mono text-[0.71875rem] outline-none"
+        className="w-full rounded-xl border p-3 font-mono text-[0.75rem] outline-none"
         style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
       <div className="flex items-center gap-2">
         <button
           onClick={() => fileRef.current?.click()}
-          className="press rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="press rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)' }}
         >
           <span className="inline-flex items-center gap-1.5"><FileUp size={15} /> Choose a .csv file</span>
@@ -88,7 +88,7 @@ export default function ReceiptCsvImport({ onDone }) {
         <button
           onClick={run}
           disabled={!result?.shops.length}
-          className="press flex-1 rounded-2xl py-3 text-[0.8125rem] font-extrabold disabled:opacity-50"
+          className="press flex-1 rounded-xl py-3 text-[0.8125rem] font-extrabold disabled:opacity-50"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           {result?.shops.length
@@ -99,13 +99,13 @@ export default function ReceiptCsvImport({ onDone }) {
       </div>
 
       {!!result?.shops.length && (
-        <div className="rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
-          <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <div className="rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <p className="mb-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Preview
           </p>
           <div className="max-h-52 space-y-1.5 overflow-y-auto">
             {result.shops.map((shop) => (
-              <div key={`${shop.date}-${shop.store}`} className="flex items-baseline gap-2 text-[0.78125rem] font-semibold">
+              <div key={`${shop.date}-${shop.store}`} className="flex items-baseline gap-2 text-[0.8125rem] font-semibold">
                 <span className="font-extrabold">{shop.store}</span>
                 <span style={{ color: 'var(--muted)' }}>{shop.date}</span>
                 <span className="ml-auto tabular-nums">{gbp(shop.total, { always: true })}</span>
@@ -117,9 +117,9 @@ export default function ReceiptCsvImport({ onDone }) {
       )}
 
       {!!result?.errors.length && (
-        <div className="rounded-2xl border p-3" style={{ borderColor: 'var(--warn)' }}>
+        <div className="rounded-xl border p-3" style={{ borderColor: 'var(--warn)' }}>
           {result.errors.map((error) => (
-            <p key={error} className="text-[0.71875rem] font-semibold" style={{ color: 'var(--warn)' }}>{error}</p>
+            <p key={error} className="text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>{error}</p>
           ))}
         </div>
       )}

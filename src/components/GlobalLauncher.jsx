@@ -67,7 +67,7 @@ export function CommandPalette({ open, onClose, onRun }) {
             }}
             aria-label="Search Forq"
             placeholder="Search everything or type a command…"
-            className="w-full rounded-2xl border py-3 pl-10 pr-4 text-[0.875rem] font-semibold outline-none"
+            className="w-full rounded-xl border py-3 pl-10 pr-4 text-[0.9375rem] font-semibold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </label>
@@ -96,7 +96,7 @@ export function CommandPalette({ open, onClose, onRun }) {
         <p className="sr-only" role="status">
           {results.length ? `${results.length} result${results.length === 1 ? '' : 's'}.` : 'No results.'}
         </p>
-        <div className="rounded-2xl border divide-y overflow-hidden" style={{ borderColor: 'var(--line)' }}>
+        <div className="rounded-xl border divide-y overflow-hidden" style={{ borderColor: 'var(--line)' }}>
           {results.map((result) => (
             <button
               key={result.id}
@@ -108,8 +108,8 @@ export function CommandPalette({ open, onClose, onRun }) {
                 <ResultIcon type={result.type} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[0.84375rem] font-extrabold">{result.title}</span>
-                <span className="block truncate text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block truncate text-[0.9375rem] font-extrabold">{result.title}</span>
+                <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {TYPE_LABELS[result.type]} · {result.subtitle}
                 </span>
               </span>
@@ -121,7 +121,7 @@ export function CommandPalette({ open, onClose, onRun }) {
             </p>
           )}
         </div>
-        <p className="text-center text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="text-center text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           Ctrl K search · Q quick add · Ctrl Z undo · 1–5 switch tabs
         </p>
       </div>
@@ -160,7 +160,7 @@ export function QuickAdd({ open, onClose, onRun, onAddShopping }) {
   return (
     <Sheet open={open} onClose={onClose} title="Quick add">
       <div className="px-5 pb-8 space-y-3">
-        <form onSubmit={submitShopping} className="rounded-2xl border p-3" style={{ background: 'var(--card-2)', borderColor: 'var(--line)' }}>
+        <form onSubmit={submitShopping} className="rounded-xl border p-3" style={{ background: 'var(--card-2)', borderColor: 'var(--line)' }}>
           <label htmlFor="quick-shopping-item" className="block text-[0.75rem] font-extrabold">Add to shopping list</label>
           <div className="mt-2 flex gap-2">
             <input
@@ -182,19 +182,19 @@ export function QuickAdd({ open, onClose, onRun, onAddShopping }) {
               Add
             </button>
           </div>
-          <p className="mt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>Press Enter to add it without opening another form.</p>
+          <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Press Enter to add it without opening another form.</p>
         </form>
         <div className="grid grid-cols-2 gap-2.5">
         {actions.map(([id, title, subtitle, Icon]) => (
           <button
             key={id}
             onClick={() => onRun(id)}
-            className="press rounded-2xl border p-3 text-left"
+            className="press rounded-xl border p-3 text-left"
             style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
           >
             <Icon size={17} style={{ color: 'var(--muted)' }} />
-            <span className="mt-2 block text-[0.84375rem] font-extrabold">{title}</span>
-            <span className="mt-0.5 block text-[0.71875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>{subtitle}</span>
+            <span className="mt-2 block text-[0.9375rem] font-extrabold">{title}</span>
+            <span className="mt-0.5 block text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>{subtitle}</span>
           </button>
         ))}
         </div>

@@ -13,8 +13,10 @@ import { Card } from './ui.jsx';
  * says it is a prediction; weak evidence never sounds like certainty).
  */
 
-/** One decision card: recommendation → reason → evidence → impact → action. */
-export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss }) {
+/** One decision card: recommendation → reason → evidence → impact → action.
+ *  `quietPrimary` renders the action outlined: a screen that already has a
+ *  lead filled action (Home's next action) must not grow a second one. */
+export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss, quietPrimary = false }) {
   const row = decisionRow;
   if (!row?.action) return null;
   const confidenceLine = row.confidence === 'low'
@@ -35,28 +37,28 @@ export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss }) {
             : <Check size={16} style={{ color: 'var(--accent)' }} />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[0.875rem] font-extrabold leading-snug">{row.title}</p>
+          <p className="text-[0.9375rem] font-extrabold leading-snug">{row.title}</p>
           {row.reason && (
-            <p className="mt-0.5 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               {row.reason}
             </p>
           )}
           {row.evidence.length > 0 && (
             <ul className="mt-1.5 space-y-0.5">
               {row.evidence.slice(0, 3).map((line) => (
-                <li key={line} className="text-[0.71875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                <li key={line} className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                   · {line}
                 </li>
               ))}
             </ul>
           )}
           {row.impact && (
-            <p className="mt-1.5 text-[0.71875rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+            <p className="mt-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
               {row.impact}
             </p>
           )}
           {confidenceLine && (
-            <p className="mt-1 text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-1 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               {confidenceLine}
             </p>
           )}
@@ -64,8 +66,10 @@ export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss }) {
             <button
               type="button"
               onClick={() => onDo?.(row)}
-              className="press rounded-xl px-3.5 py-2 text-[0.78125rem] font-extrabold"
-              style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+              className="press rounded-xl px-3.5 py-2 text-[0.8125rem] font-extrabold"
+              style={quietPrimary
+                ? { border: '1px solid var(--accent)', color: 'var(--accent)' }
+                : { background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               {row.action.label || 'Do it'}
             </button>
@@ -82,7 +86,7 @@ export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss }) {
             <button
               type="button"
               onClick={() => onDismiss?.(row)}
-              className="press text-[0.71875rem] font-bold"
+              className="press text-[0.75rem] font-bold"
               style={{ color: 'var(--faint)' }}
             >
               Not now
@@ -99,11 +103,11 @@ export function DecisionCard({ decisionRow, onDo, onAlternative, onDismiss }) {
  * them in order and stays silent when there is nothing worth deciding —
  * quiet is a real answer.
  */
-export function DecisionStack({ decisions = [], title = 'Worth deciding', onDo, onAlternative, onDismiss, empty = null }) {
+export function DecisionStack({ decisions = [], title = 'Worth deciding', onDo, onAlternative, onDismiss, empty = null, quietPrimary = false }) {
   if (!decisions.length) return empty;
   return (
     <section className="px-5 space-y-2.5" aria-label={title}>
-      <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
         {title}
       </p>
       {decisions.map((row) => (
@@ -113,6 +117,7 @@ export function DecisionStack({ decisions = [], title = 'Worth deciding', onDo, 
           onDo={onDo}
           onAlternative={onAlternative}
           onDismiss={onDismiss}
+          quietPrimary={quietPrimary}
         />
       ))}
     </section>

@@ -30,12 +30,22 @@ const NUTRIENT_LABELS = {
   fibre: 'Fibre',
 };
 
+// Receipt-ticket stats (docs/DESIGN.md): each figure is a dotted-leader
+// row inside one card, not a boxed KPI card. Detail sits on its own muted
+// line so long measurement notes never squeeze the figure at phone width.
 const Stat = ({ label, value, detail }) => (
-  <Card className="!p-3">
-    <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-    <p className="mt-0.5 text-[1.1875rem] font-extrabold">{value}</p>
-    {detail && <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{detail}</p>}
-  </Card>
+  <div>
+    <p className="ticket-row text-[0.9375rem] font-bold">
+      <span>{label}</span>
+      <span className="ticket-leader" aria-hidden="true" />
+      <span className="ticket-value font-extrabold">{value}</span>
+    </p>
+    {detail && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{detail}</p>}
+  </div>
+);
+
+const StatGroup = ({ children }) => (
+  <Card className="!p-3 space-y-1.5">{children}</Card>
 );
 
 const Empty = ({ children }) => (
@@ -52,20 +62,20 @@ function SpendingView({ report }) {
         <p className="font-extrabold text-[0.9375rem]">Spending dashboard</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Only completed shops you recorded are counted.</p>
       </Card>
-      <div className="grid grid-cols-3 gap-2.5">
+      <StatGroup>
         <Stat label="This month" value={gbp(report.spent.month, { always: true })} />
         <Stat label="This year" value={gbp(report.spent.year, { always: true })} />
         <Stat label="Avg basket" value={report.trips ? gbp(report.averageBasket, { always: true }) : '—'} />
-      </div>
+      </StatGroup>
       {report.trips ? (
         <>
           <Card>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--faint)' }}>Monthly spend</p>
+            <p className="text-[0.75rem] font-bold mb-3" style={{ color: 'var(--faint)' }}>Monthly spend</p>
             <Bars data={months.map((row) => ({ label: row.label, value: row.spend }))} format={(value) => `£${Math.round(value)}`} />
           </Card>
           <Card>
             <div className="flex items-center justify-between">
-              <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><Store size={15} /> Favourite stores</p>
+              <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Store size={15} /> Favourite stores</p>
               <Pill tone="muted">by visits</Pill>
             </div>
             <div className="mt-2 space-y-2">
@@ -73,7 +83,7 @@ function SpendingView({ report }) {
                 <div key={store.name} className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-[0.8125rem] font-bold truncate">{index + 1}. {store.name}</p>
-                    <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                    <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                       {store.trips} trip{store.trips === 1 ? '' : 's'} · {gbp(store.average, { always: true })} average
                     </p>
                   </div>
@@ -85,8 +95,8 @@ function SpendingView({ report }) {
         </>
       ) : <Empty>Record a completed shop and spending trends will start here.</Empty>}
       <Card>
-        <p className="font-bold text-[0.875rem]">Savings dashboard</p>
-        <p className="mt-0.5 text-[1.5rem] font-extrabold">{gbp(report.savings.total, { always: true })}</p>
+        <p className="font-bold text-[0.9375rem]">Savings dashboard</p>
+        <p className="mt-0.5 text-[1.375rem] font-extrabold">{gbp(report.savings.total, { always: true })}</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Recorded offer savings across {report.savings.trips} shop{report.savings.trips === 1 ? '' : 's'} · {gbp(report.savings.month, { always: true })} this month.
         </p>
@@ -106,13 +116,13 @@ function NutritionView({ report }) {
       </Card>
       {!report.loggedDays ? <Empty>Log food on at least one day to see nutrition averages.</Empty> : (
         <>
-          <div className="grid grid-cols-3 gap-2.5">
+          <StatGroup>
             <Stat label="Calories" value={Math.round(report.averages.kcal).toLocaleString()} detail="daily average" />
             <Stat label="Protein" value={`${report.averages.protein}g`} detail="daily average" />
             <Stat label="Fibre" value={`${report.averages.fibre}g`} detail="daily average" />
-          </div>
+          </StatGroup>
           <Card>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--faint)' }}>Average against target</p>
+            <p className="text-[0.75rem] font-bold mb-3" style={{ color: 'var(--faint)' }}>Average against target</p>
             <div className="space-y-3">
               {report.nutrients.map((row) => (
                 <div key={row.key}>
@@ -129,7 +139,7 @@ function NutritionView({ report }) {
           </Card>
           {report.rows.length > 1 && (
             <Card>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--faint)' }}>Logged-day calories</p>
+              <p className="text-[0.75rem] font-bold mb-3" style={{ color: 'var(--faint)' }}>Logged-day calories</p>
               <Bars
                 data={report.rows.slice(-7).map((row) => ({ label: row.date.slice(8), value: row.kcal }))}
                 color="var(--series-2)"
@@ -145,7 +155,7 @@ function NutritionView({ report }) {
 
 const Breakdown = ({ title, rows }) => (
   <Card>
-    <p className="font-bold text-[0.875rem]">{title}</p>
+    <p className="font-bold text-[0.9375rem]">{title}</p>
     {rows.length ? (
       <div className="mt-2 space-y-2.5">
         {rows.slice(0, 6).map((row) => (
@@ -169,15 +179,13 @@ function PantryDashboard({ report }) {
         <p className="font-extrabold text-[0.9375rem]">Pantry dashboard</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>A live view of what is currently in your household inventory.</p>
       </Card>
-      <div className="grid grid-cols-3 gap-2.5">
+      <StatGroup>
         <Stat label="Items" value={report.total} />
         <Stat label="Value" value={gbp(report.value, { always: true })} />
         <Stat label="Dated" value={`${report.datedCoverage}%`} />
-      </div>
-      <div className="grid grid-cols-2 gap-2.5">
         <Stat label="Use first" value={report.useSoon} detail="expiring within three days" />
         <Stat label="Running low" value={report.low} detail="marked by you" />
-      </div>
+      </StatGroup>
       <Breakdown title="By location" rows={report.byLocation} />
       <Breakdown title="By category" rows={report.byCategory} />
     </>
@@ -191,22 +199,22 @@ function WasteView({ report }) {
         <p className="font-extrabold text-[0.9375rem]">Waste dashboard</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Based on pantry items you marked as thrown away.</p>
       </Card>
-      <div className="grid grid-cols-3 gap-2.5">
+      <StatGroup>
         <Stat label="This month" value={gbp(report.month.cost, { always: true })} detail={`${report.month.count} item${report.month.count === 1 ? '' : 's'}`} />
         <Stat label="This year" value={gbp(report.year.cost, { always: true })} detail={`${report.year.count} items`} />
         <Stat label="Waste rate" value={report.month.rate === null ? '—' : `${report.month.rate}%`} detail="of recorded spend" />
-      </div>
+      </StatGroup>
       {report.total.count ? (
         <>
           <Card>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--faint)' }}>Food waste analytics</p>
+            <p className="text-[0.75rem] font-bold mb-3" style={{ color: 'var(--faint)' }}>Food waste analytics</p>
             <Bars data={report.monthly.map((row) => ({ label: row.label, value: row.cost }))} color="var(--warn)" format={(value) => `£${Math.round(value)}`} />
           </Card>
           <Card>
-            <p className="font-bold text-[0.875rem]">Most wasted</p>
+            <p className="font-bold text-[0.9375rem]">Most wasted</p>
             <div className="mt-2 space-y-2">
               {report.top.slice(0, 5).map((row) => (
-                <div key={row.name} className="flex justify-between text-[0.78125rem] font-bold">
+                <div key={row.name} className="flex justify-between text-[0.8125rem] font-bold">
                   <span>{row.name} · {row.count}</span>
                   <span style={{ color: 'var(--muted)' }}>{gbp(row.cost, { always: true })}</span>
                 </div>
@@ -226,17 +234,17 @@ function HabitsView({ report }) {
         <p className="font-extrabold text-[0.9375rem]">Shopping habits</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Patterns come from your completed shops and food diary.</p>
       </Card>
-      <div className="grid grid-cols-3 gap-2.5">
+      <StatGroup>
         <Stat label="Trips" value={report.trips} />
         <Stat label="Items/trip" value={report.trips ? report.averageItems : '—'} />
         <Stat label="Usual day" value={report.favouriteDay?.name?.slice(0, 3) || '—'} />
-      </div>
+      </StatGroup>
       <Card>
-        <p className="font-bold text-[0.875rem]">Frequently bought</p>
+        <p className="font-bold text-[0.9375rem]">Frequently bought</p>
         {report.products.length ? (
           <div className="mt-2 space-y-2">
             {report.products.slice(0, 8).map((row) => (
-              <div key={row.name} className="flex justify-between text-[0.78125rem] font-bold">
+              <div key={row.name} className="flex justify-between text-[0.8125rem] font-bold">
                 <span>{row.name}</span><Pill tone="muted">{row.times}×</Pill>
               </div>
             ))}
@@ -244,11 +252,11 @@ function HabitsView({ report }) {
         ) : <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>No bought products recorded yet.</p>}
       </Card>
       <Card>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><Tag size={15} /> Favourite brands</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Tag size={15} /> Favourite brands</p>
         {report.brands.length ? (
           <div className="mt-2 space-y-2">
             {report.brands.slice(0, 8).map((row) => (
-              <div key={row.name} className="flex justify-between text-[0.78125rem] font-bold">
+              <div key={row.name} className="flex justify-between text-[0.8125rem] font-bold">
                 <span>{row.name}</span><span style={{ color: 'var(--muted)' }}>{row.times} logged</span>
               </div>
             ))}
@@ -286,7 +294,7 @@ function MeasurementView({ report }) {
           Recorded actions only. Reductions compare the earlier and latest halves of dated shop history; a blank reduction means the baseline is not ready.
         </p>
       </Card>
-      <div className="grid grid-cols-2 gap-2.5">
+      <StatGroup>
         <Stat
           label="Household time saved"
           value={time.estimatedMinutes === null ? '—' : `~${time.estimatedMinutes} min`}
@@ -317,9 +325,9 @@ function MeasurementView({ report }) {
           value={pantry.burdenPct === null ? '—' : `${pantry.burdenPct}%`}
           detail={pantry.consumptionEvents ? `${pantry.confirmationRequests} confirmation request${pantry.confirmationRequests === 1 ? '' : 's'} across ${pantry.consumptionEvents} cooks` : 'No pantry consumption events yet'}
         />
-      </div>
+      </StatGroup>
       <Card>
-        <p className="font-bold text-[0.875rem]">How to read this</p>
+        <p className="font-bold text-[0.9375rem]">How to read this</p>
         <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Emergency shops mean two or fewer named items. Duplicate purchases are a seven-day repeat-purchase proxy. Time saved estimates two minutes per consolidated list line and one minute per recent-purchase warning; it is not a stopwatch measurement.
         </p>
@@ -343,13 +351,13 @@ function ImpactView({ report }) {
           Estimated from logged food names and published category factors; it is not a product-level lifecycle assessment.
         </p>
       </Card>
-      <div className="grid grid-cols-2 gap-2.5">
+      <StatGroup>
         <Stat label="Food · 30 days" value={`${report.food.co2} kg`} detail={`${report.food.loggedDays} logged days`} />
         <Stat label="Shopping · 30 days" value={`${report.shopping.co2} kg`} detail={`${report.shopping.shops} recorded trips`} />
-      </div>
+      </StatGroup>
       {categories.length ? (
         <Card>
-          <p className="font-bold text-[0.875rem]">Food footprint by category</p>
+          <p className="font-bold text-[0.9375rem]">Food footprint by category</p>
           <div className="mt-2 space-y-2.5">
             {categories.slice(0, 6).map((row) => (
               <div key={row.id}>
@@ -384,20 +392,20 @@ function ReportsView({ month, year }) {
         <p className="font-extrabold text-[0.9375rem]">{period === 'month' ? 'Monthly report' : 'Yearly report'}</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{report.label} to date · recorded data only.</p>
       </Card>
-      <div className="grid grid-cols-3 gap-2.5">
+      <StatGroup>
         <Stat label="Spend" value={gbp(report.spend, { always: true })} detail={`${report.trips} trips`} />
         <Stat label="Saved" value={gbp(report.saved, { always: true })} detail="offers recorded" />
         <Stat label="Waste" value={gbp(report.wasteCost, { always: true })} detail={`${report.wasteItems} items`} />
-      </div>
+      </StatGroup>
       <Card>
-        <p className="font-bold text-[0.875rem]">Nutrition</p>
+        <p className="font-bold text-[0.9375rem]">Nutrition</p>
         <p className="mt-0.5 text-[1.375rem] font-extrabold">{report.nutrition.kcal.toLocaleString()} kcal</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Daily average across {report.loggedDays} logged day{report.loggedDays === 1 ? '' : 's'} · {report.nutrition.protein}g protein · {report.nutrition.fibre}g fibre.
         </p>
       </Card>
       <Card>
-        <p className="font-bold text-[0.875rem]">Footprint</p>
+        <p className="font-bold text-[0.9375rem]">Footprint</p>
         <p className="mt-0.5 text-[1.375rem] font-extrabold">{report.carbon.co2} kg CO₂e</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Estimate across {report.carbon.loggedDays} logged day{report.carbon.loggedDays === 1 ? '' : 's'} in this period.

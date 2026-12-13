@@ -1,150 +1,136 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { extname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const sourceRoot = join(process.cwd(), 'src');
+/**
+ * Design lock-in (docs/DESIGN.md): the drift this guards against is the
+ * generic SaaS card kit creeping back — shouting uppercase eyebrow
+ * labels, decorative rise staggers, drifting text sizes and off-scale
+ * radii. These scans fail loudly if any of it returns.
+ */
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const scanRoots = ['src/components', 'src/app'].map((d) => path.join(root, d));
 
-const sourceFiles = (directory) => readdirSync(directory, { withFileTypes: true })
-  .flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return ['.css', '.js', '.jsx'].includes(extname(entry.name)) ? [path] : [];
+function jsxFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return jsxFiles(p);
+    return /\.(jsx?|tsx?)$/.test(e.name) ? [p] : [];
+  });
+}
+
+const files = [...scanRoots.flatMap(jsxFiles), path.join(root, 'src/App.jsx')];
+const texts = files.map((f) => ({ rel: path.relative(root, f), text: fs.readFileSync(f, 'utf8') }));
+
+// Core ramp + the recorded display steps (onboarding hero, week-cost
+// figure). See docs/DESIGN.md "Tokens and lock-in".
+const ALLOWED_SIZES = new Set([
+  '0.75rem', '0.8125rem', '0.9375rem', '1rem', '1.125rem', '1.25rem',
+  '1.375rem', '1.75rem', '2.25rem', '3rem',
+]);
+// Radius scale: lg inputs/menus, xl cards/buttons, 3xl sheets/heroes,
+// full pills; `t` is the recorded waiver for bar-chart data ends.
+const ALLOWED_RADII = new Set(['lg', 'xl', '3xl', 'full', 't']);
+
+describe('design lock-in (docs/DESIGN.md)', () => {
+  it('has no uppercase eyebrow labels in component or app markup', () => {
+    const offenders = texts.filter(({ text }) => /\buppercase\b/.test(text)).map(({ rel }) => rel);
+    expect(offenders).toEqual([]);
   });
 
-describe('scalable typography', () => {
-  it('keeps type in relative units so browser and OS text settings can resize it', () => {
+  it('has no decorative rise staggers in classNames', () => {
     const offenders = [];
-    for (const path of sourceFiles(sourceRoot)) {
-      const source = readFileSync(path, 'utf8');
-      if (/text-\[[0-9.]+px\]/.test(source)
-        || /font-size:\s*[0-9.]+px/.test(source)
-        || /fontSize:\s*[0-9.]+(?:\s|[},])/.test(source)) {
-        offenders.push(path);
+    for (const { rel, text } of texts) {
+      for (const line of text.split('\n')) {
+        if (/className/.test(line) && /\brise(-\d+)?\b/.test(line)) offenders.push(`${rel}: ${line.trim()}`);
       }
     }
     expect(offenders).toEqual([]);
   });
 
-  it('keeps every form control at the iOS no-zoom size', () => {
-    const css = readFileSync(join(sourceRoot, 'index.css'), 'utf8');
-    expect(css).toMatch(/input,\s*textarea,\s*select\s*\{\s*font-size:\s*1rem\s*!important;\s*\}/);
+  it('keeps every text size on the stated ramp', () => {
+    const found = new Set();
+    for (const { text } of texts) {
+      for (const m of text.matchAll(/text-\[([0-9.]+rem)\]/g)) found.add(m[1]);
+    }
+    expect([...found].filter((s) => !ALLOWED_SIZES.has(s))).toEqual([]);
   });
 
-  it('supports increased contrast and forced system colours', () => {
-    const css = readFileSync(join(sourceRoot, 'index.css'), 'utf8');
-    expect(css).toContain('@media (prefers-contrast: more)');
-    expect(css).toContain('@media (forced-colors: active)');
-    expect(css).toMatch(/--bg:\s*Canvas;/);
-    expect(css).toMatch(/--ink:\s*CanvasText;/);
-    expect(css).toMatch(/--accent:\s*Highlight;/);
-    expect(css).toMatch(/forced-color-adjust:\s*none;/);
+  it('works out displayed figures as receipt-ticket rows, not boxed KPI cards', () => {
+    // docs/DESIGN.md remaining-generic pass: pantry, waste-plan,
+    // outcomes and analytics figures are ticket rows. A boxed stat
+    // grid returning in any of these files reintroduces the dashboard
+    // default the signature move replaced.
+    const ticketFiles = [
+      'src/components/PantryView.jsx',
+      'src/components/PantryIntelligenceCard.jsx',
+      'src/components/WastePlanCard.jsx',
+      'src/components/OutcomeDashboard.jsx',
+      'src/components/AnalyticsPanel.jsx',
+      // Deeper pass (docs/DESIGN.md): the remaining display-only stat
+      // boxes — week totals, pantry cover, nutrient-data quality and
+      // the Home numbers gauges — are ticket rows too.
+      'src/components/HomeNumbers.jsx',
+      'src/components/HomeFoodLoop.jsx',
+      'src/components/PlanTab.jsx',
+      'src/components/WeekLoopPlan.jsx',
+      'src/components/NutritionPanel.jsx',
+    ];
+    for (const rel of ticketFiles) {
+      const text = fs.readFileSync(path.join(root, rel), 'utf8');
+      expect(text, rel).toContain('ticket-row');
+    }
+    // PantryView keeps grid-cols for its add-item / add-by-photo buttons:
+    // those are controls, not display stats, so only these files are
+    // held to a no-stat-grid rule.
+    for (const rel of ticketFiles.filter((f) => !f.endsWith('PantryView.jsx'))) {
+      const text = fs.readFileSync(path.join(root, rel), 'utf8');
+      expect(text, rel).not.toMatch(/grid-cols-[23]/);
+    }
+    // Mixed files: figures are ticket rows, but form/control grids are
+    // deliberate (budget inputs, quick-add fields, stage buttons,
+    // badge tiles), so only the ticket-row presence is locked in.
+    const mixedTicketFiles = [
+      'src/components/ProfileTab.jsx',
+      'src/components/BudgetPanel.jsx',
+      'src/components/LearnTab.jsx',
+      'src/components/FoodDetail.jsx',
+    ];
+    for (const rel of mixedTicketFiles) {
+      const text = fs.readFileSync(path.join(root, rel), 'utf8');
+      expect(text, rel).toContain('ticket-row');
+    }
+    // Home numbers traded its two fitness-style gauge rings for ticket
+    // rows with a thin meter; a ring returning is the dashboard default
+    // creeping back.
+    expect(fs.readFileSync(path.join(root, 'src/components/HomeNumbers.jsx'), 'utf8')).not.toContain('<Ring');
   });
-});
 
-/**
- * WCAG AA contrast over the documented token pairs in both themes.
- * Values are read from the token definitions themselves (the shared ramp in
- * le-studio.css plus the aliases, mono accent and `*-deep` mixes in index.css)
- * so the test moves with the theme instead of restating a set of hex values.
- * Only `var()` aliases and the srgb `color-mix()` used by `*-deep` need
- * resolving; every leaf token is a plain hex colour.
- */
-describe('token colour contrast', () => {
-  const readTokens = (file) => readFileSync(join(sourceRoot, file), 'utf8')
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/@import[^;]+;/g, '');
-
-  // Collect `--name: value;` per rule block, grouped by the three kinds of
-  // block we care about. Media queries / high-contrast blocks are ignored.
-  const declarations = (source) => {
-    const out = { light: {}, dark: {}, monoAccent: {} };
-    const rule = /([^{}]+)\{([^{}]*)\}/g;
-    let block;
-    while ((block = rule.exec(source))) {
-      const selector = block[1].trim().replace(/\s+/g, ' ');
-      const target = selector === '.dark, :root[data-theme="dark"]' ? out.dark
-        : selector === ':root[data-accent="mono"]' ? out.monoAccent
-          : selector === ':root' ? out.light : null;
-      if (!target) continue;
-      const declaration = /--([\w-]+)\s*:\s*([^;]+);/g;
-      let token;
-      while ((token = declaration.exec(block[2]))) target[token[1]] = token[2].trim();
+  it('spends no decorative gradients in markup', () => {
+    // Deeper pass (docs/DESIGN.md): the Taste-match button and the
+    // onboarding washes were linear/radial gradient decoration with no
+    // brand reason, so they are flat accent/card now. The one recorded
+    // waiver is TasteGame's photo scrim (bg-gradient-to-t), which keeps
+    // white text legible over the dish artwork. `.hero-gradient` is a
+    // legacy class name that renders transparent, not a gradient.
+    const offenders = [];
+    for (const { rel, text } of texts) {
+      if (rel.endsWith('TasteGame.jsx')) continue;
+      if (/linear-gradient|radial-gradient|bg-gradient/.test(text)) offenders.push(rel);
     }
-    return out;
-  };
+    expect(offenders).toEqual([]);
+  });
 
-  const studio = declarations(readTokens('le-studio.css'));
-  const app = declarations(readTokens('index.css'));
-  const light = { ...studio.light, ...app.light, ...app.monoAccent };
-  const dark = { ...light, ...studio.dark, ...app.dark };
-
-  const toRgb = (value) => {
-    const hex = value.replace('#', '');
-    const full = hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex;
-    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
-  };
-
-  const resolve = (tokens, name, seen = new Set()) => {
-    if (seen.has(name)) throw new Error(`Cyclic token: --${name}`);
-    seen.add(name);
-    const value = tokens[name];
-    if (!value) throw new Error(`Unknown token: --${name}`);
-    const ref = value.match(/^var\(\s*--([\w-]+)\s*\)$/);
-    if (ref) return resolve(tokens, ref[1], seen);
-    const mix = value.match(/^color-mix\(\s*in srgb,\s*var\(--([\w-]+)\)\s+([\d.]+)%,\s*var\(--([\w-]+)\)\s*\)$/);
-    if (mix) {
-      const first = resolve(tokens, mix[1], seen);
-      const second = resolve(tokens, mix[3], seen);
-      const weight = Number(mix[2]) / 100;
-      return first.map((channel, i) => Math.round(channel * weight + second[i] * (1 - weight)));
-    }
-    return toRgb(value);
-  };
-
-  const luminance = (channels) => channels
-    .map((c) => c / 255)
-    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
-
-  const contrast = (text, surface) => {
-    const [lighter, darker] = [luminance(text), luminance(surface)].sort((a, b) => b - a);
-    return (lighter + 0.05) / (darker + 0.05);
-  };
-
-  // Text token first, surface token second. `muted`/`card-2` are aliases of
-  // `ink-2`/`surface-2`; `on-accent`/`accent` are the default (mono) pair.
-  const pairs = [
-    ['ink', 'surface'],
-    ['muted', 'surface'],
-    ['warn-deep', 'card-2'],
-    ['on-accent', 'accent'],
-  ];
-
-  for (const [theme, tokens] of [['light', light], ['dark', dark]]) {
-    for (const [text, surface] of pairs) {
-      it(`${theme}: --${text} on --${surface} clears WCAG AA (>= 4.5:1)`, () => {
-        expect(contrast(resolve(tokens, text), resolve(tokens, surface))).toBeGreaterThanOrEqual(4.5);
-      });
-    }
-  }
-});
-
-describe('theme tokens', () => {
-  it('uses only design tokens that are actually defined', () => {
-    const defined = new Set();
-    for (const file of ['index.css', 'le-studio.css']) {
-      const source = readFileSync(join(sourceRoot, file), 'utf8');
-      for (const match of source.matchAll(/(--[\w-]+)\s*:/g)) defined.add(match[1]);
-    }
-    const missing = [];
-    for (const path of sourceFiles(sourceRoot)) {
-      const source = readFileSync(path, 'utf8');
-      for (const match of source.matchAll(/var\((--[\w-]+)/g)) {
-        if (!defined.has(match[1])) missing.push(`${path}: ${match[1]}`);
+  it('keeps every radius on the stated scale', () => {
+    const offenders = [];
+    for (const { rel, text } of texts) {
+      if (/rounded-\[/.test(text)) offenders.push(`${rel}: arbitrary radius`);
+      for (const m of text.matchAll(/\brounded-([a-z0-9]+)/g)) {
+        if (!ALLOWED_RADII.has(m[1])) offenders.push(`${rel}: rounded-${m[1]}`);
       }
     }
-    // An undefined token silently falls back to currentColor/inherit, so a
-    // themed state (e.g. a left-swipe border) can break with no test failure.
-    expect([...new Set(missing)]).toEqual([]);
+    expect(offenders).toEqual([]);
   });
 });

@@ -54,7 +54,7 @@ export default function PantryEmptyState({ app, onScan, onAddManually }) {
       >
         <ScanLine size={30} strokeWidth={1.3} />
       </div>
-      <p className="font-bold text-[0.90625rem]">Your pantry is empty</p>
+      <p className="font-bold text-[0.9375rem]">Your pantry is empty</p>
       <p className="mx-auto mt-1 max-w-[36ch] text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
         Scan your first item and Forq puts it on your list forever after — or start
         from what most kitchens already have.
@@ -62,7 +62,7 @@ export default function PantryEmptyState({ app, onScan, onAddManually }) {
 
       <button
         onClick={onScan}
-        className="press mt-4 w-full rounded-2xl py-3.5 text-[0.90625rem] font-extrabold"
+        className="press mt-4 w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center justify-center gap-2"><ScanLine size={16} /> Scan your first item</span>
@@ -72,7 +72,7 @@ export default function PantryEmptyState({ app, onScan, onAddManually }) {
         {missingStaples.length > 0 && (
           <button
             onClick={addStaples}
-            className="press w-full rounded-2xl border py-3 text-[0.8125rem] font-extrabold"
+            className="press w-full rounded-xl border py-3 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
           >
             <span className="inline-flex items-center justify-center gap-2"><Sparkles size={14} /> Add {missingStaples.length} common staples</span>
@@ -80,7 +80,7 @@ export default function PantryEmptyState({ app, onScan, onAddManually }) {
         )}
         <button
           onClick={() => csvRef.current?.click()}
-          className="press w-full rounded-2xl border py-3 text-[0.8125rem] font-extrabold"
+          className="press w-full rounded-xl border py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
         >
           <span className="inline-flex items-center justify-center gap-2"><ReceiptText size={14} /> Import past receipts (CSV)</span>
@@ -107,7 +107,7 @@ export default function PantryEmptyState({ app, onScan, onAddManually }) {
           {seedStatus}
         </p>
       )}
-      <p className="mt-3 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         CSV format: <span style={{ color: 'var(--muted)' }}>{RECEIPT_CSV_TEMPLATE.split('\n')[0]}</span> — one row per item.
       </p>
     </Card>

@@ -92,12 +92,12 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
   return (
     <div className="space-y-3">
       <div
-        className="relative flex h-40 items-center justify-center overflow-hidden rounded-2xl border"
+        className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl border"
         style={{ background: 'var(--card-2)', borderColor: 'var(--line)' }}
       >
         <div className="absolute inset-x-10 inset-y-12 rounded-xl border-2" style={{ borderColor: 'var(--accent)' }} />
         {phase === 'scanning' && <div className="scanline absolute inset-x-10 h-0.5" style={{ background: 'var(--accent)' }} />}
-        <p className="relative text-[0.78125rem] font-bold" style={{ color: 'var(--muted)' }}>
+        <p className="relative text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>
           {phase === 'scanning' ? 'Reading barcode…' : 'Hold the barcode inside the frame'}
         </p>
       </div>
@@ -105,7 +105,7 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
       <button
         onClick={() => fileRef.current?.click()}
         disabled={!support.barcode || phase === 'scanning'}
-        className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-60"
+        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-2">
@@ -145,13 +145,13 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
           placeholder="…or type the number"
           aria-label="Barcode number"
           inputMode="numeric"
-          className="min-w-0 flex-1 rounded-2xl border px-4 py-2.5 text-[0.875rem] font-semibold outline-none"
+          className="min-w-0 flex-1 rounded-xl border px-4 py-2.5 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button
           onClick={() => resolve(code)}
           disabled={!isBarcode(code)}
-          className="press rounded-2xl border px-4 text-[0.8125rem] font-extrabold disabled:opacity-40"
+          className="press rounded-xl border px-4 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ borderColor: 'var(--line)' }}
         >
           <ScanLine size={15} />
@@ -166,14 +166,14 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
         <Card className="flex items-center gap-3 !p-3">
           <Glyph e={food.emoji} name={food.name} size={22} style={{ color: 'var(--muted)' }} />
           <div className="min-w-0 flex-1">
-            <p className="font-bold text-[0.875rem] truncate">{food.name}</p>
-            <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="font-bold text-[0.9375rem] truncate">{food.name}</p>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {[food.brand, code].filter(Boolean).join(' · ')}
             </p>
           </div>
           <button
             onClick={() => take({ name: food.brand ? `${food.brand} ${food.name}` : food.name, emoji: food.emoji, barcode: code })}
-            className="press rounded-full px-3 py-1.5 text-[0.78125rem] font-extrabold"
+            className="press rounded-full px-3 py-1.5 text-[0.8125rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             {action}
@@ -183,13 +183,13 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
 
       {phase === 'unknown' && (
         <Card className="!p-3">
-          <p className="font-bold text-[0.84375rem]">Barcode {code} isn’t in the catalogue</p>
-          <p className="mt-0.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="font-bold text-[0.9375rem]">Barcode {code} isn’t in the catalogue</p>
+          <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Nothing is invented for an unknown code. Add it by name instead and it’ll be yours from then on.
           </p>
           <button
             onClick={() => take({ name: `Item ${code.slice(-4)}`, barcode: code })}
-            className="press mt-2 w-full rounded-2xl border py-2 text-[0.78125rem] font-extrabold"
+            className="press mt-2 w-full rounded-xl border py-2 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
             {action} it as an unnamed item
@@ -203,12 +203,12 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
             type="button"
             onClick={lookupOnline}
             disabled={onlineBusy}
-            className="press w-full rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold disabled:opacity-50"
+            className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-50"
             style={{ borderColor: 'var(--line)' }}
           >
             {onlineBusy ? 'Checking Open Food Facts…' : 'Find product data and observed prices online'}
           </button>
-          {onlineMessage && <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{onlineMessage}</p>}
+          {onlineMessage && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{onlineMessage}</p>}
         </div>
       )}
 
@@ -219,23 +219,23 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {online.product.imageUrl && <img src={online.product.imageUrl} alt={`${online.product.name} product photo`} loading="lazy" decoding="async" className="h-12 w-12 rounded-xl object-cover" />}
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-[0.875rem] truncate">{online.product.name}</p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="font-bold text-[0.9375rem] truncate">{online.product.name}</p>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {[online.product.brand, online.product.quantity, 'Open Food Facts'].filter(Boolean).join(' · ')}
               </p>
             </div>
           </div>
           {online.product.nutrition && (
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {[online.product.nutrition.kcal && `${online.product.nutrition.kcal} kcal/100g`, online.product.nutrition.protein && `${online.product.nutrition.protein}g protein`, online.product.nutrition.sugar && `${online.product.nutrition.sugar}g sugar`].filter(Boolean).join(' · ')}
             </p>
           )}
           {online.prices?.length > 0 ? (
             <div>
-              <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {online.prices.length} GBP price observation{online.prices.length === 1 ? '' : 's'} from Open Prices; these are community data, not a live supermarket quote.
               </p>
-              <ul className="mt-1 space-y-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <ul className="mt-1 space-y-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {online.prices.slice(0, 3).map((price, index) => {
                   const stale = observedStaleness(price.observedAt);
                   const tone = stale.tone === 'good' ? 'good' : stale.tone === 'warn' ? 'warn' : stale.tone === 'danger' ? 'danger' : 'muted';
@@ -243,19 +243,19 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
                     <li key={`${price.id || price.store || 'price'}-${index}`} className="flex flex-wrap items-center gap-1.5">
                       <span>{gbp(price.price, { always: true })} · {price.store || 'Shop not named'}</span>
                       <Pill tone={tone}>{stale.label}</Pill>
-                      <span className="text-[0.625rem]" style={{ color: 'var(--faint)' }}>{price.observedAt ? String(price.observedAt).slice(0, 10) : 'date unknown'}</span>
+                      <span className="text-[0.75rem]" style={{ color: 'var(--faint)' }}>{price.observedAt ? String(price.observedAt).slice(0, 10) : 'date unknown'}</span>
                     </li>
                   );
                 })}
               </ul>
-              <p className="mt-1 text-[0.625rem] font-semibold" style={{ color: 'var(--faint)' }}>Community observed — not a live quote. Old rows may be out of date.</p>
+              <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>Community observed — not a live quote. Old rows may be out of date.</p>
             </div>
           ) : online.priceStatus === 'unavailable' ? (
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Open Prices is temporarily unavailable. The Open Food Facts product data above is still usable.
             </p>
           ) : (
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               No GBP observations were returned. Open Food Facts does not provide a live supermarket price.
             </p>
           )}
@@ -266,7 +266,7 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
               barcode: code,
               imageUrl: online.product.imageUrl,
             })}
-            className="press w-full rounded-2xl py-2.5 text-[0.78125rem] font-extrabold"
+            className="press w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Use this product
@@ -275,7 +275,7 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
       )}
 
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold mb-1.5" style={{ color: 'var(--faint)' }}>
           Barcodes this build can read
         </p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">

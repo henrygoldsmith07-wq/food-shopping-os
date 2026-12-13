@@ -101,7 +101,7 @@ export default function CoachAccess() {
       <div className="flex items-start gap-2">
         <ShieldCheck size={17} className="mt-0.5 shrink-0" />
         <div>
-          <p className="font-extrabold text-[0.875rem]">Coach or trainer access</p>
+          <p className="font-extrabold text-[0.9375rem]">Coach or trainer access</p>
           {serverReady === false ? (
             <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Coach links are not enabled on this server — they need a signed-in backend with FORQ_COACH_SHARES_ENABLED. Nothing has been shared; your household data stays on this device.
@@ -158,7 +158,7 @@ export default function CoachAccess() {
         <div key={share.id} className="flex items-center gap-2 rounded-xl border p-2.5" style={{ borderColor: 'var(--line)' }}>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[0.8125rem] font-bold">{share.label}</p>
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {share.scopes.join(' · ')} · {share.viewCount || 0} views
             </p>
           </div>

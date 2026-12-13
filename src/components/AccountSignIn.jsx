@@ -20,7 +20,7 @@ const urlError = () => {
   }
 };
 
-const field = 'mt-1 w-full rounded-2xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none';
+const field = 'mt-1 w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none';
 const fieldStyle = { background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' };
 
 /**
@@ -118,7 +118,7 @@ export function SignInOptions({ providers = {}, callbackUrl = '/' }) {
       {providers.google && (
         <button
           type="button"
-          className="press rounded-2xl px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="press rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ background: 'var(--ink)', color: 'var(--bg)' }}
           onClick={() => signIn('google', { callbackUrl })}
         >
@@ -127,23 +127,23 @@ export function SignInOptions({ providers = {}, callbackUrl = '/' }) {
       )}
       {providers.password && !mode && (
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => setMode('signin')} className="press rounded-2xl border px-3 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
+          <button type="button" onClick={() => setMode('signin')} className="press rounded-xl border px-3 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
             <span className="inline-flex items-center gap-2"><Mail size={15} /> Sign in with email</span>
           </button>
-          <button type="button" onClick={() => setMode('create')} className="press rounded-2xl border px-3 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
+          <button type="button" onClick={() => setMode('create')} className="press rounded-xl border px-3 py-3 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
             Create an account
           </button>
         </div>
       )}
       {providers.password && mode && (
-        <form onSubmit={submit} aria-describedby={error ? 'account-signin-error' : undefined} className="grid gap-2 rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
+        <form onSubmit={submit} aria-describedby={error ? 'account-signin-error' : undefined} className="grid gap-2 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
           <p className="text-[0.8125rem] font-extrabold">{title}</p>
-          <label className="block text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <label className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Email
             <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={field} style={fieldStyle} />
           </label>
           {mode !== 'forgot' && (
-            <label className="block text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <label className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Password
               <input
                 type="password"
@@ -158,11 +158,11 @@ export function SignInOptions({ providers = {}, callbackUrl = '/' }) {
             </label>
           )}
           {mode === 'create' && (
-            <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               At least 8 characters.{providers.emailVerification ? ' We’ll email you a link to confirm the address.' : ''}
             </p>
           )}
-          <button type="submit" disabled={busy} className="press rounded-2xl px-4 py-3 text-[0.8125rem] font-extrabold disabled:opacity-60" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+          <button type="submit" disabled={busy} className="press rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold disabled:opacity-60" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
             {busy ? 'One moment…' : action}
           </button>
           {needsVerify && providers.emailVerification && email && (

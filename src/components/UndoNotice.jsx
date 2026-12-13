@@ -23,10 +23,10 @@ export default function UndoNotice({ message, onUndo, seconds = 6 }) {
   return (
     <div
       role="status"
-      className="flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5"
+      className="flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5"
       style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
     >
-      <p className="text-[0.78125rem] font-bold">{message}</p>
+      <p className="text-[0.8125rem] font-bold">{message}</p>
       {onUndo && (
         <button
           onClick={onUndo}

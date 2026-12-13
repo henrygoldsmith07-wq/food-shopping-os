@@ -87,7 +87,7 @@ export default function WeekTemplates({ dates = [] }) {
         <button
           onClick={save}
           disabled={!name.trim()}
-          className="press shrink-0 rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+          className="press shrink-0 rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><BookmarkPlus size={14} /> Save week</span>
@@ -124,14 +124,14 @@ export default function WeekTemplates({ dates = [] }) {
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-extrabold text-[0.8125rem] truncate">{template.name}</p>
-                    <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                    <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                       {summariseWeekTemplate(template)}
                     </p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => apply(template)}
-                      className="press rounded-xl px-3 py-1.5 text-[0.78125rem] font-extrabold"
+                      className="press rounded-xl px-3 py-1.5 text-[0.8125rem] font-extrabold"
                       style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                     >
                       Apply

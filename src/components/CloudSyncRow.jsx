@@ -44,14 +44,14 @@ export default function CloudSyncRow() {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 px-5 text-[0.71875rem] font-bold" style={{ color: 'var(--muted)' }}>
+    <div className="flex items-center justify-between gap-3 px-5 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
       <span className="inline-flex min-w-0 flex-col gap-0.5">
         <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
           <Icon size={13} className={kind === 'connecting' || kind === 'reconnecting' ? 'animate-spin' : undefined} />
           {syncCopy(kind)}
         </span>
         {detail && (
-          <span className="truncate text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <span className="truncate text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             {detail}
           </span>
         )}

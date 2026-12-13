@@ -21,7 +21,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
         Choose your first dinners
       </legend>
       <div className="flex items-end justify-between gap-3">
-        <span className="shrink-0 text-[0.6875rem] font-bold" style={{ color: 'var(--accent)' }}>
+        <span className="shrink-0 text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
           {picked.length} of {MAX_STARTER_PICKS} selected
         </span>
       </div>
@@ -38,7 +38,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
               aria-pressed={selected}
               onClick={() => onToggle(recipe.id)}
               disabled={!selected && picked.length >= MAX_STARTER_PICKS}
-              className="press relative overflow-hidden rounded-[1.25rem] border text-left transition-colors disabled:opacity-55"
+              className="press relative overflow-hidden rounded-3xl border text-left transition-colors disabled:opacity-55"
               style={{
                 background: 'var(--card)',
                 borderColor: selected ? 'var(--accent)' : 'var(--line)',
@@ -52,20 +52,20 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
                 </span>
               </span>
               <span className="block p-3">
-                <span className="block min-h-[2.2rem] text-[0.78125rem] font-extrabold leading-tight">{recipe.name}</span>
-                <span className="mt-1 block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight">{recipe.name}</span>
+                <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {formatCookTime(recipe.time)} · £{recipe.costPerServing.toFixed(2)}/serving
                 </span>
                 {/* Why this one, in its own words — a suggestion nobody can see
                     the reason for is just a guess with a photo on it. */}
                 <span className="mt-1.5 block space-y-0.5">
                   {reasons.slice(0, 2).map((reason) => (
-                    <span key={reason} className="block text-[0.65625rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                    <span key={reason} className="block text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                       {reason}
                     </span>
                   ))}
                 </span>
-                <span className="mt-2 inline-flex min-h-8 items-center gap-1.5 border-t pt-2 text-[0.6875rem] font-extrabold" style={{ borderColor: 'var(--line)', color: selected ? 'var(--accent)' : 'var(--muted)' }}>
+                <span className="mt-2 inline-flex min-h-8 items-center gap-1.5 border-t pt-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', color: selected ? 'var(--accent)' : 'var(--muted)' }}>
                   {selected ? (
                     <><CheckCircle2 size={13} /><span aria-hidden="true">In your week</span><span className="sr-only">Selected</span></>
                   ) : (
@@ -83,7 +83,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
         <button
           type="button"
           onClick={onMore}
-          className="press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border py-2.5 text-[0.78125rem] font-extrabold"
+          className="press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           <RefreshCw size={14} /> Show me different choices

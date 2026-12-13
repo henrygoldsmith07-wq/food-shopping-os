@@ -23,21 +23,24 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
   return (
     <Section title="Pantry intelligence" className="!px-0" aria-label="Pantry intelligence">
       <Card className="!p-3 space-y-3">
-        <div className="grid grid-cols-3 gap-2 text-center">
+        {/* Receipt-ticket rows (docs/DESIGN.md): evidence counts worked
+            out like a receipt instead of three boxed KPI cards. */}
+        <div className="space-y-1.5">
           {[
             [intelligence.stock?.total ?? app.pantry.length, 'tracked'],
             [useFirst.length, 'use first'],
             [buyingNeeds.length, 'need buying'],
           ].map(([value, label]) => (
-            <div key={label} className="rounded-xl px-2 py-2" style={{ background: 'var(--card-2)' }}>
-              <p className="text-[1rem] font-extrabold">{value}</p>
-              <p className="text-[0.625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-            </div>
+            <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+              <span>{label}</span>
+              <span className="ticket-leader" aria-hidden="true" />
+              <span className="ticket-value font-extrabold">{value}</span>
+            </p>
           ))}
         </div>
         {useFirst.length > 0 && (
           <div>
-            <p className="text-[0.71875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--warn)' }}>Use first</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>Use first</p>
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {useFirst.slice(0, 4).map((row) => row.item.name).join(' · ')}{useFirst.length > 4 ? ' · …' : ''}
             </p>
@@ -46,7 +49,7 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
         {predictedWaste.length > 0 && (
           <div className="border-t pt-3 space-y-2" style={{ borderColor: 'var(--line)' }}>
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[0.71875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--warn)' }}>Likely to go unused</p>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>Likely to go unused</p>
               <Pill tone={wastePrediction.highRisk > 0 ? 'warn' : 'muted'}>{predictedWaste.length}</Pill>
             </div>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{wastePrediction.summary}</p>
@@ -75,7 +78,7 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                       </span>
                     </span>
                     {reason && (
-                      <span className="block text-[0.6875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                      <span className="block text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                         {reason}
                       </span>
                     )}
@@ -113,12 +116,12 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                 );
               })}
             </div>
-            <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--accent)' }}>{predictedWaste[0].action}</p>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--accent)' }}>{predictedWaste[0].action}</p>
           </div>
         )}
         {coveredByPlan.length > 0 && (
           <div className="border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-            <p className="text-[0.71875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--good)' }}>Covered by the plan</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--good)' }}>Covered by the plan</p>
             {onPlanItem ? (
               // With a planner in reach each covered row is an action, not a
               // fact: tapping hands the item to tonight's picker so the slot
@@ -143,7 +146,7 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                   </button>
                 ))}
                 {coveredByPlan.length > 3 ? (
-                  <p className="px-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>…</p>
+                  <p className="px-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>…</p>
                 ) : null}
               </div>
             ) : (
@@ -158,7 +161,7 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
         )}
         {buyingNeeds.length > 0 && (
           <div className="border-t pt-3" style={{ borderColor: 'var(--line)' }}>
-            <p className="text-[0.71875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--muted)' }}>Needs buying</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>Needs buying</p>
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {buyingNeeds.slice(0, 4).map((row) => `${row.name}${row.qty ? ` · ${row.qty}` : ''}`).join(' · ')}{buyingNeeds.length > 4 ? ' · …' : ''}
             </p>
@@ -170,7 +173,7 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                   emoji: row.item?.emoji,
                   qty: row.qty,
                 })))}
-                className="press mt-2 rounded-xl border px-3 py-2 text-[0.71875rem] font-extrabold"
+                className="press mt-2 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 Add {pantryRestockNeeds.length} low item{pantryRestockNeeds.length === 1 ? '' : 's'} to the list

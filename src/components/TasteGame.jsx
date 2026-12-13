@@ -49,7 +49,7 @@ export default function TasteGame() {
         </p>
         <button
           onClick={app.resetRecipeTaste}
-          className="press mt-5 inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="press mt-5 inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)' }}
         >
           <RotateCcw size={15} /> Play again
@@ -79,9 +79,9 @@ export default function TasteGame() {
       </div>
 
       <div className="relative mx-auto h-[475px] max-w-sm">
-        <div className="absolute inset-x-3 top-3 bottom-0 rounded-[28px]" style={{ background: 'var(--card-2)', transform: 'rotate(2deg)' }} />
+        <div className="absolute inset-x-3 top-3 bottom-0 rounded-3xl" style={{ background: 'var(--card-2)', transform: 'rotate(2deg)' }} />
         <article
-          className="absolute inset-0 overflow-hidden rounded-[28px] border shadow-xl select-none"
+          className="absolute inset-0 overflow-hidden rounded-3xl border shadow-xl select-none"
           style={{
             background: 'var(--card)',
             borderColor: 'var(--line)',
@@ -109,7 +109,7 @@ export default function TasteGame() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/75 to-transparent" />
             {verdict && (
               <span
-                className="absolute top-5 left-5 -rotate-6 rounded-xl border-4 px-3 py-1 text-2xl font-black tracking-widest"
+                className="absolute top-5 left-5 -rotate-6 rounded-xl border-4 px-3 py-1 text-2xl font-black"
                 style={{ color: verdict === 'NOPE' ? 'var(--danger)' : 'var(--success)', borderColor: 'currentColor' }}
               >
                 {verdict}
@@ -159,12 +159,12 @@ export default function TasteGame() {
           <Heart size={23} fill="currentColor" />
         </button>
       </div>
-      <div className="mt-2 grid grid-cols-3 text-center text-[0.625rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <div className="mt-2 grid grid-cols-3 text-center text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
         <span>No thanks</span><span>Like</span><span>Love</span>
       </div>
 
       {app.tasteProfile.topCuisines.length > 0 && (
-        <p className="mt-4 text-center text-[0.78125rem] font-bold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-4 text-center text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>
           Current match: {app.tasteProfile.topCuisines.slice(0, 2).join(' · ')}
         </p>
       )}

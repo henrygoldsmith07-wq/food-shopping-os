@@ -38,16 +38,16 @@ export default function RecommendationExplanation({ explanation, compact = false
     return (
       <div className="space-y-1.5">
         <div className="flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold" style={{ background: coverage.pct >= 60 ? 'color-mix(in srgb, var(--good) 14%, transparent)' : 'var(--card-2)', color: coverage.pct >= 60 ? 'var(--good-deep)' : 'var(--muted)' }}>
+          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: coverage.pct >= 60 ? 'color-mix(in srgb, var(--good) 14%, transparent)' : 'var(--card-2)', color: coverage.pct >= 60 ? 'var(--good-deep)' : 'var(--muted)' }}>
             <Package size={11} /> {pantryLine}
           </span>
           {expiringLine && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold" style={{ background: 'color-mix(in srgb, var(--warn) 14%, transparent)', color: 'var(--warn-deep)' }}>
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: 'color-mix(in srgb, var(--warn) 14%, transparent)', color: 'var(--warn-deep)' }}>
               <AlarmClock size={11} /> {expiringLine}
             </span>
           )}
           {leftoverLine && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
               <Snowflake size={11} /> {leftoverLine}
             </span>
           )}
@@ -64,9 +64,15 @@ export default function RecommendationExplanation({ explanation, compact = false
 
   return (
     <div className="space-y-1.5">
-      <p className="text-[0.8125rem] font-bold inline-flex items-center gap-1.5">
-        <Package size={13} style={{ color: coverage.pct >= 60 ? 'var(--good)' : 'var(--muted)' }} />
-        {pantryLine}<span className="font-semibold" style={{ color: 'var(--muted)' }}>{pantrySub}</span>
+      {/* Receipt-ticket row (docs/DESIGN.md): the dotted leader joins the
+          label to the figure, so the working-out is checkable at a glance. */}
+      <p className="ticket-row text-[0.8125rem] font-bold">
+        <span className="inline-flex items-center gap-1.5">
+          <Package size={13} style={{ color: coverage.pct >= 60 ? 'var(--good)' : 'var(--muted)' }} />
+          Already in your kitchen<span className="font-semibold" style={{ color: 'var(--muted)' }}>{pantrySub}</span>
+        </span>
+        <span className="ticket-leader" aria-hidden="true" />
+        <span className="ticket-value">{coverage.pct}%</span>
       </p>
       {expiringLine && (
         <p className="text-[0.8125rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--warn-deep)' }}>
@@ -76,8 +82,10 @@ export default function RecommendationExplanation({ explanation, compact = false
       <p className="text-[0.8125rem] font-semibold inline-flex items-center gap-1.5" style={{ color: schedule.fits ? 'var(--muted)' : 'var(--danger)' }}>
         <Clock size={13} /> {timeLine}
       </p>
-      <p className="text-[0.8125rem] font-semibold inline-flex items-center gap-1.5" style={{ color: 'var(--muted)' }}>
-        <Coins size={13} /> {costLine}
+      <p className="ticket-row text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <span className="inline-flex items-center gap-1.5"><Coins size={13} /> Cost per person</span>
+        <span className="ticket-leader" aria-hidden="true" />
+        <span className="ticket-value" style={{ color: 'var(--ink)' }}>{costLine}</span>
       </p>
       {leftoverLine && (
         <p className="text-[0.8125rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--accent)' }}>

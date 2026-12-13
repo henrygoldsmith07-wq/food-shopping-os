@@ -85,11 +85,11 @@ export default function SwipeWeekBuilder({ dates, onDone }) {
         </p>
         {/* Filling the last night lands here, so the undo for that dinner has to as well. */}
         {added.length > 0 && (
-          <button type="button" onClick={undo} aria-label="Undo the last dinner added" className="press inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border px-4 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
+          <button type="button" onClick={undo} aria-label="Undo the last dinner added" className="press inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-4 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
             <Undo2 size={15} /> Undo the last one
           </button>
         )}
-        <button type="button" onClick={onDone} className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold" style={{ background: 'var(--ink)', color: 'var(--card)' }}>
+        <button type="button" onClick={onDone} className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold" style={{ background: 'var(--ink)', color: 'var(--card)' }}>
           Back to the plan
         </button>
       </div>
@@ -121,7 +121,7 @@ export default function SwipeWeekBuilder({ dates, onDone }) {
           <FoodArt recipe={recipe} className="h-44 w-full" />
           <div className="p-4 space-y-1.5">
             <p className="text-[1.125rem] font-extrabold leading-snug">{recipe.name}</p>
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/serving · {recipe.protein}g protein
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -131,22 +131,22 @@ export default function SwipeWeekBuilder({ dates, onDone }) {
           </div>
         </div>
       ) : (
-        <p className="rounded-2xl border p-4 text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
+        <p className="rounded-xl border p-4 text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
           No more dinners fit your diets in this deck. Pick the rest from the plan.
         </p>
       )}
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-        <button type="button" onClick={skip} disabled={!recipe} aria-label="Skip this dinner" className="press inline-flex items-center justify-center gap-1.5 rounded-2xl border py-3 text-[0.875rem] font-extrabold disabled:opacity-40" style={{ borderColor: 'var(--line)' }}>
+        <button type="button" onClick={skip} disabled={!recipe} aria-label="Skip this dinner" className="press inline-flex items-center justify-center gap-1.5 rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-40" style={{ borderColor: 'var(--line)' }}>
           <X size={16} /> Skip
         </button>
         <button type="button" onClick={undo} disabled={!added.length} aria-label="Undo the last dinner added" className="press grid h-11 w-11 place-items-center rounded-full border disabled:opacity-30" style={{ borderColor: 'var(--line)' }}>
           <Undo2 size={16} />
         </button>
-        <button type="button" onClick={take} disabled={!recipe} aria-label={recipe ? `Add ${recipe.name} for ${dayName(nextNight)}` : 'Add'} className="press inline-flex items-center justify-center gap-1.5 rounded-2xl py-3 text-[0.875rem] font-extrabold disabled:opacity-40" style={{ background: 'var(--ink)', color: 'var(--card)' }}>
+        <button type="button" onClick={take} disabled={!recipe} aria-label={recipe ? `Add ${recipe.name} for ${dayName(nextNight)}` : 'Add'} className="press inline-flex items-center justify-center gap-1.5 rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40" style={{ background: 'var(--ink)', color: 'var(--card)' }}>
           <Check size={16} /> Add
         </button>
       </div>
-      <p className="text-center text-[0.71875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="text-center text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         Swipe right to add, left to skip. Skipping only hides it from this deck.
       </p>
     </div>

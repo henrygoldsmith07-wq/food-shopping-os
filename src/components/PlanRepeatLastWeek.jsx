@@ -52,7 +52,7 @@ export default function PlanRepeatLastWeek({ dates }) {
       </div>
       <button
         onClick={copy}
-        className="press shrink-0 rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold"
+        className="press shrink-0 rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         Copy

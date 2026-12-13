@@ -127,13 +127,13 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
 
       {needsAttention && (
         <div
-          className="mt-2 rounded-2xl border px-3 py-2.5"
+          className="mt-2 rounded-xl border px-3 py-2.5"
           role="status"
           aria-live="polite"
           style={{ borderColor: kind === 'conflict' ? 'var(--warn)' : 'var(--line)', background: 'var(--card-2)' }}
         >
           <div className="flex items-start justify-between gap-2">
-            <p className="min-w-0 text-[0.71875rem] font-bold leading-relaxed" style={{ color: kind === 'conflict' ? 'var(--warn-deep)' : 'var(--muted)' }}>
+            <p className="min-w-0 text-[0.75rem] font-bold leading-relaxed" style={{ color: kind === 'conflict' ? 'var(--warn-deep)' : 'var(--muted)' }}>
               {!online ? 'Offline — changes stay on this device.' : app.cloudStatus?.message || 'Sync needs attention.'}
               {queued && <span> Queued locally.</span>}
             </p>
@@ -143,7 +143,7 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
                   type="button"
                   onClick={exportBackup}
                   aria-label="Export sync backup"
-                  className="press inline-flex min-h-9 items-center gap-1 rounded-xl px-2 text-[0.6875rem] font-extrabold"
+                  className="press inline-flex min-h-9 items-center gap-1 rounded-xl px-2 text-[0.75rem] font-extrabold"
                   style={{ color: 'var(--accent)' }}
                 >
                   <Download size={12} /> Backup
@@ -153,7 +153,7 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
                 type="button"
                 onClick={refresh}
                 aria-label="Retry household sync"
-                className="press inline-flex min-h-9 items-center gap-1 rounded-xl px-2 text-[0.6875rem] font-extrabold"
+                className="press inline-flex min-h-9 items-center gap-1 rounded-xl px-2 text-[0.75rem] font-extrabold"
                 style={{ color: 'var(--accent)' }}
               >
                 <RefreshCw size={12} /> Retry

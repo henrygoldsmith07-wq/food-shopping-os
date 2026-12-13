@@ -55,20 +55,20 @@ export default function RecipeGenerator({ openRecipe }) {
   return (
     <div className="px-5 pb-10 space-y-4">
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Your kitchen</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Your kitchen</p>
         {usable.length === 0 ? (
-          <p className="mt-1 text-[0.84375rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Your pantry is empty, so there is nothing to invent from yet. Add a few things and this
             will build a dish around them — until then it can only suggest a store-cupboard meal.
           </p>
         ) : (
           <>
-            <p className="mt-1 text-[0.84375rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {usable.length} of 4 parts of a dish are covered by what you have.
             </p>
             <div className="mt-2.5 space-y-1.5">
               {inputs.map((axis) => (
-                <div key={axis.key} className="flex items-baseline justify-between gap-3 text-[0.78125rem]">
+                <div key={axis.key} className="flex items-baseline justify-between gap-3 text-[0.8125rem]">
                   <span className="font-bold capitalize">{axis.key}</span>
                   <span className="font-semibold text-right truncate" style={{ color: axis.options.length ? 'var(--muted)' : 'var(--faint)' }}>
                     {axis.options.length
@@ -84,11 +84,11 @@ export default function RecipeGenerator({ openRecipe }) {
 
       <Card className="space-y-4">
         <div className="flex items-center justify-between">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Serves</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Serves</p>
           <Stepper label="servings" value={servings} onChange={setServings} />
         </div>
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Ready in</p>
+          <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Ready in</p>
           <div className="flex gap-2">
             {TIMES.map((t) => (
               <Chip key={t.label} active={maxTime === t.value} onClick={() => setMaxTime(t.value)}>{t.label}</Chip>
@@ -107,7 +107,7 @@ export default function RecipeGenerator({ openRecipe }) {
         <button
           onClick={invent}
           disabled={thinking}
-          className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', opacity: thinking ? 0.7 : 1 }}
         >
           <span className="inline-flex items-center gap-2">
@@ -117,15 +117,15 @@ export default function RecipeGenerator({ openRecipe }) {
         </button>
       </Card>
 
-      {thinking && <div className="skeleton h-[120px] rounded-2xl" />}
+      {thinking && <div className="skeleton h-[120px] rounded-xl" />}
 
       {recipe && !thinking && (
-        <Card className="!p-0 overflow-hidden rise">
+        <Card className="!p-0 overflow-hidden">
           <FoodArt recipe={recipe} className="h-32 w-full" px={44} />
           <div className="p-4 space-y-3">
             <div>
               <p className="font-extrabold text-[1rem] leading-tight">{recipe.name}</p>
-              <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {formatCookTime(recipe.time)} · serves {recipe.servings} · {gbp(recipe.costPerServing, { always: true })}/serving · {recipe.kcal} kcal
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function RecipeGenerator({ openRecipe }) {
               <button
                 onClick={() => { app.saveRecipe(recipe); setSaved(true); }}
                 disabled={saved}
-                className="press rounded-2xl py-3 text-[0.84375rem] font-extrabold disabled:opacity-60"
+                className="press rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
                 style={saved
                   ? { background: 'var(--card-2)', color: 'var(--good)' }
                   : { background: 'var(--accent)', color: 'var(--on-accent)' }}
@@ -165,7 +165,7 @@ export default function RecipeGenerator({ openRecipe }) {
               </button>
               <button
                 onClick={() => openRecipe(recipe)}
-                className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+                className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
                 style={{ borderColor: 'var(--line)' }}
               >
                 <span className="inline-flex items-center gap-1.5">Open it <ChevronRight size={14} /></span>

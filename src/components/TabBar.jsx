@@ -23,8 +23,8 @@ export default function TabBar({ tabs, active, onNavigate }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" aria-hidden="true" decoding="async" />
         <div>
-          <p className="text-[1.0625rem] font-black tracking-tight">Forq</p>
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>Food, sorted.</p>
+          <p className="text-[1.125rem] font-black tracking-tight">Forq</p>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Food, sorted.</p>
         </div>
       </div>
       <div className="app-nav-items">

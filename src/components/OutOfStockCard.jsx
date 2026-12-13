@@ -10,7 +10,7 @@ export default function OutOfStockCard({ list, verifiedFor = () => [], onSwap, o
       {rows.map((row) => {
         const choices = substituteChoices(row, verifiedFor(row));
         return (
-          <div key={row.id} className="rounded-2xl border p-3" style={{ borderColor: 'var(--warn)', background: 'var(--card-2)' }}>
+          <div key={row.id} className="rounded-xl border p-3" style={{ borderColor: 'var(--warn)', background: 'var(--card-2)' }}>
             <p className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold"><PackageX size={14} /> {outOfStockLine(row)}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {choices.map((option) => (
@@ -22,7 +22,7 @@ export default function OutOfStockCard({ list, verifiedFor = () => [], onSwap, o
                 Keep for next shop
               </button>
             </div>
-            {!choices.length && <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>No verified substitute for this one.</p>}
+            {!choices.length && <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>No verified substitute for this one.</p>}
           </div>
         );
       })}

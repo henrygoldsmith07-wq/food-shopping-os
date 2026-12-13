@@ -37,7 +37,7 @@ export default function PlanSendMenu({ plan, dates, view = 'week' }) {
         type="button"
         onClick={send}
         disabled={!text}
-        className="press w-full rounded-2xl border py-3 text-[0.875rem] font-extrabold disabled:opacity-60"
+        className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
         style={sent === 'sent' || sent === 'copied' ? { borderColor: 'var(--good)', color: 'var(--good)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}
       >
         <span className="inline-flex items-center gap-2">

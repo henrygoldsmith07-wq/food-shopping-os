@@ -12,7 +12,7 @@ const PrimaryButton = ({ children, onClick, disabled }) => (
   <button
     onClick={onClick}
     disabled={disabled}
-    className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
+    className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
     style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
   >
     {children}
@@ -65,13 +65,13 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
         className="relative overflow-hidden rounded-3xl border flex items-center justify-center"
         style={{ height: 210, background: 'var(--card-2)', borderColor: 'var(--line)' }}
       >
-        <div className="absolute inset-x-10 inset-y-12 rounded-2xl border-2" style={{ borderColor: 'var(--ink-3)' }} />
+        <div className="absolute inset-x-10 inset-y-12 rounded-xl border-2" style={{ borderColor: 'var(--ink-3)' }} />
         {phase === 'scanning' && (
           <div className="scanline absolute inset-x-10 h-0.5" style={{ background: 'var(--accent)' }} />
         )}
         <div className="relative text-center px-8">
           <ScanBarcode size={34} strokeWidth={1.4} style={{ color: 'var(--muted)' }} />
-          <p className="mt-2 text-[0.78125rem] font-bold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-2 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>
             {phase === 'scanning' ? 'Reading barcode…' : 'Hold the barcode inside the frame'}
           </p>
         </div>
@@ -101,20 +101,20 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
       {message && <StatusMessage className="text-[0.75rem] font-semibold">{message}</StatusMessage>}
 
       <label className="block">
-        <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Or type the number</span>
+        <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Or type the number</span>
         <input
           value={code}
           onChange={(e) => lookup(e.target.value.replace(/\D/g, ''))}
           inputMode="numeric"
           placeholder="5000108000015"
           aria-label="Barcode number"
-          className="mt-1 w-full rounded-2xl border px-4 py-3 text-[0.9375rem] font-bold tabular-nums outline-none"
+          className="mt-1 w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-bold tabular-nums outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
       </label>
 
       {phase === 'found' && food && (
-        <Card className="rise">
+        <Card className="">
           <div className="flex items-center gap-3">
             <Glyph e={food.emoji} name={food.name} size={22} style={{ color: 'var(--muted)' }} />
             <div className="min-w-0 flex-1">
@@ -132,14 +132,14 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
       )}
 
       {phase === 'unknown' && (
-        <Card className="rise">
+        <Card className="">
           <p className="font-extrabold text-[0.9375rem]">No product for {code}</p>
-          <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Add it once as a custom food and the barcode search will find it next time.
           </p>
           <button
             onClick={onCreateCustom}
-            className="press mt-3 w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+            className="press mt-3 w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
           >
             Create a custom food
@@ -148,7 +148,7 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
       )}
 
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
           Barcodes in this demo catalogue
         </p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
@@ -157,7 +157,7 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
           ))}
         </div>
       </div>
-      <p className="text-[0.71875rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
         Logging to {defaultMeal}
       </p>
     </div>
@@ -172,8 +172,8 @@ const ItemRow = ({ item, onGrams, onRemove }) => {
     <div className="flex items-center gap-3 p-3" style={{ borderColor: 'var(--line)' }}>
       <Glyph e={item.food.emoji} name={item.food.name} size={20} style={{ color: 'var(--muted)' }} />
       <div className="min-w-0 flex-1">
-        <p className="font-bold text-[0.875rem] truncate">{item.food.name}</p>
-        <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="font-bold text-[0.9375rem] truncate">{item.food.name}</p>
+        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {macros.kcal} kcal · {macros.protein}g protein
           {item.confidence ? ` · ${item.confidence}% sure` : ''}
         </p>
@@ -189,7 +189,7 @@ const ItemRow = ({ item, onGrams, onRemove }) => {
           className="w-16 rounded-xl border px-2 py-1.5 text-[0.8125rem] font-bold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
-        <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>{item.food.unit}</span>
+        <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{item.food.unit}</span>
         <button onClick={onRemove} aria-label="Remove" className="press p-1" style={{ color: 'var(--faint)' }}>
           <Trash2 size={15} />
         </button>
@@ -250,7 +250,7 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
           ? <img src={preview} alt="Your meal" decoding="async" className="h-full w-full object-cover" />
           : <div className="text-center px-8">
               <Camera size={34} strokeWidth={1.4} style={{ color: 'var(--muted)' }} />
-              <p className="mt-2 text-[0.78125rem] font-bold" style={{ color: 'var(--muted)' }}>Snap the plate before you eat it</p>
+              <p className="mt-2 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>Snap the plate before you eat it</p>
             </div>}
         {busy && (
           <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--bg) 70%, transparent)' }}>
@@ -265,14 +265,14 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
       <div className="grid grid-cols-2 gap-2.5">
         <button
           onClick={() => fileRef.current?.click()}
-          className="press rounded-2xl py-3 text-[0.875rem] font-extrabold"
+          className="press rounded-xl py-3 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center gap-1.5"><ImageIcon size={15} /> Choose photo</span>
         </button>
         <button
           onClick={() => analyse(`sample-${Date.now() % 8}`, null)}
-          className="press rounded-2xl border py-3 text-[0.875rem] font-extrabold"
+          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
           style={{ borderColor: 'var(--line)' }}
         >
           Try a sample plate
@@ -299,7 +299,7 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
       {items.length > 0 && (
         <>
           <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Detected · adjust anything
             </p>
             <Pill tone="accent">{total} kcal</Pill>
@@ -318,7 +318,7 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
           <PrimaryButton onClick={log}>Log {items.length} items · {total} kcal</PrimaryButton>
         </>
       )}
-      <p className="text-[0.71875rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-semibold text-center" style={{ color: 'var(--faint)' }}>
         Catalogue demo only: this build does not inspect the image pixels or ship a vision model.
       </p>
     </div>
@@ -404,7 +404,7 @@ export function VoiceLog({ defaultMeal, onDone }) {
         rows={3}
         placeholder="…or type it here"
         aria-label="What you ate"
-        className="w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none resize-none"
+        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none resize-none"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
       />
 
@@ -431,7 +431,7 @@ export function VoiceLog({ defaultMeal, onDone }) {
               ) : (
                 <div key={`${item.query}-${i}`} className="flex items-center gap-3 p-3">
                   <X size={16} style={{ color: 'var(--faint)' }} />
-                  <p className="flex-1 text-[0.84375rem] font-semibold" style={{ color: 'var(--muted)' }}>“{item.text}”</p>
+                  <p className="flex-1 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>“{item.text}”</p>
                   <Pill tone="warn">No match</Pill>
                 </div>
               )

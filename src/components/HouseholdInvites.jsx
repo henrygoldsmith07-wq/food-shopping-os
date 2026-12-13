@@ -85,7 +85,7 @@ export default function HouseholdInvites() {
   return (
     <Card className="space-y-3">
       <div>
-        <p className="font-extrabold text-[0.875rem] inline-flex items-center gap-2"><UserPlus size={15} /> Invite someone</p>
+        <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-2"><UserPlus size={15} /> Invite someone</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           They accept with the same email they sign in with. You choose exactly what they can touch.
         </p>
@@ -134,20 +134,20 @@ export default function HouseholdInvites() {
                 value={issued.token}
                 aria-label="Invitation token"
                 rows={2}
-                className="mt-1.5 w-full rounded-lg border p-2 text-[0.6875rem] font-semibold outline-none"
+                className="mt-1.5 w-full rounded-lg border p-2 text-[0.75rem] font-semibold outline-none"
                 style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--muted)' }}
               />
               <button onClick={copyToken} className="press mt-1.5 w-full rounded-lg border py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
                 <span className="inline-flex items-center justify-center gap-1.5"><Copy size={12} /> {copied ? 'Copied' : 'Copy token'}</span>
               </button>
-              <p className="mt-1.5 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+              <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                 Expires in {issued.expiresInHours || 168} hours. The server stores only a hash, so this is the only copy.
               </p>
             </div>
           )}
         </>
       ) : (
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Sign in to invite someone — invitations travel through your household's private server record, so both accounts need to exist.
         </p>
       )}
@@ -160,7 +160,7 @@ export default function HouseholdInvites() {
           placeholder="Paste the invitation token here"
           aria-label="Invitation token to accept"
           rows={2}
-          className="mt-1.5 w-full rounded-xl border p-2 text-[0.6875rem] font-semibold outline-none"
+          className="mt-1.5 w-full rounded-xl border p-2 text-[0.75rem] font-semibold outline-none"
           style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button

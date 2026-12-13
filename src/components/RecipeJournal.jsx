@@ -26,7 +26,7 @@ export default function RecipeJournal({ app, recipeId }) {
   const muted = { color: 'var(--muted)' };
   return (
     <div className="mt-3 pt-3 border-t space-y-2" style={{ borderColor: 'var(--line)' }}>
-      <p className="inline-flex items-center gap-1.5 text-[0.78125rem] font-bold" style={history ? undefined : muted}>
+      <p className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold" style={history ? undefined : muted}>
         <History size={13} aria-hidden="true" />
         {cookedLabel(history) || 'Not cooked yet — cook mode records it when you do.'}
       </p>

@@ -106,7 +106,7 @@ export default function RecipesTab({ openRecipe }) {
   return (
     <div className="pb-6">
       <div className="hero-gradient px-5 pt-1 pb-3">
-        <div className="mt-3 flex gap-2 rise rise-1">
+        <div className="mt-3 flex gap-2">
           <div className="relative min-w-0 flex-1">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--faint)' }} />
             <input
@@ -114,20 +114,20 @@ export default function RecipesTab({ openRecipe }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search recipes, cuisines, ingredients…"
               aria-label="Search recipes"
-              className="w-full rounded-2xl border py-3 pl-9 pr-3 text-[0.875rem] font-semibold outline-none focus:ring-2"
+              className="w-full rounded-xl border py-3 pl-9 pr-3 text-[0.9375rem] font-semibold outline-none focus:ring-2"
               style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)', '--tw-ring-color': 'var(--accent-soft)' }}
             />
           </div>
           <button
             onClick={() => setSheet('filters')}
             aria-label="Filters"
-            className="press relative flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border"
+            className="press relative flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border"
             style={{ background: 'var(--card)', borderColor: active ? 'var(--accent)' : 'var(--line)', color: active ? 'var(--accent)' : 'var(--muted)' }}
           >
             <SlidersHorizontal size={17} />
             {active > 0 && (
               <span
-                className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full text-[0.625rem] font-extrabold"
+                className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full text-[0.75rem] font-extrabold"
                 style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               >
                 {active}
@@ -137,26 +137,26 @@ export default function RecipesTab({ openRecipe }) {
         </div>
       </div>
 
-      <div className="mt-4 px-5 flex gap-2 overflow-x-auto no-scrollbar rise rise-1">
+      <div className="mt-4 px-5 flex gap-2 overflow-x-auto no-scrollbar">
         {[['library', `Library (${allRecipes().length})`], ['mine', `Mine (${app.myRecipes.length})`], ['favourites', `Favourites (${app.favourites.length})`], ['folders', `Folders (${app.recipeFolders.length})`], ['collections', `Collections (${app.recipeCollections.length})`]]
           .map(([key, label]) => (
             <Chip key={key} active={view === key} onClick={() => setView(key)}>{label}</Chip>
           ))}
       </div>
 
-      <details className="mt-3 px-5 rise rise-1">
+      <details className="mt-3 px-5">
         <summary
-          className="flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           More recipe tools
-          <span className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>Taste, import and create</span>
+          <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Taste, import and create</span>
         </summary>
       <div className="mt-3">
         <button
           onClick={() => setSheet('taste')}
-          className="press relative w-full overflow-hidden rounded-2xl px-4 py-3 text-left"
-          style={{ background: 'linear-gradient(120deg, var(--accent), var(--accent-deep))', color: 'var(--on-accent)' }}
+          className="press relative w-full overflow-hidden rounded-xl px-4 py-3 text-left"
+          style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="relative z-10 flex items-center gap-3">
             <span
@@ -167,7 +167,7 @@ export default function RecipesTab({ openRecipe }) {
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[0.9375rem] font-black">Taste match</span>
-              <span className="block text-[0.71875rem] font-bold opacity-80">
+              <span className="block text-[0.75rem] font-bold opacity-80">
                 Swipe recipes to tune your AI plans
                 {Object.keys(app.tasteRatings).length ? ` · ${Object.keys(app.tasteRatings).length} rated` : ''}
               </span>
@@ -181,21 +181,21 @@ export default function RecipesTab({ openRecipe }) {
       <div className="mt-3 grid grid-cols-3 gap-2">
         <button
           onClick={() => setSheet('import')}
-          className="press rounded-2xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
+          className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
           <span className="inline-flex items-center gap-1"><Link2 size={13} /> Link, photo or paste</span>
         </button>
         <button
           onClick={() => setSheet('generate')}
-          className="press rounded-2xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
+          className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1"><Sparkles size={13} /> Invent a recipe</span>
         </button>
         <button
           onClick={() => setSheet('shared')}
-          className="press rounded-2xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
+          className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1"><Inbox size={13} /> Add a shared one</span>
@@ -204,7 +204,7 @@ export default function RecipesTab({ openRecipe }) {
       ) : (
         <div className="mt-3 px-5">
           <Card className="!p-3">
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Recipe saving is off for {app.activeMember?.name}. Browsing and cooking still work.
             </p>
           </Card>
@@ -213,15 +213,15 @@ export default function RecipesTab({ openRecipe }) {
       </details>
 
       {view === 'folders' && app.householdAccess.recipes && (
-        <Section className="mt-3 rise rise-1">
+        <Section className="mt-3">
           <RecipeFolders recipes={allRecipes()} selected={folderId} onSelect={setFolderId} />
         </Section>
       )}
 
       {view === 'collections' && app.householdAccess.recipes && (
-        <Section className="mt-3 rise rise-1">
+        <Section className="mt-3">
           <Card>
-            <p className="flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="flex items-center gap-2 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               <FolderOpen size={14} /> Recipe collections
             </p>
             <div className="mt-2 flex gap-2">
@@ -240,7 +240,7 @@ export default function RecipesTab({ openRecipe }) {
                   setCollectionName('');
                 }}
                 disabled={collectionName.trim().length < 2}
-                className="press rounded-xl px-3 py-2 text-[0.78125rem] font-extrabold disabled:opacity-40"
+                className="press rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
                 style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               >
                 Create
@@ -277,16 +277,16 @@ export default function RecipesTab({ openRecipe }) {
       )}
 
       {view === 'library' && !query && (
-        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar px-5 rise rise-1">
+        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar px-5">
           {DISCOVER_FILTERS.map((f) => (
             <Chip key={f} active={filter === f} onClick={() => setFilter(f)}>{f}</Chip>
           ))}
         </div>
       )}
 
-      <Section className="mt-4 rise rise-2">
+      <Section className="mt-4">
         <div className="mb-3 grid min-w-0 gap-2 sm:flex sm:items-center sm:justify-between">
-          <p className="min-w-0 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="min-w-0 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {recipes.length} recipe{recipes.length === 1 ? '' : 's'}
             {/* Named, so this count and the Library tab's total read as the part and the whole. */}
             {view === 'library' && !query.trim() && filter && ` in ${filter}`}
@@ -295,11 +295,11 @@ export default function RecipesTab({ openRecipe }) {
             {filters.diets.length > 0 && ` · ${filters.diets.join(', ')}`}
             {blockedLine && <span style={{ color: 'var(--faint)' }}> · {blockedLine}</span>}
           </p>
-          <select value={tagFilter} onChange={(event) => setTagFilter(event.target.value)} aria-label="Filter recipe tags" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.71875rem] font-bold sm:w-auto sm:max-w-[112px]" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
+          <select value={tagFilter} onChange={(event) => setTagFilter(event.target.value)} aria-label="Filter recipe tags" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.75rem] font-bold sm:w-auto sm:max-w-[112px]" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
             <option value="">All tags</option>
             {['high-protein', 'high-fibre', 'quick', 'budget', 'healthy', 'meal-prep', 'freezer', 'reheatable', 'vegan', 'vegetarian', 'one-pot', 'family', 'comfort'].map((tag) => <option key={tag} value={tag}>{tag.replace('-', ' ')}</option>)}
           </select>
-          <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort recipes" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.71875rem] font-bold sm:w-auto" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
+          <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort recipes" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.75rem] font-bold sm:w-auto" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
             <option value="relevance">Sort: relevant</option>
             <option value="time">Fastest</option>
             <option value="protein">Most protein</option>
@@ -344,15 +344,15 @@ export default function RecipesTab({ openRecipe }) {
                         </span>
                       </div>
                       <div className="p-3">
-                        <p className="font-bold text-[0.84375rem] leading-tight line-clamp-2">{r.name}</p>
-                        <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                        <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2">{r.name}</p>
+                        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                           {formatCookTime(r.time)} · {r.nutritionStatus === 'estimated-from-ingredients' ? '≈' : ''}{r.kcal} kcal · {r.protein}g protein
                         </p>
                         <p className="mt-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
                           {gbp(r.costPerServing, { always: true })}/serving
                         </p>
                         {(app.recipeRatings[r.id] || made.get(r.id)) && (
-                          <p className="mt-1 text-[0.71875rem] font-bold">
+                          <p className="mt-1 text-[0.75rem] font-bold">
                             {app.recipeRatings[r.id] && <span style={{ color: 'var(--warn)' }}>★ {app.recipeRatings[r.id]}/5</span>}
                             {app.recipeRatings[r.id] && made.get(r.id) && ' · '}
                             {made.get(r.id) && <span style={{ color: 'var(--muted)' }}>{lastMadeLabel(made.get(r.id))}</span>}
@@ -393,7 +393,7 @@ export default function RecipesTab({ openRecipe }) {
         {shown < recipes.length && (
           <button
             onClick={() => setShown((n) => n + PAGE)}
-            className="press mt-3 w-full rounded-2xl border py-3 text-[0.84375rem] font-extrabold"
+            className="press mt-3 w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Show {Math.min(PAGE, recipes.length - shown)} more

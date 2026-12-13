@@ -11,16 +11,19 @@
  * suggestion. "Nothing is on fire" is a real answer and a useful one.
  */
 
+import { CalendarDays, Compass, LeafyGreen, Settings, ShoppingCart, UtensilsCrossed } from 'lucide-react';
 import { Card } from './ui.jsx';
-import { Glyph } from './icons.jsx';
 
-const GLYPH = {
-  'use-soon': '🥬',
-  'confirm-loop': '🍽️',
-  'recover-week': '🧭',
-  'plan-week': '📅',
-  shop: '🛒',
-  setup: '⚙️',
+// Stroke icons, mapped from the next-action ids in lib/next-action.js.
+// (These were emoji glyphs; the README already promised no emoji in
+// the UI, and one icon family keeps the card honest at any size.)
+const ACTION_ICON = {
+  'use-soon': LeafyGreen,
+  'confirm-loop': UtensilsCrossed,
+  'recover-week': Compass,
+  'plan-week': CalendarDays,
+  shop: ShoppingCart,
+  setup: Settings,
 };
 
 export default function NextActionCard({ action, onRun }) {
@@ -29,7 +32,7 @@ export default function NextActionCard({ action, onRun }) {
       <section className="px-5" aria-label="Next action">
         <Card>
           <p className="text-[0.9375rem] font-extrabold">Nothing needs you right now</p>
-          <p className="mt-0.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Your week is planned and the list is done. Cook something, and Forq will learn from it.
           </p>
         </Card>
@@ -42,13 +45,13 @@ export default function NextActionCard({ action, onRun }) {
       <Card>
         <div className="flex items-start gap-3">
           <span
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
             style={{ background: 'var(--accent-soft)' }}
           >
-            <Glyph e={GLYPH[action.id] || '🍽️'} size={18} />
+            {(() => { const Icon = ACTION_ICON[action.id] || UtensilsCrossed; return <Icon size={18} strokeWidth={1.8} aria-hidden="true" />; })()}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Next
             </p>
             <p className="mt-0.5 text-[0.9375rem] font-extrabold">{action.title}</p>

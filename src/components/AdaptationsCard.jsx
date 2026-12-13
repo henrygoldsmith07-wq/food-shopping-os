@@ -32,7 +32,7 @@ export default function AdaptationsCard() {
   return (
     <section className="px-5" aria-label="Changes Forq made">
       <Card className="!p-4">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
           <Sparkles size={12} /> Changed for you
         </p>
         <div className="mt-2.5 space-y-3">
@@ -41,7 +41,7 @@ export default function AdaptationsCard() {
             return (
               <div key={row.id} className="space-y-1">
                 <p className="text-[0.8125rem] font-extrabold leading-snug">{row.title}</p>
-                <p className="text-[0.71875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                <p className="text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                   {row.evidence}
                   {' · '}
                   <span style={{ color: tone.color }}>{tone.label}</span>
@@ -50,7 +50,7 @@ export default function AdaptationsCard() {
                   <button
                     type="button"
                     onClick={() => undo(row)}
-                    className="press inline-flex items-center gap-1 text-[0.71875rem] font-extrabold"
+                    className="press inline-flex items-center gap-1 text-[0.75rem] font-extrabold"
                     style={{ color: 'var(--muted)' }}
                     aria-label={`Undo: ${row.title}`}
                   >
@@ -65,7 +65,7 @@ export default function AdaptationsCard() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="press mt-3 text-[0.71875rem] font-extrabold"
+            className="press mt-3 text-[0.75rem] font-extrabold"
             style={{ color: 'var(--accent)' }}
           >
             {open ? 'Show fewer' : `Show ${adaptations.length - 3} more change${adaptations.length - 3 === 1 ? '' : 's'}`}

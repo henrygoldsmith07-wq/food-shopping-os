@@ -17,7 +17,7 @@ export default function PantryChecks({ app, confidenceChecks, conflicts }) {
       {confidenceChecks.length > 0 && (
         <Section title={`Check pantry confidence · ${confidenceChecks.length}`} className="!px-0">
           <Card className="space-y-3">
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Confirm stock only where it could change a recipe or shopping recommendation.
             </p>
             {confidenceChecks.length > 1 && (
@@ -35,12 +35,12 @@ export default function PantryChecks({ app, confidenceChecks, conflicts }) {
                 <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />
                 <div className="min-w-0 flex-1">
                   <p className="font-bold text-[0.8125rem] truncate">{item.name}</p>
-                  <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{confidence.reason}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{confidence.reason}</p>
                 </div>
                 <button
                   onClick={() => app.confirmPantryItem(item.id)}
                   aria-label={`Confirm ${item.name}`}
-                  className="press shrink-0 rounded-xl border px-2.5 py-1.5 text-[0.71875rem] font-extrabold"
+                  className="press shrink-0 rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                   style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
                 >
                   Confirm stock
@@ -57,25 +57,25 @@ export default function PantryChecks({ app, confidenceChecks, conflicts }) {
             {conflicts.slice(0, 8).map((conflict) => (
               <div key={conflict.id} className="border-b pb-3 last:border-0 last:pb-0" style={{ borderColor: 'var(--line)' }}>
                 <p className="font-bold text-[0.8125rem]">{conflict.title}</p>
-                <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{conflict.reason}</p>
+                <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{conflict.reason}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button
                     onClick={() => app.resolvePantryConflict(conflict.id, 'keep_separate')}
-                    className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                    className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                     style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                   >
                     Keep separate
                   </button>
                   <button
                     onClick={() => app.resolvePantryConflict(conflict.id, 'merge')}
-                    className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                    className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                     style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
                   >
                     Merge as written
                   </button>
                   <button
                     onClick={() => app.resolvePantryConflict(conflict.id, 'dismiss')}
-                    className="press rounded-xl px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                    className="press rounded-xl px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                     style={{ color: 'var(--faint)' }}
                   >
                     Dismiss

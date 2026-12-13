@@ -74,24 +74,24 @@ export default function PlanSimulator() {
         </label>
       </div>
       <div className="flex items-center justify-between">
-        <p className="text-[0.78125rem] font-bold">Only use equipment I have</p>
+        <p className="text-[0.8125rem] font-bold">Only use equipment I have</p>
         <Chip active={strictEquipment} onClick={() => setStrictEquipment((value) => !value)}>{strictEquipment ? 'On' : 'Off'}</Chip>
       </div>
       {best ? (
         <>
-          <div className="rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
+          <div className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
             <p className="text-[0.8125rem] font-extrabold">Best scenario: {best.meals.slice(0, 3).map((meal) => meal.name || meal.title).join(' · ')}</p>
-            <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{simulation.summary}</p>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{simulation.summary}</p>
           </div>
           <button className="press text-left text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }} onClick={() => setShowAll((value) => !value)}>
             <span className="inline-flex items-center gap-1.5"><Sparkles size={13} /> {showAll ? 'Hide trade-offs' : 'Show trade-offs'}</span>
           </button>
-          {showAll && <ul className="space-y-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{simulation.tradeoffs.map((reason) => <li key={reason}>• {reason}</li>)}</ul>}
+          {showAll && <ul className="space-y-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{simulation.tradeoffs.map((reason) => <li key={reason}>• {reason}</li>)}</ul>}
         </>
       ) : <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Add recipes to simulate a plan.</p>}
       {best && (
         <button
-          className="press w-full rounded-2xl border px-3 py-2.5 text-[0.75rem] font-extrabold"
+          className="press w-full rounded-xl border px-3 py-2.5 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
           onClick={saveCurrent}
         >
@@ -101,15 +101,15 @@ export default function PlanSimulator() {
       {saved.length > 0 && (
         <ul className="space-y-1.5">
           {saved.slice().reverse().map((simulation) => (
-            <li key={simulation.id} className="flex items-center gap-2 rounded-2xl border px-3 py-2" style={{ borderColor: 'var(--line)' }}>
+            <li key={simulation.id} className="flex items-center gap-2 rounded-xl border px-3 py-2" style={{ borderColor: 'var(--line)' }}>
               <button className="min-w-0 flex-1 text-left" onClick={() => restore(simulation)}>
                 <span className="block truncate text-[0.75rem] font-extrabold">{simulation.label || 'Saved scenario'}</span>
-                <span className="block truncate text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {simulation.score == null ? '' : `${simulation.score}/100 · `}{simulation.meals?.length || 0} meals
                 </span>
               </button>
               <button
-                className="press shrink-0 text-[0.6875rem] font-extrabold"
+                className="press shrink-0 text-[0.75rem] font-extrabold"
                 style={{ color: 'var(--muted)' }}
                 aria-label={`Delete saved scenario ${simulation.label || ''}`}
                 onClick={() => app.deletePlanSimulation(simulation.id)}

@@ -17,7 +17,7 @@ const Capability = ({ Icon, title, status, children }) => (
   <Card className="!p-3">
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <p className="font-bold text-[0.84375rem] inline-flex items-center gap-1.5"><Icon size={15} /> {title}</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Icon size={15} /> {title}</p>
         <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{children}</p>
       </div>
       <Pill tone={status === 'Ready' ? 'good' : status === 'Partial' ? 'accent' : 'muted'}>{status}</Pill>
@@ -41,7 +41,7 @@ function CaptureCard({ onOpenAssistant }) {
       <Card className="!p-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-bold text-[0.84375rem] inline-flex items-center gap-1.5"><Mic size={15} /> Voice assistant</p>
+            <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Mic size={15} /> Voice assistant</p>
             <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {support.speech ? 'Ask the food coach by voice using browser speech recognition.' : 'Speech recognition is unavailable here; typed questions still work.'}
             </p>
@@ -63,7 +63,7 @@ function PredictionsCard({ trip, stock, budget }) {
   return (
     <div className="space-y-2.5">
       <Card>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><CalendarClock size={15} /> Next shopping trip</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><CalendarClock size={15} /> Next shopping trip</p>
         {trip ? (
           <>
             <p className="mt-1 text-[1.375rem] font-extrabold">{prettyDate(trip.date)}</p>
@@ -81,7 +81,7 @@ function PredictionsCard({ trip, stock, budget }) {
         ) : <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Three dated shopping trips are needed before Forq predicts another.</p>}
       </Card>
       <Card>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><PackageSearch size={15} /> Predicted low stock</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><PackageSearch size={15} /> Predicted low stock</p>
         {stock.length ? (
           <div className="mt-2 space-y-2">
             {stock.slice(0, 6).map((item) => (
@@ -90,7 +90,7 @@ function PredictionsCard({ trip, stock, budget }) {
                   <p className="text-[0.8125rem] font-bold">{item.name}</p>
                   <Pill tone={item.overdueDays ? 'warn' : 'muted'}>{item.overdueDays ? `${item.overdueDays}d overdue` : `due ${item.dueDate.slice(8)}`}</Pill>
                 </div>
-                <p className="mt-0.5 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.reason}</p>
+                <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.reason}</p>
                 <PredictionCorrection
                   predictionType="low_stock"
                   predictionKey={item.name}
@@ -104,7 +104,7 @@ function PredictionsCard({ trip, stock, budget }) {
         ) : <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Nothing has enough repeat purchase history to predict yet.</p>}
       </Card>
       <Card>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><TriangleAlert size={15} /> Budget overrun</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><TriangleAlert size={15} /> Budget overrun</p>
         {budget ? (
           <>
             <div className="mt-1 flex items-center gap-2">
@@ -128,20 +128,20 @@ function SmartRemindersCard() {
       reminder.kind === suggestion.kind && reminder.times.join() === suggestion.times.join()));
   return (
     <Card>
-      <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><Bell size={15} /> Smart reminders</p>
+      <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><Bell size={15} /> Smart reminders</p>
       {suggestions.length ? (
         <>
           <div className="mt-2 space-y-2">
             {suggestions.slice(0, 4).map((suggestion) => (
               <div key={suggestion.key} className="rounded-xl p-2.5" style={{ background: 'var(--card-2)' }}>
                 <p className="text-[0.8125rem] font-bold">{suggestion.label} · {suggestion.times.join(', ')}</p>
-                <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{suggestion.why}</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{suggestion.why}</p>
               </div>
             ))}
           </div>
           <button
             onClick={() => app.addSuggestedReminders(suggestions)}
-            className="press mt-3 w-full rounded-xl py-2.5 text-[0.78125rem] font-extrabold"
+            className="press mt-3 w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Add {suggestions.length} smart reminder{suggestions.length === 1 ? '' : 's'}
@@ -181,7 +181,7 @@ function PlaceRemindersCard() {
 
   return (
     <Card>
-      <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><MapPin size={15} /> Foreground location reminder</p>
+      <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><MapPin size={15} /> Foreground location reminder</p>
       <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         Saves a 200m area on this device and watches for re-entry only while Forq is open and notifications are allowed. Background geofencing requires a native app and is not claimed here.
       </p>
@@ -208,7 +208,7 @@ function PlaceRemindersCard() {
             <div key={place.id} className="flex items-center gap-2 rounded-xl p-2.5" style={{ background: 'var(--card-2)' }}>
               <div className="min-w-0 flex-1">
                 <p className="text-[0.8125rem] font-bold truncate">{place.label}</p>
-                <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{place.radius}m · while open</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{place.radius}m · while open</p>
               </div>
               <Toggle label={`${place.on ? 'Disable' : 'Enable'} ${place.label}`} on={place.on} onChange={() => app.togglePlaceReminder(place.id)} />
               <button onClick={() => app.removePlaceReminder(place.id)} aria-label={`Delete ${place.label}`} className="press p-1" style={{ color: 'var(--faint)' }}>
@@ -252,14 +252,14 @@ export default function SmartFeaturesPanel({ onOpenAssistant, onNavigate }) {
       <CaptureCard onOpenAssistant={onOpenAssistant} />
       <PredictionsCard trip={trip} stock={stock} budget={budget} />
       <Card>
-        <p className="font-bold text-[0.875rem] inline-flex items-center gap-1.5"><ListPlus size={15} /> Auto-generated list</p>
+        <p className="font-bold text-[0.9375rem] inline-flex items-center gap-1.5"><ListPlus size={15} /> Auto-generated list</p>
         <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Combines pantry items marked low with products due from repeat purchase cadence, excluding anything already listed.
         </p>
         <button
           onClick={addList}
           disabled={(!generated.length && !added) || !app.householdAccess.shopping}
-          className="press mt-3 w-full rounded-xl py-2.5 text-[0.78125rem] font-extrabold disabled:opacity-40"
+          className="press mt-3 w-full rounded-xl py-2.5 text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           {added

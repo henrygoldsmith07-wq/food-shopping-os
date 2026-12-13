@@ -33,7 +33,7 @@ const NutrientRow = ({ row, editing, onTarget }) => (
             className="w-20 rounded-xl border px-2 py-1 text-[0.8125rem] font-bold text-right outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
-          <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>{row.unit}</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{row.unit}</span>
         </span>
       ) : (
         <span className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
@@ -51,12 +51,12 @@ const NutrientRow = ({ row, editing, onTarget }) => (
           height={5}
         />
       </div>
-      <span className="w-10 text-right text-[0.6875rem] font-bold tabular-nums" style={{ color: TONE_COLOR[row.tone] }}>
+      <span className="w-10 text-right text-[0.75rem] font-bold tabular-nums" style={{ color: TONE_COLOR[row.tone] }}>
         {row.value === null ? '—' : `${row.pct}%`}
       </span>
     </div>
     {(row.estimated > 0 || row.unknownCount > 0) && (
-      <p className="mt-1 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         {row.known > 0 && <>{formatAmount(row.key, row.known)} known</>}
         {row.known > 0 && row.estimated > 0 && ' · '}
         {row.estimated > 0 && <>{formatAmount(row.key, row.estimated)} estimated</>}
@@ -79,7 +79,7 @@ const WaterCard = () => {
   return (
     <Card>
       <div className="flex items-baseline justify-between">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Water intake</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Water intake</p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {total.toLocaleString()} / {target.toLocaleString()} ml
         </p>
@@ -91,14 +91,14 @@ const WaterCard = () => {
           <button
             key={ml}
             onClick={() => app.addWaterMl(ml)}
-            className="press flex-1 rounded-2xl border py-2 text-[0.78125rem] font-extrabold"
+            className="press flex-1 rounded-xl border py-2 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
             +{ml} ml
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+      <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
         {fromGlasses.toLocaleString()} ml tracked ({app.water} glass{app.water === 1 ? '' : 'es'}
         {app.waterExtraMl ? ` + ${app.waterExtraMl} ml` : ''}) · {fromDrinks.toLocaleString()} ml from
         food and drinks in your diary
@@ -154,7 +154,7 @@ export default function NutritionPanel() {
           </div>
         </div>
         {(alerts.over.length > 0 || alerts.low.length > 0) && (
-          <p className="mt-3 pt-3 border-t text-[0.78125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
+          <p className="mt-3 pt-3 border-t text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
             {alerts.over.length > 0 && <>Over: {alerts.over.map((r) => r.label).join(', ')}. </>}
             {alerts.low.length > 0 && <>Short on: {alerts.low.slice(0, 4).map((r) => r.label).join(', ')}.</>}
           </p>
@@ -163,29 +163,27 @@ export default function NutritionPanel() {
 
       {/* Data quality — known vs estimated vs unknown */}
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           Nutrient data quality
         </p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2 text-[0.75rem] font-semibold">
-          <div>
-            <p style={{ color: 'var(--faint)' }}>Known amount</p>
-            <p className="font-bold">{(quality.knownAmount ?? 0).toLocaleString()} kcal</p>
-          </div>
-          <div>
-            <p style={{ color: 'var(--faint)' }}>Estimated amount</p>
-            <p className="font-bold">{(quality.estimatedAmount ?? 0).toLocaleString()} kcal</p>
-          </div>
-          <div>
-            <p style={{ color: 'var(--faint)' }}>Data coverage</p>
-            <p className="font-bold">{quality.coverage ?? app.coverage.pct}%</p>
-          </div>
-          <div>
-            <p style={{ color: 'var(--faint)' }}>Confidence</p>
-            <p className="font-bold capitalize">{quality.confidence || app.coverage.confidence || '—'}</p>
-          </div>
+        {/* Receipt-ticket rows (docs/DESIGN.md): data-quality figures
+            worked out line by line, not a 2x2 boxed KPI grid. */}
+        <div className="mt-2.5 space-y-1.5 text-[0.75rem] font-semibold">
+          {[
+            ['Known amount', `${(quality.knownAmount ?? 0).toLocaleString()} kcal`],
+            ['Estimated amount', `${(quality.estimatedAmount ?? 0).toLocaleString()} kcal`],
+            ['Data coverage', `${quality.coverage ?? app.coverage.pct}%`],
+            ['Confidence', quality.confidence || app.coverage.confidence || '—'],
+          ].map(([label, value]) => (
+            <p key={label} className="ticket-row">
+              <span style={{ color: 'var(--faint)' }}>{label}</span>
+              <span className="ticket-leader" aria-hidden="true" />
+              <span className="ticket-value font-bold capitalize">{value}</span>
+            </p>
+          ))}
         </div>
         {(quality.unknownEntries > 0 || app.coverage.unknownEntries > 0) && (
-          <p className="mt-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {quality.unknownEntries ?? app.coverage.unknownEntries} diary entr
             {(quality.unknownEntries ?? app.coverage.unknownEntries) === 1 ? 'y has' : 'ies have'} no measured energy —
             unknown amount is not counted as zero.
@@ -196,7 +194,7 @@ export default function NutritionPanel() {
       <Card>
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Salt equivalent</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Salt equivalent</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Converted from tracked sodium</p>
           </div>
           <p className="text-[0.8125rem] font-bold tabular-nums">{salt} g / {saltTarget} g</p>
@@ -212,9 +210,9 @@ export default function NutritionPanel() {
       </Card>
 
       {/* Honesty about where the numbers come from */}
-      <div className="flex items-start gap-2 rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
+      <div className="flex items-start gap-2 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
         <Info size={14} className="mt-0.5 shrink-0" style={{ color: 'var(--faint)' }} />
-        <p className="text-[0.71875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
           Micronutrients are carried by {app.coverage.pct}% of today’s measured calories.
           Missing fields stay unknown — they are never treated as zero. Quick-adds only
           contribute the macros you typed.
@@ -224,7 +222,7 @@ export default function NutritionPanel() {
       <div className="flex gap-2">
         <button
           onClick={() => setEditing((v) => !v)}
-          className="press flex-1 rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+          className="press flex-1 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
           style={editing
             ? { background: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' }
             : { borderColor: 'var(--line)' }}
@@ -237,7 +235,7 @@ export default function NutritionPanel() {
           <button
             onClick={app.resetTargets}
             aria-label="Reset targets"
-            className="press rounded-2xl border px-4"
+            className="press rounded-xl border px-4"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             <RotateCcw size={15} />
@@ -258,12 +256,12 @@ export default function NutritionPanel() {
               />
             ))}
             {group.id === 'other' && app.youth.alcohol && totals.alcohol > 0 && (
-              <p className="pb-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="pb-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {units} UK unit{units === 1 ? '' : 's'} today · guidance is under 14 a week.
               </p>
             )}
             {group.id === 'other' && app.youth.on && (
-              <p className="pb-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="pb-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {YOUTH_COPY.caffeine}
               </p>
             )}

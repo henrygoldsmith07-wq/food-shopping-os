@@ -38,11 +38,11 @@ export default function ShopSheets({
           <OffersPanel />
           {honestOffers.filter((row) => !row.quality.honest && row.offer.kind === 'multibuy').length > 0 && (
             <Card className="!p-3 space-y-2" style={{ background: 'var(--card-2)' }}>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                 Deals that can't fire on this list
               </p>
               {honestOffers.filter((row) => !row.quality.honest && row.offer.kind === 'multibuy').map(({ offer, quality }) => (
-                <p key={offer.id} className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p key={offer.id} className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {offer.label}: {quality.note}
                 </p>
               ))}
@@ -58,7 +58,7 @@ export default function ShopSheets({
           {routeOrder.map((aisle, index) => (
             <Card key={aisle} className="!p-3 flex items-center justify-between gap-2">
               <span className="text-[0.8125rem] font-extrabold truncate">
-                <span className="mr-2 text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>{index + 1}</span>
+                <span className="mr-2 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{index + 1}</span>
                 {aisle}
               </span>
               <span className="flex gap-1.5 shrink-0">
@@ -88,7 +88,7 @@ export default function ShopSheets({
           <button
             type="button"
             onClick={saveRoute}
-            className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+            className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Save route for {store}

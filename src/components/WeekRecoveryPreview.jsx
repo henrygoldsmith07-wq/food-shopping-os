@@ -35,7 +35,7 @@ export default function WeekRecoveryPreview({ recovery, onApply, onUndo, goTab }
       {active && (
         <Card style={{ borderColor: 'var(--accent)' }}>
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Week recovery
             </p>
             <Pill tone={recovery.disruption <= 1 ? 'good' : recovery.disruption === 2 ? 'warn' : 'danger'}>
@@ -76,7 +76,7 @@ export default function WeekRecoveryPreview({ recovery, onApply, onUndo, goTab }
             <button
               type="button"
               onClick={apply}
-              className="press rounded-2xl px-4 py-2.5 text-[0.8125rem] font-extrabold"
+              className="press rounded-xl px-4 py-2.5 text-[0.8125rem] font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               Apply repairs
@@ -84,7 +84,7 @@ export default function WeekRecoveryPreview({ recovery, onApply, onUndo, goTab }
             <button
               type="button"
               onClick={() => goTab('plan')}
-              className="press rounded-2xl border px-4 py-2.5 text-[0.8125rem] font-extrabold"
+              className="press rounded-xl border px-4 py-2.5 text-[0.8125rem] font-extrabold"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               Review plan

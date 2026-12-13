@@ -32,12 +32,12 @@ function SafetyView() {
   return (
     <>
       <Card>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>What this leaves you</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What this leaves you</p>
         <p className="mt-0.5 text-[1.375rem] font-extrabold">
           {left.toLocaleString()} <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>of {total.toLocaleString()} dishes</span>
         </p>
         <div className="mt-2"><Meter value={left} max={total || 1} /></div>
-        <p className="mt-1.5 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-1.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {removed === 0
             ? 'Nothing is being filtered out. Add an allergen below and the book shrinks immediately.'
             : `${removed.toLocaleString()} removed — ${pct}% of the book is still on the table.`}
@@ -46,10 +46,10 @@ function SafetyView() {
 
       <Card className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <p className="font-bold text-[0.875rem]">Allergies</p>
+          <p className="font-bold text-[0.9375rem]">Allergies</p>
           {app.allergies.length > 0 && <Pill tone="danger">{app.allergies.length} set</Pill>}
         </div>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           A recipe naming one of these is <strong>never offered</strong> — not ranked down, not shown
           with a warning. The fourteen below are the ones UK labelling law makes declarable.
         </p>
@@ -59,8 +59,8 @@ function SafetyView() {
           ))}
         </div>
         {app.allergies.length > 0 && (
-          <div className="rounded-2xl p-3" style={{ background: 'var(--card-2)' }}>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--faint)' }}>Where these hide</p>
+          <div className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
+            <p className="text-[0.75rem] font-bold mb-1" style={{ color: 'var(--faint)' }}>Where these hide</p>
             {app.allergies.map((id) => {
               const found = ALLERGENS.find((a) => a.id === id);
               if (!found?.also?.length) return null;
@@ -76,8 +76,8 @@ function SafetyView() {
       </Card>
 
       <Card className="space-y-2.5">
-        <p className="font-bold text-[0.875rem]">Religious & cultural</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="font-bold text-[0.9375rem]">Religious & cultural</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Treated as a hard line, like an allergy. Forq matches ingredient words — it doesn’t
           certify anything, and no app can.
         </p>
@@ -89,8 +89,8 @@ function SafetyView() {
       </Card>
 
       <Card className="space-y-2.5">
-        <p className="font-bold text-[0.875rem]">Intolerances</p>
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="font-bold text-[0.9375rem]">Intolerances</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           These <strong>flag</strong> rather than remove. The amount is the point, and only you know
           your threshold — so the recipe stays and tells you what’s in it.
         </p>
@@ -111,7 +111,7 @@ function TasteView() {
   return (
     <>
       <Card className="space-y-2.5">
-        <p className="font-bold text-[0.875rem]">How you eat</p>
+        <p className="font-bold text-[0.9375rem]">How you eat</p>
         <div className="flex flex-wrap gap-2">
           {DIET_PATTERNS.map((d) => (
             <Chip key={d.id} active={app.diets.includes(d.id)} onClick={() => app.toggleDiet(d.id)}>{d.label}</Chip>
@@ -123,7 +123,7 @@ function TasteView() {
       </Card>
 
       <Card className="space-y-2.5">
-        <p className="font-bold text-[0.875rem]">Cuisines you like</p>
+        <p className="font-bold text-[0.9375rem]">Cuisines you like</p>
         <div className="flex flex-wrap gap-2">
           {CUISINES.map((c) => (
             <Chip key={c} active={app.cuisines.includes(c)} onClick={() => app.toggleCuisine(c)}>{c}</Chip>
@@ -135,7 +135,7 @@ function TasteView() {
       </Card>
 
       <Card className="space-y-2.5">
-        <p className="font-bold text-[0.875rem]">How much cooking do you fancy?</p>
+        <p className="font-bold text-[0.9375rem]">How much cooking do you fancy?</p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {SKILL_LEVELS.map((s) => (
             <Chip key={s.id} active={app.skill === s.id} onClick={() => app.setSkill(s.id)}>{s.label}</Chip>
@@ -144,7 +144,7 @@ function TasteView() {
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {SKILL_LEVELS.find((s) => s.id === app.skill)?.blurb}.
         </p>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide pt-1" style={{ color: 'var(--faint)' }}>Time you usually have</p>
+        <p className="text-[0.75rem] font-bold pt-1" style={{ color: 'var(--faint)' }}>Time you usually have</p>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {TIME_BUDGETS.map((t) => (
             <Chip key={t.id} active={app.timeBudget === t.id} onClick={() => app.setTimeBudget(t.id)}>{t.label}</Chip>
@@ -179,7 +179,7 @@ function UnitsView() {
       {UNIT_CHOICES.map((choice) => (
         <Card key={choice.key} className="space-y-2">
           <div className="flex items-center justify-between gap-3">
-            <p className="font-bold text-[0.875rem]">{choice.label}</p>
+            <p className="font-bold text-[0.9375rem]">{choice.label}</p>
             <p className="text-[0.8125rem] font-extrabold">{shown[choice.key]}</p>
           </div>
           <div className="flex gap-2 overflow-x-auto no-scrollbar">
@@ -224,8 +224,8 @@ function HomeView() {
               className="flex items-center gap-2 p-3 cursor-grab"
             >
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-[0.84375rem]">{widget.label}</p>
-                {widget.fixed && <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--faint)' }}>Always shown</p>}
+                <p className="font-bold text-[0.9375rem]">{widget.label}</p>
+                {widget.fixed && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>Always shown</p>}
               </div>
               <button onClick={() => app.moveWidget(id, -1)} disabled={i === 0} aria-label={`Move ${widget.label} up`} className="press p-1 disabled:opacity-25" style={{ color: 'var(--muted)' }}>
                 <ChevronUp size={16} />
@@ -243,7 +243,7 @@ function HomeView() {
         <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
           {off.map((widget) => (
             <div key={widget.id} className="flex items-center gap-3 p-3">
-              <p className="min-w-0 flex-1 font-bold text-[0.84375rem]" style={{ color: 'var(--muted)' }}>{widget.label}</p>
+              <p className="min-w-0 flex-1 font-bold text-[0.9375rem]" style={{ color: 'var(--muted)' }}>{widget.label}</p>
               <Toggle label={`Show ${widget.label}`} on={false} onChange={() => app.toggleWidget(widget.id)} />
             </div>
           ))}
@@ -252,7 +252,7 @@ function HomeView() {
 
       <button
         onClick={app.resetWidgets}
-        className="press w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
         style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
       >
         Back to the default layout
@@ -291,7 +291,7 @@ export default function PreferencesPanel() {
       {view === 'units' && <UnitsView />}
       {view === 'home' && <HomeView />}
       <Card className="space-y-3">
-        <div className="flex items-center justify-between"><p className="font-bold text-[0.875rem]">Kitchen profile</p><Pill tone="muted">{app.awayKitchenProfile?.name || 'Home'}</Pill></div>
+        <div className="flex items-center justify-between"><p className="font-bold text-[0.9375rem]">Kitchen profile</p><Pill tone="muted">{app.awayKitchenProfile?.name || 'Home'}</Pill></div>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Tell Forq what appliances are available. Recipe planning will avoid dishes that need equipment you do not have.</p>
         <div className="flex flex-wrap gap-2">
           {['hob', 'oven', 'microwave', 'air-fryer', 'slow-cooker', 'blender', 'rice-cooker', 'toaster', 'grill', 'pressure-cooker'].map((id) => <Chip key={id} active={(app.awayKitchenProfile?.equipment || app.equipment || []).includes(id)} onClick={() => { const current = app.awayKitchenProfile?.equipment || app.equipment || []; const equipment = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]; app.set({ equipment, awayKitchenProfile: { ...(app.awayKitchenProfile || {}), name: app.awayKitchenProfile?.name || 'Home', equipment } }); }}>{id.replace('-', ' ')}</Chip>)}
@@ -300,7 +300,7 @@ export default function PreferencesPanel() {
           <input value={app.awayKitchenProfile?.name || ''} onChange={(event) => app.set({ awayKitchenProfile: { ...(app.awayKitchenProfile || {}), name: event.target.value } })} placeholder="Profile name, e.g. hotel room" aria-label="Kitchen profile name" className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-[0.75rem] font-semibold" style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }} />
           <button onClick={() => app.set({ activeKitchenProfile: app.awayKitchenProfile })} className="press rounded-xl px-3 py-2 text-[0.75rem] font-extrabold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>Use away kit</button>
         </div>
-        {app.activeKitchenProfile?.name && <p className="text-[0.71875rem] font-bold" style={{ color: 'var(--accent)' }}>Planning for: {app.activeKitchenProfile.name}</p>}
+        {app.activeKitchenProfile?.name && <p className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>Planning for: {app.activeKitchenProfile.name}</p>}
       </Card>
     </div>
   );

@@ -17,9 +17,9 @@ const countPlanned = (plan = {}) =>
   Object.values(plan).reduce((sum, day) => sum + Object.values(day || {}).filter(Boolean).length, 0);
 
 const Stat = ({ label, value }) => (
-  <div className="rounded-2xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-    <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-    <p className="mt-1 text-[1.5rem] font-extrabold">{value}</p>
+  <div className="rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+    <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
+    <p className="mt-1 text-[1.375rem] font-extrabold">{value}</p>
   </div>
 );
 
@@ -28,13 +28,13 @@ const PulseBar = ({ row, maxKcal }) => {
   const label = `${row.date}: ${row.entries ? `${row.kcal} kcal, ${row.protein} g protein` : 'not logged'}`;
   return (
     <div className="flex items-center gap-2" role="img" aria-label={label}>
-      <span className="w-14 shrink-0 text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+      <span className="w-14 shrink-0 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
         {new Date(`${row.date}T12:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}
       </span>
       <div className="h-2 flex-1 overflow-hidden rounded-full" style={{ background: 'var(--card-2)' }}>
         <div className="h-full rounded-full" style={{ width: `${width}%`, background: row.entries ? 'var(--accent)' : 'var(--line)' }} />
       </div>
-      <span className="w-14 shrink-0 text-right text-[0.6875rem] font-bold tabular-nums" style={{ color: 'var(--muted)' }}>
+      <span className="w-14 shrink-0 text-right text-[0.75rem] font-bold tabular-nums" style={{ color: 'var(--muted)' }}>
         {row.entries ? `${row.kcal} kcal` : '—'}
       </span>
     </div>
@@ -69,7 +69,7 @@ export default async function CoachDashboard({ params }) {
   return (
     <main className="mx-auto min-h-screen max-w-4xl px-5 py-8" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
       <header className="mb-6 border-b pb-5" style={{ borderColor: 'var(--line)' }}>
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>Forq · read-only coach view</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>Forq · read-only coach view</p>
         <h1 className="mt-1 text-[1.75rem] font-extrabold">{share.household.name}</h1>
         <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Shared as “{share.label}”. Updated {updated}. This link cannot edit, message or export household data.
@@ -85,10 +85,10 @@ export default async function CoachDashboard({ params }) {
               <Stat label="Food entries" value={countEntries(diaryLog)} />
               <Stat label="Meals cooked" value={Array.isArray(diary.cooked) ? diary.cooked.length : 0} />
             </div>
-            <div className="mt-3 rounded-2xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+            <div className="mt-3 rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-extrabold">Recent coaching pulse</p>
-                <span className="text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>Last {pulse.rows.length || 0} recorded days</span>
+                <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Last {pulse.rows.length || 0} recorded days</span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <Stat label="Avg calories" value={pulse.loggedDays ? `${pulse.avgKcal} kcal` : '—'} />
@@ -111,7 +111,7 @@ export default async function CoachDashboard({ params }) {
         {share.scopes.includes('nutrition') && (
           <section aria-labelledby="coach-nutrition">
             <h2 id="coach-nutrition" className="mb-3 text-[1.125rem] font-extrabold">Nutrition settings</h2>
-            <div className="rounded-2xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+            <div className="rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <p className="font-bold capitalize">Goal: {nutrition.goal || 'Not set'}</p>
               <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Dietary patterns: {(nutrition.diets || []).join(', ') || 'none recorded'}

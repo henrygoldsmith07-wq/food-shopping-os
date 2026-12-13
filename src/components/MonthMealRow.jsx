@@ -15,8 +15,8 @@ export default function MonthMealRow({ label, recipe, onEdit, onCook }) {
             ? <FoodArt recipe={recipe} className="h-11 w-11 shrink-0 rounded-xl" />
             : <Utensils size={18} className="shrink-0" style={{ color: 'var(--faint)' }} />}
           <span className="min-w-0 flex-1">
-            <span className="block text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</span>
-            <span className="block truncate font-bold text-[0.90625rem]">{recipe ? recipe.name : 'Nothing planned yet'}</span>
+            <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</span>
+            <span className="block truncate font-bold text-[0.9375rem]">{recipe ? recipe.name : 'Nothing planned yet'}</span>
           </span>
           <Pencil size={14} className="shrink-0" style={{ color: 'var(--faint)' }} />
         </button>
@@ -25,7 +25,7 @@ export default function MonthMealRow({ label, recipe, onEdit, onCook }) {
             type="button"
             onClick={() => onCook(recipe)}
             aria-label={`Cook ${recipe.name} now`}
-            className="press inline-flex shrink-0 flex-col items-center gap-0.5 rounded-xl border px-2 py-1.5 text-[0.625rem] font-extrabold"
+            className="press inline-flex shrink-0 flex-col items-center gap-0.5 rounded-xl border px-2 py-1.5 text-[0.75rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--accent)' }}
           >
             <ChefHat size={14} /> Cook

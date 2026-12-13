@@ -61,17 +61,17 @@ export default function RecipeImportSource({ mode, onRead }) {
       {mode === 'link' && (
         <>
           <label className="block">
-            <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               Recipe or video link
             </span>
-            <div className="mt-1 flex items-center gap-2 rounded-2xl border px-4 py-3" style={fieldStyle}>
+            <div className="mt-1 flex items-center gap-2 rounded-xl border px-4 py-3" style={fieldStyle}>
               <Link2 size={15} style={{ color: 'var(--faint)' }} />
               <input
                 value={url}
                 onChange={(event) => { setUrl(event.target.value); setError(''); }}
                 placeholder="https://tiktok.com/… · youtube.com/… · a recipe page"
                 aria-label="Recipe or video link"
-                className="w-full bg-transparent text-[0.875rem] font-semibold outline-none"
+                className="w-full bg-transparent text-[0.9375rem] font-semibold outline-none"
                 style={{ color: 'var(--ink)' }}
               />
             </div>
@@ -79,7 +79,7 @@ export default function RecipeImportSource({ mode, onRead }) {
           <button
             onClick={() => run(() => importFromLink(url), 'Fetching the page and reading it…')}
             disabled={busy || !isSupportedImportLink(url)}
-            className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
+            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-2">
@@ -87,7 +87,7 @@ export default function RecipeImportSource({ mode, onRead }) {
               {busy ? 'Reading the link…' : 'Fetch this recipe'}
             </span>
           </button>
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Forq fetches the page on your behalf and reads what it says — its recipe data where the
             site publishes any, its caption where it is a video. Amounts a caption never stated stay
             blank rather than being filled in. {PRIVACY_COPY.recipeFetch}
@@ -101,7 +101,7 @@ export default function RecipeImportSource({ mode, onRead }) {
           <button
             onClick={() => fileRef.current?.click()}
             disabled={busy}
-            className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
+            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <span className="inline-flex items-center gap-2">
@@ -109,7 +109,7 @@ export default function RecipeImportSource({ mode, onRead }) {
               {busy ? 'Reading the photo…' : 'Photograph a recipe'}
             </span>
           </button>
-          <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {support.imageText
               ? 'Your browser can read printed text itself, so the page is recognised on your device and only the words are sent on to be laid out.'
               : 'This browser has no text recogniser, so the photo itself is sent to be read. Check every amount before saving.'}
@@ -120,7 +120,7 @@ export default function RecipeImportSource({ mode, onRead }) {
 
       {note && !error && (
         <Card className="!p-3">
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{note}</p>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{note}</p>
         </Card>
       )}
       {error && <Pill tone="danger">{error}</Pill>}

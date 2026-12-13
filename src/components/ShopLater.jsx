@@ -34,16 +34,16 @@ export default function ShopLater({ app, shoppingMode = false }) {
   if (shoppingMode || (!rows.length && !held.length)) return null;
   const shown = open ? rows : rows.slice(0, 3);
   const heldCard = held.length > 0 && (
-    <Section title={`Held for a top-up · ${held.length}`} className="rise rise-2">
+    <Section title={`Held for a top-up · ${held.length}`} className="">
       <Card className="space-y-2">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Not on today’s trip. Each comes back on its own the day before it’s needed.
         </p>
         <ul className="space-y-1.5" aria-label="Items held for a top-up">
           {held.map((item) => (
             <li key={item.id} className="flex items-center justify-between gap-2 text-[0.8125rem]">
               <span className="font-bold">{item.name}{item.qty ? ` · ${item.qty}` : ''}
-                <span className="block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>Back on {dayName(item.topUpOn, app.day)}</span>
+                <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Back on {dayName(item.topUpOn, app.day)}</span>
               </span>
               {canEdit && (
                 <button type="button" className="press min-h-[44px] px-3 text-[0.75rem] font-extrabold" aria-label={`Buy ${item.name} today instead`}
@@ -64,9 +64,9 @@ export default function ShopLater({ app, shoppingMode = false }) {
     <>
     {heldCard}
     {live}
-    <Section title={`Could wait for a top-up · ${rows.length}`} className="rise rise-2">
+    <Section title={`Could wait for a top-up · ${rows.length}`} className="">
       <Card className="space-y-2">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Your plan doesn’t use these until later in the week. Buy them now, or on a midweek top-up while they’re at their freshest.
         </p>
         <ul className="space-y-1.5" aria-label="Items not needed until later this week">
@@ -76,7 +76,7 @@ export default function ShopLater({ app, shoppingMode = false }) {
                 <CalendarClock size={13} aria-hidden="true" style={{ color: 'var(--accent)' }} />
                 {item.name}{item.qty ? ` · ${item.qty}` : ''}
               </span>
-              <span className="block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 First needed {dayName(date, app.day)} {slot} · {recipe}
               </span>
               {canEdit && (

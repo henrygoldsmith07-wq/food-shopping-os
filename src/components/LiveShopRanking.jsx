@@ -33,11 +33,11 @@ export default function LiveShopRanking({ perRetailer = [], name }) {
   return (
     <div className="mt-2.5">
       <div className="flex items-baseline justify-between gap-2 mb-1.5">
-        <p className="text-[0.6875rem] font-extrabold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>
           {byUnit ? `Shops ranked per ${ranking.unitLabel}` : 'Shops ranked by price'}
         </p>
         {spread && spread.saving > 0 && (
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {gbp(spread.saving, { always: true })}
             {byUnit ? ` / ${spread.unitLabel}` : ''} between best and worst
             {spread.pct !== null ? ` · ${spread.pct}%` : ''}
@@ -51,23 +51,23 @@ export default function LiveShopRanking({ perRetailer = [], name }) {
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-baseline gap-1.5">
                 <span
-                  className="shrink-0 text-[0.6875rem] font-extrabold tabular-nums"
+                  className="shrink-0 text-[0.75rem] font-extrabold tabular-nums"
                   style={{ color: row.isCheapest ? 'var(--good)' : 'var(--faint)' }}
                 >
                   {row.rank}
                 </span>
-                <span className="truncate text-[0.78125rem] font-bold">{row.retailer}</span>
+                <span className="truncate text-[0.8125rem] font-bold">{row.retailer}</span>
               </span>
               <span className="flex shrink-0 items-baseline gap-1.5">
                 <span className="text-[0.8125rem] font-extrabold tabular-nums">{gbp(row.price, { always: true })}</span>
                 {row.unit && (
-                  <span className="text-[0.6875rem] font-bold tabular-nums" style={{ color: 'var(--muted)' }}>
+                  <span className="text-[0.75rem] font-bold tabular-nums" style={{ color: 'var(--muted)' }}>
                     {gbp(row.unit.value, { always: true })}
                     {row.unit.dim === 'count' ? ` ${row.unit.unit}` : ` / ${row.unit.unit}`}
                   </span>
                 )}
                 {row.over > 0 && (
-                  <span className="text-[0.6875rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
+                  <span className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
                     +{gbp(row.over, { always: true })}{row.overPct !== null ? ` · ${row.overPct}%` : ''}
                   </span>
                 )}
@@ -86,7 +86,7 @@ export default function LiveShopRanking({ perRetailer = [], name }) {
               />
             </div>
 
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
               <span className="min-w-0 truncate">
                 {row.name}{row.packSize ? ` · ${row.packSize}` : ''}
                 {viaLabel(row.via) ? ` · ${viaLabel(row.via)}` : ''}
@@ -119,21 +119,21 @@ export default function LiveShopRanking({ perRetailer = [], name }) {
       </ol>
 
       {ranking.ticketMisleads && ranking.cheapestByTicket && (
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--warn)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
           {ranking.cheapestByTicket.retailer} has the cheaper ticket at{' '}
           {gbp(ranking.cheapestByTicket.price, { always: true })}, but it is the smaller pack —
           {' '}{ranked[0].retailer} is better value per {ranking.unitLabel}.
         </p>
       )}
       {!byUnit && (
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           {ranking.mixedScales
             ? 'These packs are sized on different scales — by weight against by count — so they are listed by price rather than ranked by value.'
             : 'Not every shop stated a pack size, so this is ranked on the ticket price. The smaller pack will look cheaper.'}
         </p>
       )}
       {ranked.some((row) => row.source === 'monid') && (
-        <p className="mt-1.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+        <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
           {monidLabel}. The shop rows above were read by Forq itself; this one came from a data
           service and should be checked the same way.
         </p>

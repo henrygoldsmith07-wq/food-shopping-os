@@ -59,14 +59,14 @@ const EntryRow = ({ entry, onEdit }) => {
     <button onClick={onEdit} className="press flex w-full items-center gap-3 p-3 text-left" style={{ borderColor: 'var(--line)' }}>
       <Glyph e={entry.emoji} name={entry.name} size={19} style={{ color: 'var(--muted)' }} />
       <span className="min-w-0 flex-1">
-        <span className="block font-bold text-[0.875rem] truncate">{entry.name}</span>
-        <span className="block text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+        <span className="block font-bold text-[0.9375rem] truncate">{entry.name}</span>
+        <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
           {entry.servingLabel}{weight} · {entry.time}
         </span>
       </span>
       <span className="text-right shrink-0">
-        <span className="block font-extrabold text-[0.875rem]">{m.kcal}</span>
-        <span className="block text-[0.625rem] font-bold uppercase" style={{ color: 'var(--faint)' }}>kcal</span>
+        <span className="block font-extrabold text-[0.9375rem]">{m.kcal}</span>
+        <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>kcal</span>
       </span>
     </button>
   );
@@ -126,9 +126,9 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
     <div className="pb-6 space-y-6">
       {/* Header + day totals */}
       <div className="hero-gradient px-5 pt-1 pb-2">
-        <p className="text-[0.8125rem] font-semibold rise" style={{ color: 'var(--muted)' }}>{prettyDate()}</p>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate()}</p>
 
-        <Card className="mt-4 rise rise-1">
+        <Card className="mt-4">
           {/* The ring keeps its size; the figures beside it take a line of their
               own once large text leaves them too little room to sit alongside. */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -142,10 +142,10 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
               sub={`of ${app.kcalGoal.toLocaleString()}`}
             />
             <div className="min-w-0 flex-1 basis-40">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                 Calories remaining
               </p>
-              <p className="mt-1 text-[1.5rem] font-extrabold leading-none" style={{ color: left.kcal >= 0 ? 'var(--ink)' : 'var(--warn)' }}>
+              <p className="mt-1 text-[1.375rem] font-extrabold leading-none" style={{ color: left.kcal >= 0 ? 'var(--ink)' : 'var(--warn)' }}>
                 {left.kcal >= 0 ? left.kcal.toLocaleString() : `${Math.abs(left.kcal).toLocaleString()} over`}
               </p>
               <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -170,7 +170,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
                 </div>
               ))}
             </div>
-          <p className="mt-3 pt-3 border-t text-[0.78125rem] font-bold" style={{ borderColor: 'var(--line)', color: left.kcal >= 0 ? 'var(--good)' : 'var(--warn)' }}>
+          <p className="mt-3 pt-3 border-t text-[0.8125rem] font-bold" style={{ borderColor: 'var(--line)', color: left.kcal >= 0 ? 'var(--good)' : 'var(--warn)' }}>
             {left.kcal >= 0
               ? `${left.kcal.toLocaleString()} kcal left today · ${left.protein}g protein to go`
               : `${Math.abs(left.kcal).toLocaleString()} kcal over your goal`}
@@ -193,7 +193,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
               </span>
             </div>
             <Meter value={app.week.eaten} max={app.weeklyKcalTarget} color={app.week.onTrack ? 'var(--accent)' : 'var(--warn)'} height={5} />
-            <p className="mt-1.5 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {app.week.left >= 0
                 ? `${app.week.left.toLocaleString()} kcal left this week · about ${app.week.perDayLeft.toLocaleString()} a day`
                 : `${Math.abs(app.week.left).toLocaleString()} kcal over for the week so far`}
@@ -202,7 +202,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
 
           <button
             onClick={() => setSheet('nutrition')}
-            className="press mt-3 w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+            className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -212,7 +212,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
 
           <button
             onClick={() => setSheet('micros')}
-            className="press mt-2 w-full rounded-2xl border py-2.5 text-[0.8125rem] font-extrabold"
+            className="press mt-2 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -230,19 +230,19 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
             nobody opens is not a caveat, and this one is about the numbers,
             not a feature of them. */}
         {totals.dataQuality?.confidence !== 'high' && (
-          <p className="mt-2 px-1 text-[0.71875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+          <p className="mt-2 px-1 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
             {nutritionDisclaimer(totals)}
           </p>
         )}
       </div>
 
       {/* Capture shortcuts */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar px-5 rise rise-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar px-5">
         {SHORTCUTS.map(({ id, label, Icon }) => (
           <button
             key={id}
             onClick={() => open(id)}
-            className="press shrink-0 inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-[0.78125rem] font-bold"
+            className="press shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-3 text-[0.8125rem] font-bold"
             style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
           >
             <Icon size={14} /> {label}
@@ -255,11 +255,11 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
         const meal = entries.filter((e) => e.meal === m.key).sort(byTime);
         const sub = sumMacros(meal);
         return (
-          <Section key={m.key} className={`rise rise-${Math.min(4, i + 1)}`}>
+          <Section key={m.key} className={`-${Math.min(4, i + 1)}`}>
             <div className="flex items-baseline justify-between mb-3">
               <h2 className="text-[0.9375rem] font-bold tracking-tight">
                 {m.label}
-                <span className="ml-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="ml-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {sub.kcal} kcal
                 </span>
               </h2>
@@ -276,7 +276,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl shrink-0" style={{ background: 'var(--card-2)', color: 'var(--faint)' }}>
                     <Plus size={18} />
                   </span>
-                  <span className="text-[0.84375rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <span className="text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     Nothing logged — search, scan, snap or say it
                   </span>
                 </button>
@@ -309,9 +309,9 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
       })}
 
       {/* Snacks + timing insight */}
-      <div className="type-responsive-pair px-5 grid gap-3 rise rise-4">
+      <div className="type-responsive-pair px-5 grid gap-3">
         <Card>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
             <Cookie size={12} /> Snacking
           </p>
           <p className="mt-1.5 text-[1.375rem] font-extrabold leading-none">{snacks.count}</p>
@@ -319,12 +319,12 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
             snacks · {snacks.kcal} kcal
           </p>
           <div className="mt-2"><Meter value={snacks.pctOfDay} max={100} height={5} /></div>
-          <p className="mt-1.5 text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
             {snacks.pctOfDay}% of today’s calories
           </p>
         </Card>
         <Card>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
             <Clock size={12} /> Meal timing
           </p>
           {timing ? (
@@ -349,10 +349,10 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
       </div>
 
       {/* Water, caffeine, alcohol */}
-      <Section className="rise rise-4">
+      <Section className="">
         <Card>
           <div className="flex items-baseline justify-between">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold inline-flex items-center gap-1.5" style={{ color: 'var(--faint)' }}>
               <Droplet size={12} /> Water
             </p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -362,7 +362,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
           <div className="mt-2.5"><WaterGlasses /></div>
           <button
             onClick={() => app.addWaterMl(500)}
-            className="tap press mt-2 rounded-full border px-3 py-3 text-[0.71875rem] font-extrabold"
+            className="tap press mt-2 rounded-full border px-3 py-3 text-[0.75rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             +500 ml
@@ -380,23 +380,23 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
             <Pill tone="muted">{app.hydration.fromDrinks.toLocaleString()} ml from food & drink</Pill>
           </div>
           {app.youth.on && (
-            <p className="mt-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {YOUTH_COPY.caffeine}
             </p>
           )}
         </Card>
       </Section>
 
-      <Section className="rise rise-4">
+      <Section className="">
         <button
           onClick={() => open('import')}
-          className="press w-full flex items-center gap-3 rounded-2xl border p-4 text-left"
+          className="press w-full flex items-center gap-3 rounded-xl border p-4 text-left"
           style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
         >
           <Utensils size={18} style={{ color: 'var(--muted)' }} />
           <span className="flex-1">
-            <span className="block font-bold text-[0.875rem]">Import a recipe</span>
-            <span className="block text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <span className="block font-bold text-[0.9375rem]">Import a recipe</span>
+            <span className="block text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Paste a recipe or a link and log a serving with its nutrition worked out.
             </span>
           </span>

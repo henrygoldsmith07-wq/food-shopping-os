@@ -146,14 +146,14 @@ export default function AiAssistant() {
         {messages.map((message, index) => (
           <div key={`${message.role}-${index}`} className={message.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
             <div
-              className="max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.875rem] font-medium leading-relaxed whitespace-pre-line"
+              className="max-w-[85%] rounded-xl px-4 py-2.5 text-[0.9375rem] font-medium leading-relaxed whitespace-pre-line"
               style={message.role === 'user'
                 ? { background: 'var(--accent)', color: 'var(--on-accent)', borderBottomRightRadius: 6 }
                 : { background: 'var(--card)', border: '1px solid var(--line)', borderBottomLeftRadius: 6 }}
             >
               {message.text}
               {message.via && (
-                <p className="mt-1.5 text-[0.6875rem] font-bold" style={{ color: 'var(--faint)' }}>
+                <p className="mt-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                   via {message.via} · from your household AI budget
                 </p>
               )}
@@ -162,7 +162,7 @@ export default function AiAssistant() {
         ))}
         {thinking && (
           <div className="flex justify-start" aria-label="Thinking">
-            <div className="rounded-2xl px-4 py-3" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
+            <div className="rounded-xl px-4 py-3" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
               <span className="inline-flex gap-1">
                 {[0, 1, 2].map((index) => (
                   <span
@@ -195,7 +195,7 @@ export default function AiAssistant() {
         <div className="px-5 pt-1 pb-1 flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <p className="text-[0.75rem] font-extrabold">Server AI</p>
-            <p className="text-[0.6875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
               {usageLoading
                 ? 'Checking household budget…'
                 : usage?.error
@@ -214,7 +214,7 @@ export default function AiAssistant() {
           onClick={askByVoice}
           disabled={!speechSupported}
           aria-label={listening ? 'Stop voice assistant' : 'Ask by voice'}
-          className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border disabled:opacity-40"
+          className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border disabled:opacity-40"
           style={{ borderColor: listening ? 'var(--accent)' : 'var(--line)', color: listening ? 'var(--accent)' : 'var(--muted)' }}
         >
           {listening ? <MicOff size={19} /> : <Mic size={19} />}
@@ -225,13 +225,13 @@ export default function AiAssistant() {
           onKeyDown={(event) => event.key === 'Enter' && send()}
           placeholder="Ask about your food…"
           aria-label="Ask Guidance"
-          className="flex-1 rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+          className="flex-1 rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button
           onClick={() => send()}
           aria-label="Send"
-          className="press flex h-12 w-12 items-center justify-center rounded-2xl"
+          className="press flex h-12 w-12 items-center justify-center rounded-xl"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <ArrowUp size={20} strokeWidth={2.4} />

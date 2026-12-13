@@ -169,7 +169,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
     <div className="pb-10">
       {/* Stage progress */}
       <div className="px-5 pb-3 border-b" style={{ borderColor: 'var(--line)' }}>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           Week loop · stage {stage.n} of {WEEK_LOOP_STAGES.length}
         </p>
         <h2 className="mt-1 text-[1.25rem] font-extrabold tracking-tight">{stage.title}</h2>
@@ -192,7 +192,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
             />
           ))}
         </div>
-        <p className="mt-2 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {WEEK_LOOP_PROMISE}
         </p>
       </div>
@@ -215,11 +215,11 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
               <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
                 <ShoppingCart size={16} /> Aisle order
               </p>
-              <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Tick as you go · {(app.shoppingList || []).filter((i) => i.checked).length} of {(app.shoppingList || []).length} done
               </p>
               {snap.shopCheckCount > 0 && (
-                <p className="mt-1 text-[0.78125rem] font-bold" style={{ color: 'var(--accent)' }}>
+                <p className="mt-1 text-[0.8125rem] font-bold" style={{ color: 'var(--accent)' }}>
                   {snap.shopCheckCount} {snap.shopCheckCount === 1 ? 'thing' : 'things'} to check against your pantry first. Open the Shop tab.
                 </p>
               )}
@@ -233,7 +233,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
             ) : (
               snap.aisleGroups.map(([aisle, items]) => (
                 <div key={aisle}>
-                  <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+                  <p className="mb-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                     {aisle}
                   </p>
                   <div className="space-y-1.5">
@@ -242,7 +242,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
                         key={item.id}
                         type="button"
                         onClick={() => app.toggleChecked(item.id)}
-                        className="press flex w-full items-center gap-3 rounded-2xl border p-3 text-left"
+                        className="press flex w-full items-center gap-3 rounded-xl border p-3 text-left"
                         style={{
                           borderColor: item.checked ? 'var(--accent)' : 'var(--line)',
                           background: item.checked ? 'var(--accent-soft)' : 'var(--card)',
@@ -260,17 +260,17 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
                           <Check size={14} strokeWidth={3} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={`block text-[0.875rem] font-extrabold ${item.checked ? 'line-through' : ''}`}>
+                          <span className={`block text-[0.9375rem] font-extrabold ${item.checked ? 'line-through' : ''}`}>
                             {item.name}
                           </span>
                           {item.qty && (
-                            <span className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.qty}</span>
+                            <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.qty}</span>
                           )}
                           {/* Same arithmetic as the list step and the Shop tab:
                               the trust moment is in-aisle, so the evidence
                               rides along — required, pantry cover, buy. */}
                           {item.requiredQty && (
-                            <span className="block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                            <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                               Need {item.requiredQty}
                               {item.pantryQty ? ` · pantry ${item.pantryQty}` : ' · pantry: no confirmed stock'}
                               {` · buy ${item.qty || '—'}`}
@@ -288,11 +288,11 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
                 household has recorded shops, invisible when it hasn't. */}
             <details className="group">
               <summary
-                className="flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+                className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
               >
                 Prices you’ve paid
-                <span className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   from your own receipts
                 </span>
               </summary>
@@ -308,24 +308,24 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
             <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
               <Package size={16} /> Record shop → pantry
             </p>
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {(app.shoppingList || []).filter((i) => i.checked).length} item
               {(app.shoppingList || []).filter((i) => i.checked).length === 1 ? '' : 's'} ticked.
               Recording moves them into shops and, if you want, the pantry.
             </p>
             <label className="block">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Store</span>
+              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Store</span>
               <input
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
                 placeholder="e.g. Tesco"
-                className="mt-1 w-full rounded-2xl border px-4 py-3 text-[0.875rem] font-semibold outline-none"
+                className="mt-1 w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
                 style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="font-bold text-[0.875rem]">Add bought items to pantry</p>
+                <p className="font-bold text-[0.9375rem]">Add bought items to pantry</p>
                 <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Automatic stock update</p>
               </div>
               <Toggle label="Add to pantry" on={toPantry} onChange={() => setToPantry((v) => !v)} />
@@ -333,7 +333,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
             <button
               type="button"
               onClick={finishShop}
-              className="press w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+              className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               Record shop & stock pantry
@@ -347,7 +347,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
               <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
                 <ChefHat size={16} /> Planned meals ready to cook
               </p>
-              <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Start cooking mode — steps, timers, then leftovers.
               </p>
             </Card>
@@ -355,8 +355,8 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
               <Card key={`${entry.date}-${entry.slot}`} className="!p-3 flex items-center gap-3">
                 <FoodArt recipe={entry.recipe} className="h-12 w-12 shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-extrabold text-[0.875rem] truncate">{entry.recipe?.name}</p>
-                  <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  <p className="font-extrabold text-[0.9375rem] truncate">{entry.recipe?.name}</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {dayShort(entry.date)} · {entry.slot}
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
               <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
                 <Snowflake size={16} /> Leftovers & what’s next
               </p>
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Save spare portions after cooking — the next plan uses the fridge first and buys less.
               </p>
               {(app.leftovers || []).length === 0 ? (
@@ -396,12 +396,12 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
                   <div key={item.id} className="rounded-xl p-3" style={{ background: 'var(--card-2)' }}>
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-bold text-[0.875rem] truncate">{item.name}</p>
+                        <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
                         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                           {item.portions || 1} portion{(item.portions || 1) === 1 ? '' : 's'}
                           {item.expiry ? ` · best by ${shortDate(item.expiry)}` : ''}
                         </p>
-                        <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                        <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                           Source: saved leftover{item.addedAt ? ` · saved ${item.addedAt}` : ''} · next list skips covered meals.
                         </p>
                       </div>
@@ -434,7 +434,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
         )}
 
         {status && (
-          <p role="status" className="text-[0.78125rem] font-semibold" style={{ color: 'var(--accent)' }}>
+          <p role="status" className="text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>
             {status}
           </p>
         )}
@@ -445,7 +445,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
         <button
           type="button"
           onClick={stageIndex === 0 ? onClose : goBack}
-          className="press rounded-2xl border px-4 py-3.5 font-extrabold"
+          className="press rounded-xl border px-4 py-3.5 font-extrabold"
           style={{ borderColor: 'var(--line)' }}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -455,7 +455,7 @@ export default function WeekLoop({ onClose, onCook, initialStep }) {
         <button
           type="button"
           onClick={goNext}
-          className="press flex-1 rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press flex-1 rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center justify-center gap-2">

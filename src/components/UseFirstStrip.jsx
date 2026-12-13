@@ -15,7 +15,7 @@ export default function UseFirstStrip({ openRecipe, openPantry }) {
   return (
     <section className="px-5" aria-label="Use first">
       <Card className="!p-3 space-y-2" label="Use first">
-        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <p className="flex items-center gap-1.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
           <Leaf size={13} /> Use first
         </p>
         <ul className="space-y-1.5">
@@ -23,7 +23,7 @@ export default function UseFirstStrip({ openRecipe, openPantry }) {
             <li key={item.id || item.name} className="flex items-center gap-2">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[0.8125rem] font-extrabold">{item.name}</span>
-                <span className="block truncate text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   Goes off {firstWhen(daysLeft)}{recipe ? ` · ${recipe.name}${alsoUses.length ? ` also uses ${alsoUses[0]}` : ''}` : ''}
                 </span>
               </span>

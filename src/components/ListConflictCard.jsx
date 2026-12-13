@@ -42,7 +42,7 @@ export default function ListConflictCard({ app }) {
   return (
     <Section title={`List conflicts · ${conflicts.length}`} className="!px-0">
       <Card className="space-y-3">
-        <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Two devices changed these while apart. Keep the copy that is right; the other is discarded.
         </p>
         {conflicts.slice(0, 8).map((conflict) => (
@@ -51,28 +51,28 @@ export default function ListConflictCard({ app }) {
               <GitMerge size={13} style={{ color: 'var(--warn)' }} />
               {conflict.name}
             </p>
-            <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {difference(conflict.mine || {}, conflict.theirs || {})}
             </p>
             <div className="mt-1.5 space-y-1">
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 <Glyph e={conflict.mine?.emoji} size={13} /> This device — {describeSide(app, conflict.mine)}
               </p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 <Glyph e={conflict.theirs?.emoji} size={13} /> Household — {describeSide(app, conflict.theirs)}
               </p>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 onClick={() => app.resolveListConflict(conflict.id, 'mine')}
-                className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
               >
                 Keep this device's
               </button>
               <button
                 onClick={() => app.resolveListConflict(conflict.id, 'theirs')}
-                className="press rounded-xl border px-2.5 py-1.5 text-[0.6875rem] font-extrabold"
+                className="press rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
                 style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
               >
                 Keep household's

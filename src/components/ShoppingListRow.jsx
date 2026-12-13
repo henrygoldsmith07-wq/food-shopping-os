@@ -85,12 +85,12 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               "Wholemeal ..." and "Semi-skimmed milk" became "Semi-skim...".
               The name is the one thing a shopping list exists to tell you, so
               it gets two lines rather than an ellipsis. */}
-          <p className={cx('font-bold [overflow-wrap:anywhere]', largeTouch ? 'text-[1rem]' : 'text-[0.875rem]', item.checked && 'line-through opacity-45')}>
+          <p className={cx('font-bold [overflow-wrap:anywhere]', largeTouch ? 'text-[1rem]' : 'text-[0.9375rem]', item.checked && 'line-through opacity-45')}>
             {item.name}
             {item.qty && !qtyEditing && <span className="font-semibold text-[0.75rem]" style={{ color: 'var(--muted)' }}> · {item.qty}</span>}
           </p>
           {item.checked && item.checkedBy && app.members.length > 1 && (
-            <p className="mt-0.5 text-[0.65625rem] font-bold" style={{ color: 'var(--faint)' }}>
+            <p className="mt-0.5 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               ✓ {item.checkedBy === app.activeMemberId
                 ? 'You'
                 : app.members.find((member) => member.id === item.checkedBy)?.name || 'Someone'} ticked this
@@ -102,7 +102,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
             <button
               type="button"
               onClick={() => { setQtyDraft(item.qty); setQtyEditing(true); }}
-              className="press mt-0.5 text-[0.65625rem] font-bold underline underline-offset-2"
+              className="press mt-0.5 text-[0.75rem] font-bold underline underline-offset-2"
               style={{ color: 'var(--faint)' }}
             >edit</button>
           )}
@@ -121,7 +121,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               style={{ background: 'var(--card-2)', borderColor: 'var(--accent)', color: 'var(--ink)' }}
             />
           )}
-          {item.priority === 'high' && <p className="text-[0.625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--warn)' }}>Need it</p>}
+          {item.priority === 'high' && <p className="text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>Need it</p>}
           {/* The arithmetic behind the number — required, what the pantry
               already covers, and what is left to buy. Derived rows carry all
               three from shoppingForPlan; a manually added row carries none,
@@ -129,7 +129,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               never had. "No confirmed stock" is deliberately not "none": an
               unknown pantry must not read as an empty one. */}
           {item.requiredQty && !qtyEditing && (
-            <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Need {item.requiredQty}
               {' · '}
               {item.pantryQty ? `pantry ${item.pantryQty}` : 'pantry: no confirmed stock'}
@@ -143,51 +143,51 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
             </p>
           )}
           {pastCap && (
-            <p className="mt-0.5 inline-flex items-center gap-1 text-[0.65625rem] font-extrabold" style={{ color: 'var(--warn)' }}>
+            <p className="mt-0.5 inline-flex items-center gap-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--warn)' }}>
               Past the week's cap — ranked last so you see what fits first
             </p>
           )}
           {guardOver && (
-            <p className="mt-0.5 inline-flex items-center gap-1 text-[0.65625rem] font-extrabold" style={{ color: 'var(--warn)' }}>
+            <p className="mt-0.5 inline-flex items-center gap-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--warn)' }}>
               Past the week's headroom — this row would take the budget over
             </p>
           )}
           {item.confidenceEvidence && (
-            <p className="text-[0.6875rem] font-bold" style={{ color: item.confidenceEvidence.tone === 'warn' ? 'var(--warn)' : 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: item.confidenceEvidence.tone === 'warn' ? 'var(--warn)' : 'var(--muted)' }}>
               {item.confidenceEvidence.label}{item.confidenceEvidence.sourceLabel ? ` · ${item.confidenceEvidence.sourceLabel}` : ''}
             </p>
           )}
           {item.wasteNote && (
-            <p className="text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--warn)' }}>{item.wasteNote}</p>
+            <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--warn)' }}>{item.wasteNote}</p>
           )}
-          {item.note && <p className="text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>{item.note}</p>}
+          {item.note && <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>{item.note}</p>}
           {item.fromRecipe && (
-            <p className="text-[0.71875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>for {item.fromRecipe}</p>
+            <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>for {item.fromRecipe}</p>
           )}
           {(item.shoppingExplanation?.reasons?.length > 0 || item.explanation) && (
             <details className="mt-1">
-              <summary className="cursor-pointer text-[0.6875rem] font-bold" style={{ color: 'var(--accent)' }}>Why am I buying this?</summary>
-              <div className="mt-1 space-y-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <summary className="cursor-pointer text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>Why am I buying this?</summary>
+              <div className="mt-1 space-y-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {item.explanation && <p>{item.explanation}</p>}
                 {item.shoppingExplanation?.reasons?.map((reason) => <p key={reason}>· {reason}</p>)}
               </div>
             </details>
           )}
           {item.store && (
-            <p className="text-[0.71875rem] font-bold truncate" style={{ color: 'var(--accent)' }}>at {item.store}</p>
+            <p className="text-[0.75rem] font-bold truncate" style={{ color: 'var(--accent)' }}>at {item.store}</p>
           )}
           {item.substitutedFrom && (
-            <p className="text-[0.6875rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
               swap for {item.substitutedFrom}{item.substitutionWhy ? ` · ${item.substitutionWhy}` : ''}
             </p>
           )}
           {item.purchaseWarning && (
-            <p className="mt-1 text-[0.6875rem] font-bold" style={{ color: 'var(--warn)' }}>
+            <p className="mt-1 text-[0.75rem] font-bold" style={{ color: 'var(--warn)' }}>
               Bought {item.purchaseWarning.store || 'recently'} on {item.purchaseWarning.date} · check before buying again
             </p>
           )}
           {comparablePrice && (
-            <p className="text-[0.71875rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+            <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
               £{comparablePrice.value.toFixed(2)} / {comparablePrice.unit}
             </p>
           )}
@@ -203,34 +203,34 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
                 {insight.price.label}
               </Pill>
               {change?.status === 'tracked' && change.pct !== null && (
-                <span className="text-[0.625rem] font-bold" style={{ color: change.direction === 'up' ? 'var(--danger)' : change.direction === 'down' ? 'var(--good)' : 'var(--faint)' }}>
+                <span className="text-[0.75rem] font-bold" style={{ color: change.direction === 'up' ? 'var(--danger)' : change.direction === 'down' ? 'var(--good)' : 'var(--faint)' }}>
                   {change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '·'} {Math.abs(change.pct)}% since last receipt
                 </span>
               )}
             </div>
           )}
           {observedPrice && !observedPrice.error && typeof observedPrice.price === 'number' && (
-            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-semibold" style={{ color: observedPrice.staleness?.tone === 'danger' ? 'var(--muted)' : 'var(--muted)' }}>
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.75rem] font-semibold" style={{ color: observedPrice.staleness?.tone === 'danger' ? 'var(--muted)' : 'var(--muted)' }}>
               <span className="inline-flex items-center gap-1">
                 {gbp(observedPrice.price, { always: true })} · {observedPrice.store || 'Shop not named'}
               </span>
               <Pill tone={observedPrice.staleness?.tone === 'good' ? 'good' : observedPrice.staleness?.tone === 'warn' ? 'warn' : observedPrice.staleness?.tone === 'danger' ? 'danger' : 'muted'}>
                 {observedPrice.staleness?.label || 'community observed'}
               </Pill>
-              <span className="text-[0.625rem]" style={{ color: 'var(--faint)' }}>community observed — not live</span>
+              <span className="text-[0.75rem]" style={{ color: 'var(--faint)' }}>community observed — not live</span>
             </p>
           )}
           {borrowed && borrowed.source !== 'observed' && (
-            <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               about {gbp(borrowed.price, { always: true })} · {borrowed.label}
             </p>
           )}
           {observedPrice?.error && (
-            <p className="mt-1 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{observedPrice.error}</p>
+            <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{observedPrice.error}</p>
           )}
           {app.members.length > 0 && (
             <details className="mt-1">
-              <summary className="inline-flex cursor-pointer list-none rounded-lg px-1 py-1 text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+              <summary className="inline-flex cursor-pointer list-none rounded-lg px-1 py-1 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
                 {item.assigneeId
                   ? `For ${app.members.find((member) => member.id === item.assigneeId)?.name || 'someone'}`
                   : 'Assign to someone'}
@@ -239,7 +239,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
                 value={item.assigneeId || ''}
                 onChange={(event) => app.assignListItem(item.id, event.target.value)}
                 aria-label={`Assign ${item.name}`}
-                className="mt-1 rounded-lg border px-2 py-1 text-[0.6875rem] font-bold"
+                className="mt-1 rounded-lg border px-2 py-1 text-[0.75rem] font-bold"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--muted)' }}
               >
                 <option value="">Anyone</option>
@@ -283,15 +283,15 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
           onClick={() => setSwapping((value) => !value)}
           aria-expanded={swapping}
           aria-label={`Find a substitution for ${item.name}`}
-          className={cx('press mt-2 rounded-full border px-3 py-1.5 text-[0.71875rem] font-extrabold', largeTouch && 'px-4 py-2 text-[0.8125rem]')}
+          className={cx('press mt-2 rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold', largeTouch && 'px-4 py-2 text-[0.8125rem]')}
           style={{ borderColor: 'var(--line)', color: 'var(--accent)' }}
         >
           {swapping ? 'Hide substitutions' : 'Swap this item'}
         </button>
       )}
       {swapping && substitutions.length > 0 && (
-        <div className="mt-2 rounded-2xl border p-2.5 space-y-2" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+        <div className="mt-2 rounded-xl border p-2.5 space-y-2" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Verified substitutions
           </p>
           {substitutions.map((option) => (
@@ -303,7 +303,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
             >
               <span className="block text-[0.8125rem] font-extrabold">{option.name}</span>
-              <span className="mt-0.5 block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>{option.rationale}</span>
+              <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{option.rationale}</span>
             </button>
           ))}
         </div>

@@ -200,7 +200,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
     <>
       <Card className="space-y-4">
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Generate</p>
+          <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Generate</p>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
             {SCOPES.map((s) => <Chip key={s} active={scope === s} onClick={() => setScope(s)}>{s}</Chip>)}
           </div>
@@ -208,7 +208,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
 
         {['A week', 'A month'].includes(scope) && (
           <div>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Meals to plan</p>
+            <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Meals to plan</p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
               <Chip active={mealScope === 'all'} onClick={() => setMealScope('all')}>Breakfast, lunch & dinner</Chip>
               <Chip active={mealScope === 'dinners'} onClick={() => setMealScope('dinners')}>Dinners only</Chip>
@@ -216,12 +216,12 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
           </div>
         )}
 
-        {weeklyBudget !== null && <p className="rounded-2xl border px-3 py-2 text-center text-[0.75rem] font-bold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+        {weeklyBudget !== null && <p className="rounded-xl border px-3 py-2 text-center text-[0.75rem] font-bold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           {weeklyBudget <= budgetSpent ? `This ${scope === 'A month' ? 'month' : 'week'} is over budget by ${gbp(budgetSpent - weeklyBudget, { always: true })}.` : `${gbp(budgetSpent, { always: true })} spent of ${gbp(weeklyBudget, { always: true })} this ${scope === 'A month' ? 'month' : 'week'} — ${gbp(weeklyBudget - budgetSpent, { always: true })} left to rank against.`}
         </p>}
 
         <div className="flex items-center justify-between">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             People
             {app.members.length > 0 && (
               <span className="ml-1.5 normal-case font-semibold" style={{ color: 'var(--muted)' }}>
@@ -234,8 +234,8 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Budget per serving</p>
-            <p className="text-[0.875rem] font-extrabold" style={{ color: 'var(--accent)' }}>{gbp(budget, { always: true })}</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Budget per serving</p>
+            <p className="text-[0.9375rem] font-extrabold" style={{ color: 'var(--accent)' }}>{gbp(budget, { always: true })}</p>
           </div>
           <input
             type="range" min="1" max="4" step="0.25" value={budget}
@@ -245,9 +245,9 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
           />
         </div>
 
-        <div className="rounded-2xl border p-3" style={{ borderColor: 'var(--line)' }}>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Planning for</p>
-          <p className="mt-0.5 text-[0.84375rem] font-bold">{app.goalSummary}</p>
+        <div className="rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Planning for</p>
+          <p className="mt-0.5 text-[0.9375rem] font-bold">{app.goalSummary}</p>
           <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {app.planDiets.length > app.diets.length
               ? 'Includes everyone you cook for — change it under Family in your profile.'
@@ -275,7 +275,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         </div>
 
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Occasion</p>
+          <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Occasion</p>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
             {PLANNER_OCCASIONS.map((o) => <Chip key={o} active={occasion === o} onClick={() => setOccasion(o)}>{o}</Chip>)}
           </div>
@@ -299,13 +299,13 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         </div>
 
         <div className="space-y-2">
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Time available tonight</p>
+          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Time available tonight</p>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
             {[[null, 'No limit'], [15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '60 min']].map(([minutes, label]) => (
               <Chip key={label} active={timeAvailable === minutes} onClick={() => setTimeAvailable(minutes)}>{label}</Chip>
             ))}
           </div>
-          <p className="text-[0.7rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Replan against the time you actually have; longer recipes stay out of the result.
           </p>
         </div>
@@ -316,7 +316,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         </div>
 
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>
+          <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
             My kit
           </p>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
@@ -334,7 +334,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
               );
             })}
           </div>
-          <p className="mt-1.5 text-[0.7rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Recipes that need kit you don't own are left out. Untagged dishes always fit.
           </p>
         </div>
@@ -352,13 +352,13 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         )}
         {busyDates.size > 0 && ['A week', 'A month'].includes(scope) && (
           <div
-            className="rounded-2xl border px-3 py-2.5"
+            className="rounded-xl border px-3 py-2.5"
             style={{ borderColor: 'var(--warn, #a55a12)', background: 'color-mix(in srgb, var(--warn, #a55a12) 8%, transparent)' }}
           >
             <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--warn, #a55a12)' }}>
               {busyInScope} busy evening{busyInScope === 1 ? '' : 's'} (from calendar / ICS)
             </p>
-            <p className="text-[0.7rem] font-semibold mt-0.5" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.75rem] font-semibold mt-0.5" style={{ color: 'var(--muted)' }}>
               Generator fills {planDates.length} open night{planDates.length === 1 ? '' : 's'} only.
               {[...busyDates].filter((d) => dates.includes(d)).slice(0, 5).join(' · ')}
               {[...busyDates].filter((d) => dates.includes(d)).length > 5 ? '…' : ''}
@@ -369,7 +369,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         <button
           onClick={generate}
           disabled={generating || noOpenDates}
-          className="press w-full rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', opacity: generating ? 0.7 : 1 }}
         >
           <span className="inline-flex items-center gap-2">
@@ -379,26 +379,26 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
         </button>
       </Card>
 
-      {generating && <div className="mt-3 space-y-2.5">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[72px] rounded-2xl" />)}</div>}
+      {generating && <div className="mt-3 space-y-2.5">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[72px] rounded-xl" />)}</div>}
 
       {generated && !generating && (
         <div className="mt-3 space-y-3">
           {planNotes.length > 0 && (
             <Card className="!p-3 flex items-start gap-2" style={{ background: 'var(--card-2)' }}>
               <Info size={15} className="shrink-0 mt-0.5" style={{ color: 'var(--muted)' }} />
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>{planNotes.join(' ')}</p>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{planNotes.join(' ')}</p>
             </Card>
           )}
           <Card className="!p-3 flex items-center justify-between">
             <div>
-              <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Estimated cost</p>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Estimated cost</p>
               <p className="text-[1.125rem] font-extrabold">
                 {gbp(cost, { always: true })} <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>for {people}</span>
               </p>
             </div>
             <div className="text-right">
               <p className="text-[0.8125rem] font-bold">{kcal} kcal avg</p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {distinct} dish{distinct === 1 ? '' : 'es'}
               </p>
             </div>
@@ -423,7 +423,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
                   <div onClick={() => openRecipe(r)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecipe(r); } }} className="press flex items-center gap-3 p-3 cursor-pointer">
                     <FoodArt recipe={r} className="h-14 w-14 rounded-xl shrink-0" px={26} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+                      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
                         {labelFor(i)}
                       </p>
                       <p className="font-bold text-[0.9375rem] truncate">{r.name}</p>
@@ -431,7 +431,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
                         {formatCookTime(r.time)} · {gbp(r.costPerServing, { always: true })}/serving
                       </p>
                     </div>
-                    {focusList.length > 0 && pantryHits(r, focusList) >= 1 && <span className="shrink-0 rounded-full px-2 py-1 text-[0.625rem] font-extrabold uppercase tracking-wide" style={{ background: 'color-mix(in srgb, var(--accent) 14%, transparent)', color: 'var(--accent)' }}>Pinned</span>}
+                    {focusList.length > 0 && pantryHits(r, focusList) >= 1 && <span className="shrink-0 rounded-full px-2 py-1 text-[0.75rem] font-extrabold" style={{ background: 'color-mix(in srgb, var(--accent) 14%, transparent)', color: 'var(--accent)' }}>Pinned</span>}
                     <ChevronRight size={16} style={{ color: 'var(--faint)' }} />
                   </div>
                   <div className="px-3 pb-3">
@@ -444,14 +444,14 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
           <div className="grid grid-cols-2 gap-2.5">
             <button
               onClick={apply}
-              className="press rounded-2xl py-3 text-[0.84375rem] font-extrabold"
+              className="press rounded-xl py-3 text-[0.9375rem] font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               <span className="inline-flex items-center gap-1.5"><Check size={15} strokeWidth={3} /> Put in my plan</span>
             </button>
             <button
               onClick={addAllToList}
-              className="press rounded-2xl border py-3 text-[0.84375rem] font-extrabold disabled:opacity-60"
+              className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold disabled:opacity-60"
               style={addedToList ? { borderColor: 'var(--good)', color: 'var(--good)' } : { borderColor: 'var(--line)' }}
             >
               <span className="inline-flex items-center gap-1.5">

@@ -33,11 +33,11 @@ function TasksView() {
           onChange={(event) => setTitle(event.target.value)}
           aria-label="New household task"
           placeholder="Add a chore"
-          className="w-full rounded-xl border px-3 py-2.5 text-[0.875rem] font-semibold outline-none"
+          className="w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
           style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <label className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Assign to
             <select
               value={assigneeId}
@@ -50,7 +50,7 @@ function TasksView() {
               {app.members.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
             </select>
           </label>
-          <label className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+          <label className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             Due
             <input
               type="date"
@@ -87,8 +87,8 @@ function TasksView() {
               <Check size={13} />
             </button>
             <div className="min-w-0 flex-1">
-              <p className={`font-bold text-[0.875rem] ${chore.done ? 'line-through opacity-50' : ''}`}>{chore.title}</p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className={`font-bold text-[0.9375rem] ${chore.done ? 'line-through opacity-50' : ''}`}>{chore.title}</p>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {member?.name || 'Anyone'}{chore.due ? ` · due ${chore.due}` : ''}
               </p>
             </div>
@@ -135,10 +135,10 @@ function SharingView() {
     <>
       <Card>
         <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-2"><Share2 size={16} /> Live syncing</p>
-        <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Open tabs in this browser update live through browser storage events.
         </p>
-        <p className="mt-2 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+        <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
           Signed-in households receive cross-device changes through a private realtime channel. Ably is used when configured; otherwise Forq uses an expiring Redis-backed stream.
         </p>
       </Card>
@@ -149,7 +149,7 @@ function SharingView() {
 
       <Card className="space-y-3">
         <div>
-          <p className="font-extrabold text-[0.875rem]">Whole-household snapshot</p>
+          <p className="font-extrabold text-[0.9375rem]">Whole-household snapshot</p>
           <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Includes profiles, pantry, shopping list and assignments, saved recipes and chores. Importing replaces those shared sections.
           </p>
@@ -159,7 +159,7 @@ function SharingView() {
           value={ownCode}
           aria-label="Household share code"
           rows={3}
-          className="w-full rounded-xl border p-2 text-[0.6875rem] font-semibold outline-none"
+          className="w-full rounded-xl border p-2 text-[0.75rem] font-semibold outline-none"
           style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--muted)' }}
         />
         <button onClick={copy} className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
@@ -171,7 +171,7 @@ function SharingView() {
           aria-label="Import household share code"
           placeholder="FORQ-HOUSEHOLD-1…"
           rows={3}
-          className="w-full rounded-xl border p-2 text-[0.6875rem] font-semibold outline-none"
+          className="w-full rounded-xl border p-2 text-[0.75rem] font-semibold outline-none"
           style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button
@@ -206,7 +206,7 @@ function ActivityView() {
       {app.householdEvents.length ? [...app.householdEvents].reverse().map((item) => (
         <Card key={item.id} className="!p-3">
           <p className="text-[0.8125rem] font-bold">{item.message}</p>
-          <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>{item.date}</p>
+          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>{item.date}</p>
         </Card>
       )) : (
         <Card className="text-center py-8">
@@ -226,13 +226,13 @@ export default function FamilyPanel() {
     <div className="px-5 pb-10 space-y-4">
       <Card>
         <label className="block">
-          <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Household name</span>
+          <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Household name</span>
           <input
             value={app.householdName}
             onChange={(event) => app.setHouseholdName(event.target.value)}
             placeholder={`${app.name || 'My'}’s household`}
             aria-label="Household name"
-            className="mt-1 w-full bg-transparent text-[1.1875rem] font-extrabold outline-none"
+            className="mt-1 w-full bg-transparent text-[1.125rem] font-extrabold outline-none"
             style={{ color: 'var(--ink)' }}
           />
         </label>

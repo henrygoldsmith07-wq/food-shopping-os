@@ -25,10 +25,10 @@ export default function WeekLoopPlan({
       {stepId === 'plan' && (
         <>
           <Card>
-            <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               This week’s dinners
             </p>
-            <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {snap.stats.meals
                 ? `${snap.stats.meals} meal${snap.stats.meals === 1 ? '' : 's'} planned`
                 : 'Tap a day to choose a dinner'}
@@ -40,7 +40,7 @@ export default function WeekLoopPlan({
                 : ''}
             </p>
             {variety.repeatedDishes.length > 0 && (
-              <p className="mt-1 text-[0.71875rem] font-semibold" style={{ color: 'var(--warn, #a55a12)' }}>
+              <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--warn, #a55a12)' }}>
                 {variety.repeatedDishes[0].name} is on {variety.repeatedDishes[0].times} nights — vary it if you're tired of repeats.
               </p>
             )}
@@ -55,7 +55,7 @@ export default function WeekLoopPlan({
                   key={date}
                   type="button"
                   onClick={() => setPickerDate(pickerDate === date ? null : date)}
-                  className="press flex w-full items-center gap-3 rounded-2xl border p-3 text-left"
+                  className="press flex w-full items-center gap-3 rounded-xl border p-3 text-left"
                   style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
                 >
                   <span className="w-14 shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>
@@ -65,7 +65,7 @@ export default function WeekLoopPlan({
                     <>
                       <FoodArt recipe={recipe} className="h-10 w-10 shrink-0 rounded-xl" />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[0.875rem] font-extrabold truncate">{recipe.name}</span>
+                        <span className="block text-[0.9375rem] font-extrabold truncate">{recipe.name}</span>
                         {leftoverHit && <Pill tone="good">Uses fridge leftover</Pill>}
                         {usesExpiring(recipe) && <Pill tone="warn">Uses something going off</Pill>}
                       </span>
@@ -93,7 +93,7 @@ export default function WeekLoopPlan({
                     <FoodArt recipe={r} className="h-9 w-9 shrink-0 rounded-lg" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.8125rem] font-bold truncate">{r.name}</span>
-                      <span className="text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                      <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                         {formatCookTime(r.time)} · {gbp(r.costPerServing, { always: true })}/serving
                       </span>
                     </span>
@@ -126,11 +126,11 @@ export default function WeekLoopPlan({
           </div>
           {portionSource.override !== 'auto' ? (
             <>
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Currently cooking for <strong>{portionSource.portions}</strong> portion
                 {portionSource.portions === 1 ? '' : 's'} a meal — set by you.
               </p>
-              <div className="flex items-center justify-between gap-3 rounded-2xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+              <div className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
                 <p className="text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {portionSource.autoLearned
                     ? `Automatic would be ${portionSource.autoPortions} — ${portionSource.evidence.observations} recorded cooks average ${portionSource.evidence.typical}.`
@@ -147,21 +147,21 @@ export default function WeekLoopPlan({
               </div>
             </>
           ) : portionSource.source === 'learned' ? (
-            <p className="text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               Automatic — currently <strong>{portionSource.portions}</strong> portions, from{' '}
               {portionSource.evidence.observations} recorded cook{portionSource.evidence.observations === 1 ? '' : 's'}
               {' '}averaging {portionSource.evidence.typical}. Your profile says {portionSource.configured};
               the recorded cooks win while this stays automatic.
             </p>
           ) : portionSource.evidence.observations > 0 ? (
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Currently cooking for <strong>{portionSource.portions}</strong> portion
               {portionSource.portions === 1 ? '' : 's'} a meal — {portionSource.evidence.observations} recorded
               cook{portionSource.evidence.observations === 1 ? '' : 's'} so far; the list follows them once they
               disagree with your profile for 3 cooks.
             </p>
           ) : (
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Currently cooking for <strong>{portionSource.portions}</strong> portion
               {portionSource.portions === 1 ? '' : 's'} a meal.
             </p>
@@ -172,21 +172,22 @@ export default function WeekLoopPlan({
       {stepId === 'pantry' && (
         <>
           <Card>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div>
-                <p className="text-[1.25rem] font-extrabold">{pantry.plannedMeals}</p>
-                <p className="text-[0.65625rem] font-bold uppercase" style={{ color: 'var(--faint)' }}>Meals</p>
-              </div>
-              <div>
-                <p className="text-[1.25rem] font-extrabold">{pantry.leftoverMeals}</p>
-                <p className="text-[0.65625rem] font-bold uppercase" style={{ color: 'var(--faint)' }}>Covered</p>
-              </div>
-              <div>
-                <p className="text-[1.25rem] font-extrabold">{pantry.missing}</p>
-                <p className="text-[0.65625rem] font-bold uppercase" style={{ color: 'var(--faint)' }}>To buy</p>
-              </div>
+            {/* Receipt-ticket rows (docs/DESIGN.md): pantry cover worked
+                out line by line, not three big-number KPI tiles. */}
+            <div className="space-y-1.5">
+              {[
+                ['Meals planned', pantry.plannedMeals],
+                ['Covered by pantry and leftovers', pantry.leftoverMeals],
+                ['Still to buy', pantry.missing],
+              ].map(([label, value]) => (
+                <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+                  <span>{label}</span>
+                  <span className="ticket-leader" aria-hidden="true" />
+                  <span className="ticket-value font-extrabold">{value}</span>
+                </p>
+              ))}
             </div>
-            <p className="mt-3 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-3 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {pantry.missing === 0
                 ? 'Pantry and leftovers cover everything planned. You can skip the shop.'
                 : `${pantry.missing} ingredient${pantry.missing === 1 ? '' : 's'} still needed after checking the pantry.`}
@@ -196,14 +197,14 @@ export default function WeekLoopPlan({
             <Card key={item.name} className="!p-3 flex items-center justify-between gap-2">
               <span className="min-w-0 flex-1">
                 <span className="block text-[0.8125rem] font-bold truncate">{item.name}</span>
-                <span className="block text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   Need {item.requiredQty || item.qty || '—'}
                   {item.pantryQty ? ` · pantry ${item.pantryQty}` : ' · pantry: no confirmed stock'}
                   {` · buy ${item.qty || '—'}`}
                   {item.sourceRecipes?.length ? ` · for ${item.sourceRecipes.slice(0, 2).join(', ')}` : ''}
                 </span>
                 {item.explanation && (
-                  <span className="block text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                  <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                     {item.explanation}
                   </span>
                 )}
@@ -222,7 +223,7 @@ export default function WeekLoopPlan({
             <p className="font-extrabold text-[0.9375rem] inline-flex items-center gap-1.5">
               <ClipboardList size={16} /> Deduplicated list
             </p>
-            <p className="mt-1 text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               {weekList.length
                 ? `${weekList.length} unique item${weekList.length === 1 ? '' : 's'} after pantry + leftovers`
                 : 'Nothing missing — generate still works if you restock later'}
@@ -235,7 +236,7 @@ export default function WeekLoopPlan({
             <button
               type="button"
               onClick={generateList}
-              className="press mt-3 w-full rounded-2xl py-3 text-[0.875rem] font-extrabold"
+              className="press mt-3 w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               {weekList.length ? `Add ${weekList.length} items to shopping` : 'Confirm — nothing to buy'}
@@ -248,14 +249,14 @@ export default function WeekLoopPlan({
                   <span className="text-[0.8125rem] font-bold truncate">{item.name}</span>
                   <span className="text-[0.75rem] font-semibold shrink-0" style={{ color: 'var(--muted)' }}>{item.qty}</span>
                 </div>
-                <p className="mt-0.5 text-[0.6875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   Need {item.requiredQty || item.qty || '—'}
                   {item.pantryQty ? ` · pantry ${item.pantryQty}` : ' · pantry: no confirmed stock'}
                   {` · buy ${item.qty || '—'}`}
                   {item.sourceRecipes?.length ? ` · for ${item.sourceRecipes.slice(0, 2).join(', ')}` : ''}
                 </p>
                 {(item.explanation || item.wasteNote) && (
-                  <p className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                     {[item.explanation, item.wasteNote].filter(Boolean).join(' · ')}
                   </p>
                 )}

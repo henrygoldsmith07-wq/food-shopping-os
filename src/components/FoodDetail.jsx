@@ -24,16 +24,16 @@ export const MacroSummary = ({ macros, size = 'lg' }) => {
   return (
     <div className="flex items-end justify-between">
       <div>
-        <p className={cx('font-extrabold leading-none', size === 'lg' ? 'text-[2.125rem]' : 'text-[1.375rem]')}>
+        <p className={cx('font-extrabold leading-none', size === 'lg' ? 'text-[2.25rem]' : 'text-[1.375rem]')}>
           {kcal === null || kcal === undefined ? '—' : kcal.toLocaleString()}
         </p>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>kcal</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>kcal</p>
       </div>
       <div className="flex gap-4 text-right">
         {[['Protein', 'protein'], ['Carbs', 'carbs'], ['Fat', 'fat']].map(([label, key]) => (
           <div key={label}>
             <p className="text-[0.9375rem] font-extrabold leading-none">{formatAmount(key, nutrientNumber(macros?.[key]))}</p>
-            <p className="text-[0.65625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
           </div>
         ))}
       </div>
@@ -43,8 +43,8 @@ export const MacroSummary = ({ macros, size = 'lg' }) => {
 
 export const NumberField = ({ label, value, onChange, onBlur, suffix, step = 1, min = 0 }) => (
   <label className="block">
-    <span className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</span>
-    <div className="mt-1 flex items-center gap-1 rounded-2xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
+    <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</span>
+    <div className="mt-1 flex items-center gap-1 rounded-xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
       <input
         type="number"
         inputMode="decimal"
@@ -70,7 +70,7 @@ function HealthierSwaps({ food }) {
   if (!swaps.length) return null;
   return (
     <div className="space-y-2">
-      <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+      <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
         Similar, but better on paper
       </p>
       <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
@@ -78,8 +78,8 @@ function HealthierSwaps({ food }) {
           <div key={alt.id} className="flex items-center gap-3 p-2.5">
             <Glyph e={alt.emoji} name={alt.name} size={18} style={{ color: 'var(--muted)' }} />
             <div className="min-w-0 flex-1">
-              <p className="text-[0.84375rem] font-bold truncate">{alt.name}</p>
-              <p className="text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.9375rem] font-bold truncate">{alt.name}</p>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {why}{kcalDiff ? ` · ${kcalDiff > 0 ? '+' : ''}${kcalDiff} kcal per 100 g` : ''}
               </p>
             </div>
@@ -182,12 +182,12 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
   return (
     <div className="px-5 pb-8 space-y-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
           <Glyph e={source.emoji} size={22} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-extrabold text-[1.0625rem] leading-tight">{source.name}</p>
-          <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="font-extrabold text-[1.125rem] leading-tight">{source.name}</p>
+          <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {source.brand || 'Generic'}{!isQuick && source.per100?.kcal != null && ` · ${source.per100.kcal} kcal / 100 ${unit}`}
           </p>
         </div>
@@ -220,12 +220,16 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
               {showAll ? 'Hide' : 'All'} nutrients in this portion
             </button>
             {showAll && (
-              <div className="mt-2 pt-2 border-t grid grid-cols-2 gap-x-4 gap-y-1" style={{ borderColor: 'var(--line)' }}>
+              /* Receipt-ticket rows (docs/DESIGN.md): the full nutrient list
+                 reads like the label it is, one line per nutrient. The old
+                 two-column grid truncated long labels at phone width. */
+              <div className="mt-2 pt-2 border-t space-y-1" style={{ borderColor: 'var(--line)' }}>
                 {NUTRIENTS.filter((n) => n.key !== 'kcal').map((n) => (
-                  <div key={n.key} className="flex justify-between text-[0.71875rem]">
-                    <span className="font-semibold truncate" style={{ color: 'var(--muted)' }}>{n.label}</span>
-                    <span className="font-bold tabular-nums shrink-0">{formatAmount(n.key, macros[n.key])}</span>
-                  </div>
+                  <p key={n.key} className="ticket-row text-[0.75rem]">
+                    <span className="font-semibold" style={{ color: 'var(--muted)' }}>{n.label}</span>
+                    <span className="ticket-leader" aria-hidden="true" />
+                    <span className="ticket-value font-bold">{formatAmount(n.key, macros[n.key])}</span>
+                  </p>
                 ))}
               </div>
             )}
@@ -243,7 +247,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
       ) : (
         <>
           <div>
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--faint)' }}>Serving size</p>
+            <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Serving size</p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
               {options.map((o, i) => (
                 <Chip key={o.label} active={i === servingIdx} onClick={() => pickServing(i)}>{o.label}</Chip>
@@ -253,7 +257,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
 
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide mb-1.5" style={{ color: 'var(--faint)' }}>How many</p>
+              <p className="text-[0.75rem] font-bold mb-1.5" style={{ color: 'var(--faint)' }}>How many</p>
               <Stepper label={`packs of ${food?.name || 'food'}`} value={qty} onChange={changeQty} min={1} max={10} />
             </div>
             <div className="w-[46%]">
@@ -286,7 +290,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
       <HealthierSwaps food={food} />
 
       <div className="space-y-2.5">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>Meal</p>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Meal</p>
         <MealPicker value={meal} onChange={setMeal} />
         <div className="flex items-center justify-between gap-3 pt-1">
           <span className="text-[0.8125rem] font-bold">Time eaten</span>
@@ -295,7 +299,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
             value={time}
             onChange={(e) => setTime(e.target.value)}
             aria-label="Time eaten"
-            className="rounded-2xl border px-3 py-2 text-[0.875rem] font-bold outline-none"
+            className="rounded-xl border px-3 py-2 text-[0.9375rem] font-bold outline-none"
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </div>
@@ -305,7 +309,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
         {onDelete && (
           <button
             onClick={onDelete}
-            className="press rounded-2xl border px-4 py-3.5 font-extrabold"
+            className="press rounded-xl border px-4 py-3.5 font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--danger)' }}
             aria-label="Delete entry"
           >
@@ -314,7 +318,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
         )}
         <button
           onClick={save}
-          className="press flex-1 rounded-2xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press flex-1 rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           <span className="inline-flex items-center gap-2">

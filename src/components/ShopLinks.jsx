@@ -22,7 +22,7 @@ export default function ShopLinks({ links = [], name }) {
 
   return (
     <details className="mt-2">
-      <summary className="cursor-pointer text-[0.6875rem] font-bold" style={{ color: 'var(--muted)' }}>
+      <summary className="cursor-pointer text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
         Open {name} at {links.length} shop{links.length === 1 ? '' : 's'}
         {direct > 0 ? ` · ${direct} straight to the product` : ''}
       </summary>
@@ -33,7 +33,7 @@ export default function ShopLinks({ links = [], name }) {
               href={link.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-w-0 items-baseline gap-1.5 text-[0.6875rem] font-bold"
+              className="inline-flex min-w-0 items-baseline gap-1.5 text-[0.75rem] font-bold"
               style={{ color: 'var(--accent)' }}
             >
               {link.isProductLink
@@ -46,7 +46,7 @@ export default function ShopLinks({ links = [], name }) {
                   : `— search ${link.retailer} for ${name}`}
               </span>
             </a>
-            <span className="shrink-0 text-[0.6875rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
+            <span className="shrink-0 text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--faint)' }}>
               {link.price !== null
                 ? gbp(link.price, { always: true })
                 : link.isProductLink ? 'product page' : 'search'}
@@ -54,7 +54,7 @@ export default function ShopLinks({ links = [], name }) {
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 text-[0.65625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+      <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
         Search links go to the shop’s own results, which may list more than one thing.
         Shops that declined to be read still open normally in a browser.
       </p>

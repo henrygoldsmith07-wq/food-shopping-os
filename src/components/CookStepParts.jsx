@@ -9,7 +9,7 @@ const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).p
  */
 export function StepText({ text, ingredients, onStartTimer }) {
   return (
-    <p className="mt-3 text-[1.5rem] font-bold leading-snug" data-testid="cook-step-text">
+    <p className="mt-3 text-[1.375rem] font-bold leading-snug" data-testid="cook-step-text">
       {stepSegments(text, ingredients).map((segment, index) => {
         if (segment.type === 'time') {
           return (
@@ -60,7 +60,7 @@ export function TimerTray({ timers, onToggle, onDismiss }) {
               type="button"
               onClick={() => onToggle(key)}
               disabled={done}
-              className="press inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[0.78125rem] font-extrabold tabular-nums"
+              className="press inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[0.8125rem] font-extrabold tabular-nums"
               style={{ color: done ? 'var(--good)' : 'var(--ink)' }}
               aria-label={done ? `${timer.label} timer done` : `${timer.running ? 'Pause' : 'Resume'} ${timer.label} timer, ${clock(timer.left)} left`}
             >
@@ -82,7 +82,7 @@ export function NextStepPreview({ text }) {
   if (!text) return null;
   return (
     <p className="mt-6 text-[0.9375rem] font-semibold leading-snug" style={{ color: 'var(--faint)', opacity: 0.7 }} data-testid="cook-next-step">
-      <span className="mr-1.5 text-[0.71875rem] font-extrabold uppercase tracking-wide">Next</span>
+      <span className="mr-1.5 text-[0.75rem] font-extrabold">Next</span>
       {text}
     </p>
   );

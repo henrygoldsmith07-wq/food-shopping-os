@@ -54,7 +54,7 @@ export default function GuidancePanel({
   return (
     <div className="pb-10">
       <div className="px-5 pb-4">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--muted)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
           What matters now
         </p>
         <p className="text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -72,7 +72,7 @@ export default function GuidancePanel({
       {view === 'next' && (
         <div className="px-5 space-y-3">
           <Card className="!p-5" style={{ borderColor: primary.tone === 'warn' ? 'var(--warn)' : 'var(--line)' }}>
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{primary.label}</p>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{primary.label}</p>
             <h3 className="mt-1 text-[1.25rem] font-extrabold tracking-tight">{primary.title}</h3>
             <p className="mt-1.5 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>{primary.reason}</p>
             <div className="mt-4 grid gap-3">
@@ -92,14 +92,14 @@ export default function GuidancePanel({
             <section aria-labelledby="guidance-later">
               <div className="mb-2 flex items-center justify-between">
                 <h3 id="guidance-later" className="text-[0.8125rem] font-extrabold">After that</h3>
-                <span className="text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)' }}>Ranked by urgency</span>
+                <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>Ranked by urgency</span>
               </div>
-              <div className="overflow-hidden rounded-2xl border divide-y" style={{ borderColor: 'var(--line)' }}>
+              <div className="overflow-hidden rounded-xl border divide-y" style={{ borderColor: 'var(--line)' }}>
                 {items.slice(1, 4).map((item) => (
                   <button key={item.id} type="button" onClick={() => act(item)} className="press flex w-full items-center gap-3 p-3.5 text-left" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.8125rem] font-extrabold">{item.title}</span>
-                      <span className="mt-0.5 block text-[0.71875rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.evidence}</span>
+                      <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{item.evidence}</span>
                     </span>
                     <ChevronRight size={15} className="shrink-0" style={{ color: 'var(--faint)' }} />
                   </button>

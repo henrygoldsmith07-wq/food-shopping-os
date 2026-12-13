@@ -74,20 +74,20 @@ export default function LearnTab({ goTab, openGuidance }) {
   return (
     <div className="pb-6 space-y-6">
       <div className="hero-gradient px-5 pt-1 pb-4">
-        <p className="text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+        <p className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
           Use what happened
         </p>
-        <h2 className="mt-1 text-[1.5rem] font-extrabold tracking-tight">Make the next week easier</h2>
+        <h2 className="mt-1 text-[1.375rem] font-extrabold tracking-tight">Make the next week easier</h2>
         <p className="mt-1.5 max-w-[48ch] text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
           Learn turns recorded meals, shops and waste into one clear improvement — no invented scores and no silent assumptions.
         </p>
       </div>
 
-      <Section className="rise rise-1">
+      <Section className="">
         <Card className="!p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>
+              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                 This week’s loop
               </p>
               <p className="mt-1 text-[1rem] font-extrabold">
@@ -109,11 +109,11 @@ export default function LearnTab({ goTab, openGuidance }) {
                   className="press min-w-0 rounded-xl border px-2.5 py-2 text-left"
                   style={{ borderColor: step.done ? 'var(--good)' : 'var(--line)', background: step.done ? 'color-mix(in srgb, var(--good) 8%, transparent)' : 'var(--card-2)' }}
                 >
-                  <span className="inline-flex items-center gap-1 text-[0.6875rem] font-extrabold" style={{ color: step.done ? 'var(--good)' : 'var(--muted)' }}>
+                  <span className="inline-flex items-center gap-1 text-[0.75rem] font-extrabold" style={{ color: step.done ? 'var(--good)' : 'var(--muted)' }}>
                     {step.done ? <Check size={13} strokeWidth={3} /> : stageIcon(step.id)}
                     {step.label}
                   </span>
-                  <span className="mt-0.5 block text-[0.625rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                  <span className="mt-0.5 block text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                     {step.done ? 'complete' : 'next to close'}
                   </span>
                 </button>
@@ -124,7 +124,7 @@ export default function LearnTab({ goTab, openGuidance }) {
             <button
               type="button"
               onClick={() => goTab(stageTarget(nextStep.id))}
-              className="press mt-3 inline-flex items-center gap-1.5 text-[0.78125rem] font-extrabold"
+              className="press mt-3 inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold"
               style={{ color: 'var(--accent)' }}
             >
               Close the {nextStep.label.toLowerCase()} step <ArrowRight size={14} />
@@ -133,29 +133,32 @@ export default function LearnTab({ goTab, openGuidance }) {
         </Card>
       </Section>
 
-      <Section title="What the week taught you" className="rise rise-1">
+      <Section title="What the week taught you" className="">
         <Card className="!p-4">
           {!hasOutcome ? (
             <>
               <p className="text-[0.9375rem] font-extrabold">There is not enough history yet</p>
-              <p className="mt-1 text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+              <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                 Plan one meal, record the shop and cook it. Learn will replace this message with evidence from those actions.
               </p>
             </>
           ) : (
             <>
               <p className="text-[0.9375rem] font-extrabold">{learning.suggestion || 'Keep recording meals and the next plan will get more personal.'}</p>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {/* Receipt-ticket rows (docs/DESIGN.md): what the week taught
+                  you, worked out line by line, not four grey KPI tiles. */}
+              <div className="mt-3 space-y-1.5">
                 {[
                   ['Planned', planned],
                   ['Cooked', cooked],
                   ['Skipped', skipped],
                   ['Binned', wasteCount],
                 ].map(([label, value]) => (
-                  <div key={label} className="rounded-xl px-2 py-2 text-center" style={{ background: 'var(--card-2)' }}>
-                    <p className="text-[1rem] font-extrabold">{value}</p>
-                    <p className="text-[0.625rem] font-bold uppercase tracking-wide" style={{ color: 'var(--faint)' }}>{label}</p>
-                  </div>
+                  <p key={label} className="ticket-row text-[0.9375rem] font-bold">
+                    <span>{label}</span>
+                    <span className="ticket-leader" aria-hidden="true" />
+                    <span className="ticket-value font-extrabold">{value}</span>
+                  </p>
                 ))}
               </div>
             </>
@@ -166,10 +169,10 @@ export default function LearnTab({ goTab, openGuidance }) {
       {/* What will change next week — the adaptations Forq is about to apply
           to the next plan, each with the evidence behind it and a real
           keep/reject that the suppression store remembers. */}
-      <Section title="What will change next week" className="rise rise-2">
+      <Section title="What will change next week" className="">
         <Card className="!p-4 space-y-3">
           {upcoming.length === 0 ? (
-            <p className="text-[0.78125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
               Nothing yet. Changes appear here as Forq learns from what you cooked, skipped and threw away —
               and you can veto each one before it happens.
             </p>
@@ -177,7 +180,7 @@ export default function LearnTab({ goTab, openGuidance }) {
             upcoming.map((row) => (
               <div key={row.id} className="border-t pt-3 first:border-t-0 first:pt-0" style={{ borderColor: 'var(--line)' }}>
                 <p className="text-[0.8125rem] font-extrabold leading-snug">{row.title}</p>
-                <p className="mt-0.5 text-[0.71875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                <p className="mt-0.5 text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                   {row.evidence}
                 </p>
                 <div className="mt-1.5 flex items-center gap-3">
@@ -193,7 +196,7 @@ export default function LearnTab({ goTab, openGuidance }) {
                         });
                         setStatus(`Noted — Forq will not apply “${row.title}” again until the evidence changes.`);
                       }}
-                      className="press inline-flex items-center gap-1 text-[0.71875rem] font-extrabold"
+                      className="press inline-flex items-center gap-1 text-[0.75rem] font-extrabold"
                       style={{ color: 'var(--muted)' }}
                       aria-label={`Not this week: ${row.title}`}
                     >
@@ -210,7 +213,7 @@ export default function LearnTab({ goTab, openGuidance }) {
                         });
                         setStatus('Kept — Forq will use that going forward.');
                       }}
-                      className="press inline-flex items-center gap-1 text-[0.71875rem] font-extrabold"
+                      className="press inline-flex items-center gap-1 text-[0.75rem] font-extrabold"
                       style={{ color: 'var(--accent)' }}
                       aria-label={`Keep this: ${row.title}`}
                     >
@@ -228,34 +231,34 @@ export default function LearnTab({ goTab, openGuidance }) {
           evidence-backed number with its calculation, never an engagement
           score; unproven metrics are simply absent rather than shown as zero. */}
       {metricList.length > 0 && (
-        <Section title="What the week was worth" className="rise rise-2">
+        <Section title="What the week was worth" className="">
           <Card className="!p-4 space-y-3">
             {metricList.map((metric) => (
               <div key={metric.label} className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[0.8125rem] font-extrabold leading-snug">{metric.label}</p>
-                  <p className="mt-0.5 text-[0.71875rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                  <p className="mt-0.5 text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                     {metric.evidence}
                   </p>
                 </div>
-                <p className="shrink-0 text-[1.0625rem] font-extrabold tabular-nums">
+                <p className="shrink-0 text-[1.125rem] font-extrabold tabular-nums">
                   {metric.unit === '£' ? `£${Number(metric.value).toFixed(2)}` : metric.value}
                 </p>
               </div>
             ))}
-            <p className="border-t pt-2 text-[0.6875rem] font-semibold" style={{ color: 'var(--faint)', borderColor: 'var(--line)' }}>
+            <p className="border-t pt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)', borderColor: 'var(--line)' }}>
               Every figure comes from your own recorded shops, plans and waste — nothing here is estimated unless it says so.
             </p>
           </Card>
         </Section>
       )}
 
-      <Section title="Signals Forq can use next" className="rise rise-2">
+      <Section title="Signals Forq can use next" className="">
         <Card className="!p-4 space-y-3">
           {cooking.samples > 0 && (
             <div className="flex items-start gap-2">
               <Clock3 size={15} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Your recorded cooks average {cooking.averageMins} minute{cooking.averageMins === 1 ? '' : 's'} across {cooking.samples} meal{cooking.samples === 1 ? '' : 's'}.
               </p>
             </div>
@@ -263,7 +266,7 @@ export default function LearnTab({ goTab, openGuidance }) {
           {preferences.learnedFromCooking > 0 && (
             <div className="flex items-start gap-2 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
               <ChefHat size={15} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 Household preferences are learning from {preferences.learnedFromCooking} cooked meal{preferences.learnedFromCooking === 1 ? '' : 's'}.
                 {preferences.topCuisines?.length ? ` Favourites currently lean ${preferences.topCuisines.slice(0, 2).join(' and ')}.` : ''}
               </p>
@@ -272,13 +275,13 @@ export default function LearnTab({ goTab, openGuidance }) {
           {learning.topSkipLabel && (
             <div className="flex items-start gap-2 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
               <RotateCcw size={15} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
-              <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 The most common reason a planned meal was skipped: {learning.topSkipLabel}.
               </p>
             </div>
           )}
           {!cooking.samples && !preferences.learnedFromCooking && !learning.topSkipLabel && (
-            <p className="text-[0.78125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Finish a cook or mark a planned meal’s outcome to give the next plan a signal.
             </p>
           )}
@@ -286,17 +289,17 @@ export default function LearnTab({ goTab, openGuidance }) {
       </Section>
 
       {status && (
-        <p role="status" className="px-5 text-[0.78125rem] font-semibold" style={{ color: 'var(--accent)' }}>
+        <p role="status" className="px-5 text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>
           {status}
         </p>
       )}
 
-      <Section className="rise rise-2">
+      <Section className="">
         <div className="grid gap-2.5 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => goTab('plan')}
-            className="press flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[0.84375rem] font-extrabold"
+            className="press flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[0.9375rem] font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Plan with these lessons <ArrowRight size={15} />
@@ -304,7 +307,7 @@ export default function LearnTab({ goTab, openGuidance }) {
           <button
             type="button"
             onClick={() => openGuidance('review')}
-            className="press flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-[0.84375rem] font-extrabold"
+            className="press flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             Review all evidence <ArrowRight size={15} />
