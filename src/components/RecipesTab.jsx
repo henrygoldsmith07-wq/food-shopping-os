@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ChefHat, Clock, FolderOpen, Heart, Inbox, Link2, Plus, Search, SlidersHorizontal, Sparkles,
+  FolderOpen, Heart, Inbox, Link2, Plus, Search, SlidersHorizontal, Sparkles,
   Trash2, UtensilsCrossed, X,
 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
@@ -10,7 +10,7 @@ import { DIET_PATTERNS } from '../data/goals.js';
 import { missingFrom, searchRecipes } from '../lib/recipe-tools.js';
 import { searchAndSortRecipes } from '../lib/recipe-search.js';
 import { ALL_RECIPES, recipesInFolder } from '../lib/recipe-folders.js';
-import { Section, Card, Chip, Pill, FoodArt, Sheet } from './ui.jsx';
+import { Section, Card, Chip, Pill, Sheet } from './ui.jsx';
 import PrimaryAction from './PrimaryAction.jsx';
 import RecipeGenerator from './RecipeGenerator.jsx';
 import RecipeImport from './RecipeImport.jsx';
@@ -317,42 +317,60 @@ export default function RecipesTab({ openRecipe }) {
             <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{emptyLine}</p>
           </Card>
         ) : (
-          <div className="recipe-grid grid grid-cols-2 gap-3 items-start">
-            {visible.map((r, i) => {
-              const tall = i % 5 === 0;
+          <div className="recipe-grid grid gap-3 items-start">
+            {visible.map((r) => {
               const fav = app.favourites.includes(r.id);
+              const total = r.ingredients?.length || 0;
               const short = missingFrom(r, pantryNames).length;
+              const have = Math.max(0, total - short);
+              const allIn = total > 0 && short === 0;
               const fit = app.suitabilityFor?.(r);
+              const meta = [
+                r.cuisine,
+                formatCookTime(r.time),
+                `${r.nutritionStatus === 'estimated-from-ingredients' ? '≈' : ''}${r.kcal} kcal`,
+                `${r.protein}g protein`,
+              ].filter(Boolean).join(' · ');
               return (
-                <Card key={r.id} className="relative !p-0 overflow-hidden">
+                <Card key={r.id} className="relative !p-0">
                   <button
                     type="button"
                     onClick={() => openRecipe(r)}
                     aria-label={`Open ${r.name}`}
-                    className="press block w-full text-left"
+                    className="press flex h-full w-full flex-col text-left"
                   >
-                      <div className="relative">
-                        <FoodArt recipe={r} className={tall ? 'h-40 w-full' : 'h-28 w-full'} px={tall ? 44 : 36} />
-                        <span className="absolute bottom-2 left-2">
-                          {r.generated ? <Pill tone="accent"><Sparkles size={11} /> yours</Pill>
-                            : r.shared ? <Pill tone="accent">shared</Pill>
-                              : app.pantry.length > 0 && short === 0 ? <Pill tone="good"><ChefHat size={11} /> can cook now</Pill>
-                                : fit?.warnings?.length ? <Pill tone="warn">check</Pill>
-                                  : r.tags.includes('high-protein') ? <Pill tone="accent">{r.protein}g protein</Pill>
-                                    : r.time <= 20 ? <Pill tone="muted"><Clock size={11} /> {formatCookTime(r.time)}</Pill>
-                                      : null}
-                        </span>
-                      </div>
-                      <div className="p-3">
+                      <div className="px-3 pb-2.5 pt-3 pr-9">
                         <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2">{r.name}</p>
-                        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                          {formatCookTime(r.time)} · {r.nutritionStatus === 'estimated-from-ingredients' ? '≈' : ''}{r.kcal} kcal · {r.protein}g protein
-                        </p>
-                        <p className="mt-1 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
-                          {gbp(r.costPerServing, { always: true })}/serving
-                        </p>
+                        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{meta}</p>
+                        {(Boolean(r.generated || r.shared) || fit?.warnings?.length > 0) && (
+                          <p className="mt-1.5">
+                            {r.generated ? <Pill tone="accent"><Sparkles size={11} /> yours</Pill>
+                              : r.shared ? <Pill tone="accent">shared</Pill>
+                                : <Pill tone="warn">check</Pill>}
+                          </p>
+                        )}
+                      </div>
+                      <div className="mt-auto space-y-1 border-t px-3 py-2" style={{ borderColor: 'var(--line)' }}>
+                        {total > 0 && (
+                          <p className="ticket-row text-[0.75rem] font-semibold">
+                            <span style={{ color: 'var(--muted)' }}>You have</span>
+                            <span className="ticket-leader" aria-hidden="true" />
+                            <span className="ticket-value" style={{ color: allIn ? 'var(--good-deep)' : 'var(--ink)' }}>
+                              {allIn ? `all ${total}` : `${have} of ${total}`}
+                            </span>
+                          </p>
+                        )}
+                        {Number(r.costPerServing) > 0 ? (
+                          <p className="ticket-row text-[0.75rem] font-semibold">
+                            <span style={{ color: 'var(--muted)' }}>Per serving</span>
+                            <span className="ticket-leader" aria-hidden="true" />
+                            <span className="ticket-value" style={{ color: 'var(--ink)' }}>{gbp(r.costPerServing, { always: true })}</span>
+                          </p>
+                        ) : (
+                          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Cost estimate unavailable</p>
+                        )}
                         {(app.recipeRatings[r.id] || made.get(r.id)) && (
-                          <p className="mt-1 text-[0.75rem] font-bold">
+                          <p className="text-[0.75rem] font-bold">
                             {app.recipeRatings[r.id] && <span style={{ color: 'var(--warn)' }}>★ {app.recipeRatings[r.id]}/5</span>}
                             {app.recipeRatings[r.id] && made.get(r.id) && ' · '}
                             {made.get(r.id) && <span style={{ color: 'var(--muted)' }}>{lastMadeLabel(made.get(r.id))}</span>}

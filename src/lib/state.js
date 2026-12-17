@@ -130,7 +130,7 @@ export const EMPTY_STATE = {
   priceAlertConfig: { risePct: 15, bargainPct: 15, overrides: {} }, // receipt-only rise/bargain thresholds, 15% default, per-item tunable
   waste: [], // what you threw away, and what it cost
   /* kitchen */
-  pantry: [], // {id,name,emoji,cat,location,qty,unit,quantityMin,quantityMax,opened,purchaseDate,expiry,low,confidence,amountConfidence,purchaseSource,cost,expectedConsumptionRate,plannedMealAllocations}
+  pantry: [], // {id,name,emoji,cat,location,qty,unit,quantityMin,quantityMax,opened,purchaseDate,expiry,expiryEstimated,low,confidence,amountConfidence,purchaseSource,cost,expectedConsumptionRate,plannedMealAllocations}
   pantryConflicts: [], // quantity/source conflicts awaiting a household decision
   listConflicts: [], // rows a shared list changed differently on two devices, awaiting a pick
   planConflicts: [], // plan slots changed differently on two devices, awaiting a pick

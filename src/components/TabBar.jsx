@@ -11,7 +11,7 @@
 
 import { cx } from '../lib/utils.js';
 
-export default function TabBar({ tabs, active, onNavigate }) {
+export default function TabBar({ tabs, active, onNavigate, children }) {
   return (
     <nav
       className="app-nav glass"
@@ -46,6 +46,7 @@ export default function TabBar({ tabs, active, onNavigate }) {
           );
         })}
       </div>
+      {children}
       <p className="app-nav-hint"><kbd>⌘ K</kbd> Search anything</p>
     </nav>
   );

@@ -36,7 +36,8 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
   const [capturing, setCapturing] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [stocking, setStocking] = useState(false);
-  const [correcting, setCorrecting] = useState(null); // pantry row being corrected
+  const [editing, setEditing] = useState(null);
+  const correcting = editing && app.pantry.find((item) => item.id === editing.id);
   const [removed, setRemoved] = useState(null); // { id, name } — fuels the undo offer
   const removePantryItem = (id) => {
     const item = app.pantry.find((entry) => entry.id === id);
@@ -77,6 +78,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
     if (status === 'sufficient') list = list.filter((p) => pantryAvailability(p, app.day) === 'confirmed_sufficient');
     if (status === 'probable') list = list.filter((p) => pantryAvailability(p, app.day) === 'probably_available');
     if (status === 'expiring') list = list.filter((p) => p.expiry && daysUntil(p.expiry, app.day) <= 7);
+    if (status === 'undated') list = list.filter((p) => !p.expiry);
     if (status === 'dated') list = list.filter((p) => p.expiry);
     if (query.trim()) {
       const q = query.trim().toLowerCase();
@@ -227,7 +229,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                     <div className="min-w-0 flex-1">
                       <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
                       <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                        {pantryUncertaintyLabel(item, app.day)}{days !== null ? ` · ${expiryStatus(days).label}` : ''}{item.cost > 0 ? ` · ${gbp(item.cost, { always: true })}` : ''}
+                        {pantryUncertaintyLabel(item, app.day)}{days !== null ? ` · ${item.expiryEstimated ? 'est. ' : ''}${expiryStatus(days).label}` : ''}{item.cost > 0 ? ` · ${gbp(item.cost, { always: true })}` : ''}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
@@ -282,12 +284,13 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-[3fr_2fr] gap-2 sm:grid-cols-2">
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value)}
+              data-return-focus
               aria-label="Pantry status filter"
-              className="rounded-xl border px-3 py-2.5 text-[0.75rem] font-bold"
+              className="min-w-0 rounded-xl border px-3 py-2.5 text-[0.75rem] font-bold"
               style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
             >
               <option value="all">All stock</option>
@@ -296,6 +299,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               <option value="sufficient">Confirmed sufficient</option>
               <option value="probable">Probably have</option>
               <option value="expiring">Expiring this week</option>
+              <option value="undated">No use-by date ({undated})</option>
               <option value="dated">Has expiry date</option>
             </select>
             <select
@@ -345,6 +349,11 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             </Section>
           )}
 
+          {status === 'undated' && items.length > 0 && (
+            <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              Only add a date marked use by. Leave best-before items blank.
+            </p>
+          )}
           {items.length === 0 && (
             app.pantry.length === 0 ? (
               <Empty
@@ -358,17 +367,17 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                 warn you about a use-by date.
               </Empty>
             ) : (
-              <Empty title="Nothing matches">
-                {query.trim()
-                  ? `No pantry item matches “${query.trim()}”.`
-                  : `Nothing is stored in ${location.toLowerCase()} right now.`}
+              <Empty title={status === 'undated' && !undated ? 'All items have a date' : 'Nothing matches'}
+                action="Clear filters" onAction={() => { setStatus('all'); setLocation('All'); setCategory('All'); setQuery(''); }}>
+                Clear the filters to see your whole pantry.
               </Empty>
             )
           )}
 
           <Card className={cx('!p-0 divide-y', items.length === 0 && 'hidden')} style={{ borderColor: 'var(--line)' }}>
             {items.map((p) => (
-              <PantryRow key={p.id} item={p} app={app} onRemove={removePantryItem} onCorrect={setCorrecting} />
+              <PantryRow key={p.id} item={p} app={app} onRemove={removePantryItem} onCorrect={(item) => setEditing({ id: item.id })}
+                onDate={status === 'undated' ? (item) => setEditing({ id: item.id, date: true }) : undefined} />
             ))}
           </Card>
 
@@ -438,9 +447,11 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
       )}
       <PantryShare />
       <CorrectionSheet
+        key={editing?.id || 'closed'}
+        startWithDate={editing?.date}
         open={Boolean(correcting)}
-        onClose={() => setCorrecting(null)}
-        title={correcting ? `Correct “${correcting.name}”` : 'Correct this'}
+        onClose={() => setEditing(null)}
+        title={editing?.date ? correcting?.name : correcting ? `Correct “${correcting.name}”` : 'Correct this'}
         corrections={correcting ? pantryRowCorrections(correcting) : []}
         context={{ item: correcting || {}, pantryId: correcting?.id }}
       />

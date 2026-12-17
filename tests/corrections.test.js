@@ -56,6 +56,28 @@ describe('one-tap corrections', () => {
     expect(names).toContain('addPantryItem');
   });
 
+  it('lets an estimated date be replaced by a real one or removed outright', () => {
+    const item = { id: 'p2', name: 'Salmon fillets', qty: '2', expiry: '2026-12-01', expiryEstimated: true };
+    const rows = pantryRowCorrections(item);
+    expect(rows.map((r) => r.id)).toContain('remove-expiry');
+
+    const calls = [];
+    const app = { updatePantryItem: (...args) => calls.push(args) };
+    const fix = rows.find((r) => r.id === 'expiry-wrong');
+    expect(applyCorrection(fix, { app, item, value: '2026-12-05' }).changed).toBe(true);
+    expect(calls.at(-1)).toEqual(['p2', { expiry: '2026-12-05', expiryEstimated: false }]);
+
+    const remove = rows.find((r) => r.id === 'remove-expiry');
+    expect(applyCorrection(remove, { app, item }).changed).toBe(true);
+    expect(calls.at(-1)).toEqual(['p2', { expiry: null, expiryEstimated: false }]);
+
+    const undated = pantryRowCorrections({ id: 'p2', name: 'Salmon' });
+    expect(undated.map((r) => r.id)).not.toContain('remove-expiry');
+    const add = undated.find((r) => r.kind === 'expiry');
+    expect(applyCorrection(add, { app, value: '2026-02-31' }).changed).toBe(false);
+    expect(calls).toHaveLength(2);
+  });
+
   it('claims "Forq will remember" only when the write persisted', () => {
     const failingApp = { updateListItem: () => { throw new Error('storage blocked'); } };
     const item = { id: 's1', name: 'Milk', qty: '2 pints' };

@@ -353,7 +353,7 @@ function Shell({ initialTab = 'home' }) {
 
         {/* Room at the foot for the tab bar and the screen's primary action. */}
         <main id="main" tabIndex={-1} className="app-main pb-44" onFocus={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.scrollIntoView({ block: 'start' });
+          if (event.target === event.currentTarget) event.currentTarget.scrollIntoView?.({ block: 'start' });
         }}>
           {app.storageIssue && (
             <div role="alert" className="mx-5 mt-4 flex items-start gap-2 rounded-xl border p-3" style={{ borderColor: 'var(--warn)' }}>
@@ -389,17 +389,11 @@ function Shell({ initialTab = 'home' }) {
         </main>
       </div>
 
-      {/* The coach is in the header now — a floating button here would sit on
-          top of the screen's primary action. The launcher keeps its corner,
-          raised clear of that bar. */}
-      <Suspense fallback={null}>
-        <LauncherButtons onSearch={() => setLauncher('search')} onQuickAdd={() => setLauncher('quick')} />
-      </Suspense>
-
-      {/* Bottom navigation on phones, sidebar on larger screens. The bar is
-          built from the screen registry, so a screen can only appear here if it
-          was declared there. */}
-      <TabBar tabs={tabs} active={activeTab} onNavigate={goTab} />
+      <TabBar tabs={tabs} active={activeTab} onNavigate={goTab}>
+        <Suspense fallback={null}>
+          <LauncherButtons onSearch={() => setLauncher('search')} onQuickAdd={() => setLauncher('quick')} />
+        </Suspense>
+      </TabBar>
 
       {/* Overlays */}
       <Sheet open={!!recipe} onClose={() => { setRecipe(null); setRecipeStartCooking(false); }} full label={recipe ? `${recipe.name}, recipe details` : undefined}>

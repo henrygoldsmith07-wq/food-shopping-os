@@ -61,7 +61,10 @@ export default function CookTab({ openRecipe, goTab }) {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</p>
-              <p className="truncate text-[0.9375rem] font-extrabold">{recipe.name}</p>
+              {/* Wraps instead of truncating: at phone width the Start cooking
+                  button squeezes this column, and a dish name cut to
+                  "Coconut Chic…" hides the very thing you are about to cook. */}
+              <p className="text-[0.9375rem] font-extrabold leading-snug">{recipe.name}</p>
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 <Clock size={11} className="inline" /> {formatCookTime(recipe.time)}
                 {recipe.kcal ? ` · ${recipe.kcal} kcal` : ''}

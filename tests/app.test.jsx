@@ -141,8 +141,12 @@ describe('the budget you set', () => {
     onboard({ budget: '60' });
     // The budget headroom sits in the optional numbers panel.
     enableNumbersWidget();
-    expect(screen.getByText('of £60')).toBeDefined();
-    expect(screen.getByText('£60.00 left')).toBeDefined();
+    // Receipt-ticket pass (docs/DESIGN.md): the weekly budget is one ticket
+    // row whose value reads "£0.00 of £60", split across spans so it can be
+    // weighted; assert the row's combined text rather than one span.
+    const budgetCard = screen.getByText('Spent so far').closest('.card');
+    expect(budgetCard.querySelector('.ticket-value').textContent).toBe('£0.00 of £60');
+    expect(within(budgetCard).getByText('£60.00 left')).toBeDefined();
   });
 });
 

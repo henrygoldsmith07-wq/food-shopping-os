@@ -224,6 +224,7 @@ export function useStoreApi({
           pantry: s.pantry.map((p) => (p.id === id ? {
             ...p,
             ...patch,
+            ...(p.expiryEstimated && Object.hasOwn(patch, 'expiry') ? { expiryEstimated: false } : {}),
             ...(Object.prototype.hasOwnProperty.call(patch || {}, 'qty') ? {
               amountConfidence: patch.qty ? (patch.amountConfidence || 'approximate') : 'unknown',
               lastConfirmedAt: s.day,

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Card, FoodArt, GestureMenu, Sheet } from '../src/components/ui.jsx';
+import { Card, Chip, FoodArt, GestureMenu, Sheet } from '../src/components/ui.jsx';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -58,6 +58,21 @@ describe('gesture menus', () => {
     fireEvent.touchStart(row, { touches: [{ clientX: 10, clientY: 20 }] });
     fireEvent.touchEnd(row, { changedTouches: [{ clientX: 100, clientY: 20 }] });
     expect(right).toHaveBeenCalledOnce();
+  });
+});
+
+describe('chip selected state', () => {
+  it('shows a tick as well as the fill when active, so selection is not colour alone', () => {
+    render(<>
+      <Chip active onClick={() => {}}>Vegan</Chip>
+      <Chip active={false} onClick={() => {}}>Keto</Chip>
+    </>);
+    const vegan = screen.getByRole('button', { name: /Vegan/ });
+    const keto = screen.getByRole('button', { name: /Keto/ });
+    expect(vegan.getAttribute('aria-pressed')).toBe('true');
+    expect(keto.getAttribute('aria-pressed')).toBe('false');
+    expect(vegan.querySelector('svg.lucide-check')).toBeTruthy();
+    expect(keto.querySelector('svg')).toBeNull();
   });
 });
 

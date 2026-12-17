@@ -30,7 +30,7 @@ export default function Sheet({ open, onClose, children, full = false, title, la
     setDragY(0);
     previousFocus.current = document.activeElement;
     const timer = setTimeout(() => {
-      const focusable = panel.current?.querySelector(
+      const focusable = panel.current?.querySelector('[data-initial-focus]') || panel.current?.querySelector(
         '[autofocus], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
       );
       (focusable || panel.current)?.focus();
@@ -38,7 +38,12 @@ export default function Sheet({ open, onClose, children, full = false, title, la
     return () => {
       clearTimeout(timer);
       if (previousFocus.current?.isConnected) previousFocus.current.focus();
-      else document.getElementById('main')?.focus?.();
+      else {
+        // Filtering can remove the opener while a nested editor is open.
+        const remaining = document.querySelectorAll('[role="dialog"][aria-modal="true"]:not([aria-hidden="true"])');
+        const parent = remaining[remaining.length - 1];
+        (parent?.querySelector('[data-return-focus]') || parent || document.getElementById('main'))?.focus?.();
+      }
     };
   }, [open]);
   // Escape must close the topmost sheet even when focus is not inside it.

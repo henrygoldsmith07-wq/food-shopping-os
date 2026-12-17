@@ -12,6 +12,7 @@ import {
   addQuantities, compoundShortfall, formatQuantity, isCompoundQty, parseQuantity, subtractQuantities,
 } from './measure.js';
 import { mergeQtys } from './pantry.js';
+import { confirmedExpiry } from './estimated-expiry.js';
 
 const DAY_MS = 86400000;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -190,6 +191,7 @@ export const normalisePantryItem = (item = {}, { learnedAliases = {} } = {}) => 
   const qty = clean(item.qty);
   return {
     ...item,
+    ...(item.expiryEstimated ? { expiry: null, expiryEstimated: false } : {}),
     name: clean(item.name),
     ingredientKey,
     canonicalName: ingredientKey,
@@ -263,7 +265,7 @@ const mergeRows = (left, right, { learnedAliases = {}, today = '' } = {}) => {
     confidence: combinedConfidence(left, right),
     cost: Math.round(((Number(left.cost) || 0) + (Number(right.cost) || 0)) * 100) / 100,
     low: Boolean(left.low || right.low),
-    expiry: left.expiry || right.expiry || null,
+    expiry: confirmedExpiry(left) || confirmedExpiry(right),
     purchaseDate: right.purchaseDate || left.purchaseDate || null,
     lastConfirmedAt: right.lastConfirmedAt || left.lastConfirmedAt || today || null,
     confidenceUpdatedAt: right.confidenceUpdatedAt || left.confidenceUpdatedAt || today || null,
@@ -311,6 +313,7 @@ export const consolidatePantry = (pantry = [], { learnedAliases = {}, today = ''
 };
 
 const purchaseRow = (item, { learnedAliases = {}, date = '', today = '', idFactory } = {}) => {
+  const purchaseDate = item.purchaseDate || date || today || null;
   const row = normalisePantryItem({
     ...item,
     id: item.id || idFactory?.('p') || `pantry-purchase-${date || today}`,
@@ -318,7 +321,7 @@ const purchaseRow = (item, { learnedAliases = {}, date = '', today = '', idFacto
     confidence: 'definite',
     amountConfidence: clean(item.qty) ? item.amountConfidence : 'exact',
     source: 'purchase',
-    purchaseDate: item.purchaseDate || date || today || null,
+    purchaseDate,
     lastConfirmedAt: today || date || null,
     confidenceUpdatedAt: today || date || null,
     low: false,

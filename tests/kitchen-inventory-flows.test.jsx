@@ -34,6 +34,30 @@ describe('what’s in my kitchen', () => {
     vi.unstubAllGlobals();
   });
 
+  it('records the pack date, recovers from empty input and clears the undated filter', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, pantry: [
+      { id: 'p1', name: 'Salmon', qty: '2', location: 'Fridge' },
+    ] }));
+    render(<App />);
+    fireEvent.click(within(document.querySelector('nav[aria-label="Main navigation"]')).getByText('Week'));
+    fireEvent.click(screen.getByText(/Open pantry/));
+    const pantry = within(dialogFor('Smart pantry'));
+    fireEvent.change(pantry.getByLabelText('Pantry status filter'), { target: { value: 'undated' } });
+    pantry.getByLabelText('Add use-by date for Salmon').focus();
+    fireEvent.click(pantry.getByLabelText('Add use-by date for Salmon'));
+    const editor = within(dialogFor('Salmon'));
+    fireEvent.click(editor.getByText('Save'));
+    expect(editor.getByText(/Enter the date printed/)).toBeDefined();
+    fireEvent.change(editor.getByLabelText('Add use-by date'), { target: { value: '2027-01-09' } });
+    fireEvent.click(editor.getByText('Save'));
+    fireEvent.click(editor.getByText('Done'));
+    expect(document.activeElement).toBe(pantry.getByLabelText('Pantry status filter'));
+    expect(pantry.getByText('All items have a date')).toBeDefined();
+    fireEvent.click(pantry.getByText('Clear filters'));
+    expect(pantry.getByLabelText('Pantry status filter').value).toBe('all');
+    await waitFor(() => expect(JSON.parse(localStorage.getItem(STORAGE_KEY)).pantry[0].expiry).toBe('2027-01-09'));
+  });
+
   it('turns what you typed into rows you can check before they go in', () => {
     const sheet = openQuickAdd();
     fireEvent.change(within(sheet).getByLabelText('What is in your kitchen'), {

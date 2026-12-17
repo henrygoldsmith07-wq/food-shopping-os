@@ -74,7 +74,7 @@ describe('design lock-in (docs/DESIGN.md)', () => {
       // the Home numbers gauges — are ticket rows too.
       'src/components/HomeNumbers.jsx',
       'src/components/HomeFoodLoop.jsx',
-      'src/components/PlanTab.jsx',
+      'src/components/PlanTotals.jsx',
       'src/components/WeekLoopPlan.jsx',
       'src/components/NutritionPanel.jsx',
     ];
@@ -121,6 +121,40 @@ describe('design lock-in (docs/DESIGN.md)', () => {
       if (/linear-gradient|radial-gradient|bg-gradient/.test(text)) offenders.push(rel);
     }
     expect(offenders).toEqual([]);
+  });
+
+  it('does not truncate tonight dish names or repeat-lunch dates at phone width', () => {
+    // Inspicado pass (docs/DESIGN.md): screenshots at 390px showed the Cook
+    // tab cutting "Coconut Chickpea Curry" to "Coconut Chic…" and the
+    // plan-tomorrow row cutting the repeat dates off mid-word, because a
+    // shrink-0 button squeezes the text column. Those two surfaces wrap
+    // instead; a truncate returning here reintroduces the cut.
+    for (const rel of ['src/components/CookTab.jsx', 'src/components/CookTwiceCard.jsx']) {
+      const text = fs.readFileSync(path.join(root, rel), 'utf8');
+      for (const line of text.split('\n')) {
+        if (/className/.test(line)) expect(line, `${rel}: ${line.trim()}`).not.toMatch(/\btruncate\b/);
+      }
+    }
+  });
+
+  it('shows each recipe card as a menu slip with its kitchen working-out', () => {
+    // "Specific, not generic" pass (docs/DESIGN.md): the recipe grid was the
+    // last product-card kit screen (grey image tile, badge over art, price
+    // under meta). Dish names lead now and the two ticket rows say what the
+    // card is for: how much of it you already have, and what a serving costs.
+    // A FoodArt banner or a boxed stat creeping back fails here.
+    const text = fs.readFileSync(path.join(root, 'src/components/RecipesTab.jsx'), 'utf8');
+    expect(text).toContain('ticket-row');
+    expect(text).toContain('You have');
+    expect(text).toContain('Per serving');
+    expect(text).not.toContain('<FoodArt');
+    expect(text).not.toMatch(/h-40 w-full|h-28 w-full/);
+    // Phone cards are one column; two-column product tiles start at 640px.
+    const css = fs.readFileSync(path.join(root, 'src/index.css'), 'utf8');
+    expect(css).toMatch(/\.recipe-grid\s*\{\s*grid-template-columns:\s*1fr;/);
+    // The `.tap` hit-area helper must not force `position: relative` over an
+    // overlay button's `absolute` utility (the clipped heart/back bug).
+    expect(css).toMatch(/\.tap:not\(\.absolute\):not\(\.fixed\)\s*\{\s*position:\s*relative;/);
   });
 
   it('keeps every radius on the stated scale', () => {

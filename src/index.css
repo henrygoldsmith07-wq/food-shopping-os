@@ -207,12 +207,19 @@ select { font-size: 1rem !important; }
 .app-brand,
 .app-nav-hint { display: none; }
 
+/* Menu-slip recipe cards: one column on phones so names and ticket rows read
+   at full width like the rest of the app; auto-fit from small tablets up. */
 .recipe-grid {
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, clamp(10rem, 22vw, 15rem)), 1fr)
-  );
+  grid-template-columns: 1fr;
   align-items: stretch;
+}
+@media (min-width: 640px) {
+  .recipe-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, clamp(10rem, 22vw, 15rem)), 1fr)
+    );
+  }
 }
 .recipe-grid > * { height: 100%; }
 .type-responsive-pair {
@@ -315,7 +322,6 @@ select { font-size: 1rem !important; }
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    margin-top: auto;
     padding: 0.75rem;
     color: var(--muted);
     font-size: 0.6875rem;
@@ -336,9 +342,12 @@ select { font-size: 1rem !important; }
     transform: none;
     bottom: 1.5rem !important;
   }
-  .launcher-buttons {
-    left: 16.5rem !important;
-    bottom: 1.5rem !important;
+  /* Keep both actions in the scrolling sidebar even on short screens. */
+  .app-nav .launcher-buttons {
+    position: static;
+    margin-top: auto;
+    padding: 1rem 0.75rem 0;
+    flex: none;
   }
   .app-toast {
     left: calc(15rem + (100vw - 15rem) / 2);
@@ -348,7 +357,6 @@ select { font-size: 1rem !important; }
 
 @media (min-width: 1280px) {
   .app-shell { grid-template-columns: 16rem minmax(0, 1fr); }
-  .launcher-buttons { left: 17.5rem !important; }
   .app-toast { left: calc(16rem + (100vw - 16rem) / 2); }
 }
 
@@ -356,8 +364,11 @@ select { font-size: 1rem !important; }
    WCAG 2.2 asks for a 44×44 target. Making every control physically that big
    would wreck a dense mobile layout, so `.tap` grows the *hit area* with a
    centred pseudo-element and leaves the visual size alone. The element needs a
-   position for it to anchor to, which `.tap` sets. */
-.tap { position: relative; }
+   position for it to anchor to, which `.tap` sets — except when the element is
+   already positioned by an `absolute`/`fixed` utility (overlay buttons on
+   cards and recipe art); forcing `relative` there dropped them into flow and
+   clipped them at the card edge. */
+.tap:not(.absolute):not(.fixed) { position: relative; }
 .tap::after {
   content: '';
   position: absolute;
@@ -653,4 +664,13 @@ select { font-size: 1rem !important; }
 }
 .favourite-button.is-favourite {
   animation: favourite-ring-pulse 900ms ease-out 2;
+}
+
+/* A blurred ancestor would anchor the fixed phone controls to the
+   navigation bar instead of the viewport. */
+@media (max-width: 1023.98px) {
+  .app-nav.glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { cx, clamp } from '../lib/utils.js';
 import { recipeGlyphFor } from './recipe-icons.jsx';
 import { useFoodIcons } from './food-icon-loader.js';
@@ -58,6 +58,10 @@ export const Chip = ({ active, children, onClick, tone, ...props }) => (
     }
     {...props}
   >
+    {/* Selected state is a tick as well as the fill, so it reads without
+        colour alone (MyFitnessPal's goal rows do the same). The tick is
+        decorative: aria-pressed already carries the state. */}
+    {active && <Check size={13} strokeWidth={3} aria-hidden="true" className="mr-1.5 inline-block shrink-0 align-[-2px]" />}
     {children}
   </button>
 );

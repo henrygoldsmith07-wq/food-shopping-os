@@ -101,6 +101,23 @@ describe('the recipe library', () => {
     expect(countLine()).toMatch(/^1 recipe/);
   });
 
+  it('works out each recipe card as a menu slip: what you have and cost a serving', () => {
+    onboard();
+    openRecipes();
+    const firstCard = () => screen.getAllByLabelText('Favourite')[0].closest('.card');
+    expect(within(firstCard()).getByText('You have')).toBeDefined();
+    expect(within(firstCard()).getByText('Per serving')).toBeDefined();
+    expect(firstCard().querySelector('.ticket-leader')).not.toBeNull();
+    expect(within(firstCard()).getByText(/^0 of \d+$/)).toBeDefined();
+
+    fireEvent.click(screen.getByText('Week'));
+    addPantry('Olive oil');
+    addPantry('Garlic');
+    addPantry('Onion');
+    openRecipes();
+    expect(within(firstCard()).getByText(/^[1-9]\d* of \d+$/)).toBeDefined();
+  });
+
   it('learns taste through an accessible swipe game', () => {
     onboard();
     openRecipes();

@@ -1,4 +1,5 @@
 // @ts-check
+import { confirmedExpiry } from './estimated-expiry.js';
 /**
  * One-tap corrections — the shortest path from "that's wrong" to a fixed
  * model.
@@ -137,18 +138,30 @@ export const pantryRowCorrections = (item = {}) => {
       remembers: 'Forq will plan around what is actually left.',
     });
   }
+  rows.unshift({
+    id: 'expiry-wrong',
+    label: item.expiry ? 'Change use-by date' : 'Add use-by date',
+    kind: 'expiry',
+    needsValue: true,
+    apply: ({ app, value }) => {
+      const expiry = confirmedExpiry({ expiry: value });
+      if (!expiry || !app.updatePantryItem) return false;
+      app.updatePantryItem(item.id, { expiry, expiryEstimated: false });
+      return true;
+    },
+    remembers: 'Use-by date saved.',
+  });
   if (item.expiry) {
     rows.push({
-      id: 'expiry-wrong',
-      label: 'Expiry is wrong',
+      id: 'remove-expiry',
+      label: 'Remove use-by date',
       kind: 'expiry',
-      needsValue: true,
-      apply: ({ app, value }) => {
-        if (!value) return false;
-        app.updatePantryItem?.(item.id, { expiry: String(value) });
+      apply: ({ app }) => {
+        if (!app.updatePantryItem) return false;
+        app.updatePantryItem(item.id, { expiry: null, expiryEstimated: false });
         return true;
       },
-      remembers: 'Use-by warnings will follow the real date.',
+      remembers: 'Use-by date removed. The item stays in your pantry.',
     });
   }
   return rows;

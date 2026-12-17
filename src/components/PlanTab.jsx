@@ -1,6 +1,8 @@
+import PlanTotals from './PlanTotals.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, ClipboardList, Info, Move, ShoppingCart, Snowflake, Sparkles, X } from 'lucide-react';
-import { gbp, shortDate } from '../lib/utils.js'; import { useApp } from '../lib/store.jsx';
+import { gbp, shortDate } from '../lib/utils.js';
+import { useApp } from '../lib/store.jsx';
 import { byId } from '../data/recipes.js';
 import { MEAL_SLOTS } from '../data/plan.js';
 import { weekDates } from '../lib/kitchen.js';
@@ -26,7 +28,11 @@ import TonightSlotGuard from './TonightSlotGuard.jsx';
 import JustPlannedOffer from './JustPlannedOffer.jsx';
 import PlanConflictCard from './PlanConflictCard.jsx';
 import WeekCostCard from './WeekCostCard.jsx';
-import BatchCookCard from './BatchCookCard.jsx'; import ExpiryRescueCard from './ExpiryRescueCard.jsx'; import WeekBudgetGuard from './WeekBudgetGuard.jsx'; import PlanSendMenu from './PlanSendMenu.jsx'; import ClearRangeControl from './ClearRangeControl.jsx';
+import BatchCookCard from './BatchCookCard.jsx';
+import ExpiryRescueCard from './ExpiryRescueCard.jsx';
+import WeekBudgetGuard from './WeekBudgetGuard.jsx';
+import PlanSendMenu from './PlanSendMenu.jsx';
+import ClearRangeControl from './ClearRangeControl.jsx';
 import SwipeWeekBuilder from './SwipeWeekBuilder.jsx';
 import { openDinnerDates, weekCostSummary } from '../lib/swipe-week.js';
 
@@ -283,23 +289,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
           </Section>
         )}
         {stats.meals > 0 && (
-          <Card className="mt-3 !p-3">
-            {/* Receipt-ticket rows (docs/DESIGN.md): week totals worked out
-                like a receipt, not three boxed KPI tiles. */}
-            <div className="space-y-1.5">
-              {[
-                ['Meals', stats.meals],
-                ['Cost', gbp(stats.cost, { always: true })],
-                ['Kcal/day', stats.kcalPerDay || '—'],
-              ].map(([label, value]) => (
-                <p key={label} className="ticket-row text-[0.9375rem] font-bold">
-                  <span>{label}</span>
-                  <span className="ticket-leader" aria-hidden="true" />
-                  <span className="ticket-value font-extrabold">{value}</span>
-                </p>
-              ))}
-            </div>
-          </Card>
+          <PlanTotals stats={stats} />
         )}
         {stats.meals > 0 && (
           <div className="mt-3 space-y-2">

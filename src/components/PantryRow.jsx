@@ -16,7 +16,7 @@ import { Glyph } from './icons.jsx';
  * rather than reaching back into the parent, and the row reads `app` only for
  * the actions it calls — so moving it changed no behaviour.
  */
-export default function PantryRow({ item: p, app, onRemove, onCorrect }) {
+export default function PantryRow({ item: p, app, onRemove, onCorrect, onDate }) {
   const days = p.expiry ? daysUntil(p.expiry, app.day) : null;
   const st = days === null ? null : expiryStatus(days);
   const useLabel = pantryUseLabel(p);
@@ -58,6 +58,11 @@ export default function PantryRow({ item: p, app, onRemove, onCorrect }) {
           <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
             {[quantityRangeLabel(p), p.opened ? 'Opened' : null, p.location, p.store].filter(Boolean).join(' · ') || p.cat}
           </p>
+          {!p.expiry && onDate && (
+            <button type="button" className="press min-h-11 text-left text-[0.8125rem] font-bold underline"
+              style={{ color: 'var(--ink)' }} aria-label={`Add use-by date for ${p.name}`}
+              onClick={() => onDate(p)}>Add use-by date</button>
+          )}
           {fresh.kind !== 'unknown' && (
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{fresh.label}</p>
           )}
@@ -67,7 +72,7 @@ export default function PantryRow({ item: p, app, onRemove, onCorrect }) {
         </div>
         <div className="text-right shrink-0">
           {p.cost > 0 && <p className="font-bold text-[0.8125rem]">{gbp(p.cost, { always: true })}</p>}
-          {st && <Pill tone={st.tone}>{st.label}</Pill>}
+          {st && <Pill tone={st.tone}>{p.expiryEstimated ? `Est. ${st.label}` : st.label}</Pill>}
         </div>
         <div className="flex flex-col gap-1 shrink-0">
           <button onClick={() => app.usePantryItem(p.id)} aria-label={`${useLabel} ${p.name}`} title={useLabel} className="press p-1" style={{ color: 'var(--muted)' }}><Minus size={15} /></button>

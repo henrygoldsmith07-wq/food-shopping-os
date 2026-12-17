@@ -29,8 +29,11 @@ export default function CookTwiceCard() {
             return (
               <li key={row.recipe.id} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[0.8125rem] font-extrabold">{row.recipe.name}</span>
-                  <span className="block truncate text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  {/* Wraps instead of truncating: the repeat dates are the
+                      point of this line, and at phone width a truncated
+                      "Repeat dinner Tue 15 Dec for lunch We…" loses them. */}
+                  <span className="block text-[0.8125rem] font-extrabold leading-snug">{row.recipe.name}</span>
+                  <span className="block text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
                     {planned ? `Lunch planned ${shortDate(row.lunchDate)} · shopping list updated` : `Repeat dinner ${shortDate(row.cookDate)} for lunch ${shortDate(row.lunchDate)} · ingredients added to your list`}
                   </span>
                 </span>

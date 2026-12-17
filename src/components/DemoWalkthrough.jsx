@@ -101,7 +101,7 @@ export default function DemoWalkthrough({ onNavigate }) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[80] px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pointer-events-none"
+      className="fixed inset-x-0 bottom-0 z-[45] px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pointer-events-none"
       role="region"
       aria-label={DEMO_LABEL}
     >

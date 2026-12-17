@@ -11,13 +11,14 @@ import { Sheet } from './ui.jsx';
  * catalogue's `apply` reports back, so no claim is ever made about a write
  * that did not happen).
  */
-export default function CorrectionSheet({ open, onClose, title, corrections, context = {} }) {
+export default function CorrectionSheet({ open, onClose, title, corrections, context = {}, startWithDate = false }) {
   const app = useApp();
-  const [pending, setPending] = useState(null);
+  const [pending, setPending] = useState(() => startWithDate ? corrections.find((row) => row.kind === 'expiry') : null);
   const [value, setValue] = useState('');
   const [status, setStatus] = useState('');
 
   const run = (correction) => {
+    setPending(null);
     if (correction.needsValue) {
       setPending(correction);
       setValue('');
@@ -29,6 +30,10 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
   };
 
   const runPending = () => {
+    if (pending.kind === 'expiry' && !value) {
+      setStatus('Enter the date printed on the pack.');
+      return;
+    }
     const { changed, remembers } = applyCorrection(pending, { ...context, app, value });
     if (changed) {
       setPending(null);
@@ -40,41 +45,46 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
   return (
     <Sheet open={open} onClose={onClose} title={title || 'Correct this'}>
       <div className="px-5 pb-8 pt-1">
-        <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-          Every correction teaches Forq directly. Nothing here is a bug report.
-        </p>
-        <div className="mt-3 space-y-2">
-          {corrections.map((correction) => (
-            <button
-              key={correction.id}
-              type="button"
-              onClick={() => run(correction)}
-              className="press flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left"
-              style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
-            >
-              <span className="text-[0.9375rem] font-extrabold">{correction.label}</span>
-              {correction.needsValue ? (
-                <PenLine size={15} style={{ color: 'var(--faint)' }} />
-              ) : (
-                <Check size={15} style={{ color: 'var(--accent)' }} />
-              )}
-            </button>
-          ))}
-        </div>
-
+        {!startWithDate && (
+          <>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              Every correction teaches Forq directly. Nothing here is a bug report.
+            </p>
+            <div className="mt-3 space-y-2">
+              {corrections.map((correction) => (
+                <button
+                  key={correction.id}
+                  type="button"
+                  onClick={() => run(correction)}
+                  className="press flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left"
+                  style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
+                >
+                  <span className="text-[0.9375rem] font-extrabold">{correction.label}</span>
+                  {correction.needsValue ? (
+                    <PenLine size={15} style={{ color: 'var(--faint)' }} />
+                  ) : (
+                    <Check size={15} style={{ color: 'var(--accent)' }} />
+                  )}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         {pending && (
           <div className="mt-4 rounded-xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
             <p className="text-[0.8125rem] font-extrabold">{pending.label}</p>
             <div className="mt-2 flex gap-2">
               <input
+                type={pending.kind === 'expiry' ? 'date' : 'text'}
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
+                onChange={(e) => { setValue(e.target.value); setStatus(''); }}
                 onKeyDown={(e) => e.key === 'Enter' && runPending()}
                 placeholder={pending.kind === 'expiry' ? 'YYYY-MM-DD' : pending.kind === 'price' ? '£' : 'Amount'}
                 aria-label={pending.label}
-                className="flex-1 rounded-xl border px-3 py-2 text-[0.9375rem] font-semibold outline-none"
+                className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-[0.9375rem] font-semibold"
                 style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
-                autoFocus
+                data-initial-focus={startWithDate || undefined}
+                autoFocus={!startWithDate}
               />
               <button
                 type="button"
@@ -88,6 +98,7 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
           </div>
         )}
 
+        {startWithDate && <button type="button" className="press mt-2 min-h-11 font-bold" onClick={onClose}>{pending ? 'Cancel' : 'Done'}</button>}
         {status && (
           <p role="status" className="mt-3 text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>
             {status}
