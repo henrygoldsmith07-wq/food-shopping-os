@@ -18,6 +18,7 @@
  */
 
 import { aisleForProductLabel as aisleForProduct } from './classify-taxonomies.js';
+import { MEDICAL_QUESTION } from '../shared/medical-question.js';
 
 /* ---------- Products: what a shopping item is ---------- */
 
@@ -135,8 +136,11 @@ export const firstLineIsTitle = (line, lines = []) => {
  *                       request, which carry `guard: 'medical'`: they are
  *                       never sent to classifier.dev, because a probabilistic
  *                       label must never be the authority on someone's health.
+ *
+ * The vocabulary itself is shared with the client relay gate
+ * (shared/medical-question.js) so "medical" means the same thing on both
+ * sides of the boundary.
  */
-const MEDICAL_GUARD = /allerg|anaphyla|intoleran|coeliac|celiac|diabet|medic|doctor|nurse|prescri|pregnan|breastfeed|blood pressure|cholesterol|heart condition|kidney|iron level|vitamin d level|supplement dose|safe to eat|food poisoning|past its date|use.?by|sell.?by|is (?:this|it)\b[^?.]{0,40}(?:safe|edible|still good|still ok|gone off|gone bad)\b/i;
 
 const AISLE_QUESTION = /(?:what|which) (?:aisle|category|section|shelf)\b/;
 const MEAL_QUESTION = /(?:what|which) (?:meal|slot)\b/;
@@ -184,7 +188,7 @@ export const classifyAiRequest = ({ task, prompt, context } = {}) => {
   // The medical guard is checked first and is unconditional. Whether the text
   // mentions an allergy, a condition, a medicine or a body, the honest answer
   // comes from the assistant's constraint-aware prompt, never from a label.
-  if (MEDICAL_GUARD.test(lower)) {
+  if (MEDICAL_QUESTION.test(lower)) {
     return { route: 'llm', intent: 'health-interpretation', guard: 'medical' };
   }
 
