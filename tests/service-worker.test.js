@@ -41,6 +41,8 @@ class FakeResponse {
   }
 
   clone() { return new FakeResponse(this.body, { status: this.status, headers: Object.fromEntries(this.headers) }); }
+
+  async text() { return this.body; }
 }
 
 class FakeCache {
@@ -121,7 +123,7 @@ const loadWorker = () => {
   };
 
   const fetchShim = (request) => {
-    fetches.push(request.url);
+    fetches.push(typeof request === 'string' ? request : request.url);
     return fetchImpl(request);
   };
 
@@ -318,5 +320,79 @@ describe('service worker caching is explicit and safe', () => {
     cross.url = 'https://cdn.example.com/lib.js';
     expect(worker.run('fetch', cross).responded).toBe(null);
     expect(worker.run('fetch', makeRequest('/api/sync', { method: 'POST' })).responded).toBe(null);
+  });
+
+  it('stores the shell\'s own scripts beside it, so a fallback navigation can still start the app', async () => {
+    await install();
+    const shellHtml = [
+      '<!doctype html><html><head>',
+      '<script src="/_next/static/chunks/main-abc123.js"></script>',
+      '</head><body><script src="/_next/static/chunks/app-def456.js"></script></body></html>',
+    ].join('');
+    const network = (request) => {
+      const url = typeof request === 'string' ? request : request.url;
+      return Promise.resolve(url.endsWith('/')
+        ? new FakeResponse(shellHtml, { headers: { 'Content-Type': 'text/html' } })
+        : new FakeResponse(`body:${url}`));
+    };
+
+    const { responded } = worker.run(
+      'fetch',
+      makeRequest('/', { mode: 'navigate', destination: 'document' }),
+      { network },
+    );
+    expect((await responded).body).toBe(shellHtml);
+    await worker.settle();
+
+    // A navigation only falls back to this shell when the network did not
+    // answer, so these scripts cannot be fetched at that moment.
+    const assets = await worker.caches.open(`forq-assets-${CURRENT}`);
+    for (const url of [
+      'https://forq.test/_next/static/chunks/main-abc123.js',
+      'https://forq.test/_next/static/chunks/app-def456.js',
+    ]) {
+      expect(await assets.match(url)).toBeTruthy();
+    }
+  });
+
+  it('never trims the shell\'s scripts out of the asset cache', async () => {
+    await install();
+    const needed = [
+      '/_next/static/chunks/main-abc123.js',
+      '/_next/static/chunks/app-def456.js?dpl=release',
+    ];
+    // The stored shell and the two scripts it needs are the oldest entries,
+    // which is exactly what an oldest-first trim removes first.
+    await (await worker.caches.open(`forq-shell-${CURRENT}`)).put(
+      '/',
+      new FakeResponse(needed.map((url) => `<script src="${url}"></script>`).join('')),
+    );
+    const assets = await worker.caches.open(`forq-assets-${CURRENT}`);
+    for (const url of needed) await assets.put(url, new FakeResponse(`body:${url}`));
+
+    for (let i = 0; i < 120; i += 1) {
+      const { responded } = worker.run('fetch', makeRequest(`/_next/static/chunk-${i}.js`, { destination: 'script' }), {
+        network: () => Promise.resolve(new FakeResponse(`c${i}`)),
+      });
+      await responded;
+      await worker.settle();
+    }
+
+    for (const url of needed) {
+      expect(await assets.match(`https://forq.test${url}`)).toBeTruthy();
+    }
+  });
+
+  it('pins the shell it keeps, not a previous version\'s', async () => {
+    // An upgrade installs beside the previous version's cache, and
+    // `caches.match` searches caches in creation order.
+    const previous = await worker.caches.open(`forq-shell-${PREVIOUS}`);
+    await previous.put('/', new FakeResponse('<script src="/_next/static/chunks/old-111.js"></script>'));
+
+    worker.run('install', makeRequest('/sw.js'));
+    await worker.settle();
+
+    const assets = await worker.caches.open(`forq-assets-${CURRENT}`);
+    expect(await assets.match('https://forq.test/_next/static/chunks/old-111.js')).toBeFalsy();
   });
 });

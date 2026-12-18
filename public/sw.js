@@ -10,7 +10,9 @@
  * Strategy by class:
  *   - Navigations (the installed PWA shell): network-first, falling back to
  *     the precached '/' shell so the app opens offline. Only the '/' document
- *     is ever stored; a cached page is never served for anything else.
+ *     is ever stored; a cached page is never served for anything else. The
+ *     shell's own scripts are stored beside it and are never trimmed, because
+ *     the fallback runs precisely when the network cannot supply them.
  *   - Static assets (hashed /_next/static bundles, fonts, icons, images with
  *     a static extension): cache-first from a versioned, size-capped cache.
  *   - Everything else — /api/*, auth, account, sync, household, image
@@ -41,6 +43,12 @@ const SHELL = [
 /** Runtime asset caching is allow-list only. */
 const ASSET_MAX_ENTRIES = 80;
 const ASSET_EXT = /\.(?:js|mjs|css|woff2?|ttf|otf|png|svg|webp|jpg|jpeg|avif|gif|ico)$/i;
+
+/**
+ * A stored shell is only useful if its own scripts are still stored beside it.
+ * The document names them, so it is also the list of what it needs.
+ */
+const SHELL_ASSET = /\/_next\/static\/[^"'\s<>\\]+/g;
 
 const urlOf = (request) => new URL(request.url);
 
@@ -74,12 +82,58 @@ const isCacheableAsset = (request) => {
   return ASSET_EXT.test(pathname);
 };
 
-/** Trim a cache to its entry cap, oldest first (insertion order). */
+/** The scripts the stored shell names, and therefore cannot hydrate without. */
+const shellAssetPaths = async () => {
+  // Read the shell this worker keeps. `caches.match` searches every cache in
+  // creation order, so it can return a previous version's document.
+  const shell = await (await caches.open(SHELL_CACHE)).match('/');
+  if (!shell) return new Set();
+  try {
+    return new Set((await shell.text()).match(SHELL_ASSET) || []);
+  } catch {
+    return new Set();
+  }
+};
+
+/**
+ * Store the shell's own scripts beside it. A navigation that falls back to the
+ * shell is by definition one where the network did not answer, so the scripts
+ * cannot be fetched at that point: they have to already be here.
+ */
+const keepShellAssets = async () => {
+  try {
+    const paths = await shellAssetPaths();
+    if (!paths.size) return;
+    const cache = await caches.open(ASSET_CACHE);
+    await Promise.all([...paths].map(async (path) => {
+      if (await cache.match(path)) return;
+      try {
+        const response = await fetch(path);
+        if (isCacheableResponse(response)) await cache.put(path, response.clone());
+      } catch {
+        // Offline install: the next online visit stores them instead.
+      }
+    }));
+    await trimCache(ASSET_CACHE, ASSET_MAX_ENTRIES);
+  } catch {
+    // A shell we cannot read must never fail an install or a navigation.
+  }
+};
+
+/** Trim a cache to its entry cap, oldest first, keeping the shell's scripts. */
 const trimCache = async (cacheName, maxEntries) => {
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
-  for (let i = 0; i < keys.length - maxEntries; i += 1) {
-    await cache.delete(keys[i]);
+  if (keys.length <= maxEntries) return;
+  const pinned = await shellAssetPaths();
+  // A deployed asset can carry a query string (`?dpl=…`), so identity is the
+  // path plus the query — comparing pathnames alone would unpin it.
+  const evictable = keys.filter((key) => {
+    const url = new URL(key.url);
+    return !pinned.has(`${url.pathname}${url.search}`);
+  });
+  for (let i = 0; i < evictable.length - maxEntries; i += 1) {
+    await cache.delete(evictable[i]);
   }
 };
 
@@ -87,6 +141,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
       .then((cache) => cache.addAll(SHELL))
+      .then(keepShellAssets)
       .then(() => self.skipWaiting()),
   );
 });
@@ -122,7 +177,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (isCacheableResponse(response) && url.pathname === '/') {
             const copy = response.clone();
-            event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.put('/', copy)));
+            event.waitUntil(
+              caches.open(SHELL_CACHE)
+                .then((cache) => cache.put('/', copy))
+                .then(keepShellAssets),
+            );
           }
           return response;
         })
