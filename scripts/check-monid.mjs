@@ -22,7 +22,10 @@
  *   npm run check:monid
  *   npm run check:monid -- --item "oat milk 1l" --json
  *
- * Exit code 0 only if the batch answered ok.
+ * Exit code 0 only if the batch answered ok *and* attributed a row to the
+ * item. A shape the endpoint accepts but a price it does not return proves
+ * the payload and nothing about the rung; exiting 0 there is how this script
+ * reported success from a probe that had priced nothing.
  */
 
 import { monidBatchPrices, monidBalance, monidOnPath, monidStatus } from '../src/server/monid-prices.js';
@@ -42,7 +45,7 @@ const balance = status.configured ? await monidBalance() : { ok: false, reason: 
 if (flag('json')) {
   const batch = monidOnPath() && status.configured ? await monidBatchPrices([item]) : null;
   console.log(JSON.stringify({ item, status, balance, batch }, null, 2));
-  process.exit(batch?.ok ? 0 : 1);
+  process.exit(batch?.ok && batch.rows.length ? 0 : 1);
 }
 
 console.log(`\nMonid reality check — one batch lookup for "${item}"`);
@@ -81,8 +84,8 @@ for (const row of batch.rows.slice(0, 10)) {
 }
 if (batch.rows.length > 10) console.log(`  … and ${batch.rows.length - 10} more`);
 if (!batch.rows.length) {
-  console.log('  (the endpoint answered, but nothing matched this item —');
-  console.log('   the shape is proven, the catalogue just lacks this product)');
+  console.log('  (the endpoint answered and accepted the shape, but attributed no row');
+  console.log('   to this item — no price was returned, so the rung is not proven)');
 }
 line();
 
@@ -90,4 +93,11 @@ const after = await monidBalance();
 if (after.ok && balance.ok) {
   console.log(`Probe cost: ${Math.max(0, balance.balance - after.balance)} credit(s); ${after.balance} left.`);
 }
-process.exit(0);
+line('=');
+if (batch.rows.length) {
+  console.log(`VERDICT: verified — ${batch.provider} priced "${item}" with ${batch.rows.length} row(s).`);
+} else {
+  console.log(`VERDICT: NOT VERIFIED — ${batch.provider} accepted "${batch.shape}" but returned no price for "${item}".`);
+}
+line('=');
+process.exit(batch.rows.length ? 0 : 1);
