@@ -256,7 +256,11 @@ const unitsFor = (qty, pack, each) => {
 
 /** What one shop listing contains: how many items, and how many grams/ml in all. */
 export const listingContents = (packSize, name) => {
-  const text = `${packSize || ''} ${name || ''}`.toLowerCase();
+  // Shops print a multipack with the multiplication sign — "4 × 415 g" — so it
+  // is folded to the letter the patterns below match, exactly as measure-parse
+  // folds it before reading a quantity. Without this the multi-pack rule never
+  // fires and four tins read as one.
+  const text = `${packSize || ''} ${name || ''}`.toLowerCase().replace(/[×✕✖]/g, 'x');
   const multi = text.match(/(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|cl|l)\b/);
   if (multi) {
     const each = Number(multi[2]) * UNIT_GRAMS[multi[3]];

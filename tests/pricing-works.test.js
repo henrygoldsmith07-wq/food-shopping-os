@@ -4,7 +4,7 @@ import { productsFromPageState } from '../src/server/scrape-state.js';
 import { deterministicPass, scrapeRetailer } from '../src/server/price-scraper.js';
 import { isMatch, matchScore, bestAnswer } from '../src/server/search-terms.js';
 import { observationsFor } from '../src/server/retailer-providers.js';
-import { packsToBuy, typicalPriceFor } from '../src/data/typical-prices.js';
+import { packsToBuy, typicalPriceFor, listingContents } from '../src/data/typical-prices.js';
 import { rowEstimate } from '../src/lib/basket-estimate.js';
 import { shoppingNameKey } from '../src/lib/shopping-names.js';
 import { RETAILERS, retailerById } from '../src/data/retailers.js';
@@ -151,6 +151,14 @@ describe('pricing the quantity a row needs', () => {
     expect(packsToBuy('3', { price: 0.85, packSize: '1kg', name: 'Brown Onions' }, 'onions')).toBe(1);
     expect(packsToBuy('3', { price: 0.3, name: 'Lemons' }, 'lemons')).toBe(3);
     expect(packsToBuy('', { price: 3, name: 'Heinz Baked Beans 4x415g' }, 'baked beans')).toBe(1);
+  });
+
+  it('reads a multipack however the multiplication sign is written', () => {
+    // Shops print "4 × 415 g", not "4 x 415 g". Reading the first as one 415 g
+    // tin makes a 1.5 kg need buy four packs where one already covers it.
+    expect(listingContents('4 × 415 g')).toEqual({ count: 4, grams: 1660 });
+    expect(packsToBuy('1.5 kg', { price: 2.4, packSize: '4 × 415 g', name: 'Baked Beans' }, 'baked beans')).toBe(1);
+    expect(packsToBuy('1.5 kg', { price: 2.4, packSize: '4 x 415 g', name: 'Baked Beans' }, 'baked beans')).toBe(1);
   });
 
   it('counts a quantity written with the item as its unit ("12 eggs", "3 lemons")', () => {
