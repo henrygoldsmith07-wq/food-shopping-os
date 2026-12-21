@@ -186,10 +186,11 @@ export function generatedSlotLabel(i, scope, planDates, weekDays, slots = null) 
  * @param {any} app
  * @param {number} people
  */
-export function listRowsForGenerated(entries, app, people) {
+export function listRowsForGenerated(entries, app, people, servings = {}) {
   const scaled = shoppingForGeneratedEntries(entries, {
     pantry: app.pantry,
     people,
+    servings,
     today: app.day,
     learnedAliases: app.aliasMemory || {},
   });

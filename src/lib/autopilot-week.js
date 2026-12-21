@@ -96,13 +96,36 @@ const coverageOf = (app, plan, dates) => {
 const buyableEntries = (entries, app) =>
   (app.day ? entries.filter((entry) => entry.date >= app.day) : entries);
 
+/**
+ * Per-slot serving overrides that survive into a proposal. An override is
+ * bound to the dish that was in the slot when it was set ("Friday for 6"), so
+ * it counts here only where the proposal keeps that same dish — locked meals
+ * above all. Everywhere else the flat household count applies, and accepting
+ * the proposal drops the stale override (applyPlanEntries does exactly this).
+ */
+export const survivingServings = (app, entries) => {
+  const kept = {};
+  for (const entry of entries || []) {
+    if (!entry?.date || !entry?.slot) continue;
+    // Read the raw override: slotServings() clamps its fallback to 1, which
+    // would dress "no override" up as a real count of 1 here.
+    const override = Number(app.planServings?.[entry.date]?.[entry.slot]);
+    if (Number.isFinite(override) && override >= 1
+      && (app.plan || {})[entry.date]?.[entry.slot] === entry.recipeId) {
+      kept[entry.date] = { ...(kept[entry.date] || {}), [entry.slot]: Math.round(override) };
+    }
+  }
+  return kept;
+};
+
 /** Recalculate every visible quantity when the household changes the serving count. */
 export const resizeAutopilotProposal = (app, proposal, people) => {
   const portions = Math.max(1, Math.min(12, Math.round(Number(people) || 1)));
   const form = { ...proposal.form, people: portions };
-  const stats = planStats(proposal.plan, proposal.model.planDates, { people: portions });
-  const listRows = listRowsForGenerated(buyableEntries(proposal.entries, app), app, portions);
-  const coverage = coverageOf({ ...app, portionsOverride: portions }, proposal.plan, proposal.model.planDates);
+  const servings = survivingServings(app, proposal.entries);
+  const stats = planStats(proposal.plan, proposal.model.planDates, { people: portions, servings });
+  const listRows = listRowsForGenerated(buyableEntries(proposal.entries, app), app, portions, servings);
+  const coverage = coverageOf({ ...app, portionsOverride: portions, planServings: servings }, proposal.plan, proposal.model.planDates);
   return {
     ...proposal,
     form,
@@ -161,9 +184,10 @@ export function autopilotWeekProposal(app = {}, { seed = 0, emphasis = null } = 
     plan[entry.date] = { ...(plan[entry.date] || {}), [entry.slot]: entry.recipeId };
   }
 
-  const stats = planStats(plan, model.planDates, { people: form.people });
-  const coverage = coverageOf(app, plan, model.planDates);
-  const rows = listRowsForGenerated(buyableEntries(merged, app), app, form.people);
+  const servings = survivingServings(app, merged);
+  const stats = planStats(plan, model.planDates, { people: form.people, servings });
+  const coverage = coverageOf({ ...app, planServings: servings }, plan, model.planDates);
+  const rows = listRowsForGenerated(buyableEntries(merged, app), app, form.people, servings);
 
   const busyDates = model.planDates.filter((date) => model.busyDates.has(date));
   // Meals the kitchen already covers entirely — leftovers eating a dinner

@@ -4,6 +4,7 @@ import {
   Check, ExternalLink, Lightbulb, Mic, Pause, PartyPopper, Play, PlayCircle, Snowflake, TriangleAlert, Volume2, X,
 } from 'lucide-react';
 import { canListen, canSpeak, swipeDirection, useStepSpeech, useVoiceCommands } from '../lib/cook-voice.js';
+import { slotServings } from '../lib/mealplan.js';
 import { useApp } from '../lib/store.jsx';
 import { recordProductEvent } from '../lib/product-analytics.js';
 import { safeExternalUrl } from '../lib/recipe-tools.js';
@@ -51,10 +52,14 @@ function Timer({ mins, state, onChange }) {
 
 export default function CookMode({ recipe, onExit, onClose, recommendationId = null }) {
   const app = useApp();
-  const [step, setStep] = useState(0);
+  // Exit mid-recipe should not cost the cook their place: the step survives
+  // in app state and the next "Start cooking mode" resumes there.
+  const savedStep = app.cookProgress?.recipeId === recipe.id ? Number(app.cookProgress.step) || 0 : 0;
+  const [step, setStep] = useState(() => Math.min(savedStep, recipe.steps.length - 1));
   const [finished, setFinished] = useState(false);
   const [timers, setTimers] = useState({}); // step index -> {left, running}
   const [auto, setAuto] = useState(false);
+  const [handsFreeStopped, setHandsFreeStopped] = useState(false);
   const [dwell, setDwell] = useState(DWELL_SECONDS);
   const [announcement, setAnnouncement] = useState('');
   // Leftovers are actual food, so start at zero until the cook confirms what remains.
@@ -66,7 +71,15 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
   const [startedAt] = useState(() => Date.now());
 
   const eaters = Math.max(1, Math.round(householdPortionsFor(app).portions));
-  const leftoverSlots = suggestLeftoverSlots(app.plan, { from: app.day, portions: spare, people: eaters });
+  // The meal's own headcount (a guests night planned for 6) beats the
+  // household default: the list already bought for this count, so the pantry
+  // use, the diary and the leftover room must agree with it.
+  const plannedSlotToday = Object.entries(app.plan?.[app.day] || {}).find(([, id]) => id === recipe.id) || null;
+  const headcount = plannedSlotToday
+    ? slotServings(app.planServings || {}, app.day, plannedSlotToday[0], eaters)
+    : eaters;
+  const cookedPortions = Math.max(Number(recipe.servings) || 1, headcount);
+  const leftoverSlots = suggestLeftoverSlots(app.plan, { from: app.day, portions: spare, people: headcount });
   const plannedLeftovers = Object.values(app.plan || {}).filter((d) => d?.lunch === recipe.id || d?.dinner === recipe.id).length;
   const s = recipe.steps[step];
   const last = step === recipe.steps.length - 1;
@@ -119,6 +132,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
   // spends the pantry, so that stays a deliberate tap.
   const go = (direction) => {
     setAuto(false);
+    setHandsFreeStopped(false);
     if (direction === 'next') setStep((i) => Math.min(recipe.steps.length - 1, i + 1));
     if (direction === 'back') setStep((i) => Math.max(0, i - 1));
   };
@@ -139,8 +153,9 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
       leftovers: spare,
       actualMins: Math.max(1, Math.round((Date.now() - startedAt) / 60000)),
       recommendationId,
+      eatenPortions: headcount,
     });
-    recordProductEvent('recipe_cooked', { leftovers: spare }, undefined, app);
+    recordProductEvent('recipe_cooked', {}, undefined, app);
     setAuto(false);
     setFinished(true);
   };
@@ -179,6 +194,19 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
     setAnnouncement(`Timer finished for step ${Number(done[0]) + 1}.`);
   }, [timers]);
 
+  // Keep the resume marker current. Step 0 clears it (nothing to resume to);
+  // finishing clears it through completeRecipe. `app` is fresh on every
+  // render, so the guard compares the stored step before writing.
+  useEffect(() => {
+    if (finished) return;
+    if (step <= 0) {
+      if (savedStep > 0) app.setCookProgress(recipe.id, 0);
+      return;
+    }
+    if (savedStep !== step) app.setCookProgress(recipe.id, step);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, finished]);
+
   // Hands-free: a timed step runs its timer out, everything else gets a read.
   useEffect(() => {
     if (!auto || finished) return;
@@ -189,8 +217,9 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
   useEffect(() => {
     if (!auto || finished || dwell > 0) return;
     if (last) {
-      setAnnouncement('Recipe finished.');
-      finish();
+      setAuto(false);
+      setHandsFreeStopped(true);
+      setAnnouncement('Hands-free stopped. Tap Finish & log meal when you have served it.');
     } else {
       setAnnouncement(`Step ${step + 2} of ${recipe.steps.length}.`);
       setStep((i) => i + 1);
@@ -272,7 +301,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
                   value={spare}
                   onChange={(value) => { setSpare(value); app.setLeftoverPortions(recipe, value); }}
                   min={0}
-                  max={recipe.servings - 1}
+                  max={cookedPortions - 1}
                 />
               </div>
               <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -280,6 +309,11 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
                   ? `${spare} portion${spare === 1 ? '' : 's'} of ${recipe.name} in the fridge — the next plan uses them before buying again.`
                   : 'Nothing saved for later — adjust if some is left.'}
               </p>
+              {headcount !== recipe.servings && (
+                <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  Cooking for {headcount} today — the pantry use follows this count, not the recipe's written {recipe.servings}.
+                </p>
+              )}
               {spare > 0 && leftoverSlots.length > 0 && (
                 <button
                   onClick={() => app.planLeftoverMeals(recipe, leftoverSlots)}
@@ -339,7 +373,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
-                onClick={() => setAuto((v) => !v)}
+                onClick={() => { setHandsFreeStopped(false); setAuto((v) => !v); }}
                 className="press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.8125rem] font-extrabold"
                 style={auto
                   ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
@@ -375,9 +409,15 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
             <NextStepPreview text={recipe.steps[step + 1]?.text} />
           </div>
 
+          {last && handsFreeStopped && (
+            <p className="mx-5 mb-3 rounded-xl border px-4 py-3 text-[0.8125rem] font-bold" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
+              Hands-free stopped. Tap Finish & log meal when you have served it.
+            </p>
+          )}
+
           <div className="flex gap-3 px-5 pb-8 shrink-0">
             <button
-              onClick={() => { setAuto(false); setStep(Math.max(0, step - 1)); }}
+              onClick={() => { setAuto(false); setHandsFreeStopped(false); setStep(Math.max(0, step - 1)); }}
               disabled={step === 0}
               className="press flex-1 rounded-xl py-4 font-extrabold disabled:opacity-35"
               style={{ background: 'var(--card)', border: '1px solid var(--line)' }}

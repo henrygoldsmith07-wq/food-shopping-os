@@ -10,6 +10,7 @@ import { ForqAdapter } from './auth-adapter.js';
 import { databaseConfigured, getDatabase } from './database.js';
 import { normaliseEmail, passwordLoginEnabled, verifyPassword } from './passwords.js';
 import { emailConfigured } from './email.js';
+import { previewLoginEnabled } from './env.js';
 
 const AppleProvider = AppleProviderPackage.default || AppleProviderPackage;
 const GoogleProvider = GoogleProviderPackage.default || GoogleProviderPackage;
@@ -117,10 +118,9 @@ const releaseUnverifiedEmail = async (email, account) => {
   }
 };
 
-// A preview-only sign-in for deployments without OAuth credentials. It is
-// opt-in per environment (AUTH_DEV_LOGIN) and must never be set in production:
-// it accepts any name and issues a session with no external check.
-if (process.env.AUTH_DEV_LOGIN === 'true') {
+// A preview-only sign-in for deployments without OAuth credentials. The
+// shared predicate fails closed in production and unknown deployed environments.
+if (previewLoginEnabled()) {
   providers.push(CredentialsProvider({
     id: 'dev',
     name: 'Preview sign-in',

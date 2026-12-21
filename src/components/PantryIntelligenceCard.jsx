@@ -71,14 +71,17 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                 const reason = row.reasons?.[0];
                 const inner = (
                   <>
-                    <span className="flex min-w-0 items-center justify-between gap-2 text-[0.75rem] font-bold">
+                    {/* flex-wrap: at 200% text the shrink-0 risk label plus
+                        the gap is wider than the row, which used to push it
+                        past the button; it now drops to its own line. */}
+                    <span className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-[0.75rem] font-bold">
                       <span className="min-w-0 truncate">{row.name} · {row.qty}</span>
                       <span className="shrink-0 flex items-center gap-1" style={{ color: tone }}>
                         {risk}{onPlanItem ? <span aria-hidden="true">→</span> : null}
                       </span>
                     </span>
                     {reason && (
-                      <span className="block text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                      <span className="block text-[0.75rem] font-semibold leading-snug [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                         {reason}
                       </span>
                     )}

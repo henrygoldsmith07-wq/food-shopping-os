@@ -42,7 +42,19 @@ describe('demo walkthrough', () => {
     fireEvent.click(next());
     fireEvent.click(next());
     fireEvent.click(next());
+
+    // The record step cannot invent a total or advance with invalid input.
     fireEvent.click(next());
+    expect(screen.getByText(/Forq never guesses one/)).toBeTruthy();
+    expect(screen.getByText('Update the pantry')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Demo receipt total'), { target: { value: '-2' } });
+    fireEvent.click(next());
+    expect(screen.getByText(/Forq never guesses one/)).toBeTruthy();
+    expect(screen.getByText('Update the pantry')).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText('Demo receipt total'), { target: { value: '32.64' } });
+    fireEvent.click(next());
+    expect(screen.getByText(/£32.64 demo total/)).toBeTruthy();
     fireEvent.click(next());
 
     expect(screen.getByText('Finish tour')).toBeTruthy();

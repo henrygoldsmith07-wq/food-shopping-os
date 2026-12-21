@@ -101,17 +101,17 @@ export default function PantryAddForm() {
               <Chip key={l} active={draft.location === l} onClick={() => field('location')(l)}>{l}</Chip>
             ))}
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar" aria-label="Stock confidence">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Stock confidence">
             {[['definite','Definitely have'],['probable','Probably have'],['unknown','Unknown']].map(([id,label]) => (
               <Chip key={id} active={draft.confidence === id} onClick={() => field('confidence')(id)}>{label}</Chip>
             ))}
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar" aria-label="Amount confidence">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Amount confidence">
             {[['','From what you typed'],['exact','Amount known'],['approximate','Amount approx.'],['unknown','Amount unknown']].map(([id,label]) => (
               <Chip key={id} active={draft.amountConfidence === id} onClick={() => field('amountConfidence')(id)}>{label}</Chip>
             ))}
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar" aria-label="Category">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Category">
             {CATEGORIES.map((c) => (
               <Chip key={c} active={draft.cat === c} onClick={() => field('cat')(c)}>{c}</Chip>
             ))}

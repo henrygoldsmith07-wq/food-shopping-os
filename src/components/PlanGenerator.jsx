@@ -143,9 +143,6 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
       hasPantry: usePantry && pantryNames.length > 0,
       seasonal,
       leftoverFirst,
-      timeAvailable: timeAvailable || (quick ? 30 : null),
-      availabilityOnly,
-      mealScope,
     }, undefined, app);
   };
 
@@ -157,7 +154,7 @@ export default function PlanGenerator({ weekDates, monthDates, openRecipe, onApp
 
   const apply = () => {
     app.applyPlanEntries(entries.filter((e) => e.recipeId));
-    recordProductEvent('plan_accepted', { scope, mealScope, mealCount: entries.filter((e) => e.recipeId).length }, undefined, app);
+    recordProductEvent('plan_accepted', { scope, mealCount: entries.filter((e) => e.recipeId).length }, undefined, app);
     onApplied?.();
   };
 

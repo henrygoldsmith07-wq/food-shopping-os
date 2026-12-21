@@ -34,7 +34,7 @@ const estimateLine = (basket, estimate) => {
  * becomes the running total of what you have actually ticked off.
  */
 export default function ShopBasket({
-  app, basket, ticked, visibleList, shoppingMode, shoppingSession, isOnline, setSheet, onOpenPantry,
+  app, insights, basket, ticked, visibleList, shoppingMode, shoppingSession, isOnline, setSheet, onOpenPantry,
   cap = null, reRanked = false, onReRank = null, estimate = null,
 }) {
   // What has actually been ticked off, which is the running total once a shop
@@ -49,7 +49,7 @@ export default function ShopBasket({
   // pack) so the total is the whole shop, not just the part you've typed in.
   const estimated = estimate?.estimatedCount > 0 ? estimate : null;
   const planEstimate = basket.projected > 0 || estimated ? 0
-    : planStats(app.plan, weekDates(app.day), { people: householdPortionsFor(app).portions }).cost;
+    : planStats(app.plan, weekDates(app.day), { people: householdPortionsFor(app).portions, servings: app.planServings }).cost;
   const fromRecipes = basket.unpriced > 0 && planEstimate > 0;
   const projected = estimated ? Math.round((basket.projected + estimated.estimated) * 100) / 100
     : fromRecipes ? planEstimate : basket.projected;
@@ -168,7 +168,7 @@ export default function ShopBasket({
         {shoppingMode && (
           <OutOfStockCard
             list={visibleList}
-            verifiedFor={(row) => app.shoppingInsights?.byId?.[row.id]?.substitutions?.candidates || []}
+            verifiedFor={(row) => insights?.byId?.[row.id]?.substitutions?.candidates || []}
             onSwap={(id, option) => { app.substituteListItem(id, option); app.updateListItem(id, { outOfStock: false, outOfStockAt: null }); }}
             onClear={(id) => app.updateListItem(id, outOfStockPatch({ outOfStock: true }))}
           />
@@ -194,20 +194,20 @@ export default function ShopBasket({
               </Chip>
             </div>
             <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.shoppingInsights?.shared
+              {insights?.shared
                 ? <>
                   {app.cloudStatus?.kind === 'live' ? 'Shared live list · household changes appear here.' : 'Shared list · changes save locally and sync when available.'}
-                  {app.shoppingInsights.lastChangedBy && <span> · Last change by {app.members.find((member) => member.id === app.shoppingInsights.lastChangedBy)?.name || app.shoppingInsights.lastChangedBy}</span>}
+                  {insights.lastChangedBy && <span> · Last change by {app.members.find((member) => member.id === insights.lastChangedBy)?.name || insights.lastChangedBy}</span>}
                 </>
                 : 'Private list · add household members to share it live.'}
             </p>
           </div>
           </details>
         )}
-        {!shoppingMode && app.shoppingInsights?.shared && (
+        {!shoppingMode && insights?.shared && (
           <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Shared household list · changes sync when available.
-            {app.shoppingInsights.lastChangedBy && <span> Last change by {app.members.find((member) => member.id === app.shoppingInsights.lastChangedBy)?.name || app.shoppingInsights.lastChangedBy}.</span>}
+            {insights.lastChangedBy && <span> Last change by {app.members.find((member) => member.id === insights.lastChangedBy)?.name || insights.lastChangedBy}.</span>}
           </p>
         )}
 

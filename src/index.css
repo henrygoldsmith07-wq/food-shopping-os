@@ -26,6 +26,15 @@
   --nutrition-fat: #9d3f5d;
   --good: var(--success);
   --warn: var(--review);
+  /* One calm tool feel: immediate press, quiet state changes, standard sheets. */
+  --motion-press: 120ms;
+  --motion-state: 200ms;
+  --motion-feedback: 240ms;
+  --motion-sheet-enter: 260ms;
+  --motion-sheet-exit: 182ms;
+  --motion-reward: 320ms;
+  --motion-wait: 1.3s;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Accent stays selectable, defaulting to ink like the rest of the system.
@@ -226,10 +235,38 @@ select { font-size: 1rem !important; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
 
+/* The fixed demo card must not trap the controls beneath it. The component
+   measures its rendered height, including wrapped text and the chrome gap. */
+html:has(.demo-walkthrough) {
+  scroll-padding-bottom: var(--demo-overlay-clearance, 30rem);
+}
+body:has(.demo-walkthrough) .app-main {
+  padding-bottom: var(--demo-overlay-clearance, 30rem);
+}
+
 /* Phone bottom toolbar: search and quick add sit on the primary action's row,
    so the action starts after them (2 × 3rem buttons + gaps). */
 @media (max-width: 1023.98px) {
   body:has(.launcher-buttons) .primary-action { padding-left: calc(1.25rem + 6.5rem + 0.5rem); }
+
+  /* The demo walkthrough clears the whole floating toolbar row, not just the
+     tab bar: launchers and the primary action peeking out from behind the
+     card's bottom edge read as a rendering glitch. */
+  .demo-walkthrough { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
+  .demo-card-scroll {
+    max-height: 45dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-3) transparent;
+  }
+  .demo-card-scroll::-webkit-scrollbar { width: 6px; }
+  .demo-card-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--ink-3);
+  }
+  .demo-card-scroll::-webkit-scrollbar-track { background: transparent; }
 }
 
 @media (min-width: 1024px) {
@@ -396,7 +433,7 @@ select { font-size: 1rem !important; }
   color: var(--on-accent);
   font-weight: 800;
   font-size: 0.875rem;
-  transition: transform 160ms ease;
+  transition: transform var(--motion-press) var(--motion-ease);
 }
 .skip-link:focus { transform: translate(-50%, 0); pointer-events: auto; }
 
@@ -414,6 +451,12 @@ select { font-size: 1rem !important; }
   background: var(--glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* Without blur support the 94% glass lets scrolled content ghost through
+   the phone tab bar; read the bar as solid instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--surface); }
 }
 
 /* Calm header band — no gradients in the Le Studio system */
@@ -447,7 +490,7 @@ select { font-size: 1rem !important; }
   .scroll-x-fade { -webkit-mask-image: none; mask-image: none; }
 }
 
-.press { transition: transform 120ms ease, opacity 120ms ease; }
+.press { transition: transform var(--motion-press) var(--motion-ease), opacity var(--motion-press) var(--motion-ease); }
 .press:active { transform: scale(0.97); }
 
 /* Receipt ticket rows (the signature move, docs/DESIGN.md): a dotted
@@ -455,12 +498,19 @@ select { font-size: 1rem !important; }
    Static by design: readable with no scripts, still under reduced
    motion, and the value keeps tabular figures when it counts. */
 .ticket-row { display: flex; align-items: baseline; gap: 0.5rem; }
+.ticket-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .ticket-leader {
   flex: 1 1 auto; min-width: 1.5rem;
   border-bottom: 2px dotted var(--line);
   transform: translateY(-0.2em);
 }
-.ticket-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticket-value {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 @media (hover: hover) {
   .press:hover { transform: translateY(-1px); }
 }
@@ -472,24 +522,20 @@ select { font-size: 1rem !important; }
 }
 .favourite-heart { transform-origin: center; }
 .favourite-button.is-favourite .favourite-heart {
-  animation: favourite-heart-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: favourite-heart-pop var(--motion-reward) var(--motion-ease) both;
 }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.rise { animation: rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.rise-1 { animation-delay: 40ms; }
-.rise-2 { animation-delay: 90ms; }
-.rise-3 { animation-delay: 140ms; }
-.rise-4 { animation-delay: 190ms; }
 
 @keyframes sheet-up-local {
   from { transform: translateY(28px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-.sheet-up { animation: sheet-up-local 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sheet-up { animation: sheet-up-local var(--motion-sheet-enter) var(--motion-ease) both; }
+
+@keyframes toast-in {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.toast { animation: toast-in var(--motion-state) var(--motion-ease) both; }
 
 /* ---------- Micro-interactions ----------
    Each one confirms something the app just did. None of them decorate: if
@@ -500,19 +546,19 @@ select { font-size: 1rem !important; }
   60% { transform: scale(1.06); }
   100% { transform: scale(1); opacity: 1; }
 }
-.pop { animation: pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pop { animation: pop var(--motion-feedback) var(--motion-ease) both; }
 
 @keyframes check-in {
   0% { stroke-dashoffset: 22; }
   100% { stroke-dashoffset: 0; }
 }
-.check-in path { stroke-dasharray: 22; animation: check-in 260ms ease-out both; }
+.check-in path { stroke-dasharray: 22; animation: check-in var(--motion-feedback) var(--motion-ease) both; }
 
 @keyframes count-up {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.count-up { animation: count-up 220ms ease-out both; }
+.count-up { animation: count-up var(--motion-state) var(--motion-ease) both; }
 
 @keyframes shimmer {
   0% { background-position: -400px 0; }
@@ -521,21 +567,17 @@ select { font-size: 1rem !important; }
 .skeleton {
   background: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 50%, var(--surface-2) 75%);
   background-size: 800px 100%;
-  animation: shimmer 1.3s linear infinite;
+  animation: shimmer var(--motion-wait) linear infinite;
 }
 
-/* Barcode viewfinder sweep */
-@keyframes scanline {
-  0% { top: 12%; }
-  100% { top: 88%; }
-}
-.scanline { animation: scanline 1.1s ease-in-out infinite alternate; }
+/* A static viewfinder cue; the adjacent real stage words carry progress. */
+.scanline { top: 50%; }
 
 @keyframes pulse-dot {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.35); opacity: 0.6; }
 }
-.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.pulse-dot { animation: pulse-dot var(--motion-wait) ease-in-out infinite; }
 
 /* Increase Contrast keeps the chosen palette but removes the subtle ramps
    that otherwise make secondary text, borders and glass hard to distinguish. */
@@ -651,19 +693,17 @@ select { font-size: 1rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .sheet-up, .skeleton, .pulse-dot, .scanline,
-  .pop, .check-in, .count-up { animation: none; }
-  .press, .card, .skip-link, .tap { transition: none; }
-  /* A press still needs to acknowledge itself; it just doesn't travel. */
-  .press:active { transform: none; opacity: 0.7; }
-}
-
-@keyframes favourite-ring-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 45%, transparent); }
-  100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 0%, transparent); }
-}
-.favourite-button.is-favourite {
-  animation: favourite-ring-pulse 900ms ease-out 2;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* Acknowledgement remains, but hover and press travel do not. Positioning
+     transforms such as centring and the skip link are deliberately untouched. */
+  .press:hover, .press:active, button:active, .home-mode-card:active {
+    transform: none !important;
+  }
+  .press:active { opacity: 0.7; }
 }
 
 /* A blurred ancestor would anchor the fixed phone controls to the
@@ -672,5 +712,8 @@ select { font-size: 1rem !important; }
   .app-nav.glass {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    /* With the blur off, the 94% glass lets scrolled content ghost through
+       the bar; the phone bar reads as solid instead. */
+    background: var(--surface);
   }
 }

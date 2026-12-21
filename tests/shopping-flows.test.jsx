@@ -62,6 +62,86 @@ describe('a list that learns', () => {
     expect(screen.getByText('Frozen')).toBeDefined();
   });
 
+  it('moves rows down one place from the keyboard menu, including the penultimate row', () => {
+    onboard();
+    openShop();
+    addItem('Milk', '1.30');
+    addItem('Cheese', '2.00');
+    addItem('Yogurt', '1.00');
+    addItem('Butter', '1.50');
+
+    const order = () => [...document.querySelectorAll('button[aria-label^="Tick "]')]
+      .map((button) => button.getAttribute('aria-label').replace(/^Tick /, ''));
+    const moveDown = (name) => {
+      fireEvent.keyDown(screen.getByLabelText(`Actions for ${name}`), { key: 'F10', shiftKey: true });
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
+    };
+    expect(order()).toEqual(['Milk', 'Cheese', 'Yogurt', 'Butter']);
+
+    moveDown('Milk');
+    expect(order()).toEqual(['Cheese', 'Milk', 'Yogurt', 'Butter']);
+    moveDown('Yogurt');
+    expect(order()).toEqual(['Cheese', 'Milk', 'Butter', 'Yogurt']);
+    moveDown('Milk');
+    expect(order()).toEqual(['Cheese', 'Butter', 'Milk', 'Yogurt']);
+
+    fireEvent.keyDown(screen.getByLabelText('Actions for Yogurt'), { key: 'F10', shiftKey: true });
+    expect(screen.queryByRole('menuitem', { name: 'Move down' })).toBeNull();
+    fireEvent.keyDown(screen.getByRole('menu', { name: 'Actions for Yogurt' }), { key: 'Escape' });
+    expect(order()).toEqual(['Cheese', 'Butter', 'Milk', 'Yogurt']);
+  });
+
+  it('groups hand-added rows honestly when grouped by dish', () => {
+    onboard();
+    openShop();
+    addItem('Milk', '1.30');
+    fireEvent.click(screen.getByText('By dish'));
+    expect(screen.getByText(/None of these rows came from a dish yet/)).toBeDefined();
+    expect(screen.getByText('No dish attached')).toBeDefined();
+    expect(screen.getByLabelText('Tick Milk')).toBeDefined();
+
+    fireEvent.click(screen.getByText('By aisle'));
+    expect(screen.queryByText(/None of these rows came from a dish yet/)).toBeNull();
+    expect(screen.queryByText('No dish attached')).toBeNull();
+  });
+
+  it('keeps undo available when the last ticked row leaves the list', () => {
+    onboard();
+    openShop();
+    addItem('Milk', '1.30');
+    expect(screen.getByLabelText('Tick Milk').getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(screen.getByLabelText('Tick Milk'));
+    expect(screen.getByLabelText('Tick Milk').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByText('To pantry'));
+
+    expect(screen.getByText('Nothing on the list yet')).toBeDefined();
+    const notice = screen.getByText('Moved to pantry.').closest('[role="status"]');
+    expect(notice).not.toBeNull();
+    fireEvent.click(within(notice).getByRole('button', { name: 'Undo' }));
+    expect(screen.getByLabelText('Tick Milk')).toBeDefined();
+    expect(screen.getByLabelText('Tick Milk').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('Undone.')).toBeDefined();
+  });
+
+  it('groups rows from a recipe under their dish, and back by aisle', () => {
+    onboard();
+    fireEvent.click(screen.getByText('Recipes'));
+    fireEvent.change(screen.getByLabelText('Search recipes'), { target: { value: 'Coconut Chickpea Curry' } });
+    fireEvent.click(screen.getAllByText('Coconut Chickpea Curry')[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Add \d+ missing to shopping list/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review shopping list' }));
+    expect(screen.getByLabelText('Tick Chickpeas')).toBeDefined();
+
+    fireEvent.click(screen.getByText('By dish'));
+    expect(screen.getByText(/Grouped by the dish each row came from/)).toBeDefined();
+    expect(screen.getAllByText('Coconut Chickpea Curry').length).toBeGreaterThan(0);
+    expect(screen.queryByText('No dish attached')).toBeNull();
+
+    fireEvent.click(screen.getByText('By aisle'));
+    expect(screen.queryByText(/Grouped by the dish each row came from/)).toBeNull();
+    expect(screen.getByLabelText('Tick Chickpeas')).toBeDefined();
+  });
+
   it('learns the order you walk a shop in', () => {
     onboard();
     openShop();
@@ -430,7 +510,7 @@ describe('scanning and exporting', () => {
     addItem('Bread', '1.10');
     fireEvent.click(screen.getByText(/Copy the list as text/));
     const sheet = dialogFor('Your list as text');
-    expect(within(sheet).getByText(/doesn’t connect to any supermarket/)).toBeDefined();
+    expect(within(sheet).getByText(/does not connect to any supermarket/)).toBeDefined();
     expect(within(sheet).getByLabelText('List as text').value).toMatch(/Bakery\n- Bread/);
   });
 });

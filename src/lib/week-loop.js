@@ -59,6 +59,7 @@ export const pantryCheckForPlan = (app, dates = weekDates(app.day)) => {
   const household = householdPortionsFor(app);
   const options = {
     today: app.day, learnedAliases: app.aliasMemory || {}, people: household.portions,
+    servings: app.planServings || {},
   };
   const need = shoppingForPlan(app.plan || {}, dates, {
     pantry: [], ...options,
@@ -92,7 +93,7 @@ export const pantryCheckForPlan = (app, dates = weekDates(app.day)) => {
 export const weekLoopSnapshot = (app) => {
   const dates = weekDates(app.day);
   const household = householdPortionsFor(app);
-  const stats = planStats(app.plan || {}, dates, { people: household.portions });
+  const stats = planStats(app.plan || {}, dates, { people: household.portions, servings: app.planServings || {} });
   const list = app.shoppingList || [];
   const checked = list.filter((i) => i.checked);
   const pantryCheck = pantryCheckForPlan(app, dates);

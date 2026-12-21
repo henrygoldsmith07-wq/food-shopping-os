@@ -3,19 +3,20 @@ import {
   Banknote, Building2, Check, CloudOff, Copy, FileUp, MapPin, Mic, Package, Plus, Receipt, RotateCcw, ScanLine, ShoppingCart, Star, Tag,
   Trash2, TrendingUp, TriangleAlert, X,
 } from 'lucide-react';
+import { shoppingInsightsFor } from '../lib/shopping-intelligence.js';
 import { useApp } from '../lib/store.jsx';
 import { Glyph } from './icons.jsx';
 import { cx } from '../lib/utils.js';
 import { AISLE_ORDER, COMMON_STORES, checkedTotalOf } from '../data/stores.js';
 import {
-  affordableCap, basketProjection, dealQuality, groupForStore, parseVoiceShopping, recurringStaples, rowsOverHeadroom, shoppingNameKey,
+  affordableCap, basketProjection, dealQuality, groupByDish, groupForStore, parseVoiceShopping, recurringStaples, rowsOverHeadroom, shoppingNameKey,
 } from '../lib/shopping.js';
 import { clearObservedPriceCache } from '../lib/observed-prices.js';
 import { useObservedPrices } from '../lib/use-observed-prices.js';
 import { loadLivePriceCache } from '../lib/live-prices.js';
 import { estimateBasket, receiptPrices } from '../lib/basket-estimate.js';
 import { usualShop } from '../data/shop-index.js';
-import { haptic } from '../lib/haptics.js';
+import { haptic } from '../lib/haptics.js'; import { preferredScrollBehavior } from '../lib/motion.js';
 import ReceiptScan from './ReceiptScan.jsx';
 import {
   Section, Card, Empty, Meter, Chip, GestureMenu, Pill, Sheet,
@@ -30,6 +31,7 @@ import StoreIntegrations from './StoreIntegrations.jsx';
 import ShoppingListRow from './ShoppingListRow.jsx';
 import BulkListActions from './BulkListActions.jsx';
 import RestockSection from './RestockSection.jsx';
+import StaplesSection from './StaplesSection.jsx';
 import ListConflictCard from './ListConflictCard.jsx'; import ShopChecks from './ShopChecks.jsx'; import ShopLater from './ShopLater.jsx'; import { heldRows, tripRows } from '../lib/top-up.js'; import { horizonDates, neededBy } from '../lib/needed-by.js';
 import { recordProductEvent } from '../lib/product-analytics.js';
 import { useShoppingSession } from '../lib/shopping-session.js';
@@ -37,17 +39,19 @@ import ShoppingProgress from './ShoppingProgress.jsx'; import CloudSyncRow from 
 import ShopSheets from './ShopSheets.jsx';
 import ShopBasket from './ShopBasket.jsx';
 import ListTotalBar, { AisleHeading } from './ListTotalBar.jsx';
+import ListGroupControl from './ListGroupControl.jsx';
 import ShopPrices from './ShopPrices.jsx';
 import ShopHistory from './ShopHistory.jsx';
 import ShoppingExport from './ShoppingExport.jsx';
 
 /* ---------- Tab ---------- */
 
-export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
+export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = 'list', onViewChange = null }) {
   const app = useApp();
   const shoppingSession = useShoppingSession();
   const store = shoppingSession.store;
-  const [view, setView] = useState('list'); // list · history · prices · stores · budget
+  const [view, setView] = useState(initialView); // list · history · prices · stores · budget
+  const [listGroup, setListGroup] = useState('aisle'); // aisle · dish — a view choice, not saved data
   const [adding, setAdding] = useState(false);
   const [sheet, setSheet] = useState(null); // finish · offers · scan · export
   const [voiceStatus, setVoiceStatus] = useState('');
@@ -63,10 +67,10 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
 
   useEffect(() => {
     if (quickAddKey) {
-      setView('list');
+      setView('list'); onViewChange?.('list');
       setAdding(true);
     }
-  }, [quickAddKey]);
+  }, [quickAddKey, onViewChange]);
 
   useEffect(() => {
     const online = () => setIsOnline(true);
@@ -82,6 +86,8 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
   const list = app.shoppingList;
   const lastShop = app.shops.at(-1);
   const repeatedLastShop = Boolean(lastShop?.id && repeatedShopId === lastShop.id);
+  const needsInsights = view === 'list' || view === 'prices';
+  const insights = useMemo(() => needsInsights ? shoppingInsightsFor(app) : null, [app, needsInsights]);
   const stores = useMemo(() => [...new Set([
     ...app.shops.map((s) => s.store),
     ...list.map((item) => item.store).filter(Boolean),
@@ -90,7 +96,13 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
   const [visibleList, heldCount] = useMemo(() => { const needs = neededBy(list, app.plan, horizonDates(app.day), app.day); const rows = store ? list.filter((item) => item.store === store) : list; return [tripRows(rows, app.day, needs), heldRows(rows, app.day, needs).length]; }, [list, store, app.day, app.plan]); // a hold gives way to a meal moved earlier
   const cap = useMemo(() => affordableCap(visibleList, { budget: app.weeklyBudget, spent: app.spentThisWeek }), [visibleList, app.weeklyBudget, app.spentThisWeek]);
   const outsideKeys = reRanked ? cap?.outsideKeys : null; // ranked rows past the cap wear a marker
-  const grouped = useMemo(() => groupForStore(reRanked && cap ? cap.ordered : visibleList, { store, routes: app.storeRoutes, memory: app.aisleMemory }), [visibleList, cap, reRanked, store, app.storeRoutes, app.aisleMemory]);
+  // By aisle is the walking view and stays the-only view once shopping starts;
+  // by dish is the at-home check that everything a planned meal needs is on the
+  // list (rows already remember their dishes — see groupByDish).
+  const byDish = listGroup === 'dish' && !shoppingMode;
+  const grouped = useMemo(() => (byDish
+    ? groupByDish(reRanked && cap ? cap.ordered : visibleList)
+    : groupForStore(reRanked && cap ? cap.ordered : visibleList, { store, routes: app.storeRoutes, memory: app.aisleMemory })), [byDish, visibleList, cap, reRanked, store, app.storeRoutes, app.aisleMemory]);
 
   const basket = useMemo(() => (store
     ? basketProjection(visibleList, {
@@ -170,7 +182,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
   };
 
   const repeatLastShop = () => {
-    if (repeatedLastShop) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (repeatedLastShop) return window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
     app.repeatLastShop();
     shoppingSession.start(lastShop?.store || '');
     setRepeatedShopId(lastShop?.id || '');
@@ -205,7 +217,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
         <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade px-5">
           {[['list', 'List', ShoppingCart], ['history', 'Shops', Receipt], ['prices', 'Prices', TrendingUp], ...((app.hasTool?.('live-prices') ?? false) ? [['stores', 'Stores', Building2]] : []), ['budget', 'Budget', Banknote]].map(([k, label, Icon]) => (
             <Chip key={k} active={view === k} onClick={() => {
-              setView(k);
+              setView(k); onViewChange?.(k);
               if (k === 'prices') recordProductEvent('price_comparison_opened', {}, undefined, app);
             }}>
               <span className="inline-flex items-center gap-1.5"><Icon size={13} /> {label}</span>
@@ -217,6 +229,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
       {view === 'list' && (
         <>
           <ShopBasket
+            insights={insights}
             app={app}
             basket={basket}
             ticked={ticked}
@@ -351,31 +364,8 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
           <ShopChecks app={app} />{/* soft pantry evidence, settled before the trip */}
           {!shoppingMode && <RestockSection items={app.restock} store={store} />}
 
-          {staplesDue.length > 0 && !shoppingMode && (
-            <Section className="" title="Due soon — you buy these on a rhythm">
-              <p className="text-[0.75rem] font-semibold mb-2.5" style={{ color: 'var(--muted)' }}>
-                Read off your own shop history — how often you actually restock, not a guess.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {staplesDue.slice(0, 8).map((staple) => (
-                  <Chip
-                    key={staple.name}
-                    onClick={() => app.addToList({ name: staple.name, emoji: staple.emoji, qty: '', store })}>
-                    <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
-                      {staple.emoji} {staple.name}
-                      <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
-                        {staple.since} days · every ~{staple.cadence}
-                      </span>
-                    </span>
-                  </Chip>
-                ))}
-              </div>
-              {staples.length > staplesDue.length && (
-                <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
-                  {staples.length - staplesDue.length} more tracked staple{staples.length - staplesDue.length === 1 ? '' : 's'} not due yet.
-                </p>
-              )}
-            </Section>
+          {!shoppingMode && (
+            <StaplesSection staples={staples} staplesDue={staplesDue} store={store} onAdd={app.addToList} />
           )}
 
           {app.favouriteShopping.length > 0 && !shoppingMode && (
@@ -400,8 +390,9 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
             isOnline={isOnline}
           />}
 
-          {visibleList.length === 0 ? (
-            <Section className="">
+          <Section className="" title={visibleList.length === 0 ? undefined : (shoppingMode ? `${visibleList.length - ticked} items to go` : 'Your list')}>
+            <BulkListActions ticked={ticked} />
+            {visibleList.length === 0 ? (
               <Card className="text-center py-10">
                 <ShoppingCart size={30} className="mx-auto mb-2" style={{ color: 'var(--faint)' }} />
                 <p className="font-bold">{heldCount ? 'Nothing for today’s trip' : store ? `Nothing assigned to ${store}` : 'Nothing on the list yet'}</p>
@@ -411,11 +402,12 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                     : "Add items here, scan a barcode, send a week's meals over from the planner, or flag something as running low in your pantry."}
                 </p>
               </Card>
-            </Section>
-          ) : (
-            <Section className="" title={shoppingMode ? `${visibleList.length - ticked} items to go` : 'Your list'}>
-              <BulkListActions ticked={ticked} />
+            ) : (
+              <>
               <ListTotalBar items={visibleList} evidence={priceEvidence} />
+              {!shoppingMode && (
+                <ListGroupControl byDish={byDish} onChange={setListGroup} grouped={grouped} />
+              )}
               <div className="space-y-4">
                 {grouped.map(([aisle, items]) => {
                   return (
@@ -423,9 +415,13 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                       <AisleHeading aisle={aisle} items={items} evidence={priceEvidence} />
                       <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
                         {items.map((item, index) => (
-                          <ShoppingListRow key={item.id || item.name}
+                          <ShoppingListRow key={item.id || item.name} insight={insights?.byId[item.id]}
                             onMoveUp={index > 0 ? () => app.moveListItem(item.id, items[index - 1].id) : null}
-                            onMoveDown={index < items.length - 1 ? () => app.moveListItem(item.id, items[index + 2]?.id || null) : null}
+                            onMoveDown={index < items.length - 1 ? () => (
+                              items[index + 2]?.id
+                                ? app.moveListItem(item.id, items[index + 2].id)
+                                : app.moveListItem(items[index + 1].id, item.id)
+                            ) : null}
                             item={item}
                             onAisle={app.setItemAisle}
                             onStore={app.setItemStore}
@@ -450,14 +446,15 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
                 <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Copy size={14} /> Copy the list as text</span>
               </button>
 
-            </Section>
-          )}
+              </>
+            )}
+          </Section>
         </>
       )}
 
       {view === 'history' && <ShopHistory shops={app.shops} />}
 
-      {view === 'prices' && <PriceCompare />}
+      {view === 'prices' && <PriceCompare insights={insights} />}
       {view === 'stores' && <StoreIntegrations />}
       {view === 'budget' && <BudgetPanel />}
 
@@ -488,7 +485,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry }) {
               label="Start shopping"
               hint={`${visibleList.length} item${visibleList.length === 1 ? '' : 's'}`}
               onClick={() => {
-                recordProductEvent('shopping_started', { count: visibleList.length, store: store || 'all' }, undefined, app);
+                recordProductEvent('shopping_started', { count: visibleList.length }, undefined, app);
                 shoppingSession.start(store);
               }}
             />

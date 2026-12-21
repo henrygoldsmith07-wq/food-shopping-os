@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, FlaskConical, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { DEMO_BANNER, DEMO_LABEL, DEMO_WALKTHROUGH } from '../data/exampleWeek.js';
@@ -15,7 +15,32 @@ export default function DemoWalkthrough({ onNavigate }) {
   const app = useApp();
   const [step, setStep] = useState(0);
   const [note, setNote] = useState('');
+  const [shopTotal, setShopTotal] = useState('');
+  const rootRef = useRef(null);
   const current = DEMO_WALKTHROUGH[step] || DEMO_WALKTHROUGH[0];
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!app.isDemoMode || !root) return undefined;
+    const updateClearance = () => {
+      const height = Math.ceil(root.getBoundingClientRect().height + 16);
+      document.documentElement.style.setProperty('--demo-overlay-clearance', `${height}px`);
+    };
+    updateClearance();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateClearance);
+    observer?.observe(root);
+    window.addEventListener('resize', updateClearance);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateClearance);
+      document.documentElement.style.removeProperty('--demo-overlay-clearance');
+    };
+  }, [app.isDemoMode, step, note]);
+
+  useEffect(() => {
+    const card = rootRef.current?.querySelector('.demo-card-scroll');
+    if (card) card.scrollTop = 0;
+  }, [step]);
 
   if (!app.isDemoMode) return null;
 
@@ -47,27 +72,34 @@ export default function DemoWalkthrough({ onNavigate }) {
       return;
     }
     if (action === 'recordShop') {
-      const bought = (app.shoppingList || []).filter((i) => i.checked);
-      if (!bought.length) {
-        // Tick remaining so the demo can complete
-        (app.shoppingList || []).forEach((item) => {
+      const total = Number(shopTotal);
+      if (!Number.isFinite(total) || total <= 0) {
+        setNote('Enter the demo receipt total first. Forq never guesses one.');
+        return false;
+      }
+      let checked = (app.shoppingList || []).filter((i) => i.checked);
+      if (!checked.length) {
+        // Tick remaining so the demo can complete. The functional store writes
+        // queue in order, so recordShop sees these checks. Use the local list
+        // for the confirmation count instead of stale props before React flushes.
+        const list = app.shoppingList || [];
+        list.forEach((item) => {
           if (!item.checked) app.toggleChecked(item.id);
         });
+        checked = list;
       }
-      const checked = (app.shoppingList || []).filter((i) => i.checked);
       if (!checked.length) {
         setNote('Add items to the list first.');
-        return;
+        return false;
       }
-      const total = checked.reduce((s, i) => s + (Number(i.price) || 0), 0);
       app.recordShop({
         store: 'Demo Market',
-        total: total || checked.length * 1.5,
+        total: Math.round(total * 100) / 100,
         toPantry: true,
         location: 'Cupboard',
       });
-      setNote(`${checked.length} items recorded into the demo pantry. Your real kitchen is untouched.`);
-      return;
+      setNote(`${checked.length} item${checked.length === 1 ? '' : 's'} recorded with your £${total.toFixed(2)} demo total. Your real kitchen is untouched.`);
+      return true;
     }
     if (action === 'cookToday') {
       // Cook tonight's planned dinner through the same write the cook screen
@@ -88,7 +120,7 @@ export default function DemoWalkthrough({ onNavigate }) {
 
   const next = () => {
     const s = DEMO_WALKTHROUGH[step];
-    if (s?.action) runAction(s.action);
+    if (s?.action && runAction(s.action) === false) return;
     if (s?.tab) onNavigate?.(s.tab);
     if (step >= DEMO_WALKTHROUGH.length - 1) {
       // Last step: finishing means leaving the sandbox entirely. Without this
@@ -101,12 +133,13 @@ export default function DemoWalkthrough({ onNavigate }) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[45] px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pointer-events-none"
+      ref={rootRef}
+      className="demo-walkthrough fixed inset-x-0 bottom-0 z-[45] px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pointer-events-none"
       role="region"
       aria-label={DEMO_LABEL}
     >
       <Card
-        className="pointer-events-auto mx-auto max-w-lg !p-4 shadow-lg"
+        className="demo-card-scroll pointer-events-auto mx-auto max-w-lg !p-4 shadow-lg"
         style={{ borderColor: 'var(--warn)', background: 'var(--card)' }}
       >
         <div className="flex items-start gap-2">
@@ -123,6 +156,26 @@ export default function DemoWalkthrough({ onNavigate }) {
               <p role="status" aria-live="polite" className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--accent)' }}>
                 {note}
               </p>
+            )}
+            {current.action === 'recordShop' && (
+              <label className="mt-3 block">
+                <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>Demo receipt total</span>
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  inputMode="decimal"
+                  value={shopTotal}
+                  onChange={(event) => setShopTotal(event.target.value)}
+                  aria-label="Demo receipt total"
+                  placeholder="32.64"
+                  className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
+                  style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
+                />
+                <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
+                  Enter the example total to record. Forq never guesses a receipt total.
+                </span>
+              </label>
             )}
           </div>
           <button

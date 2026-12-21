@@ -22,12 +22,13 @@ import { scaleQty } from './portions.js';
 import { shoppableQty, packsByIngredient, packQtyFor } from './shoppable-qty.js';
 import { mergeQtys, qtySuffices } from './pantry.js';
 import { explainPantryShortfall, shortfallQuantity } from './pantry-intelligence.js';
+// Calendar export lives in its own module; re-exported so the plan's callers
+// keep one import surface.
+export { mealSlotTimes, mealPlanIcs } from './plan-ics.js';
 
 export const SLOT_KEYS = MEAL_SLOTS.map((s) => s.key);
 
-/* ---------- Calendar ---------- */
-
-export const monthStart = (stamp = dayStamp()) => `${String(stamp).slice(0, 7)}-01`;
+/* ---------- Calendar ---------- */export const monthStart = (stamp = dayStamp()) => `${String(stamp).slice(0, 7)}-01`;
 
 export const monthLabel = (stamp = dayStamp()) =>
   new Date(`${monthStart(stamp)}T12:00:00`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -82,74 +83,6 @@ export const planEntries = (plan = {}, dates = []) =>
       .filter((e) => e.recipe));
 
 /** Default eat-by times (HHMMSS). Cook blocks start earlier using recipe.time. */
-const CALENDAR_EAT = {
-  breakfast: { h: 8, m: 0 },
-  lunch: { h: 12, m: 30 },
-  dinner: { h: 18, m: 30 },
-};
-
-const pad2 = (n) => String(n).padStart(2, '0');
-const compactDate = (stamp) => String(stamp).replace(/-/g, '');
-const toIcsLocal = (stamp, h, m) => `${compactDate(stamp)}T${pad2(h)}${pad2(m)}00`;
-
-/** Cook start = eat time minus prep minutes (minimum 15). Returns ICS wall-clock strings.
- *  Arithmetic stays in minutes: parsing with `new Date` would use the device's
- *  timezone while the ICS event is tagged Europe/London, moving every meal by
- *  the difference between the two zones. */
-export const mealSlotTimes = (date, slot, prepMins = 30) => {
-  const eat = CALENDAR_EAT[slot] || CALENDAR_EAT.dinner;
-  const prep = Math.max(15, Math.min(180, +prepMins || 30));
-  const startMins = Math.max(6 * 60, eat.h * 60 + eat.m - prep);
-  return {
-    start: toIcsLocal(date, Math.floor(startMins / 60), startMins % 60),
-    end: toIcsLocal(date, eat.h, eat.m),
-    prep,
-  };
-};
-
-const icsEscape = (value) => String(value || '')
-  .replace(/\\/g, '\\\\')
-  .replace(/\n/g, '\\n')
-  .replace(/,/g, '\\,')
-  .replace(/;/g, '\\;');
-
-/** Export a selected week or month as portable calendar events (Chrono / Apple / Google). */
-export const mealPlanIcs = (
-  plan = {},
-  dates = [],
-  { now = new Date(), calendarName = 'Forq meal plan', timezone = 'Europe/London' } = {},
-) => {
-  const entries = planEntries(plan, dates);
-  const stamp = new Date(now).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Le Studio//Forq//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    `X-WR-CALNAME:${icsEscape(calendarName)}`,
-    `X-WR-TIMEZONE:${timezone}`,
-  ];
-  entries.forEach(({ date, slot, recipe }) => {
-    const { start, end, prep } = mealSlotTimes(date, slot, recipe.time);
-    const label = MEAL_SLOTS.find((meal) => meal.key === slot)?.label || slot;
-    lines.push(
-      'BEGIN:VEVENT',
-      `UID:forq-${date}-${slot}@forq.app`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;TZID=${timezone}:${start}`,
-      `DTEND;TZID=${timezone}:${end}`,
-      `SUMMARY:${icsEscape(`Cook: ${recipe.name}`)}`,
-      `DESCRIPTION:${icsEscape(`${label} · ${prep} min prep · ${recipe.kcal} kcal · ${recipe.protein}g protein\\nOpen in Forq plan for ${date}`)}`,
-      'CATEGORIES:meal,forq,le-studio',
-      'END:VEVENT',
-    );
-  });
-  lines.push('END:VCALENDAR');
-  return { text: `${lines.join('\r\n')}\r\n`, events: entries.length };
-};
-
-/** The distinct dishes in a range, each with how many slots it fills. */
 export const planDishes = (plan = {}, dates = []) => {
   const counts = new Map();
   for (const entry of planEntries(plan, dates)) {
@@ -168,9 +101,14 @@ export const planCostFor = (recipes, people = 1) =>
   Math.round(recipes.reduce((sum, r) => sum + r.costPerServing * people, 0) * 100) / 100;
 
 /** Cost, calories and coverage for a range — everything the header quotes. */
-export const planStats = (plan = {}, dates = [], { people = 1 } = {}) => {
+export const planStats = (plan = {}, dates = [], { people = 1, servings = {} } = {}) => {
   const entries = planEntries(plan, dates);
-  const cost = planCostFor(entries.map((e) => e.recipe), people);
+  // Each meal costs its own headcount: a dinner for 6 guests costs six
+  // servings even though the household table sits two the rest of the week.
+  const cost = Math.round(entries.reduce(
+    (sum, e) => sum + e.recipe.costPerServing * slotServings(servings, e.date, e.slot, people),
+    0,
+  ) * 100) / 100;
   const kcal = entries.reduce((sum, e) => sum + e.recipe.kcal, 0);
   const daysPlanned = new Set(entries.map((e) => e.date)).size;
   const slots = dates.length * SLOT_KEYS.length;
@@ -260,6 +198,26 @@ export const leftoverEntry = (recipe, portions, day = dayStamp()) => ({
 });
 
 /**
+ * Portions for one planned meal: the slot's own override when the household
+ * set one ("dinner for 6 on Friday"), otherwise the household count. One
+ * reader, so the override shape stays an internal detail of the plan.
+ */
+export const slotServings = (servings = {}, date, slot, fallback = 1) => {
+  const override = Number(servings?.[date]?.[slot]);
+  if (Number.isFinite(override) && override >= 1) return Math.round(override);
+  return Math.max(1, Number(fallback) || 1);
+};
+
+/**
+ * Total portions the range cooks for: each meal's own headcount, with the
+ * household count where no override was set. The per-serving line and the
+ * budget divide by this, so a guests-night cost per serving stays honest.
+ */
+export const planServingsTotal = (plan = {}, dates = [], servings = {}, fallbackPeople = 1) =>
+  planEntries(plan, dates)
+    .reduce((sum, e) => sum + slotServings(servings, e.date, e.slot, fallbackPeople), 0);
+
+/**
  * Allocate saved portions to planned meals in calendar order.
  *
  * Rows stay separate so their safe dates survive the calculation: a portion
@@ -267,7 +225,7 @@ export const leftoverEntry = (recipe, portions, day = dayStamp()) => ({
  * shopping for the same dish on Wednesday. Partial coverage is retained too,
  * letting the shopping calculation buy only the fresh portions still needed.
  */
-export const leftoverCoverageForPlan = (plan = {}, dates = [], pantry = [], { people = 1 } = {}) => {
+export const leftoverCoverageForPlan = (plan = {}, dates = [], pantry = [], { people = 1, servings = {} } = {}) => {
   const eaters = Math.max(1, Number(people) || 1);
   const stock = new Map();
   for (const item of leftoverItems(pantry)) {
@@ -285,7 +243,7 @@ export const leftoverCoverageForPlan = (plan = {}, dates = [], pantry = [], { pe
   }
 
   return planEntries(plan, dates).map((entry) => {
-    let freshPortions = eaters;
+    let freshPortions = slotServings(servings, entry.date, entry.slot, eaters);
     let savedPortions = 0;
     for (const row of stock.get(entry.recipeId) || []) {
       if (freshPortions <= 0) break;
@@ -365,11 +323,11 @@ export const batchGroups = (plan = {}, dates = [], { people = 1 } = {}) =>
  * what you truly need.
  */
 export const shoppingForPlan = (plan = {}, dates = [], {
-  pantry = [], today = dayStamp(), learnedAliases = {}, people = null,
+  pantry = [], today = dayStamp(), learnedAliases = {}, people = null, servings = {},
 } = {}) => {
   const scaledPeople = people == null ? null : Math.max(1, Number(people) || 1);
   const recipeNeeds = [];
-  for (const entry of leftoverCoverageForPlan(plan, dates, pantry, { people: scaledPeople || 1 })) {
+  for (const entry of leftoverCoverageForPlan(plan, dates, pantry, { people: scaledPeople || 1, servings })) {
     if (entry.freshPortions <= 0) continue;
     recipeNeeds.push({ recipe: entry.recipe, freshPortions: entry.freshPortions });
   }
@@ -486,12 +444,12 @@ export const shoppingForPlan = (plan = {}, dates = [], {
  * the profile value.
  */
 export const shoppingForGeneratedEntries = (entries = [], {
-  pantry = [], people = 1, today = '', learnedAliases = {},
+  pantry = [], people = 1, today = '', learnedAliases = {}, servings = {},
 } = {}) => {
   const usable = (Array.isArray(entries) ? entries : []).filter((entry) => entry?.date && entry?.slot && entry?.recipeId);
   const dates = [...new Set(usable.map((entry) => entry.date))].sort();
   if (!usable.length || !dates.length) return [];
   return shoppingForPlan(applyEntries({}, usable), dates, {
-    pantry, people, today, learnedAliases,
+    pantry, people, today, learnedAliases, servings,
   });
 };

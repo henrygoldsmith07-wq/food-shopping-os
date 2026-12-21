@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Check, ClipboardPaste, History, Plus, Receipt } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { recordProductEvent } from '../lib/product-analytics.js';
 import { parsePastedList } from '../lib/shopping-paste.js';
-import { gbp } from '../lib/utils.js';
+import { gbp, priceInputError } from '../lib/utils.js';
 import { COMMON_STORES, checkedTotalOf, guessAisle } from '../data/stores.js';
 import { findShoppingDuplicate, quantitySuggestion } from '../lib/shopping.js';
 import { shopLocationMap, shopLocationPlan, SHOP_LOCATION_CHOICES } from '../lib/shop-locations.js';
 import { carryOverSummary, outOfStockRows, affectedMeals } from '../lib/out-of-stock.js';
-import { Card, Chip } from './ui.jsx';
+import { Card, Chip, FormError } from './ui.jsx';
 import { NumberField } from './FoodDetail.jsx';
 
 /**
@@ -23,6 +23,7 @@ export function AddItem({ onAdd }) {
   const [name, setName] = useState('');
   const [qty, setQty] = useState('');
   const [price, setPrice] = useState('');
+  const [priceError, setPriceError] = useState('');
   const [note, setNote] = useState('');
   const [priority, setPriority] = useState('normal');
   const [pasteOpen, setPasteOpen] = useState(false);
@@ -30,18 +31,24 @@ export function AddItem({ onAdd }) {
   const duplicate = findShoppingDuplicate(name, app.shoppingList);
   const usualQuantity = quantitySuggestion(name, app.shops);
   const amountInput = useRef(null);
+  const priceErrorId = useId();
 
   const submitPaste = () => {
     const rows = parsePastedList(pasted);
     if (!rows.length) return;
     onAdd(rows);
-    recordProductEvent('list_pasted', { count: rows.length }, undefined, app);
     setPasted('');
     setPasteOpen(false);
   };
 
   const submit = () => {
     if (name.trim().length < 2 || duplicate?.kind === 'exact') return;
+    const error = priceInputError(price);
+    if (error) {
+      setPriceError(error);
+      return;
+    }
+    setPriceError('');
     onAdd({ name: name.trim(), qty: qty.trim(), price: Number(price) || 0, note: note.trim(), priority, aisle: guessAisle(name) });
     setName(''); setQty(''); setPrice(''); setNote(''); setPriority('normal');
   };
@@ -77,8 +84,17 @@ export function AddItem({ onAdd }) {
             style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
           />
         </label>
-        <NumberField label="Price each" value={price} onChange={setPrice} suffix="£" step={0.5} />
+        <NumberField
+          label="Price each"
+          value={price}
+          onChange={(value) => { setPrice(value); setPriceError(''); }}
+          suffix="£"
+          step={0.5}
+          invalid={Boolean(priceError)}
+          errorId={priceErrorId}
+        />
       </div>
+      {priceError && <FormError id={priceErrorId}>{priceError}</FormError>}
       {usualQuantity && !qty.trim() && (
         <button
           type="button"
@@ -164,7 +180,37 @@ export function FinishShop({ items, store: initial, onDone }) {
   const [total, setTotal] = useState(suggested ? suggested.toFixed(2) : '');
   const [toPantry, setToPantry] = useState(true);
   const [picked, setPicked] = useState({});
+  const [error, setError] = useState('');
+  const [errorField, setErrorField] = useState('');
+  const totalErrorId = useId();
   const plan = shopLocationPlan(items, picked);
+  const checkedCount = items.filter((item) => item.checked).length;
+  const totalError = errorField === 'total' ? error : '';
+
+  const submit = () => {
+    const rawTotal = String(total ?? '').trim();
+    const numericTotal = Number(rawTotal);
+    if (!checkedCount) {
+      setErrorField('form');
+      setError('Tick at least one item before recording this shop.');
+      return;
+    }
+    if (!rawTotal) {
+      setErrorField('total');
+      setError('Enter the total you paid, or type 0 if the shop was free.');
+      return;
+    }
+    if (!Number.isFinite(numericTotal) || numericTotal < 0) {
+      setErrorField('total');
+      setError('Enter a valid total of 0 or more.');
+      return;
+    }
+    setError('');
+    setErrorField('');
+    app.recordShop({ store, total: numericTotal, toPantry, locations: shopLocationMap(items, picked), itemIds: items.map((item) => item.id) });
+    if (toPantry) recordProductEvent('pantry_reconciled', { count: checkedCount }, undefined, app);
+    onDone();
+  };
 
   return (
     <div className="px-5 pb-10 space-y-4">
@@ -205,7 +251,16 @@ export function FinishShop({ items, store: initial, onDone }) {
         ))}
       </div>
 
-      <NumberField label="Total paid" value={total} onChange={setTotal} suffix="£" step={1} />
+      <NumberField
+        label="Total paid"
+        value={total}
+        onChange={(value) => { setTotal(value); setError(''); setErrorField(''); }}
+        suffix="£"
+        step={1}
+        invalid={Boolean(totalError)}
+        errorId={totalErrorId}
+      />
+      {error && <FormError id={totalError ? totalErrorId : undefined}>{error}</FormError>}
 
       <button
         onClick={() => setToPantry((v) => !v)}
@@ -249,11 +304,7 @@ export function FinishShop({ items, store: initial, onDone }) {
       )}
 
       <button
-        onClick={() => {
-          app.recordShop({ store, total, toPantry, locations: shopLocationMap(items, picked), itemIds: items.map((item) => item.id) });
-          if (toPantry) recordProductEvent('pantry_reconciled', { count: items.filter((i) => i.checked).length }, undefined, app);
-          onDone();
-        }}
+        onClick={submit}
         className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import App from '../src/App.jsx';
-import { weeklyChallengesRaw } from '../src/lib/progress.js';
+import { weeklyChallenges, weeklyChallengesRaw } from '../src/lib/progress.js';
 
 /** The XP a fresh household earns from its first cook, whatever week it is.
  *  60 for the cook, 4 for the diary entry it logs, plus 40 for every weekly
@@ -158,8 +158,15 @@ describe('earning it', () => {
     const after = openProgress();
     fireEvent.click(within(after).getByText('This week'));
     const now = within(after).getAllByText(/\d\/\d/).map((n) => n.textContent);
-    expect(now).not.toEqual(ids); // something moved
-    expect(now).toHaveLength(ids.length); // but the set is the same size, same week
+    expect(now).toHaveLength(ids.length); // the same set, same week
+    // A first cook only moves the counters when the week's live challenges
+    // (pool plus seasonal event, as displayed) count something a cook does.
+    // The rotation is chosen by the week itself, so ask it, with the same
+    // state a real first cook leaves behind.
+    const today = new Date().toISOString().slice(0, 10);
+    const canMove = weeklyChallenges(stateAfterFirstCook(today), today).some((c) => c.progress > 0);
+    if (canMove) expect(now).not.toEqual(ids); // something moved
+    else expect(now).toEqual(ids); // a week with no cook-sensitive challenge stays flat
   });
 
   it('runs a seasonal event tied to the real month', async () => {

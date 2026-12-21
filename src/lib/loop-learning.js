@@ -182,6 +182,7 @@ export const shoppingListForPlan = (
   const household = app ? householdPortionsFor(app) : { portions: 1, source: 'configured' };
   const scaled = shoppingForPlan(plan, dates, {
     pantry, today, learnedAliases, people: household.portions,
+    servings: (state || app)?.planServings || {},
   });
   // One authoritative Plan → Shopping calculation: the same household
   // decision, the same waste learning, and the same suppression memory —

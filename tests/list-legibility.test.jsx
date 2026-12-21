@@ -45,6 +45,8 @@ describe('a shopping list row shows the whole item name', () => {
     const name = screen.getByText(LONG, { exact: false });
     expect(name.className).toContain('line-through');
     expect(name.className).not.toContain('truncate');
+    expect(name.className).not.toContain('opacity-45');
+    expect(name.style.color).toBe('var(--muted)');
   });
 });
 

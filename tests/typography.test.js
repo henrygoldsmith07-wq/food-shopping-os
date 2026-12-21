@@ -157,6 +157,19 @@ describe('design lock-in (docs/DESIGN.md)', () => {
     expect(css).toMatch(/\.tap:not\(\.absolute\):not\(\.fixed\)\s*\{\s*position:\s*relative;/);
   });
 
+  it('opens each recipe dish-first as a menu slip, with no art banner', () => {
+    // 17 Dec Inspicado follow-up (docs/DESIGN.md): the detail page still led
+    // with a 224px FoodArt banner, so the dish name sat below the fold on a
+    // phone. The header card now carries the same ticket working-out as the
+    // cards (You have / Per serving); a banner creeping back fails here.
+    const text = fs.readFileSync(path.join(root, 'src/components/RecipeDetail.jsx'), 'utf8');
+    expect(text).toContain('ticket-row');
+    expect(text).toContain('You have');
+    expect(text).toContain('Per serving');
+    expect(text).not.toContain('<FoodArt');
+    expect(text).not.toMatch(/h-56/);
+  });
+
   it('keeps every radius on the stated scale', () => {
     const offenders = [];
     for (const { rel, text } of texts) {

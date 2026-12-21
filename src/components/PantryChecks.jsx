@@ -31,11 +31,14 @@ export default function PantryChecks({ app, confidenceChecks, conflicts }) {
               </button>
             )}
             {confidenceChecks.slice(0, 8).map(({ item, confidence }) => (
-              <div key={item.id} className="flex items-center gap-3">
+              // flex-wrap + rem basis: at 200% text the shrink-0 "Confirm
+              // stock" button used to crush the reason column until words
+              // ran past it; the button now drops below the text instead.
+              <div key={item.id} className="flex flex-wrap items-center gap-3">
                 <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-24">
                   <p className="font-bold text-[0.8125rem] truncate">{item.name}</p>
-                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{confidence.reason}</p>
+                  <p className="text-[0.75rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>{confidence.reason}</p>
                 </div>
                 <button
                   onClick={() => app.confirmPantryItem(item.id)}

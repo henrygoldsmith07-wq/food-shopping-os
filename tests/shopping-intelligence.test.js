@@ -5,11 +5,31 @@ import {
   orderShoppingList,
   priceChangeFor,
   priceConfidenceFor,
+  shoppingInsightsFor,
   substitutionPlan,
 } from '../src/lib/shopping-intelligence.js';
 import { retailerFallbackPlan } from '../src/data/retailers.js';
 
 describe('shopping intelligence', () => {
+  it('keeps shared diets, basket prices and duplicate checks together on the shopping screen', () => {
+    expect(shoppingInsightsFor({}).byId).toEqual({});
+    const insights = shoppingInsightsFor({
+      day: '2026-08-19',
+      members: [{ diets: ['vegan'] }],
+      pantry: [{ name: 'Oat milk' }],
+      shoppingList: [{ id: 'a', name: 'Milk', price: 1.5, qty: '500 ml', priceSource: 'receipt' }],
+      shops: [{ date: '2026-08-18', store: 'Aldi', items: [{ name: 'Milk', price: 1.4 }] }],
+      shoppingMeta: { lastChangedBy: 'Sam' },
+    });
+    expect(insights).toMatchObject({ shared: true, lastChangedBy: 'Sam' });
+    expect(insights.byId.a).toMatchObject({
+      duplicate: { level: 'warning', recentlyPurchased: { store: 'Aldi' } },
+      price: { source: 'receipt', level: 'high' },
+      substitutions: { best: { name: 'Oat milk', preferenceFit: true } },
+    });
+    expect(insights.byKey.milk).toBe(insights.byId.a);
+  });
+
   it('ranks a dietary substitution already in the pantry first', () => {
     const plan = substitutionPlan({ name: 'Milk' }, {
       diets: ['vegan'],

@@ -143,6 +143,7 @@ export const EMPTY_STATE = {
   // silently.
   autoUsePantry: true,
   plan: {}, // { 'YYYY-MM-DD': {breakfast,lunch,dinner} }
+  planServings: {}, // { 'YYYY-MM-DD': { [slot]: number } } — portions for one meal, e.g. guests on Friday; falls back to the household count when unset
   lockedMeals: {}, // { 'YYYY-MM-DD|slot': recipeId } — "keep this meal, change the rest"; survives regeneration, recovery and reload
   mealPlanEvents: [], // {id,date,slot,plannedRecipeId,actualRecipeId,status,reason,at}
   calendarBusy: [], // [{date,source,importedAt}] imported from a connected calendar
@@ -158,6 +159,7 @@ export const EMPTY_STATE = {
   recipeNotes: {}, // recipe id -> the cook's own note ("less chilli")
   cooked: [], // [{recipeId, date}]
   cookingTimeHistory: [], // {id,recipeId,date,estimatedMins,actualMins}
+  cookProgress: null, // {recipeId, step} — where the cook left off; exiting mid-recipe keeps it, finishing clears it
   /* health — every reading is one you took */
   measurements: [], // {id, key, value, date}
   vitals: [], // {id, key, values:{}, date, note}

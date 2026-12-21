@@ -4,9 +4,14 @@ import { useEffect, useState } from 'react';
 import { AppContent } from '../App.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import { AppProvider, useApp } from '../lib/store.jsx';
+import { readShopRoute } from '../lib/shop-route.js';
 
 function RootSession() {
   const app = useApp();
+  const [initialRoute] = useState(() => {
+    if (typeof window === 'undefined') return { tab: undefined, shopView: 'list', clean: false };
+    return readShopRoute(window.location.search);
+  });
   useEffect(() => {
     document.documentElement.dataset.forqReady = 'true';
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
@@ -28,6 +33,9 @@ function RootSession() {
       if (params.get('adopt') === '1') app.adoptDemoWeek();
       window.history.replaceState({}, '', '/');
     }
+    // Shortcut cleanup happens after demo boot, so a combined demo/shop link
+    // cannot have its demo flag stripped before the sandbox is entered.
+    if (initialRoute.clean) window.history.replaceState({}, '', window.location.pathname);
     return () => {
       delete document.documentElement.dataset.forqReady;
       delete document.documentElement.dataset.forqOnline;
@@ -39,17 +47,8 @@ function RootSession() {
   // would re-run boot setup — service-worker registration, online listeners,
   // demo-param handling — on every render.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [app.enterDemoMode, app.adoptDemoWeek]);
-  // Manifest shortcuts land on /?shortcut=plan|shop. Read the URL only in the
-  // browser (this component is also server-rendered) and strip it afterwards.
-  const [initialTab] = useState(() => {
-    if (typeof window === 'undefined') return undefined;
-    const shortcut = new URLSearchParams(window.location.search).get('shortcut');
-    if (shortcut !== 'plan' && shortcut !== 'shop') return undefined;
-    window.history.replaceState({}, '', window.location.pathname);
-    return shortcut;
-  });
-  return <AppContent initialTab={initialTab} />;
+  }, [app.enterDemoMode, app.adoptDemoWeek, initialRoute.clean]);
+  return <AppContent initialTab={initialRoute.tab} initialShopView={initialRoute.shopView} />;
 }
 
 export default function ClientRoot() {

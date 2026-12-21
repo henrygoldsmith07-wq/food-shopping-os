@@ -54,6 +54,12 @@ const VOLUME_UNITS = {
   pint: 568.26125, pints: 568.26125,
 };
 
+/** Shared measure vocabulary for guards, including approximate recipe measures. */
+export const isMeasureUnit = (unit) => {
+  const value = String(unit || '').toLowerCase();
+  return Boolean(MASS_UNITS[value] || VOLUME_UNITS[value] || value === 'cl' || value === 'pt');
+};
+
 /** Units whose reading is inherently vague — parsed, but never precise. */
 const VAGUE_UNITS = new Set([
   'pinch', 'pinches', 'dash', 'dashes', 'splash', 'splashes', 'handful',

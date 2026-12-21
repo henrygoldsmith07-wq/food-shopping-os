@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, fireEvent, cleanup, within, act } from '@testing-library/react';
 import App from '../src/App.jsx';
 
 const onboard = () => {
@@ -200,6 +200,19 @@ describe('a recipe page', () => {
     expect(screen.getByText('520').textContent).toBe(kcal);
   });
 
+  it('opens dish-first, with what you have and cost a serving in the header card', () => {
+    onboard();
+    openFirstMatch('Lemon Chicken Traybake');
+    const header = screen.getByRole('heading', { name: 'Lemon Chicken Traybake' }).closest('.card');
+    expect(header).not.toBeNull();
+    expect(within(header).getByText('You have')).toBeDefined();
+    expect(within(header).getByText('Per serving')).toBeDefined();
+    expect(header.querySelector('.ticket-leader')).not.toBeNull();
+    expect(within(header).getByText(/^\d+ of \d+$|^all \d+$/)).toBeDefined();
+    // No art banner any more: nothing on the page is that recipe's icon art.
+    expect(screen.queryByRole('img', { name: /recipe icon/ })).toBeNull();
+  });
+
   it('swaps an ingredient and recomputes the dish', () => {
     onboard();
     openFirstMatch('Coconut Chickpea Curry');
@@ -304,7 +317,10 @@ describe('a recipe page', () => {
 
 describe('cooking it', () => {
   beforeEach(() => localStorage.clear());
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it('offers a hands-free walkthrough instead of pretending to have video', () => {
     onboard();
@@ -317,5 +333,28 @@ describe('cooking it', () => {
     fireEvent.click(screen.getByText('Hands-free walkthrough'));
     expect(screen.getByText(/next in \d+s/)).toBeDefined();
     expect(screen.queryByText('Watch the original')).toBeNull();
+  });
+
+  it('stops hands-free on the last step without logging until Finish is tapped', () => {
+    vi.useFakeTimers();
+    onboard();
+    openRecipes();
+    fireEvent.change(screen.getByLabelText('Search recipes'), { target: { value: 'Berry Overnight Oats' } });
+    fireEvent.click(screen.getAllByText('Berry Overnight Oats')[0]);
+    fireEvent.click(screen.getByText(/Start cooking mode/));
+    fireEvent.click(screen.getByText('Hands-free walkthrough'));
+
+    // This recipe has three untimed steps, so each dwell is 14 seconds.
+    act(() => vi.advanceTimersByTime(14000));
+    act(() => vi.advanceTimersByTime(14000));
+    expect(screen.getByText('3/3')).toBeDefined();
+    act(() => vi.advanceTimersByTime(14000));
+
+    expect(screen.getAllByText(/Hands-free stopped/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Hands-free walkthrough')).toBeDefined();
+    expect(screen.queryByText(/Nutrition logged to today’s totals/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Finish & log meal' }));
+    expect(screen.getByText(/Nutrition logged to today’s totals/)).toBeDefined();
   });
 });

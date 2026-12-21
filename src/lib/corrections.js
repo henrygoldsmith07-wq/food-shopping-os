@@ -164,6 +164,37 @@ export const pantryRowCorrections = (item = {}) => {
       remembers: 'Use-by date removed. The item stays in your pantry.',
     });
   }
+  // Minimum stock ("always keep at least N"): Grocy's idea, in the same sheet
+  // the household already uses to correct a row. The minimum only acts on
+  // countable amounts, so the row stays honest about what it can compare.
+  if (Number(item.minStock) >= 1) {
+    rows.push({
+      id: 'stop-min-stock',
+      label: `Stop always keeping ${Number(item.minStock)}`,
+      kind: 'quantity',
+      needsValue: false,
+      apply: ({ app }) => {
+        if (!app.updatePantryItem) return false;
+        app.updatePantryItem(item.id, { minStock: 0 });
+        return true;
+      },
+      remembers: 'The minimum was removed. Forq stops nudging about this item until you flag it low yourself.',
+    });
+  }
+  rows.push({
+    id: 'set-min-stock',
+    label: Number(item.minStock) >= 1 ? 'Change the always-keep minimum' : 'Always keep a minimum in stock',
+    kind: 'quantity',
+    needsValue: true,
+    apply: ({ app, value }) => {
+      const min = Math.round(Number(String(value).replace(',', '.')));
+      if (!Number.isFinite(min) || min < 1 || min > 99) return false;
+      if (!app.updatePantryItem) return false;
+      app.updatePantryItem(item.id, { minStock: min });
+      return true;
+    },
+    remembers: 'Saved. Forq flags this item running low whenever the count falls below the minimum.',
+  });
   return rows;
 };
 

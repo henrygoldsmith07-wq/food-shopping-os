@@ -92,10 +92,29 @@ export const diaryActions = (set) => {
           ? s.favouriteFoods.filter((x) => x !== id)
           : [...s.favouriteFoods, id],
       })),
-    completeRecipe: (recipe, { leftovers = 0, actualMins = null, recommendationId = null } = {}) =>
+    /**
+     * Where the cook left off in a recipe. Step 0 (or a null step) clears the
+     * marker: there is nothing to resume to at the top of a recipe, and a
+     * finished meal clears through completeRecipe.
+     */
+    setCookProgress: (recipeId, step) => set((s) => {
+      if (!recipeId) return s;
+      const n = Math.round(Number(step));
+      if (!Number.isFinite(n) || n <= 0) {
+        return s.cookProgress?.recipeId === recipeId ? { ...s, cookProgress: null } : s;
+      }
+      if (s.cookProgress?.recipeId === recipeId && s.cookProgress.step === n) return s;
+      return { ...s, cookProgress: { recipeId, step: n } };
+    }),
+    completeRecipe: (recipe, { leftovers = 0, actualMins = null, recommendationId = null, eatenPortions: headcountOverride = null } = {}) =>
       set((s) => {
-        const entry = buildEntry(recipeFood(recipe, [...CATALOGUE, ...s.customFoods]), { source: 'recipe' });
-        const eatenPortions = Math.max(1, Math.round(householdPortionsFor(s).portions));
+        // The meal's own headcount (a guests night planned for 6) beats the
+        // household default; a cook answering nothing keeps the usual count.
+        const override = Math.round(Number(headcountOverride));
+        const eatenPortions = Number.isFinite(override) && override >= 1
+          ? override
+          : Math.max(1, Math.round(householdPortionsFor(s).portions));
+        const entry = buildEntry(recipeFood(recipe, [...CATALOGUE, ...s.customFoods]), { source: 'recipe', qty: eatenPortions });
         // Cooking a 4-serving dish for a household of 2 uses half of it.
         const consumed = householdPermission(s, 'pantry') && s.autoUsePantry
           ? consumePantryIngredients(s.pantry, recipe.ingredients, {
@@ -145,6 +164,8 @@ export const diaryActions = (set) => {
         // the decision that caused it — not to any later cook of the dish.
         return withEvent(s, {
           cooked: [...s.cooked, { recipeId: recipe.id, date: s.day }],
+          // The meal is logged: there is nowhere left to resume to.
+          cookProgress: s.cookProgress?.recipeId === recipe.id ? null : s.cookProgress,
           log: { ...s.log, [s.day]: [...(s.log[s.day] || []), entry] },
           mealPlanEvents: mealPlanEvent
             ? [...(s.mealPlanEvents || []).filter((item) => !(item.date === s.day && item.slot === mealPlanEvent.slot)), mealPlanEvent].slice(-500)

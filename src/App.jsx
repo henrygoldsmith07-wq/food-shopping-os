@@ -7,6 +7,7 @@ import Onboarding from './components/Onboarding.jsx';
 import HomeTab from './components/HomeTab.jsx';
 import ProfileTab from './components/ProfileTab.jsx';
 import DemoWalkthrough, { DemoBanner } from './components/DemoWalkthrough.jsx';
+import Toast from './components/Toast.jsx';
 import { Sheet } from './components/ui.jsx';
 import AppHeader from './components/AppHeader.jsx';
 import GeofenceWatcher from './components/GeofenceWatcher.jsx';
@@ -132,7 +133,7 @@ function StorageRecovery() {
   );
 }
 
-function Shell({ initialTab = 'home' }) {
+function Shell({ initialTab = 'home', initialShopView = 'list' }) {
   const app = useApp();
   // This Week is the home screen: the week's food, one surface.
   const [tab, setTab] = useState(initialTab);
@@ -180,12 +181,12 @@ function Shell({ initialTab = 'home' }) {
   const [launcher, setLauncher] = useState(null); // search · quick
   const [notice, setNotice] = useState('');
   const [shopAdd, setShopAdd] = useState(0);
+  const [shopView, setShopView] = useState(initialShopView);
   const [pantryAdd, setPantryAdd] = useState(0);
   const [pantryQuery, setPantryQuery] = useState('');
   const [planFocus, setPlanFocus] = useState(null);
   const [planItem, setPlanItem] = useState(null);
   const [tonightItem, setTonightItem] = useState(null);
-  const noticeTimer = useRef(null);
   const completedGoals = useRef(null);
   const analyticsOpened = useRef(false);
   const pulseTimer = useRef(null);
@@ -201,11 +202,7 @@ function Shell({ initialTab = 'home' }) {
     setTab('log');
     recordProductEvent('screen_viewed', { screen: 'log', intent: typeof intent === 'string' ? intent : 'shortcut' }, undefined, app);
   };
-  const flash = (message) => {
-    clearTimeout(noticeTimer.current);
-    setNotice(message);
-    noticeTimer.current = setTimeout(() => setNotice(''), 2200);
-  };
+  const flash = (message) => setNotice(message);
   const undo = () => {
     const undone = app.undoLast();
     flash(undone ? 'Undid last action' : 'Nothing to undo');
@@ -285,7 +282,6 @@ function Shell({ initialTab = 'home' }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
-  useEffect(() => () => clearTimeout(noticeTimer.current), []);
   useEffect(() => {
     const count = app.game.daily.filter((goal) => goal.done).length;
     if (completedGoals.current !== null && count > completedGoals.current) haptic();
@@ -383,7 +379,7 @@ function Shell({ initialTab = 'home' }) {
               />
             )}
             {activeTab === 'log' && <LogTab initialSheet={logIntent} onIntentUsed={() => setLogIntent(null)} />}
-            {activeTab === 'shop' && <ShopTab quickAddKey={shopAdd} onOpenPantry={() => setPantryOpen(true)} />}
+            {activeTab === 'shop' && <ShopTab quickAddKey={shopAdd} initialView={shopView} onViewChange={setShopView} onOpenPantry={() => setPantryOpen(true)} />}
             {activeTab === 'recipes' && <RecipesTab openRecipe={openRecipe} />}
           </Suspense>
         </main>
@@ -467,15 +463,12 @@ function Shell({ initialTab = 'home' }) {
         {launcher === 'search' && <CommandPalette open onClose={() => setLauncher(null)} onRun={runResult} />}
         {launcher === 'quick' && <QuickAdd open onClose={() => setLauncher(null)} onRun={runQuick} onAddShopping={addQuickShopping} />}
       </Suspense>
-      {notice && (
-        <div
-          role="status"
-          className="app-toast fixed left-1/2 bottom-40 z-[70] -translate-x-1/2 rounded-full px-4 py-2 text-[0.8125rem] font-extrabold"
-          style={{ background: 'var(--ink)', color: 'var(--bg)', boxShadow: 'var(--shadow-lg)' }}
-        >
-          {notice}
-        </div>
-      )}
+      <Toast
+        message={notice}
+        onDismiss={() => setNotice('')}
+        className="app-toast fixed left-1/2 bottom-40 z-[70] -translate-x-1/2"
+        style={{ width: 'min(28rem, calc(100vw - 2rem))', background: 'var(--ink)', color: 'var(--bg)', boxShadow: 'var(--shadow-lg)' }}
+      />
       {/* Sandbox walkthrough: floats over the app while a demo is open. */}
       <DemoWalkthrough onNavigate={goTab} />
       <GeofenceWatcher />
@@ -483,8 +476,8 @@ function Shell({ initialTab = 'home' }) {
   );
 }
 
-export function AppContent({ initialTab }) {
-  return <Shell initialTab={initialTab} />;
+export function AppContent({ initialTab, initialShopView }) {
+  return <Shell initialTab={initialTab} initialShopView={initialShopView} />;
 }
 
 export default function App() {

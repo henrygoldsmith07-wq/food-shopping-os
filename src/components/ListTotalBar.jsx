@@ -11,15 +11,17 @@ import { listTotals } from '../lib/basket-estimate.js';
 export default function ListTotalBar({ items, evidence }) {
   const totals = listTotals(items, evidence);
   const about = totals.estimated ? 'about ' : '';
+  const noPrices = items.length > 0 && totals.unpriced === items.length;
+  const partial = totals.unpriced > 0 && !noPrices;
   return (
     <div
-      className="sticky top-0 z-10 -mx-1 mb-3 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 backdrop-blur"
+      className="sticky top-0 z-10 -mx-1 mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 backdrop-blur"
       style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 92%, transparent)' }}
       data-testid="list-total-bar"
     >
       <div className="min-w-0">
         <p className="text-[1.125rem] font-extrabold leading-tight tabular-nums">
-          {about}{gbp(totals.total, { always: true })}
+          {noPrices ? 'No prices yet' : `${about}${gbp(totals.total, { always: true })}`}
         </p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {totals.left} item{totals.left === 1 ? '' : 's'} left
@@ -27,13 +29,27 @@ export default function ListTotalBar({ items, evidence }) {
         </p>
       </div>
       <div className="text-right">
-        <p className="inline-flex items-center gap-1 text-[0.8125rem] font-extrabold tabular-nums" style={{ color: totals.inTrolley > 0 ? 'var(--good)' : 'var(--muted)' }}>
-          <ShoppingCart size={14} /> {gbp(totals.inTrolley, { always: true })}
-        </p>
-        <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
-          {about}{gbp(totals.toGo, { always: true })} to go
-        </p>
+        {noPrices ? (
+          <>
+            <p className="text-[0.8125rem] font-extrabold" style={{ color: 'var(--muted)' }}>No total yet</p>
+            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Add a price to any row</p>
+          </>
+        ) : (
+          <>
+            <p className="inline-flex items-center gap-1 text-[0.8125rem] font-extrabold tabular-nums" style={{ color: totals.inTrolley > 0 ? 'var(--good)' : 'var(--muted)' }}>
+              <ShoppingCart size={14} /> {gbp(totals.inTrolley, { always: true })}
+            </p>
+            <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
+              {about}{gbp(totals.toGo, { always: true })} to go
+            </p>
+          </>
+        )}
       </div>
+      {partial && (
+        <p className="w-full text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          All amounts include rows with a price or estimate only.
+        </p>
+      )}
     </div>
   );
 }

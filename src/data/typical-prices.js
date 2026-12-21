@@ -200,7 +200,7 @@ export const PRICES = [
   [/raisins|sultanas|dates|figs|dried fruit|apricots/, 1.3, '250 g'],
   [/coconut flakes|desiccated/, 1.1, '200 g'],
   [/almonds|walnuts|cashews|pecans|hazelnuts|pistachios|peanuts|\bnuts\b/, 2.0, '200 g'],
-  [/seeds/, 1.6, '200 g'],
+  [/seeds/, 1.6, '200 g jar'],
 
   // Snacks, drinks, household
   [/crisps|tortilla chips|popcorn/, 1.6, 'multipack'],
@@ -222,60 +222,124 @@ export const PRICES = [
   [/foil|cling film|baking paper/, 1.5, 'roll'],
 ];
 
-const UNIT_GRAMS = {
-  g: 1, gram: 1, grams: 1, kg: 1000, ml: 1, l: 1000, litre: 1000, litres: 1000, cl: 10, pint: 568, pints: 568, pt: 568,
+const MASS_UNITS = {
+  g: 1, gram: 1, grams: 1, gramme: 1, grammes: 1, gr: 1,
+  kg: 1000, kilo: 1000, kilos: 1000, kilogram: 1000, kilograms: 1000,
+  oz: 28.349523125, ounce: 28.349523125, ounces: 28.349523125,
+  lb: 453.59237, lbs: 453.59237, pound: 453.59237, pounds: 453.59237,
 };
-const COUNT_WORDS = /^(x|each|whole|large|medium|small|bulbs?|heads?|pieces?|cloves?|bunch(es)?|packs?|tins?|cans?|jars?|bottles?|bags?|loaf|loaves|punnets?|fillets?|steaks?|breasts?|thighs?|slices?|rolls?|stalks?|sticks?)?$/i;
+const VOLUME_UNITS = {
+  ml: 1, millilitre: 1, millilitres: 1, milliliter: 1, milliliters: 1, cc: 1,
+  l: 1000, litre: 1000, litres: 1000, liter: 1000, liters: 1000,
+  cl: 10, centilitre: 10, centilitres: 10, floz: 28.4130625,
+  pint: 568, pints: 568, pt: 568,
+};
+const UNIT_GRAMS = { ...MASS_UNITS, ...VOLUME_UNITS };
+const UNIT_PATTERN = Object.keys(UNIT_GRAMS).sort((a, b) => b.length - a.length).join('|');
+const unitDimension = (unit) => (MASS_UNITS[unit] ? 'mass' : VOLUME_UNITS[unit] ? 'volume' : null);
+const measure = (amount, unit) => ({ amount: amount * UNIT_GRAMS[unit], dim: unitDimension(unit) });
+
+/** Whether a retail mass/volume unit is understood by this pricing path. */
+export const isMeasureUnit = (unit) => Boolean(UNIT_GRAMS[String(unit || '').toLowerCase()]);
+
+/** Read a measure anywhere in a listing label, retaining its dimension. */
+export const measureAmount = (text) => {
+  const match = String(text || '').match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_PATTERN})\\b`, 'i'));
+  return match ? measure(Number(match[1].replace(',', '.')), match[2].toLowerCase()) : null;
+};
+
+/** Read a complete row quantity such as "2 lb" or "500 millilitres". */
+export const measureQuantity = (qty) => {
+  const match = String(qty || '').trim().match(new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_PATTERN})$`, 'i'));
+  return match ? measure(Number(match[1].replace(',', '.')), match[2].toLowerCase()) : null;
+};
+export const COUNT_WORDS = /^(x|each|whole|large|medium|small|bulbs?|heads?|pieces?|cloves?|bunch(es)?|packs?|pk|packets?|tins?|cans?|jars?|bottles?|bags?|boxes|box|trays?|loaf|loaves|punnets?|fillets?|steaks?|breasts?|thighs?|slices?|rolls?|stalks?|sticks?|cartons?|tubs?)?$/i;
+export const PACKAGE_ROW_UNITS = /^(?:packs?|pk|packets?|tins?|cans?|jars?|bottles?|bags?|boxes|box|trays?|loaf|loaves|punnets?|bunch(?:es)?|heads?|bulbs?|cartons?|tubs?)$/i;
+const PACKAGE_COUNT_UNITS = /^(?:tins?|cans?|jars?|bottles?|bags?|boxes|box|loaf|loaves|punnets?|bunch(?:es)?|heads?|bulbs?|cartons?|tubs?|trays?)$/i;
+const unitForms = (word) => {
+  const value = String(word || '').toLowerCase();
+  const forms = new Set([value, value.replace(/s$/, ''), value.replace(/es$/, '')]);
+  if (value === 'pk') forms.add('pack');
+  if (value === 'pack') forms.add('pk');
+  if (value === 'packet' || value === 'packets') { forms.add('pack'); forms.add('pk'); }
+  if (value === 'pack' || value === 'packs') { forms.add('packet'); forms.add('packets'); }
+  if (value === 'loaves') forms.add('loaf');
+  if (value === 'boxes') forms.add('box');
+  return [...forms];
+};
+const sameUnit = (a, b) => unitForms(a).some((form) => unitForms(b).includes(form));
+const hasUnitWord = (text, unit) => unitForms(unit).some((form) => new RegExp(`\\b${form}\\b`, 'i').test(String(text || '')));
 
 /** The grams/ml in a pack label like "500 g" or "2 fillets (240 g)". */
-export const packAmount = (pack) => {
-  const match = String(pack).match(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l|cl|pints?|pt)\b/i);
-  return match ? Number(match[1]) * UNIT_GRAMS[match[2].toLowerCase()] : null;
-};
+export const packAmount = (pack) => measureAmount(pack)?.amount ?? null;
 
-/** How many packs (or loose items) a row's quantity asks for. Never fewer than one. */
+/** How many packs (or loose items) a row's quantity asks for. Zero means incompatible. */
 const unitsFor = (qty, pack, each) => {
+  const rowMeasure = measureQuantity(qty);
+  if (rowMeasure) {
+    const packMeasure = measureAmount(pack);
+    if (packMeasure) {
+      if (packMeasure.dim !== rowMeasure.dim) return 0;
+      return Math.max(1, Math.ceil(rowMeasure.amount / packMeasure.amount));
+    }
+    // Loose produce bought by weight keeps the existing approximate 150 g rule.
+    return each ? Math.max(1, Math.round(rowMeasure.amount / 150)) : 0;
+  }
   const match = String(qty || '').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
   if (!match) return 1;
   const amount = Number(match[1].replace(',', '.'));
   const unit = match[2].trim().toLowerCase();
   if (!(amount > 0)) return 1;
-  const grams = UNIT_GRAMS[unit];
-  if (grams) {
-    const size = packAmount(pack);
-    // A weighed need: as many packs as it takes. Loose items bought by weight
-    // ("500 g onions") are about five to the pound — one pack price per 150 g.
-    if (size) return Math.max(1, Math.ceil((amount * grams) / size));
-    return each ? Math.max(1, Math.round((amount * grams) / 150)) : 1;
-  }
   // "2", "3 large", "2 tins": a count. Capped so a mistyped 200 can't
   // produce a four-figure guess.
   if (COUNT_WORDS.test(unit)) return Math.min(Math.ceil(amount), each ? 24 : 6);
   return 1;
 };
 
-/** What one shop listing contains: how many items, and how many grams/ml in all. */
+/** What one shop listing contains: item count, measure amount and dimension. */
 export const listingContents = (packSize, name) => {
   const text = `${packSize || ''} ${name || ''}`.toLowerCase();
-  const multi = text.match(/(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|cl|l)\b/);
+  const multi = text.match(new RegExp(`(\\d+)\\s*x\\s*(\\d+(?:\\.\\d+)?)\\s*(${UNIT_PATTERN})\\b`, 'i'));
   if (multi) {
-    const each = Number(multi[2]) * UNIT_GRAMS[multi[3]];
-    return { count: Number(multi[1]), grams: Number(multi[1]) * each };
+    const unit = multi[3].toLowerCase();
+    const each = Number(multi[2]) * UNIT_GRAMS[unit];
+    return { count: Number(multi[1]), grams: Number(multi[1]) * each, dim: unitDimension(unit), countUnit: 'x', countKind: 'multi' };
   }
-  const countMatch = text.match(/\b(\d{1,3})\s*(?:pk|pack|x\b|eggs?|rolls?|pieces?|pcs|bagels?|wraps?|tins?|cans?|bottles?|bulbs?|fillets?|steaks?|breasts?|burgers?|sausages?)\b/)
+  const countMatch = text.match(/\b(\d{1,3})\s*(pk|packets?|packs?|x|eggs?|rolls?|pieces?|pcs|bagels?|wraps?|tins?|cans?|jars?|bottles?|bags?|boxes|box|bulbs?|fillets?|steaks?|breasts?|burgers?|sausages?|cartons?|tubs?|trays?|loaves|loaf|punnets?|bunch(?:es)?|heads?|slices?|thighs?|cloves?|stalks?|sticks?)\b/)
     || text.match(/\bx\s?(\d{1,3})\b/);
   const count = countMatch ? Number(countMatch[1]) : null;
-  const grams = packAmount(text);
-  return { count: count > 0 ? count : null, grams: grams > 0 ? grams : null };
+  const countUnit = countMatch ? String(countMatch[2] || 'x').toLowerCase() : null;
+  const countKind = !countUnit ? null : countUnit === 'x' ? 'multi' : /^(?:pk|packets?|packs?)$/.test(countUnit) ? 'item-pack' : PACKAGE_COUNT_UNITS.test(countUnit) ? 'packages' : 'items';
+  const measured = measureAmount(text);
+  const grams = measured?.amount;
+  return { count: count > 0 ? count : null, grams: grams > 0 ? grams : null, dim: measured?.dim || null, countUnit, countKind };
 };
 
 /** "12 eggs" on an eggs row, "3 lemons" on a lemon row: the unit is the item, so it counts. */
-const singulars = (word) => [word, word.replace(/s$/, ''), word.replace(/es$/, '')];
+const singulars = unitForms;
 const namesItem = (unit, itemName) => {
   if (!/^[a-z]{3,}$/.test(unit)) return false;
   const wanted = new Set(singulars(unit));
   const words = String(itemName || '').toLowerCase().split(/[^a-z]+/).filter(Boolean);
   return words.some((word) => singulars(word).some((form) => wanted.has(form)));
+};
+
+/** Whether a row's package unit conflicts with the listing or catalogue pack. */
+export const packageUnitMismatch = (qty, listing = {}, itemName = '', typical = typicalPriceFor(itemName)) => {
+  const match = String(qty || '').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+  if (!match || !(Number(match[1].replace(',', '.')) > 0)) return false;
+  const unit = match[2].trim().toLowerCase();
+  if (!PACKAGE_ROW_UNITS.test(unit)) return false;
+  const holds = listingContents(listing.packSize, listing.name);
+  if (holds.count) {
+    if (holds.countKind === 'item-pack') return !sameUnit(unit, 'pack');
+    if (holds.countKind === 'items') return !/^(?:packs?|pk|packets?)$/.test(unit);
+    if (holds.countKind === 'packages') return !sameUnit(unit, holds.countUnit);
+    return false; // Weighted multipacks retain their established package reading.
+  }
+  if (!holds.grams) return false;
+  const label = `${listing.packSize || ''} ${listing.name || ''} ${typical?.pack || ''}`;
+  return !hasUnitWord(label, unit);
 };
 
 /**
@@ -291,7 +355,7 @@ const namesItem = (unit, itemName) => {
  * @param {string} qty the row's quantity
  * @param {{ price: number, packSize?: string|null, name?: string|null }} listing
  * @param {string} [itemName] the row's name, to find the typical single price
- * @returns {number} packs to buy, never fewer than one
+ * @returns {number|null} packs to buy, or null when the dimensions cannot be scaled
  */
 export function packsToBuy(qty, listing = {}, itemName = '') {
   const match = String(qty || '').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
@@ -302,15 +366,20 @@ export function packsToBuy(qty, listing = {}, itemName = '') {
   const typical = typicalPriceFor(itemName);
   const each = Boolean(typical?.each);
   const holds = listingContents(listing.packSize, listing.name);
-  const gramsPerUnit = UNIT_GRAMS[unit];
-  if (gramsPerUnit) {
-    const needGrams = amount * gramsPerUnit;
-    if (holds.grams) return Math.max(1, Math.ceil(needGrams / holds.grams));
-    return 1;
+  const rowMeasure = measureQuantity(qty);
+  if (rowMeasure) {
+    if (!holds.grams || holds.dim !== rowMeasure.dim) return null;
+    return Math.max(1, Math.ceil(rowMeasure.amount / holds.grams));
   }
-  if (!COUNT_WORDS.test(unit) && !namesItem(unit, itemName)) return 1;
+  if (packageUnitMismatch(qty, listing, itemName, typical)) return null;
+  if (!COUNT_WORDS.test(unit) && !PACKAGE_ROW_UNITS.test(unit) && !namesItem(unit, itemName)) return 1;
   const needCount = Math.ceil(amount);
-  if (holds.count) return Math.max(1, Math.ceil(needCount / holds.count));
+  if (holds.count) {
+    // Item counts divide an item row; a package row buys whole listings.
+    // Package-count and weighted multipack rows retain their declared division.
+    if (PACKAGE_ROW_UNITS.test(unit) && ['item-pack', 'items'].includes(holds.countKind)) return Math.min(needCount, 6);
+    return Math.max(1, Math.ceil(needCount / holds.count));
+  }
   // Loose produce sold by weight ("onions 1 kg" for "3 onions").
   if (each && holds.grams) return Math.max(1, Math.ceil((needCount * 150) / holds.grams));
   if (each && typical.unit > 0 && listing.price > 0) {
@@ -345,6 +414,7 @@ export function typicalPriceFor(name, qty = '', {
   const index = shop ? shopIndexFor(shop, { loyalty }) : null;
   const unit = Math.round(baseline * (index?.factor ?? 1) * 100) / 100;
   const units = unitsFor(qty, pack, options.each);
+  if (!units) return null;
   return {
     price: Math.round(unit * units * 100) / 100,
     unit,

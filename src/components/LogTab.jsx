@@ -18,6 +18,7 @@ import WaterGlasses from './WaterGlasses.jsx';
 import PrimaryAction from './PrimaryAction.jsx';
 import { Glyph } from './icons.jsx';
 import AddFood from './AddFood.jsx';
+import CustomFoodForm from './CustomFoodForm.jsx';
 import FoodDetail from './FoodDetail.jsx';
 import CopyMeal from './CopyMeal.jsx';
 import RecipeImport from './RecipeImport.jsx';
@@ -40,6 +41,7 @@ const SHEET_TITLES = {
   micros: 'Vitamins & minerals',
   add: 'Add food',
   barcode: 'Scan a barcode',
+  custom: 'Create a custom food',
   photo: 'Photo recognition',
   voice: 'Voice logging',
   label: 'Read a nutrition label',
@@ -78,6 +80,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
   const [sheet, setSheet] = useState(initialSheetId);
   const [initialQuery, setInitialQuery] = useState(typeof initialSheet === 'object' ? initialSheet?.query || '' : '');
   const [activeMeal, setActiveMeal] = useState(mealForTime());
+  const [customBarcode, setCustomBarcode] = useState('');
   const [picked, setPicked] = useState(null); // catalogue food awaiting a portion
   const [editing, setEditing] = useState(null); // entry being adjusted
   const [copyMode, setCopyMode] = useState('previous'); // which half of the copy sheet
@@ -114,6 +117,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
     setPicked(null);
     setEditing(null);
     setInitialQuery('');
+    setCustomBarcode('');
   };
 
   const macros = [
@@ -412,8 +416,16 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
           <BarcodeScanner
             defaultMeal={mealLabel(activeMeal).toLowerCase()}
             onPick={setPicked}
-            onCreateCustom={() => setSheet('add')}
+            onCreateCustom={(code) => { setCustomBarcode(code); setSheet('custom'); }}
           />
+        )}
+        {sheet === 'custom' && (
+          <div className="px-5 pb-10">
+            <CustomFoodForm
+              initialBarcode={customBarcode}
+              onCreated={(food) => { setSheet('add'); setPicked(food); }}
+            />
+          </div>
         )}
         {sheet === 'photo' && <PhotoRecognise defaultMeal={activeMeal} onDone={closeAll} />}
         {sheet === 'voice' && <VoiceLog defaultMeal={activeMeal} onDone={closeAll} />}

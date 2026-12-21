@@ -115,6 +115,12 @@ export function WeekGrid({
                           <Snowflake size={10} /> leftovers
                         </p>
                       )}
+                      {/* Only an override shows here: the household usual needs no label on every cell. */}
+                      {(Number(app.planServings?.[date]?.[key]) || 0) >= 1 && (
+                        <p className="mt-1 text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>
+                          for {app.planServings[date][key]}
+                        </p>
+                      )}
                     </button>
                     <button
                       onClick={() => onGrab(target)}

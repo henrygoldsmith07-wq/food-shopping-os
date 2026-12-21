@@ -35,7 +35,7 @@ const ROWS = [
   ['ninth-glass-noodles-cooked', 'Glass noodles, cooked', '🍜', [87, 0.2, 21, 0.1, 0.1, 0.1, 0, 0.02], 180, ['grain', 'world', 'vegan'], 'white-rice'],
   ['ninth-instant-noodles', 'Instant noodles, prepared', '🍜', [138, 3, 19, 5, 1, 1, 2, 1.2], 300, ['grain', 'prepared'], 'pasta'],
   ['ninth-congee', 'Congee', '🥣', [42, 0.9, 9, 0.1, 0.2, 0.1, 0.03, 0.1], 300, ['grain', 'dish'], 'white-rice'],
-  ['ninth-oat-bran', 'Oat bran', '🌾', [246, 17, 66, 7, 15, 1, 1.2, 0.02], 25, ['grain', 'high-fibre'], 'porridge-oats'],
+  ['ninth-oat-bran', 'Oat bran', '🌾', [246, 17, 50, 7, 15, 1, 1.2, 0.02], 25, ['grain', 'high-fibre'], 'porridge-oats'],
   ['ninth-sorghum', 'Sorghum, cooked', '🌾', [119, 4, 27, 0.7, 1.6, 0.2, 0.1, 0.01], 150, ['grain', 'vegan'], 'quinoa'],
   ['ninth-teff', 'Teff, cooked', '🌾', [101, 3.9, 20, 0.7, 3.9, 0.4, 0.1, 0.01], 150, ['grain', 'vegan'], 'quinoa'],
   ['ninth-cashew-cream', 'Cashew cream', '🥜', [230, 6, 12, 18, 2, 2, 3, 0.1], 40, ['sauce', 'vegan'], 'real-cashews'],
@@ -70,7 +70,7 @@ const ROWS = [
   ['ninth-iced-tea', 'Iced tea', '🧋', [30, 0, 7.5, 0, 0, 7.5, 0, 0], 330, ['drink'], null, 'ml'],
   ['ninth-sports-drink', 'Sports drink', '🥤', [25, 0, 6, 0, 0, 6, 0, 0.1], 500, ['drink'], null, 'ml'],
   ['ninth-energy-drink', 'Energy drink', '🥤', [45, 0, 11, 0, 0, 11, 0, 0.1], 250, ['drink'], null, 'ml'],
-  ['ninth-aperitif', 'Aperitif', '🍸', [120, 0, 10, 0, 0, 8, 0, 0], 100, ['drink', 'alcohol'], null, 'ml'],
+  ['ninth-aperitif', 'Aperitif', '🍸', [120, 0, 10, 0, 0, 8, 0, 0, 11.4], 100, ['drink', 'alcohol'], null, 'ml'],
 ];
 
 export const CATALOGUE_NINTH_WAVE = ROWS.map(foodRow);

@@ -27,8 +27,8 @@ export default function ShoppingExport({ text }) {
   return (
     <div className="px-5 pb-10 space-y-3">
       <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-        Forq doesn’t connect to any supermarket. This is your list as plain text, in the
-        aisle order you’d walk — share it to another app or paste it into the shop you use.
+        Forq does not connect to any supermarket. This is your list as plain text, in the
+        order shown on your list — share it to another app or paste it into the shop you use.
       </p>
       <textarea
         readOnly

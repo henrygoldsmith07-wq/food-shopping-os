@@ -54,7 +54,7 @@ const ROWS = [
   ['seventh-coconut-cream', 'Coconut cream', '🥥', [330, 3.6, 6, 34, 2.2, 3, 30, 0.1], 50, ['tinned', 'vegan'], 'coconut-milk-tinned'],
   ['seventh-tomato-sauce', 'Tomato pasta sauce', '🍅', [61, 1.5, 8, 2.2, 1.8, 5, 0.4, 0.8], 125, ['sauce', 'vegan'], 'passata'],
   ['seventh-chimichurri', 'Chimichurri', '🌿', [280, 1, 4, 29, 1, 1, 4, 1], 30, ['sauce', 'vegan'], 'olive-oil'],
-  ['seventh-tzatziki', 'Tzatziki', '🥒', [80, 4, 3, 2, 1, 0.5, 0.7, 0.3], 50, ['dip', 'dairy'], 'greek-yogurt'],
+  ['seventh-tzatziki', 'Tzatziki', '🥒', [80, 4, 3, 6.5, 1, 0.5, 4, 0.3], 50, ['dip', 'dairy'], 'greek-yogurt'],
   ['seventh-papadum', 'Papadum', '🫓', [350, 22, 58, 2, 11, 2, 0.5, 1], 15, ['bread', 'world'], 'chickpeas'],
   ['seventh-couscous-salad', 'Couscous salad', '🥗', [120, 3.5, 18, 3.5, 2.5, 3, 0.5, 0.6], 200, ['salad', 'vegetarian'], 'couscous'],
   ['seventh-potato-salad', 'Potato salad', '🥔', [143, 2.5, 18, 6.5, 2, 2, 1.5, 0.8], 200, ['salad', 'vegetarian'], 'potato'],
@@ -65,7 +65,7 @@ const ROWS = [
   ['seventh-coconut-water', 'Coconut water', '🥥', [19, 0.7, 3.7, 0.2, 1.1, 2.6, 0.1, 0.1], 250, ['drink', 'vegan'], null, 'ml'],
   ['seventh-espresso', 'Espresso', '☕', [9, 0.1, 1.7, 0.2, 0, 0, 0.1, 0], 30, ['drink'], null, 'ml'],
   ['seventh-hot-chocolate', 'Hot chocolate', '☕', [76, 3.2, 10, 2.5, 0.5, 9, 1.5, 0.1], 250, ['drink', 'treat'], 'semi-skimmed-milk', 'ml'],
-  ['seventh-cider', 'Cider 4.5%', '🍏', [45, 0, 5, 0, 0, 4.5, 0, 0], 568, ['drink', 'alcohol'], null, 'ml'],
+  ['seventh-cider', 'Cider 4.5%', '🍏', [45, 0, 5, 0, 0, 4.5, 0, 0, 3.6], 568, ['drink', 'alcohol'], null, 'ml'],
 ];
 
 export const CATALOGUE_SEVENTH_WAVE = ROWS.map(foodRow);

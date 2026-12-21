@@ -58,6 +58,21 @@ describe('pantry', () => {
     expect(leftovers(pantry).map((p) => p.name)).toEqual(['Ragu']);
   });
 
+  it('flags a per-product minimum as low, but only when the amount is comparable', () => {
+    const stock = [
+      { id: 'a', name: 'Eggs', qty: '4', minStock: 6 },
+      { id: 'b', name: 'Pasta', qty: '2', minStock: 2 },
+      { id: 'c', name: 'Rice', qty: '1 bag', minStock: 3 },
+      { id: 'd', name: 'Milk', minStock: 2 },
+      { id: 'e', name: 'Beans', qty: '1', low: true },
+      { id: 'f', name: 'Tea', qty: '9', minStock: 6 },
+    ];
+    // Eggs below the minimum, Beans by its own flag; Pasta exactly at the
+    // minimum is not low; "1 bag" counts as 1 — the leading number is what
+    // is compared; Milk has no amount, so nothing to compare; Tea is stocked.
+    expect(runningLow(stock).map((p) => p.name)).toEqual(['Eggs', 'Rice', 'Beans']);
+  });
+
   it('is empty-safe', () => {
     expect(pantryValue([])).toBe(0);
     expect(expiringSoon([], 3, TODAY)).toEqual([]);

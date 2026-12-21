@@ -4,6 +4,7 @@ import { ApiError, assertSameOrigin, handleApiError, rateLimit, requireUser } fr
 import { requireHousehold } from '../../../../server/households.js';
 import { writeAuditEvent } from '../../../../server/audit.js';
 import { getDatabase } from '../../../../server/database.js';
+import { detectReceiptContentType } from '../../../../server/receipt-file.js';
 
 const MAX_SIZE = 8 * 1024 * 1024;
 const TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
@@ -24,6 +25,10 @@ export async function POST(request) {
     if (!(file instanceof File) || !TYPES.has(file.type) || file.size > MAX_SIZE) {
       throw new ApiError(400, 'Use a JPEG, PNG, WebP or PDF file up to 8 MB.');
     }
+    const detectedType = detectReceiptContentType(await file.arrayBuffer());
+    if (!detectedType || detectedType !== file.type) {
+      throw new ApiError(400, 'The file content does not match its declared type. Use a JPEG, PNG, WebP or PDF file up to 8 MB.');
+    }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-').slice(-100);
     const blob = await put(`receipts/${household._id}/${crypto.randomUUID()}-${safeName}`, file, {
       access: 'private',
@@ -41,7 +46,7 @@ export async function POST(request) {
       kind: 'receipt',
       url: blob.url,
       pathname: blob.pathname,
-      contentType: file.type,
+      contentType: detectedType,
       size: file.size,
       status: 'queued',
       createdAt: now,

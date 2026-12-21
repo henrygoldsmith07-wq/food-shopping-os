@@ -16,6 +16,7 @@ import {
 } from '../data/goals.js';
 import { DEFAULT_TARGETS } from '../data/nutrients.js';
 import { weekDates } from './kitchen.js';
+import { sumMacros } from './nutrition.js';
 import { caffeineLimitMg, isUnderEighteen, youthGoal, youthKcalFactor } from './youth.js';
 import { assessTarget, floorFor, MAX_DEFICIT_PCT, MAX_SURPLUS_PCT } from './target-safety.js';
 import {
@@ -185,12 +186,9 @@ export const weekProgress = (log = {}, { weeklyKcal, today }) => {
   const dates = weekDates(today);
   const days = dates.map((date) => ({
     date,
-    kcal: (log[date] || []).reduce((sum, e) => {
-      const per100 = e.per100;
-      const value = per100 ? ((per100.kcal || 0) * (e.grams || 0)) / 100 : (e.nutrients?.kcal || 0);
-      return sum + value;
-    }, 0),
-  })).map((d) => ({ ...d, kcal: round(d.kcal) }));
+    // Use the diary's rounding and support both plain numbers and nutrient cells.
+    kcal: log[date]?.length ? sumMacros(log[date]).kcal : 0,
+  }));
 
   const elapsed = dates.indexOf(today) + 1;
   const eaten = days.reduce((sum, d) => sum + d.kcal, 0);

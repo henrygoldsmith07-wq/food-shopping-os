@@ -105,7 +105,11 @@ describe('merge-conflict tripwires', () => {
     // 34: stepper values announce their new number (ui.jsx Stepper)
     // 35: command-palette result count is announced (GlobalLauncher.jsx)
     // 36: the rewritten onboarding announces its step number (Onboarding.jsx)
-    expect(liveRegions).toBeLessThanOrEqual(36);
+    // 37-39: header sync status, live-price errors and shared form errors are
+    // reviewed additions (AppHeader.jsx, LivePriceCheck.jsx, ui.jsx FormError).
+    // Shared Toast replaces the separate app and undo regions, so the reviewed
+    // net total is 38 rather than 39.
+    expect(liveRegions).toBeLessThanOrEqual(38);
   });
 
   it('keeps one page-level heading per primary screen', () => {

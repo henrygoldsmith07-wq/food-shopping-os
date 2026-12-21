@@ -74,6 +74,29 @@ describe('pantry', () => {
     expect(within(sheet).getByText('280 g · Fridge')).toBeDefined();
   });
 
+  it('exposes add-form choices as labelled groups without clearing the draft', () => {
+    onboard();
+    const sheet = openPantry();
+    fireEvent.click(within(sheet).getByText('Add an item'));
+    fireEvent.change(within(sheet).getByLabelText('Item name'), { target: { value: 'Cheddar' } });
+    const details = within(sheet).getByText(/Add details/).closest('details');
+    // jsdom does not toggle a summary natively, so dispatch the disclosure event.
+    details.open = true;
+    fireEvent(details, new Event('toggle', { bubbles: true }));
+
+    for (const label of ['Stock confidence', 'Amount confidence', 'Category']) {
+      expect(within(sheet).getByRole('group', { name: label })).toBeDefined();
+    }
+
+    const stock = within(sheet).getByRole('group', { name: 'Stock confidence' });
+    fireEvent.click(within(stock).getByRole('button', { name: 'Probably have' }));
+    expect(within(stock).getByRole('button', { name: 'Probably have' }).getAttribute('aria-pressed')).toBe('true');
+    const amount = within(sheet).getByRole('group', { name: 'Amount confidence' });
+    fireEvent.click(within(amount).getByRole('button', { name: 'Amount known' }));
+    expect(within(amount).getByRole('button', { name: 'Amount known' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(sheet).getByLabelText('Item name').value).toBe('Cheddar');
+  });
+
   it('uses one countable unit at a time and removes the last one', () => {
     onboard();
     const sheet = openPantry();
@@ -115,6 +138,90 @@ describe('pantry', () => {
     expect(screen.getAllByText('Olive oil').length).toBeGreaterThan(0);
   });
 
+  it('adds a below-minimum item through the bulk low-stock action', () => {
+    onboard();
+    const sheet = openPantry();
+    fireEvent.click(within(sheet).getByText('Add an item'));
+    fireEvent.change(within(sheet).getByLabelText('Item name'), { target: { value: 'Eggs' } });
+    fireEvent.change(within(sheet).getByLabelText('Amount'), { target: { value: '4' } });
+    fireEvent.click(within(sheet).getByText('Add to pantry'));
+
+    const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
+    fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
+    fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
+    const correction = dialogFor('Correct “Eggs”');
+    fireEvent.click(within(correction).getByText('Always keep a minimum in stock'));
+    fireEvent.change(within(correction).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
+    fireEvent.click(within(correction).getByText('Save'));
+    fireEvent.click(within(correction).getByLabelText('Close'));
+
+    fireEvent.click(within(sheet).getByText(/Add 1 low items to the shopping list/));
+    closeSheet('Smart pantry');
+    fireEvent.click(screen.getByText('List'));
+    expect(screen.getAllByText('Eggs').length).toBeGreaterThan(0);
+  });
+
+  it('opens stock corrections for a below-minimum row instead of a no-op stocked action', () => {
+    onboard();
+    const sheet = openPantry();
+    fireEvent.click(within(sheet).getByText('Add an item'));
+    fireEvent.change(within(sheet).getByLabelText('Item name'), { target: { value: 'Eggs' } });
+    fireEvent.change(within(sheet).getByLabelText('Amount'), { target: { value: '4' } });
+    fireEvent.click(within(sheet).getByText('Add to pantry'));
+
+    const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
+    fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
+    fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
+    const minimumSheet = dialogFor('Correct “Eggs”');
+    fireEvent.click(within(minimumSheet).getByText('Always keep a minimum in stock'));
+    fireEvent.change(within(minimumSheet).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
+    fireEvent.click(within(minimumSheet).getByText('Save'));
+    fireEvent.click(within(minimumSheet).getByLabelText('Close'));
+
+    fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
+    expect(within(sheet).getByRole('menuitem', { name: 'Review stock' })).toBeDefined();
+    fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Close' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Review Eggs stock' }));
+
+    const correction = dialogFor('Correct “Eggs”');
+    fireEvent.click(within(correction).getByText('Still have some left'));
+    fireEvent.change(within(correction).getByLabelText('Still have some left'), { target: { value: '6' } });
+    fireEvent.click(within(correction).getByText('Save'));
+    fireEvent.click(within(correction).getByLabelText('Close'));
+
+    expect(within(sheet).getByText(/Always keep 6/)).toBeDefined();
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Mark Eggs running low' }));
+    expect(within(sheet).getByRole('button', { name: 'Mark Eggs stocked' })).toBeDefined();
+  });
+
+  it('keeps below-minimum rows in Running low and explains the warning', () => {
+    onboard();
+    const sheet = openPantry();
+    fireEvent.click(within(sheet).getByText('Add an item'));
+    fireEvent.change(within(sheet).getByLabelText('Item name'), { target: { value: 'Eggs' } });
+    fireEvent.change(within(sheet).getByLabelText('Amount'), { target: { value: '4' } });
+    fireEvent.click(within(sheet).getByText('Add to pantry'));
+
+    const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
+    fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
+    fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
+    const correction = dialogFor('Correct “Eggs”');
+    fireEvent.click(within(correction).getByText('Always keep a minimum in stock'));
+    fireEvent.change(within(correction).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
+    fireEvent.click(within(correction).getByText('Save'));
+    fireEvent.click(within(correction).getByLabelText('Close'));
+
+    const status = within(sheet).getByLabelText('Pantry status filter');
+    fireEvent.change(status, { target: { value: 'low' } });
+    expect({
+      visible: within(sheet).queryAllByText('Eggs').length > 0,
+      explainsMinimum: within(sheet).queryByText(/below minimum/i) !== null,
+    }).toEqual({ visible: true, explainsMinimum: true });
+
+    fireEvent.change(status, { target: { value: 'sufficient' } });
+    expect(within(sheet).queryAllByText('Eggs')).toHaveLength(0);
+  });
+
   it('fills the pantry from a photo of a shelf', async () => {
     onboard();
     const sheet = openPantry();
@@ -130,6 +237,49 @@ describe('pantry', () => {
     fireEvent.click(addButton);
 
     expect(within(sheet).getByText(/items? added to your pantry/)).toBeDefined();
+    expect(within(sheet).getAllByText('Oat milk').length).toBeGreaterThan(0);
+  });
+
+  it('keeps a blank photo suggestion out of the pantry and preserves the draft', async () => {
+    onboard();
+    const sheet = openPantry();
+    fireEvent.click(within(sheet).getByText('Add by photo'));
+    fireEvent.click(within(sheet).getByText('Try a sample shelf'));
+    const addButton = await waitFor(() => within(sheet).getByText(/^Add \d+ items? to/), { timeout: 3000 });
+    let name = within(sheet).getAllByLabelText(/^Name of item/)[0];
+    name.focus();
+    fireEvent.change(name, { target: { value: ' ' } });
+    name = within(sheet).getAllByLabelText(/^Name of item/)[0];
+    const focusKept = document.activeElement === name;
+
+    const error = within(sheet).queryByText(/Add a name for every item/i);
+    const blankState = {
+      explainsBlank: Boolean(error),
+      announced: Boolean(error?.closest('[role="status"]')),
+      focusKept,
+      disabled: addButton.closest('button').disabled,
+      invalid: name.getAttribute('aria-invalid'),
+      associated: Boolean(error && name.getAttribute('aria-describedby') === error.id),
+    };
+    fireEvent.click(addButton);
+    const savedWhileBlank = Boolean(within(sheet).queryByText(/items? added to your pantry/));
+    expect({ ...blankState, savedWhileBlank }).toEqual({
+      explainsBlank: true,
+      announced: true,
+      focusKept: true,
+      disabled: true,
+      invalid: 'true',
+      associated: true,
+      savedWhileBlank: false,
+    });
+
+    fireEvent.change(name, { target: { value: 'Oat milk' } });
+    name = within(sheet).getAllByLabelText(/^Name of item/)[0];
+    expect(within(sheet).queryByText(/Add a name for every item/i)).toBeNull();
+    expect(name.getAttribute('aria-invalid')).toBeNull();
+    expect(addButton.closest('button').disabled).toBe(false);
+    fireEvent.click(addButton);
+    expect(within(sheet).getByText(/items? added to your pantry/)).toBeTruthy();
     expect(within(sheet).getAllByText('Oat milk').length).toBeGreaterThan(0);
   });
 

@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Heart, Scale, Trash2 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { cx } from '../lib/utils.js';
 import { NUTRIENTS, formatAmount } from '../data/nutrients.js';
 import { MEALS, entryNumbers, mealForTime, nutrientNumber, scale, servingOptions, timeStamp } from '../lib/nutrition.js';
 import { healthierSwaps } from '../lib/advice.js';
-import { Card, Chip, Pill, Stepper } from './ui.jsx';
+import { Card, Chip, FormError, Pill, Stepper } from './ui.jsx';
 import { Glyph } from './icons.jsx';
 
 /* ---------- Shared bits reused by the other logging surfaces ---------- */
@@ -41,14 +41,18 @@ export const MacroSummary = ({ macros, size = 'lg' }) => {
   );
 };
 
-export const NumberField = ({ label, value, onChange, onBlur, suffix, step = 1, min = 0 }) => (
+export const NumberField = ({ label, value, onChange, onBlur, suffix, step = 1, min = 0, invalid = false, errorId, inputRef, required }) => (
   <label className="block">
     <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</span>
     <div className="mt-1 flex items-center gap-1 rounded-xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
       <input
+        ref={inputRef}
         type="number"
         inputMode="decimal"
         min={min}
+        required={required}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid && errorId ? errorId : undefined}
         step={step}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
@@ -60,6 +64,62 @@ export const NumberField = ({ label, value, onChange, onBlur, suffix, step = 1, 
     </div>
   </label>
 );
+
+const QUICK_FIELDS = [
+  ['kcal', 'Calories'], ['protein', 'Protein'], ['carbs', 'Carbs'], ['fat', 'Fat'],
+];
+
+/** Quick add and Adjust portion share one draft. Blank grams are unknown, not zero. */
+export function useQuickEntry(initial) {
+  const [draft, setDraft] = useState(() => Object.fromEntries(
+    QUICK_FIELDS.map(([key]) => [key, nutrientNumber(initial?.[key]) ?? '']),
+  ));
+  const [error, setError] = useState(null);
+  const errorId = useId();
+  const inputs = useRef({});
+  const nutrients = Object.fromEntries(QUICK_FIELDS.map(([key]) => {
+    const n = nutrientNumber(draft[key]);
+    return [key, n !== null && (key === 'kcal' ? n > 0 : n >= 0) ? n : null];
+  }));
+
+  const validate = () => {
+    for (const [key, label] of QUICK_FIELDS) {
+      const input = inputs.current[key];
+      // An unfinished number can have an empty DOM value even in an optional field.
+      if (input.validity.badInput || (nutrients[key] === null && (key === 'kcal' || draft[key] !== ''))) {
+        setError({ key, message: key === 'kcal'
+          ? 'Enter more than 0 calories.'
+          : `Enter 0 g or more for ${label.toLowerCase()}, or leave it blank.` });
+        input.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const setPreset = ({ kcal, protein, carbs, fat }) => {
+    setDraft({ kcal, protein, carbs, fat });
+    setError(null);
+  };
+  const fields = (
+    <div className="grid grid-cols-2 gap-2.5">
+      {QUICK_FIELDS.map(([key, label]) => (
+        <NumberField
+          key={key} label={label} value={draft[key]}
+          suffix={key === 'kcal' ? 'kcal' : 'g'} step="any" required={key === 'kcal'}
+          inputRef={(node) => { inputs.current[key] = node; }}
+          invalid={error?.key === key} errorId={errorId}
+          onChange={(value) => {
+            setDraft((prev) => ({ ...prev, [key]: value }));
+            if (error?.key === key) setError(null);
+          }}
+        />
+      ))}
+      {error && <FormError className="col-span-2" id={errorId}>{error.message}</FormError>}
+    </div>
+  );
+  return { fields, nutrients, validate, setPreset };
+}
 
 function HealthierSwaps({ food }) {
   const app = useApp();
@@ -106,73 +166,50 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
   );
 
   const startGrams = entry?.grams ?? options[0]?.grams ?? 100;
-  const [grams, setGrams] = useState(startGrams);
+  // A weighed serving is the base, never the previous multiplied total.
+  const [portion, setPortion] = useState(startGrams);
   const [qty, setQty] = useState(1);
-  const [servingIdx, setServingIdx] = useState(() => {
-    const i = options.findIndex((o) => Math.abs(o.grams - startGrams) < 0.01);
-    return i >= 0 ? i : 0;
-  });
+  const [servingIdx, setServingIdx] = useState(() => options.findIndex((o) => o.grams === startGrams));
+  const weightRef = useRef(null);
+  const errorId = useId();
+  const [weightError, setWeightError] = useState(false);
+  const grams = qty === 1 ? Number(portion) : Number((portion * qty).toPrecision(15));
+  const validWeight = Number.isFinite(grams) && grams > 0;
   const [meal, setMeal] = useState(entry?.meal || defaultMeal || mealForTime());
   const [time, setTime] = useState(entry?.time || timeStamp());
-  const [quick, setQuick] = useState(() => {
-    const n = entry?.nutrients || {};
-    return {
-      kcal: nutrientNumber(n.kcal) ?? '',
-      protein: nutrientNumber(n.protein) ?? '',
-      carbs: nutrientNumber(n.carbs) ?? '',
-      fat: nutrientNumber(n.fat) ?? '',
-    };
-  });
+  const quick = useQuickEntry(entry?.nutrients);
   const [showAll, setShowAll] = useState(false);
 
   const unit = source?.unit || 'g';
   const fav = app.favouriteFoods.includes(source?.id);
 
   const macros = isQuick
-    ? entryNumbers({ nutrients: {
-      kcal: quick.kcal === '' ? null : Number(quick.kcal),
-      protein: quick.protein === '' ? null : Number(quick.protein),
-      carbs: quick.carbs === '' ? null : Number(quick.carbs),
-      fat: quick.fat === '' ? null : Number(quick.fat),
-    }, source: 'quick' })
-    : scale(source.per100, grams, source.source);
+    ? entryNumbers({ nutrients: quick.nutrients, source: 'quick' })
+    : validWeight ? scale(source.per100, grams, source.source) : {};
 
-  const pickServing = (i) => {
-    setServingIdx(i);
+  const typeWeight = (value, index = options.findIndex((o) => o.grams === Number(value))) => {
+    setPortion(value);
+    setServingIdx(index);
     setQty(1);
-    setGrams(options[i].grams);
+    if (Number(value) > 0) setWeightError(false);
   };
-  const changeQty = (next) => {
-    setQty(next);
-    // A typed weight that matches no preset leaves servingIdx at -1; the
-    // stepper must then scale the typed grams, not read options[-1].
-    const base = options[servingIdx]?.grams ?? grams;
-    setGrams(+(base * next).toFixed(1));
-  };
-  const typeWeight = (v) => {
-    const g = Math.max(1, Number(v) || 0);
-    setGrams(g);
-    setQty(1);
-    const i = options.findIndex((o) => Math.abs(o.grams - g) < 0.01);
-    setServingIdx(i >= 0 ? i : -1);
+  const checkWeight = () => {
+    if (validWeight) return true;
+    setWeightError(true);
+    weightRef.current?.focus();
+    return false;
   };
 
   const save = () => {
+    if (isQuick) {
+      if (quick.validate()) onSave({ meal, time, nutrients: quick.nutrients });
+      return;
+    }
+    if (!checkWeight()) return;
     const servingLabel = servingIdx >= 0
       ? (qty === 1 ? options[servingIdx].label : `${qty} × ${options[servingIdx].label}`)
       : `${grams} ${unit}`;
-    onSave(isQuick
-      ? {
-        meal,
-        time,
-        nutrients: {
-          kcal: quick.kcal === '' ? null : Number(quick.kcal),
-          protein: quick.protein === '' ? null : Number(quick.protein),
-          carbs: quick.carbs === '' ? null : Number(quick.carbs),
-          fat: quick.fat === '' ? null : Number(quick.fat),
-        },
-      }
-      : { grams, meal, time, servingLabel });
+    onSave({ grams, meal, time, servingLabel });
   };
 
   if (!source) return null;
@@ -208,7 +245,8 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
         {!isQuick && (
           <>
             <p className="mt-3 pt-3 border-t text-[0.75rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
-              {grams} {unit} · fibre {formatAmount('fibre', macros.fibre)} · sugar {formatAmount('sugar', macros.sugar)}
+              {qty > 1 && `${qty} × ${portion} ${unit} = `}
+              {validWeight ? grams : '—'} {unit} · fibre {formatAmount('fibre', macros.fibre)} · sugar {formatAmount('sugar', macros.sugar)}
               {' '}· sodium {formatAmount('sodium', macros.sodium)}
             </p>
             <button
@@ -237,39 +275,36 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
         )}
       </Card>
 
-      {isQuick ? (
-        <div className="grid grid-cols-2 gap-2.5">
-          <NumberField label="Calories" value={quick.kcal} onChange={(v) => setQuick((q) => ({ ...q, kcal: v }))} suffix="kcal" step={10} />
-          <NumberField label="Protein" value={quick.protein} onChange={(v) => setQuick((q) => ({ ...q, protein: v }))} suffix="g" />
-          <NumberField label="Carbs" value={quick.carbs} onChange={(v) => setQuick((q) => ({ ...q, carbs: v }))} suffix="g" />
-          <NumberField label="Fat" value={quick.fat} onChange={(v) => setQuick((q) => ({ ...q, fat: v }))} suffix="g" />
-        </div>
-      ) : (
+      {isQuick ? quick.fields : (
         <>
           <div>
             <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>Serving size</p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
               {options.map((o, i) => (
-                <Chip key={o.label} active={i === servingIdx} onClick={() => pickServing(i)}>{o.label}</Chip>
+                <Chip key={o.label} active={i === servingIdx} onClick={() => typeWeight(o.grams, i)}>{o.label}</Chip>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-[0.75rem] font-bold mb-1.5" style={{ color: 'var(--faint)' }}>How many</p>
-              <Stepper label={`packs of ${food?.name || 'food'}`} value={qty} onChange={changeQty} min={1} max={10} />
+              <Stepper label={`portions of ${source.name}`} value={qty} onChange={(next) => checkWeight() && setQty(next)} min={1} max={10} />
             </div>
             <div className="w-[46%]">
               <NumberField
                 label={<span>Weigh it</span>}
-                value={grams}
+                inputRef={weightRef}
+                value={qty === 1 ? portion : grams}
                 onChange={typeWeight}
                 suffix={unit}
-                step={5}
+                step="any"
+                invalid={weightError}
+                errorId={errorId}
               />
             </div>
           </div>
+          {weightError && <FormError id={errorId}>Enter more than 0 {unit} or choose a serving size.</FormError>}
           <div className="flex items-center gap-2">
             <Scale size={13} style={{ color: 'var(--faint)' }} />
             <input
@@ -280,6 +315,7 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
               value={grams}
               onChange={(e) => typeWeight(e.target.value)}
               aria-label="Portion weight"
+              aria-valuetext={validWeight ? `${grams} ${unit}` : 'No valid weight'}
               className="w-full accent-current"
               style={{ accentColor: 'var(--accent)' }}
             />

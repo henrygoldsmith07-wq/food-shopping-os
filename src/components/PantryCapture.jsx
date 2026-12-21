@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Camera, Check, Image as ImageIcon, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { recogniseShelf } from '../lib/foodlog.js';
@@ -10,6 +10,9 @@ import { Glyph } from './icons.jsx';
  * Editable demonstration of a shelf-recognition workflow. This offline build
  * does not ship a vision model, so every suggestion must be checked.
  */
+const blankName = (item) => !String(item.name || '').trim();
+const NAME_ERROR = 'Add a name for every item, or remove the blank row, before adding them to your pantry.';
+
 export default function PantryCapture({ onDone }) {
   const app = useApp();
   const [preview, setPreview] = useState(null);
@@ -18,16 +21,36 @@ export default function PantryCapture({ onDone }) {
   const [location, setLocation] = useState('Fridge');
   const [saved, setSaved] = useState(0);
   const [message, setMessage] = useState('');
+  const nameErrorId = useId();
+  const hasBlankItem = items.some(blankName);
   const fileRef = useRef(null);
+  const sampleTimerRef = useRef(null);
+  const sampleRequestRef = useRef(0);
 
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
+  useEffect(() => () => {
+    sampleRequestRef.current += 1;
+    if (sampleTimerRef.current !== null) clearTimeout(sampleTimerRef.current);
+    sampleTimerRef.current = null;
+  }, []);
+
+  const cancelSample = () => {
+    sampleRequestRef.current += 1;
+    if (sampleTimerRef.current !== null) clearTimeout(sampleTimerRef.current);
+    sampleTimerRef.current = null;
+    setBusy(false);
+  };
 
   const analyse = (seed, url) => {
+    cancelSample();
+    const requestId = sampleRequestRef.current;
     setPreview(url);
     setBusy(true);
     setSaved(0);
     setMessage('');
-    setTimeout(() => {
+    sampleTimerRef.current = setTimeout(() => {
+      if (requestId !== sampleRequestRef.current) return;
+      sampleTimerRef.current = null;
       const read = recogniseShelf(seed, app.catalogue);
       // Keep what the recogniser said so an edit can be taught back.
       setItems(read.map((item) => ({ ...item, original: item.name })));
@@ -39,14 +62,19 @@ export default function PantryCapture({ onDone }) {
   const onFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    cancelSample();
     setPreview(URL.createObjectURL(file));
     setItems([]);
     setMessage('Photo added, but this offline build has no vision model to identify its pixels. Use the sample workflow or add pantry items by search.');
   };
 
-  const update = (i, patch) => setItems((list) => list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const update = (i, patch) => {
+    setItems((list) => list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+    if (patch.name !== undefined) setMessage('');
+  };
 
   const save = () => {
+    if (hasBlankItem) return;
     for (const item of items) {
       const from = String(item.original || '').trim();
       const to = String(item.name || '').trim();
@@ -93,7 +121,16 @@ export default function PantryCapture({ onDone }) {
           </div>
         )}
       </div>
-      {message && <p role="status" className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{message}</p>}
+      {(message || hasBlankItem) && (
+        <p
+          id={hasBlankItem ? nameErrorId : undefined}
+          role="status"
+          className="text-[0.75rem] font-semibold"
+          style={{ color: hasBlankItem ? 'var(--danger)' : 'var(--muted)' }}
+        >
+          {hasBlankItem ? NAME_ERROR : message}
+        </p>
+      )}
 
       <input ref={fileRef} type="file" accept="image/*" capture="environment" onChange={onFile} className="hidden" />
       <div className="grid grid-cols-2 gap-2.5">
@@ -142,13 +179,15 @@ export default function PantryCapture({ onDone }) {
 
           <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
             {items.map((item, i) => (
-              <div key={`${item.name}-${i}`} className="p-3 space-y-2" style={{ borderColor: 'var(--line)' }}>
+              <div key={`${item.original || 'suggestion'}-${i}`} className="p-3 space-y-2" style={{ borderColor: 'var(--line)' }}>
                 <div className="flex items-center gap-3">
                   <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />
                   <input
                     value={item.name}
                     onChange={(e) => update(i, { name: e.target.value })}
                     aria-label={`Name of item ${i + 1}`}
+                    aria-invalid={blankName(item) || undefined}
+                    aria-describedby={blankName(item) ? nameErrorId : undefined}
                     className="min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[0.9375rem] font-bold outline-none"
                     style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                   />
@@ -194,7 +233,8 @@ export default function PantryCapture({ onDone }) {
 
           <button
             onClick={save}
-            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
+            disabled={hasBlankItem}
+            className="press w-full rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-40"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             Add {items.length} item{items.length === 1 ? '' : 's'} to {location.toLowerCase()}

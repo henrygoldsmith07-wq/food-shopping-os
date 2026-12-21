@@ -17,8 +17,9 @@
  * £8.40 or a single number that hides how much of it is a guess.
  */
 
-import { packAmount, packsToBuy, typicalPriceFor } from '../data/typical-prices.js';
+import { measureAmount, measureQuantity, packAmount, packsToBuy, typicalPriceFor } from '../data/typical-prices.js';
 import { shoppingNameKey } from './shopping-names.js';
+import { PRICE_SCALING_MESSAGE, UNIT_SCALING_MESSAGE, countedReceiptScale, isMeasureQuantity, priceScalingIssue } from './price-scaling.js';
 
 /** A receipt older than this says less about today's shelf than a live check. */
 const RECEIPT_MAX_AGE_DAYS = 120;
@@ -37,6 +38,17 @@ const weighedSize = (line) => {
   if (!/^\d+(?:\.\d+)?$/.test(qty) || !(Number(qty) > 0)) return null;
   if (unit) return /^(?:kg|g|l|ml)$/.test(unit) ? `${qty} ${unit}` : null;
   return qty.includes('.') ? `${qty} kg` : null;
+};
+
+/** A counted line keeps its unit so "2 fillets" is not read as one fillet. */
+const countedLine = (line, packSize) => {
+  if (packSize) return null;
+  const qty = String(line?.qty ?? '').trim();
+  const match = qty.match(/^(\d+)(?:\s*([a-z]+))?$/i);
+  if (!match || !(Number(match[1]) > 0)) return null;
+  const unit = String(match[2] || line?.qtyUnit || '').trim().toLowerCase();
+  if (/^(?:kg|g|l|ml)$/.test(unit)) return null;
+  return { count: Number(match[1]), unit };
 };
 
 /**
@@ -59,15 +71,19 @@ export const receiptPrices = (shops = []) => {
       const key = shoppingNameKey(line?.name);
       if (!key || !(total > 0)) continue;
       const packSize = weighedSize(line);
-      const qty = String(line?.qty || '').trim();
-      const count = !packSize && /^\d+$/.test(qty) ? Number(qty) : 1;
+      const counted = countedLine(line, packSize);
+      const count = counted?.count || 1;
+      const unitPrice = total / Math.max(1, count);
       out[key] = {
-        price: round2(total / Math.max(1, count)),
+        price: round2(unitPrice),
+        unitPrice,
         store: shop?.store || null,
         date: shop?.date || null,
         name: String(line.name || ''),
         packSize,
         weighed: Boolean(packSize),
+        count: counted?.count || null,
+        countUnit: counted?.unit || null,
       };
     }
   }
@@ -81,11 +97,11 @@ const recent = (date, now) => {
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
-/** Need ÷ weight paid for, when both are weights; null otherwise. */
+/** Need ÷ weight paid for, only when both measures have the same dimension. */
 const weighedScale = (qty, packSize) => {
-  const need = packAmount(String(qty || ''));
-  const paidFor = packAmount(String(packSize || ''));
-  return need > 0 && paidFor > 0 ? need / paidFor : null;
+  const need = measureQuantity(qty);
+  const paidFor = measureAmount(packSize);
+  return need && paidFor && need.dim === paidFor.dim ? need.amount / paidFor.amount : null;
 };
 
 /**
@@ -96,7 +112,7 @@ const weighedScale = (qty, packSize) => {
  *   live: the live-price cache by shopping-name key; observed: community
  *   observations by the same key; receipts: receiptPrices(app.shops); shop:
  *   the shop to price typical rows at when the row names none
- * @returns {{ price: number, source: 'yours'|'receipt'|'live'|'observed'|'typical', label: string } | null}
+ * @returns {{ price: number|null, source: 'yours'|'receipt'|'live'|'observed'|'typical'|'unpriced', label: string, reason?: string, detail?: string, sources?: string[] } | null}
  */
 export const rowEstimate = (item, {
   live = null, observed = null, receipts = null, shop = null, now = Date.now(),
@@ -104,29 +120,69 @@ export const rowEstimate = (item, {
   const own = Number(item?.price);
   if (own > 0) return { price: own, source: 'yours', label: 'your price' };
   const key = shoppingNameKey(item?.name);
-  const typical = typicalPriceFor(item?.name, item?.qty, { shop: item?.store || shop });
+  const typical = typicalPriceFor(item?.name, item?.qty, { shop: item?.store || shop, now });
+  const issueReasons = new Set();
+  const issueFor = (listing) => {
+    const issue = priceScalingIssue(item?.qty, listing, item?.name, typical);
+    if (issue) issueReasons.add(issue);
+    return issue;
+  };
   // A shop's price is for one listing as the shop sells it — a box of six, a
   // four-tin multipack, one loose lemon — so the row buys as many listings as
-  // its quantity needs, not one per item it counts.
-  const packs = (listing) => packsToBuy(item?.qty, listing, item?.name);
+  // its quantity needs, not one per item it counts. An incompatible count and
+  // weight is not a reason to invent a conversion.
+  const packs = (listing) => {
+    if (issueFor(listing)) return null;
+    const count = packsToBuy(item?.qty, listing, item?.name);
+    if (count === null) issueReasons.add('unit-mismatch');
+    return count;
+  };
+  const unavailable = [];
   const paid = key ? receipts?.[key] : null;
-  if (paid?.price > 0 && recent(paid.date, now)) {
+  const paidUnitPrice = Number(paid?.unitPrice ?? paid?.price);
+  if (paidUnitPrice > 0 && recent(paid.date, now)) {
     // Loose goods are sold by the gram: a kilo of what cost 48p for 482 g
-    // is about £1, not three bags.
+    // is about £1, not three bags. If the row is a count instead, try the
+    // next source rather than multiplying a weighed receipt by a count cap.
     const scale = paid.weighed ? weighedScale(item?.qty, paid.packSize) : null;
-    const price = round2(paid.price * (scale ?? packs(paid)));
-    return { price, source: 'receipt', label: paid.store ? `you paid at ${paid.store}` : 'you paid' };
+    const counted = countedReceiptScale(item?.qty, paid, item?.name);
+    const countedMismatch = counted === null && Boolean(paid.countUnit || (paid.count && isMeasureQuantity(item?.qty)));
+    if (countedMismatch) issueReasons.add('unit-mismatch');
+    const count = counted ?? (countedMismatch || issueFor(paid) ? null : (scale ?? packs(paid)));
+    if (count > 0) {
+      return { price: round2(paidUnitPrice * count), source: 'receipt', label: paid.store ? `you paid at ${paid.store}` : 'you paid' };
+    }
+    unavailable.push('receipt');
   }
   const best = key ? live?.[key]?.best : null;
   if (best?.price > 0) {
-    return { price: round2(best.price * packs(best)), source: 'live', label: best.retailer ? `${best.retailer}, live` : 'live price' };
+    const count = packs(best);
+    if (count > 0) return { price: round2(best.price * count), source: 'live', label: best.retailer ? `${best.retailer}, live` : 'live price' };
+    unavailable.push('live');
   }
   const seen = key ? observed?.[key] : null;
   if (seen && !seen.error && seen.price > 0) {
-    return { price: round2(seen.price * packs(seen)), source: 'observed', label: `seen at ${seen.store || 'a shop'}` };
+    const count = packs(seen);
+    if (count > 0) return { price: round2(seen.price * count), source: 'observed', label: `seen at ${seen.store || 'a shop'}` };
+    unavailable.push('observed');
   }
   if (typical) {
-    return { price: typical.price, source: 'typical', label: typical.shop ? `typical at ${typical.shop}, ${typical.pack}` : `typical, ${typical.pack}` };
+    const typicalListing = { packSize: typical.pack, name: item?.name, weighed: Boolean(packAmount(typical.pack)) };
+    if (typical.price > 0 && !issueFor(typicalListing)) {
+      return { price: typical.price, source: 'typical', label: typical.shop ? `typical at ${typical.shop}, ${typical.pack}` : `typical, ${typical.pack}` };
+    }
+    unavailable.push('typical');
+  }
+  if (unavailable.length) {
+    const reason = issueReasons.has('unit-mismatch') ? 'unit-mismatch' : 'count-weight';
+    return {
+      price: null,
+      source: 'unpriced',
+      label: 'price needs a compatible quantity',
+      reason,
+      detail: reason === 'unit-mismatch' ? UNIT_SCALING_MESSAGE : PRICE_SCALING_MESSAGE,
+      sources: unavailable,
+    };
   }
   return null;
 };
@@ -146,7 +202,7 @@ export const estimateBasket = (items = [], evidence = {}) => {
   const sources = { receipt: 0, live: 0, observed: 0, typical: 0 };
   for (const item of items) {
     const estimate = rowEstimate(item, evidence);
-    if (!estimate) unknownCount += 1;
+    if (!estimate || !(estimate.price > 0)) unknownCount += 1;
     else if (estimate.source === 'yours') known += estimate.price;
     else {
       estimated += estimate.price;
@@ -179,7 +235,7 @@ export const listTotals = (items = [], evidence = {}) => {
   for (const item of items) {
     const estimate = rowEstimate(item, evidence);
     if (!item?.checked) left += 1;
-    if (!estimate) {
+    if (!estimate || !(estimate.price > 0)) {
       unpriced += 1;
       continue;
     }

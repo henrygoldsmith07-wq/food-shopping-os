@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Card, Chip, FoodArt, GestureMenu, Sheet } from '../src/components/ui.jsx';
+import { NeedsAttentionCard, WeekStatusCard } from '../src/components/WeekStatus.jsx';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -113,7 +114,23 @@ describe('accessible shared surfaces', () => {
 
     rerender(<Sheet open={false} onClose={() => {}} title="Pantry details" />);
     expect(document.activeElement).toBe(trigger);
+    expect(document.querySelector('.sheet-up').parentElement.style.pointerEvents).toBe('none');
     trigger.remove();
   });
 
+});
+
+describe('week status touch targets', () => {
+  it('uses the shared 44px hit area for quiet text actions', () => {
+    const manager = { statusLine: 'Review available', summary: [], quiet: true, exceptions: [] };
+    const app = { pantry: [{ id: 'p1' }], shoppingList: [{ id: 's1' }] };
+    render(<>
+      <WeekStatusCard manager={manager} onOpenWeekLoop={() => {}} />
+      <NeedsAttentionCard manager={manager} app={app} goTab={() => {}} openPantry={() => {}} />
+    </>);
+
+    for (const name of ['Start the week →', 'Open pantry →', 'Open shopping list →']) {
+      expect(screen.getByRole('button', { name, exact: true }).classList.contains('tap')).toBe(true);
+    }
+  });
 });

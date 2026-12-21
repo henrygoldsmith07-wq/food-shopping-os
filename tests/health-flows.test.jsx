@@ -340,6 +340,7 @@ describe('exercise', () => {
     expect(within(sheet).getByText(/it would be inventing a body/)).toBeTruthy();
     fireEvent.click(within(sheet).getByText('Running'));
     fireEvent.click(within(sheet).getByText('Log workout'));
+    expect(within(sheet).getByText('Workout logged.')).toBeTruthy();
     expect(within(sheet).getByText(/Running · 30 min/)).toBeTruthy();
     // Minutes are a fact; a calorie figure would not be, so there isn't one.
     expect(within(sheet).queryByText(/≈ \d+ kcal/)).toBeNull();

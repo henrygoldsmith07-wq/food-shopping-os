@@ -30,6 +30,7 @@ export const deriveDynamicShoppingList = (state = {}, { dates = null, planNeed =
     today: state.day,
     learnedAliases: state.aliasMemory || {},
     people: household.portions,
+    servings: state.planServings || {},
   });
   const recipesById = new Map(recipePool.map((recipe) => [recipe.id, recipe]));
   const recipesByName = new Map(entries.map((entry) => [entry.recipe?.name || recipesById.get(entry.recipeId)?.name, entry.recipe || recipesById.get(entry.recipeId)]).filter(([name]) => name));

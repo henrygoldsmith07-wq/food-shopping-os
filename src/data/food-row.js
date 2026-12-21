@@ -7,10 +7,12 @@
  * so anything added here states them outright rather than hoping a profile
  * exists.
  *
- * `per100` is [kcal, protein, carbs, fat, fibre, sugar, satFat, saltGrams].
- * Salt is what a UK label prints; sodium in milligrams is what scoring uses.
- * Carbohydrate follows the UK convention: the caloric carbohydrate figure,
- * with fibre declared separately.
+ * `per100` is [kcal, protein, carbs, fat, fibre, sugar, satFat, saltGrams,
+ * alcoholGrams?]. Salt is what a UK label prints; sodium in milligrams is what
+ * scoring uses. Carbohydrate follows the UK convention: the caloric
+ * carbohydrate figure, with fibre declared separately. Alcohol, when present,
+ * is grams per 100 g/ml — it carries 7 kcal/g and is the only honest way to
+ * account for drinks like wine.
  */
 
 import { microsFor } from './micronutrients.js';
@@ -18,7 +20,7 @@ import { microsFor } from './micronutrients.js';
 export const foodRow = ([
   id, name, emoji, per100, portion, tags, micronutrientId = null, unit = 'g', extra = {},
 ]) => {
-  const [kcal, protein, carbs, fat, fibre = 0, sugar = 0, satFat = 0, salt = 0] = per100;
+  const [kcal, protein, carbs, fat, fibre = 0, sugar = 0, satFat = 0, salt = 0, alcohol = 0] = per100;
   return {
     id,
     name,
@@ -39,6 +41,7 @@ export const foodRow = ([
       sugar,
       satFat,
       sodium: Math.round((salt * 1000) / 2.5),
+      alcohol,
     },
     servings: [
       { label: `Serving (${portion} ${unit})`, grams: portion },

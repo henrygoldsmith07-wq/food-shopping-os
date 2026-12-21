@@ -21,7 +21,7 @@ const ROWS = [
   // ---- Tea and coffee ----
   [['pg-tips', 'PG Tips Tea (brewed, no milk)', '🫖', [1, 0.1, 0.1, 0, 0, 0, 0, 0.01], 250, ['drink'], null, 'ml'], 'PG Tips'],
   [['yorkshire-tea', 'Yorkshire Tea (brewed, no milk)', '🫖', [1, 0.1, 0.1, 0, 0, 0, 0, 0.01], 250, ['drink'], null, 'ml'], 'Yorkshire Tea'],
-  [['nescafe-gold', 'Nescafé Gold Blend (made up)', '☕', [2, 0.2, 0.3, 0, 0, 0, 0, 0.01], 200, ['drink'], null, 'ml'], 'Nescafé'],
+  [['nescafe-gold', 'Nescafé Gold Blend, made with water', '☕', [2, 0.2, 0.3, 0, 0, 0, 0, 0.01], 200, ['drink'], null, 'ml'], 'Nescafé'],
   [['twinings-earl-grey', 'Twinings Earl Grey (brewed)', '🫖', [1, 0.1, 0.1, 0, 0, 0, 0, 0.01], 250, ['drink'], null, 'ml'], 'Twinings'],
 
   // ---- Cereal ----

@@ -78,6 +78,29 @@ describe('one-tap corrections', () => {
     expect(calls).toHaveLength(2);
   });
 
+  it('sets and clears a per-product minimum stock from the correction sheet', () => {
+    const calls = [];
+    const app = { updatePantryItem: (...args) => calls.push(args) };
+
+    // Setting: only a sane count in 1..99 is accepted.
+    const plain = pantryRowCorrections({ id: 'p3', name: 'Eggs', qty: '4' });
+    const setMin = plain.find((r) => r.id === 'set-min-stock');
+    expect(setMin).toBeTruthy();
+    expect(applyCorrection(setMin, { app, item: { id: 'p3' }, value: '6' }).changed).toBe(true);
+    expect(calls.at(-1)).toEqual(['p3', { minStock: 6 }]);
+    expect(applyCorrection(setMin, { app, item: { id: 'p3' }, value: '0' }).changed).toBe(false);
+    expect(applyCorrection(setMin, { app, item: { id: 'p3' }, value: 'six' }).changed).toBe(false);
+    expect(applyCorrection(setMin, { app, item: { id: 'p3' }, value: '500' }).changed).toBe(false);
+
+    // Clearing: offered only while a minimum is in force.
+    const stocked = pantryRowCorrections({ id: 'p3', name: 'Eggs', qty: '4', minStock: 6 });
+    expect(stocked.map((r) => r.id)).toContain('stop-min-stock');
+    expect(plain.map((r) => r.id)).not.toContain('stop-min-stock');
+    const stop = stocked.find((r) => r.id === 'stop-min-stock');
+    expect(applyCorrection(stop, { app, item: { id: 'p3' } }).changed).toBe(true);
+    expect(calls.at(-1)).toEqual(['p3', { minStock: 0 }]);
+  });
+
   it('claims "Forq will remember" only when the write persisted', () => {
     const failingApp = { updateListItem: () => { throw new Error('storage blocked'); } };
     const item = { id: 's1', name: 'Milk', qty: '2 pints' };

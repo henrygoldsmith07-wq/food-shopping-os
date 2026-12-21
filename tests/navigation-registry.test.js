@@ -12,6 +12,7 @@ import {
 } from '../src/lib/screens.js';
 import { ALL_TABS, CONTEXTUAL_TABS, tabsForMode } from '../src/data/productModes.js';
 import { MODULES } from '../src/data/modes.js';
+import { TITLES } from '../src/components/AppHeader.jsx';
 
 describe('the screen registry', () => {
   it('is the five-tab hierarchy: Week, List, Plan, Cook, Recipes', () => {
@@ -76,6 +77,19 @@ describe('the screen registry', () => {
   it('leads with the week for every product mode', () => {
     for (const mode of ['meal_planning', 'shopping_budget', 'nutrition', 'household', 'everything']) {
       expect(tabsForMode(mode)[0], mode).toBe('home');
+    }
+  });
+
+  it('gives every screen that reaches the header its own title, not the home greeting', () => {
+    // Cook and Learn used to fall through to the home greeting, so two
+    // different screens answered to the same header. Home is the only
+    // screen that greets, and every other SCREENS id carries real copy.
+    for (const screen of SCREENS) {
+      if (screen.id === 'home') continue;
+      const entry = TITLES[screen.id];
+      expect(entry, screen.id).toBeTruthy();
+      expect(entry.title, screen.id).toBeTruthy();
+      expect(entry.eyebrow, screen.id).toBeTruthy();
     }
   });
 });

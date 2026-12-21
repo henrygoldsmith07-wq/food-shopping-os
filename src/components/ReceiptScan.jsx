@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Camera, Check, Info, ReceiptText, TriangleAlert, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { parseReceipt } from '../lib/receipt.js';
@@ -25,6 +25,9 @@ VISA CONTACTLESS      £12.38`;
  * Native browser OCR where available, with pasted receipt text as the reliable
  * fallback. Both routes use the same parser and total check.
  */
+const blankName = (item) => !String(item.name || '').trim();
+const validNumber = (value) => String(value ?? '').trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0;
+
 export default function ReceiptScan({ onDone }) {
   const app = useApp();
   const canEditPantry = app.householdAccess.pantry;
@@ -33,7 +36,23 @@ export default function ReceiptScan({ onDone }) {
   const [items, setItems] = useState([]);
   const [ocrStatus, setOcrStatus] = useState('');
   const fileRef = useRef(null);
+  const scanRequestRef = useRef(0);
+  const scanPendingRef = useRef(false);
   const support = captureSupport();
+  const nameErrorId = useId();
+  const numberErrorId = useId();
+
+  useEffect(() => () => {
+    scanRequestRef.current += 1;
+    scanPendingRef.current = false;
+  }, []);
+
+  const cancelPendingScan = () => {
+    if (!scanPendingRef.current) return false;
+    scanRequestRef.current += 1;
+    scanPendingRef.current = false;
+    return true;
+  };
 
   const applyResult = (next) => {
     setResult(next);
@@ -42,17 +61,27 @@ export default function ReceiptScan({ onDone }) {
     setItems((next.items || []).map((item) => ({ ...item, original: item.name })));
   };
 
-  const read = () => applyResult(parseReceipt(text));
+  const read = () => {
+    cancelPendingScan();
+    setOcrStatus('');
+    applyResult(parseReceipt(text));
+  };
   const scanPhoto = async (file) => {
+    const requestId = ++scanRequestRef.current;
+    scanPendingRef.current = true;
     setOcrStatus('Reading receipt image…');
     setResult(null);
     setItems([]);
     try {
       const recognised = await detectReceiptText(file);
+      if (requestId !== scanRequestRef.current) return;
+      scanPendingRef.current = false;
       setText(recognised);
       applyResult(parseReceipt(recognised));
       setOcrStatus('Receipt text recognised. Check the total before keeping it.');
     } catch (error) {
+      if (requestId !== scanRequestRef.current) return;
+      scanPendingRef.current = false;
       setOcrStatus(error.message);
     }
   };
@@ -71,11 +100,8 @@ export default function ReceiptScan({ onDone }) {
 
   const itemTotal = Math.round(items.reduce((sum, item) => sum + (Number(item.price) || 0), 0) * 100) / 100;
   const hasPrintedTotal = result?.printedTotal !== null && result?.printedTotal !== undefined;
-  const hasBlankItem = items.some((item) => !String(item.name || '').trim());
-  const hasInvalidNumber = items.some((item) => {
-    const valid = (value) => String(value ?? '').trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0;
-    return !valid(item.qty) || !valid(item.price);
-  });
+  const hasBlankItem = items.some(blankName);
+  const hasInvalidNumber = items.some((item) => !validNumber(item.qty) || !validNumber(item.price));
   const balanced = hasPrintedTotal
     ? Math.abs(result.printedTotal - itemTotal) < 0.02
     : result?.balanced;
@@ -128,7 +154,13 @@ export default function ReceiptScan({ onDone }) {
         {ocrStatus && <p role="status" className="text-[0.75rem] font-semibold">{ocrStatus}</p>}
         <textarea
           value={text}
-          onChange={(e) => { setText(e.target.value); setResult(null); setItems([]); setOcrStatus(''); }}
+          onChange={(e) => {
+            const cancelled = cancelPendingScan();
+            setText(e.target.value);
+            setResult(null);
+            setItems([]);
+            setOcrStatus(cancelled ? 'Scan cancelled. Your newer receipt text is kept.' : '');
+          }}
           rows={7}
           placeholder="Paste the receipt"
           aria-label="Receipt text"
@@ -137,7 +169,13 @@ export default function ReceiptScan({ onDone }) {
         />
         <div className="flex gap-2">
           <button
-            onClick={() => { setText(SAMPLE); setResult(null); setItems([]); setOcrStatus(''); }}
+            onClick={() => {
+              cancelPendingScan();
+              setText(SAMPLE);
+              setResult(null);
+              setItems([]);
+              setOcrStatus('');
+            }}
             className="press rounded-xl border px-3 py-2 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
@@ -185,6 +223,8 @@ export default function ReceiptScan({ onDone }) {
                       value={item.name}
                       onChange={(event) => updateItem(i, 'name', event.target.value)}
                       aria-label={`Receipt item ${i + 1} name`}
+                      aria-invalid={blankName(item) || undefined}
+                      aria-describedby={blankName(item) ? nameErrorId : undefined}
                       className="mt-1 w-full min-w-0 rounded-xl border px-2 py-1.5 text-[0.8125rem] font-semibold outline-none"
                       style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     />
@@ -197,6 +237,8 @@ export default function ReceiptScan({ onDone }) {
                       value={item.qty}
                       onChange={(event) => updateItem(i, 'qty', event.target.value)}
                       aria-label={`Receipt item ${i + 1} quantity`}
+                      aria-invalid={!validNumber(item.qty) || undefined}
+                      aria-describedby={!validNumber(item.qty) ? numberErrorId : undefined}
                       className="mt-1 w-full rounded-xl border px-2 py-1.5 text-[0.8125rem] font-semibold outline-none"
                       style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     />
@@ -209,6 +251,8 @@ export default function ReceiptScan({ onDone }) {
                       value={item.price}
                       onChange={(event) => updateItem(i, 'price', event.target.value)}
                       aria-label={`Receipt item ${i + 1} price`}
+                      aria-invalid={!validNumber(item.price) || undefined}
+                      aria-describedby={!validNumber(item.price) ? numberErrorId : undefined}
                       className="mt-1 w-full rounded-xl border px-2 py-1.5 text-[0.8125rem] font-semibold outline-none"
                       style={{ background: 'var(--card-2)', borderColor: 'var(--line)', color: 'var(--ink)' }}
                     />
@@ -227,16 +271,19 @@ export default function ReceiptScan({ onDone }) {
             </div>
           </Card>
 
-          {hasBlankItem && (
-            <p role="alert" className="text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>
-              Add a name to every line, or remove blank lines, before adding this receipt to the pantry.
-            </p>
-          )}
-
-          {hasInvalidNumber && (
-            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>
-              Enter a non-negative quantity and price for every line before adding this receipt to the pantry.
-            </p>
+          {(hasBlankItem || hasInvalidNumber) && (
+            <div role="alert" className="space-y-1">
+              {hasBlankItem && (
+                <p id={nameErrorId} className="text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>
+                  Add a name to every line, or remove blank lines, before adding this receipt to the pantry.
+                </p>
+              )}
+              {hasInvalidNumber && (
+                <p id={numberErrorId} className="text-[0.75rem] font-semibold" style={{ color: 'var(--danger)' }}>
+                  Enter a non-negative quantity and price for every line before adding this receipt to the pantry.
+                </p>
+              )}
+            </div>
           )}
 
           {result.unread.length > 0 && (

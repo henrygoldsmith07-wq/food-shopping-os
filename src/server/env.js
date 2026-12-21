@@ -28,6 +28,8 @@ export const envSchema = z.object({
   AUTH_MICROSOFT_SECRET: z.string().min(1).optional(),
   AUTH_MICROSOFT_TENANT_ID: z.string().min(1).optional(),
   AUTH_PASSWORD_LOGIN: z.enum(['true', 'false']).optional(),
+  NODE_ENV: z.enum(['development', 'test', 'production']).optional(),
+  VERCEL_ENV: z.string().min(1).optional(),
   CRON_SECRET: z.string().min(1).optional(),
   FORQ_COACH_SHARES_ENABLED: z.enum(['true', 'false']).optional(),
 
@@ -122,6 +124,17 @@ export const envSchema = z.object({
  */
 export function readEnv(source = process.env) {
   return envSchema.safeParse(source);
+}
+
+/**
+ * Identity-only preview sign-in is opt-in and fails closed. Local production
+ * and every deployed environment except an exact Vercel preview are blocked;
+ * custom environment names need an explicit owner-reviewed mapping.
+ */
+export function previewLoginEnabled(source = process.env) {
+  if (source.AUTH_DEV_LOGIN !== 'true') return false;
+  if (source.VERCEL_ENV !== undefined) return source.VERCEL_ENV === 'preview';
+  return source.NODE_ENV === 'development' || source.NODE_ENV === 'test';
 }
 
 /** True when a database can be constructed: a URL and a token, either naming. */

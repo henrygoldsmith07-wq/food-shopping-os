@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '../../../../server/auth.js';
 import { databaseConfigured } from '../../../../server/database.js';
-import { envStatus } from '../../../../server/env.js';
+import { envStatus, previewLoginEnabled } from '../../../../server/env.js';
 import { openDataStatus } from '../../../../server/retailer-providers.js';
 import { passwordLoginEnabled } from '../../../../server/passwords.js';
 import { emailConfigured } from '../../../../server/email.js';
@@ -70,7 +70,7 @@ export async function GET() {
       google: auth.google.ready,
       apple: auth.apple.ready,
       microsoft: auth.microsoft.ready,
-      dev: process.env.AUTH_DEV_LOGIN === 'true',
+      dev: previewLoginEnabled(),
       password: passwordLoginEnabled(),
       emailVerification: emailConfigured(),
     },

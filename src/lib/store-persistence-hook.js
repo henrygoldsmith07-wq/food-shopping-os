@@ -56,6 +56,9 @@ export const usePersistence = ({
   // the fallback that key is one document per origin, so this is how the
   // cross-tab listener tells its own write from another tab's.
   const lastSharedWrite = useRef(null);
+  // BroadcastChannel also delivers a tab's post to its other channel objects.
+  // Only a newer sequence can be another tab's write and invalidate undo.
+  const lastOwnSequence = useRef(0);
   // Which store writes go to. Fixed for the tab's life: it is decided once at
   // boot, so a mid-session change can never split the app across two.
   const store = useRef(storage);
@@ -99,6 +102,7 @@ export const usePersistence = ({
             return false;
           }
           writePointer({ schemaVersion: STATE_VERSION, seq: saved.latestSeq, savedAt: saved.record?.savedAt ?? null });
+          lastOwnSequence.current = Number(saved.latestSeq) || 0;
           // A signal, not a payload: the other tab reads the canonical record.
           announceState({ seq: saved.latestSeq });
           return true;
@@ -171,6 +175,8 @@ export const usePersistence = ({
       }
     };
     const adopt = async (carried) => {
+      const signalSequence = Number(carried?.seq);
+      if (Number.isFinite(signalSequence) && signalSequence <= lastOwnSequence.current) return;
       try {
         const record = await readSnapshot();
         if (cancelled || !record?.state) return;
@@ -192,7 +198,7 @@ export const usePersistence = ({
         setState(shared);
       }
     };
-    const stopChannel = openStateChannel(() => { adopt(); });
+    const stopChannel = openStateChannel((signal) => { adopt(signal); });
     // Fallback for browsers without BroadcastChannel: the pointer key changing
     // is the same signal, just carried by the storage event.
     const onStorage = (event) => {

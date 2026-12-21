@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   affordableCap, aisleFor, applyOffers, basketProjection, cheapestFor, compareStores, expiryBuckets,
-  groupForStore, mergeItems, refile, rememberAisle, restockSuggestions, routeFor, rowsOverHeadroom,
+  groupByDish, groupForStore, mergeItems, refile, rememberAisle, restockSuggestions, routeFor, rowsOverHeadroom,
   findShoppingDuplicate, parseVoiceShopping, priceAlertMatches, quantitySuggestion, routeFromTicks,
   savingsAvailable, wasteSummary,
 } from '../src/lib/shopping.js';
@@ -67,6 +67,37 @@ describe('the route round a shop', () => {
 
     const relearned = groupForStore(list, { memory: { apples: 'Frozen' } });
     expect(relearned.find(([a]) => a === 'Frozen')[1][0].name).toBe('Apples');
+  });
+});
+
+describe('grouping a list by dish', () => {
+  it('puts each row under its dish, in first-appearance order, and keeps hand-added rows in their own group', () => {
+    const list = [
+      item('Chickpeas', 1, { sourceRecipes: ['Coconut Chickpea Curry'] }),
+      item('Rice', 1, { allocations: [{ meal: 'Lemon Chicken Traybake', date: '2026-12-18', qty: '300 g' }] }),
+      item('Coconut milk', 1, { fromRecipe: 'Coconut Chickpea Curry' }),
+      item('Bleach', 1),
+      item('Onions', 1, { sourceRecipes: ['Coconut Chickpea Curry', 'Lemon Chicken Traybake'] }),
+    ];
+    const grouped = groupByDish(list);
+    expect(grouped.map(([dish]) => dish)).toEqual([
+      'Coconut Chickpea Curry',
+      'Lemon Chicken Traybake',
+      'No dish attached',
+    ]);
+    // A shared ingredient appears once, under its first dish — never twice.
+    expect(grouped.flatMap(([, rows]) => rows.map((r) => r.name)))
+      .toEqual(['Chickpeas', 'Coconut milk', 'Onions', 'Rice', 'Bleach']);
+  });
+
+  it('reads the current plan allocation before the recipes a stale row was generated from', () => {
+    const row = item('Rice', 1, {
+      sourceRecipes: ['Old dish'],
+      allocations: [{ meal: 'New dish', date: '2026-12-18', qty: '300 g' }],
+    });
+    expect(groupByDish([row]).map(([dish]) => dish)).toEqual(['New dish']);
+    expect(groupByDish([])).toEqual([]);
+    expect(groupByDish(undefined)).toEqual([]);
   });
 });
 

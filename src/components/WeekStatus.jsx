@@ -29,7 +29,7 @@ export function WeekStatusCard({ manager, onOpenWeekLoop }) {
         <button
           type="button"
           onClick={() => (onOpenWeekLoop ? onOpenWeekLoop(null) : undefined)}
-          className="press mt-2.5 text-[0.8125rem] font-extrabold"
+          className="tap press mt-2.5 text-[0.8125rem] font-extrabold"
           style={{ color: 'var(--accent)' }}
         >
           Start the week →
@@ -130,10 +130,10 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
             without competing for the primary action. "Full plan" lives on the
             Today’s meals section header, so it is not repeated here. */}
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t pt-2.5" style={{ borderColor: 'var(--line)' }}>
-          <button type="button" onClick={openPantry} className="press text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+          <button type="button" onClick={openPantry} className="tap press text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
             Open pantry →
           </button>
-          <button type="button" onClick={() => goTab?.('shop')} className="press text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+          <button type="button" onClick={() => goTab?.('shop')} className="tap press text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
             Open shopping list →
           </button>
         </div>

@@ -444,16 +444,21 @@ export const recipeFood = (recipe, catalogue = CATALOGUE) =>
  * Fields the user left blank stay null (unknown), never zero-filled.
  * Explicit 0 means measured none.
  */
-export const makeCustomFood = (draft) => {
+export const makeCustomFood = (draft, catalogue = CATALOGUE) => {
   const name = String(draft.name || '').trim();
   const servingGrams = Number(draft.servingGrams);
   const rawKcal = String(draft.kcal ?? '').trim();
   const kcal = Number(rawKcal);
-  const errors = [];
-  if (name.length < 2) errors.push('Give it a name');
-  if (!(servingGrams > 0)) errors.push('Serving size must be greater than 0');
-  if (rawKcal === '' || !(kcal >= 0)) errors.push('Calories must be a number');
-  if (errors.length) return { errors, food: null };
+  const fields = {};
+  const barcode = String(draft.barcode ?? '').trim();
+  if (draft.barcode !== undefined) {
+    if (!isBarcode(barcode)) fields.barcode = 'Enter the 8, 12 or 13 digits on the packet.';
+    else if (lookupBarcode(barcode, catalogue)) fields.barcode = 'This barcode already matches a food. Check the number on the packet.';
+  }
+  if (name.length < 2) fields.name = 'Give it a name';
+  if (!(servingGrams > 0)) fields.servingGrams = 'Serving size must be greater than 0';
+  if (rawKcal === '' || !(kcal >= 0)) fields.kcal = 'Calories must be a number';
+  if (Object.keys(fields).length) return { errors: Object.values(fields), fields, food: null };
 
   const k = 100 / servingGrams;
   const per100 = {};
@@ -480,6 +485,7 @@ export const makeCustomFood = (draft) => {
       emoji: '🍽️',
       unit: draft.unit === 'ml' ? 'ml' : 'g',
       source: 'custom',
+      ...(barcode ? { barcode } : {}),
       tags: ['mine'],
       per100,
       servings: [

@@ -4,6 +4,7 @@ import { Copy, Mail, UserPlus } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { createHouseholdInvitation, acceptHouseholdInvitation } from '../lib/cloud.js';
 import { Card, Chip } from './ui.jsx';
+import Toast from './Toast.jsx';
 
 const PERMISSIONS = [
   { id: 'shopping', label: 'Shopping' },
@@ -76,7 +77,6 @@ export default function HouseholdInvites() {
     try {
       await navigator.clipboard.writeText(issued.token);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
     } catch {
       setMessage('Copy failed — select the token text manually.');
     }
@@ -140,6 +140,7 @@ export default function HouseholdInvites() {
               <button onClick={copyToken} className="press mt-1.5 w-full rounded-lg border py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)' }}>
                 <span className="inline-flex items-center justify-center gap-1.5"><Copy size={12} /> {copied ? 'Copied' : 'Copy token'}</span>
               </button>
+              <Toast message={copied ? 'Invitation token copied.' : ''} onDismiss={() => setCopied(false)} />
               <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                 Expires in {issued.expiresInHours || 168} hours. The server stores only a hash, so this is the only copy.
               </p>

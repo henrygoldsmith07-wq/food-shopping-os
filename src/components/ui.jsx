@@ -46,6 +46,12 @@ export const Card = ({ children, className, onClick, style, label }) => (
   </div>
 );
 
+export const FormError = ({ children, className = '', id }) => (
+  <p id={id} role="alert" className={cx('text-[0.75rem] font-semibold', className)} style={{ color: 'var(--danger)' }}>
+    {children}
+  </p>
+);
+
 export const Chip = ({ active, children, onClick, tone, ...props }) => (
   <button
     onClick={onClick}
@@ -335,7 +341,6 @@ export const Bars = ({ data, height = 96, color = 'var(--series-1)', highlight, 
               style={{
                 height: `${d.value > 0 ? (d.value / max) * 100 : 0}%`,
                 background: hl ? color : 'color-mix(in srgb, ' + color + ' 32%, var(--card-2))',
-                transition: 'height 500ms cubic-bezier(0.22,1,0.36,1)',
               }}
             />
             <span className="text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>{d.label}</span>
@@ -368,7 +373,6 @@ export const Meter = ({ value, max, color = 'var(--accent)', height = 6, label }
         style={{
           width: `${limit > 0 ? clamp((amount / limit) * 100, 0, 100) : 0}%`,
           background: color,
-          transition: 'width 500ms cubic-bezier(0.22,1,0.36,1)',
         }}
       />
     </div>

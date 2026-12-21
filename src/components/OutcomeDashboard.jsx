@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { gbp } from '../lib/utils.js';
 import { Card, Pill, Section } from './ui.jsx';
@@ -5,7 +6,22 @@ import { Card, Pill, Section } from './ui.jsx';
 export default function OutcomeDashboard() {
   const app = useApp();
   const d = app.dashboard;
-  const funnel = app.householdEval?.recommendationFunnel || null;
+  // Keep the core report usable even if the optional scorecard can't load offline.
+  const [evaluate, setEvaluate] = useState(null);
+  useEffect(() => {
+    if (!d?.ready) return undefined;
+    let active = true;
+    import('../lib/eval-metrics.js').then(({ evaluateHousehold }) => {
+      if (active) setEvaluate(() => evaluateHousehold);
+    }).catch(() => { /* Opening the report again retries the import. */ });
+    return () => { active = false; };
+  }, [d?.ready]);
+  const householdEval = useMemo(() => {
+    if (!evaluate || !app.dashboard?.ready) return null;
+    try { return evaluate(app, { today: app.day }); }
+    catch { return null; }
+  }, [app, evaluate]);
+  const funnel = householdEval?.recommendationFunnel || null;
   if (!d || !d.ready) {
     return (
       <Section title="Your outcomes" className="">
@@ -85,15 +101,15 @@ export default function OutcomeDashboard() {
           <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{d.pantryAccuracy.assumption} · {d.shoppingCompletion.assumption}</p>
         </Card>
 
-        {app.householdEval?.trend?.ready && (
+        {householdEval?.trend?.ready && (
           <Card>
             <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Long-term learning</p>
             <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.householdEval.trend.conclusion}
+              {householdEval.trend.conclusion}
             </p>
           </Card>
         )}
-        {app.householdEval?.recommendationFunnel?.total > 0 && (
+        {householdEval?.recommendationFunnel?.total > 0 && (
           <Card>
             <div className="flex items-center justify-between">
               <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Suggestions</p>
@@ -107,23 +123,23 @@ export default function OutcomeDashboard() {
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{funnel.assumption}</p>
           </Card>
         )}
-        {app.householdEval?.learningStage && (
+        {householdEval?.learningStage && (
           <Card>
             <div className="flex items-center justify-between">
               <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Where the learning is</p>
-              <Pill tone={app.householdEval.learningStage === 'established' ? 'good' : 'muted'}>
-                {app.householdEval.learningStage === 'cold-start' ? 'just started'
-                  : app.householdEval.learningStage === 'early' ? 'early days'
+              <Pill tone={householdEval.learningStage === 'established' ? 'good' : 'muted'}>
+                {householdEval.learningStage === 'cold-start' ? 'just started'
+                  : householdEval.learningStage === 'early' ? 'early days'
                     : 'established'}
               </Pill>
             </div>
-            {app.householdEval.learningStages?.ready && (
+            {householdEval.learningStages?.ready && (
               <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                {app.householdEval.learningStages.conclusion}
+                {householdEval.learningStages.conclusion}
               </p>
             )}
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.householdEval.learningStages?.assumption || 'Stages read from your history, never from install dates.'}
+              {householdEval.learningStages?.assumption || 'Stages read from your history, never from install dates.'}
             </p>
           </Card>
         )}

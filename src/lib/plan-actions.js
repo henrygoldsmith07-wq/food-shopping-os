@@ -120,23 +120,78 @@ export const planActions = (set) => ({
       const plan = { ...s.plan };
       if (Object.keys(day).length) plan[date] = day;
       else delete plan[date];
+      // An emptied slot keeps no serving override: "cooking for 6" was about
+      // that meal, and a stale count must not scale the next dish here.
+      // Planning a recipe keeps the count the household just set.
+      const nextServings = { ...(s.planServings || {}) };
+      if (!recipeId && nextServings[date]?.[slot]) {
+        const servingDay = { ...nextServings[date] };
+        delete servingDay[slot];
+        if (Object.keys(servingDay).length) nextServings[date] = servingDay;
+        else delete nextServings[date];
+      }
       const changed = (s.plan?.[date]?.[slot] || null) !== (recipeId || null);
-      if (!changed) return { ...s, plan };
-      return withEvent(s, { plan }, createLedgerEvent('MealPlanned', { date, slot, recipeId }, { origin: 'user' }));
+      if (!changed) return { ...s, plan, planServings: nextServings };
+      return withEvent(s, { plan, planServings: nextServings }, createLedgerEvent('MealPlanned', { date, slot, recipeId }, { origin: 'user' }));
+    }),
+  setPlanServings: (date, slot, count) =>
+    set((s) => {
+      if (!date || !slot) return s;
+      const nextServings = { ...(s.planServings || {}) };
+      const day = { ...(nextServings[date] || {}) };
+      const n = Math.round(Number(count));
+      if (Number.isFinite(n) && n >= 1) day[slot] = n;
+      else delete day[slot];
+      if (Object.keys(day).length) nextServings[date] = day;
+      else delete nextServings[date];
+      return { ...s, planServings: nextServings };
     }),
   clearPlanWeek: (dates) => set((s) => {
     const removed = (dates || []).reduce(
       (n, d) => n + Object.keys(s.plan?.[d] || {}).length, 0,
     );
-    if (!removed) return { ...s, plan: clearDates(s.plan, dates) };
-    return withEvent(s, { plan: clearDates(s.plan, dates) },
+    const nextServings = { ...(s.planServings || {}) };
+    for (const d of dates || []) delete nextServings[d];
+    if (!removed) return { ...s, plan: clearDates(s.plan, dates), planServings: nextServings };
+    return withEvent(s, { plan: clearDates(s.plan, dates), planServings: nextServings },
       createLedgerEvent('MealPlanned', { clearedDates: dates || [], removed }, { origin: 'user' }));
   }),
   moveMealSlot: (from, to) => set((s) => {
     const nextPlan = moveMeal(s.plan, from, to);
+    // moveMeal returns the same object when there was nothing to move (no
+    // from/to, the slot's own target, an empty slot). Any real move — plain
+    // or swap — carries the plan and both serving overrides.
+    if (nextPlan === s.plan) return { ...s, plan: nextPlan };
     const moved = nextPlan?.[to?.date]?.[to?.slot] || null;
-    if (!moved || moved === (s.plan?.[from?.date]?.[from?.slot] || null)) return { ...s, plan: nextPlan };
-    return withEvent(s, { plan: nextPlan },
+    // The serving override belongs to the dish, not the slot: moving the meal
+    // moves the count with it, and a swap carries both counts to their new
+    // slots, so "dinner for 6" stays dinner for 6 wherever it lands.
+    const nextServings = { ...(s.planServings || {}) };
+    const takeCount = (d, k) => {
+      const n = Number(nextServings[d]?.[k]);
+      return Number.isFinite(n) ? n : null;
+    };
+    const putCount = (d, k, n) => {
+      if (!Number.isFinite(n)) return;
+      const day = { ...(nextServings[d] || {}) };
+      day[k] = n;
+      nextServings[d] = day;
+    };
+    const dropCount = (d, k) => {
+      if (nextServings[d]?.[k] == null) return;
+      const day = { ...nextServings[d] };
+      delete day[k];
+      if (Object.keys(day).length) nextServings[d] = day;
+      else delete nextServings[d];
+    };
+    const displaced = s.plan?.[to?.date]?.[to?.slot] || null;
+    const movedCount = takeCount(from?.date, from?.slot);
+    const displacedCount = displaced ? takeCount(to?.date, to?.slot) : null;
+    dropCount(from?.date, from?.slot);
+    if (displaced) dropCount(to?.date, to?.slot);
+    putCount(to?.date, to?.slot, movedCount);
+    if (displaced) putCount(from?.date, from?.slot, displacedCount);
+    return withEvent(s, { plan: nextPlan, planServings: nextServings },
       createLedgerEvent('MealPlanned', { date: to?.date, slot: to?.slot, recipeId: moved, movedFrom: from }, { origin: 'user' }));
   }),
   applyPlanEntries: (entries, options = {}) => set((s) => {
@@ -161,10 +216,27 @@ export const planActions = (set) => ({
     }
     const added = allowed.length;
     if (!added && !removeSlots.length) return {};
+    // A serving override was set for the dish that was in the slot. If a
+    // regeneration put a different dish there (or emptied it), the count no
+    // longer describes anyone; if the dish survived, the count does too.
+    const nextServings = { ...(s.planServings || {}) };
+    for (const date of Object.keys(nextServings)) {
+      const slots = nextServings[date];
+      for (const slot of Object.keys(slots)) {
+        const before = s.plan?.[date]?.[slot] || null;
+        const after = plan?.[date]?.[slot] || null;
+        if (before !== after) {
+          const day = { ...slots };
+          delete day[slot];
+          if (Object.keys(day).length) nextServings[date] = day;
+          else delete nextServings[date];
+        }
+      }
+    }
     const portions = Number(options?.portionsOverride);
     const changes = added > 0 && Number.isInteger(portions) && portions >= 1 && portions <= 12
       ? { plan, portionsOverride: portions }
-      : { plan };
+      : { plan, planServings: nextServings };
     return withEvent(s, changes, createLedgerEvent('MealPlanned', {
       batch: added,
       removedSlots: removeSlots.length ? removeSlots : undefined,

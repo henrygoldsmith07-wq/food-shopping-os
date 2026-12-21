@@ -1,32 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Check, Star, Trash2 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { AISLE_ORDER } from '../data/stores.js';
-import { cx } from '../lib/utils.js';
+import { cx, priceInputError } from '../lib/utils.js';
 import { haptic } from '../lib/haptics.js';
 import { shoppingNameKey, unitPrice } from '../lib/shopping.js';
 import { gbp } from '../lib/utils.js';
 import { Glyph } from './icons.jsx';
-import { Chip, GestureMenu, Pill } from './ui.jsx';
+import { Chip, FormError, GestureMenu, Pill } from './ui.jsx';
 import CorrectionSheet from './CorrectionSheet.jsx';
 import { listRowCorrections } from '../lib/corrections.js';
 import { isOutOfStock, outOfStockPatch } from '../lib/out-of-stock.js';
 import { rowEstimate } from '../lib/basket-estimate.js';
 
-export default function ShoppingListRow({ item, onAisle, onStore, storeOptions = [], dragging, setDragging, observedPrice, priceEvidence = null, largeTouch = false, pastCap = false, guardOver = false, onMoveUp = null, onMoveDown = null }) {
+export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, storeOptions = [], dragging, setDragging, observedPrice, priceEvidence = null, largeTouch = false, pastCap = false, guardOver = false, onMoveUp = null, onMoveDown = null }) {
   const app = useApp();
   const [moving, setMoving] = useState(false);
   const [swapping, setSwapping] = useState(false);
   const [correcting, setCorrecting] = useState(false);
   const [qtyEditing, setQtyEditing] = useState(false);
   const [qtyDraft, setQtyDraft] = useState('');
+  const [priceDraft, setPriceDraft] = useState(null);
+  const [priceError, setPriceError] = useState('');
+  const priceErrorId = useId();
+  useEffect(() => {
+    setPriceDraft(null);
+    setPriceError('');
+  }, [item.id, item.price]);
+  const changePrice = (value) => {
+    const error = priceInputError(value);
+    if (error) {
+      setPriceDraft(String(value ?? ''));
+      setPriceError(error);
+      return;
+    }
+    setPriceDraft(null);
+    setPriceError('');
+    app.updateListItem(item.id, { price: Number(value) || 0 });
+  };
   const commitQty = () => {
     setQtyEditing(false);
     const next = String(qtyDraft || '').trim();
     if (next && next !== item.qty) app.updateListItem(item.id, { qty: next });
   };
   const comparablePrice = unitPrice(item);
-  const insight = app.shoppingInsights?.byId?.[item.id] || {};
   const substitutions = insight.substitutions?.candidates || [];
   const change = insight.priceChange;
   const favourite = app.favouriteShopping.some((saved) => shoppingNameKey(saved.name) === shoppingNameKey(item.name));
@@ -67,6 +84,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
         <button
           onClick={toggle}
           aria-label={`Tick ${item.name}`}
+          aria-pressed={item.checked}
           className={cx('tap press flex items-center justify-center rounded-full border-2 shrink-0', largeTouch ? 'h-10 w-10' : 'h-6 w-6')}
           style={item.checked
             ? { background: 'var(--accent)', borderColor: 'var(--accent)', color: 'var(--on-accent)' }
@@ -85,7 +103,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               "Wholemeal ..." and "Semi-skimmed milk" became "Semi-skim...".
               The name is the one thing a shopping list exists to tell you, so
               it gets two lines rather than an ellipsis. */}
-          <p className={cx('font-bold [overflow-wrap:anywhere]', largeTouch ? 'text-[1rem]' : 'text-[0.9375rem]', item.checked && 'line-through opacity-45')}>
+          <p className={cx('font-bold [overflow-wrap:anywhere]', largeTouch ? 'text-[1rem]' : 'text-[0.9375rem]', item.checked && 'line-through')} style={item.checked ? { color: 'var(--muted)' } : undefined}>
             {item.name}
             {item.qty && !qtyEditing && <span className="font-semibold text-[0.75rem]" style={{ color: 'var(--muted)' }}> · {item.qty}</span>}
           </p>
@@ -220,7 +238,7 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
               <span className="text-[0.75rem]" style={{ color: 'var(--faint)' }}>community observed — not live</span>
             </p>
           )}
-          {borrowed && borrowed.source !== 'observed' && (
+          {borrowed?.price > 0 && borrowed.source !== 'observed' && (
             <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               about {gbp(borrowed.price, { always: true })} · {borrowed.label}
             </p>
@@ -252,11 +270,13 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
           type="number"
           min="0"
           step="0.25"
-          value={item.price || ''}
-          onChange={(e) => app.updateListItem(item.id, { price: Number(e.target.value) || 0 })}
-          placeholder={borrowed ? borrowed.price.toFixed(2) : '£'}
+          value={priceDraft ?? (item.price || '')}
+          onChange={(e) => changePrice(e.target.value)}
+          placeholder={borrowed?.price > 0 ? borrowed.price.toFixed(2) : '£'}
           aria-label={`Price of ${item.name}`}
-          className={cx('shrink-0 rounded-xl border px-2 text-right outline-none', largeTouch ? 'w-24 py-3 text-[0.9375rem]' : 'w-14 py-1.5 text-[0.8125rem]', 'font-bold')}
+          aria-invalid={Boolean(priceError)}
+          aria-describedby={priceError ? priceErrorId : undefined}
+          className={cx('shrink-0 rounded-xl border px-2 text-right outline-none', largeTouch ? 'w-24 py-3 text-[0.9375rem]' : 'w-20 py-1.5 text-[0.8125rem]', 'font-bold')}
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button
@@ -277,6 +297,12 @@ export default function ShoppingListRow({ item, onAisle, onStore, storeOptions =
           <Trash2 size={15} />
         </button>
       </div>
+      {priceError && <FormError id={priceErrorId} className="mx-1 mt-2">{priceError}</FormError>}
+      {['count-weight', 'unit-mismatch'].includes(borrowed?.reason) && (
+        <p className="mx-1 mt-2 border-l-2 pl-2 text-[0.75rem] font-semibold leading-relaxed" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }}>
+          {borrowed.detail}
+        </p>
+      )}
       {substitutions.length > 0 && (
         <button
           type="button"

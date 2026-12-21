@@ -22,11 +22,10 @@ import { progressSummary } from './progress.js';
 import { bodySummary, cycleSummary, sleepSummary, stressSummary, vitalSummary } from './health.js';
 import { activityAdjustment, weekSummary } from './exercise.js';
 import {
-  basketProjection, priceAlertMatches, restockSuggestions, recurringStaples, shoppingNameKey, wasteSummary,
+  basketProjection, priceAlertMatches, restockSuggestions, recurringStaples, wasteSummary,
 } from './shopping.js';
 import { couponVaultStats, couponsForList } from './coupons.js';
 import { derivePriceAnomalies, priceAnomalyForList } from './price-alerts.js';
-import { shoppingInsightFor } from './shopping-intelligence.js';
 import { recentFoodsFrom } from './food-lookup.js';
 import {
   evaluateFoodSuitability,
@@ -71,7 +70,6 @@ import { predictionCalibration, predictionLearningProfile } from './prediction-f
 import { buildHouseholdModel, householdModelSummary } from './household-model.js';
 import { decideTonight, learnMealDecisionProfile } from './meal-decision.js';
 import { inferWeekRecoveryTriggers, recoverWeek } from './week-recovery.js';
-import { evaluateHousehold } from './eval-metrics.js';
 import { ledgerCounts } from './event-ledger.js';
 import { buildFoodIntelligence } from './food-intelligence.js';
 import { valueFingerprint } from './state-merge.js';
@@ -300,47 +298,6 @@ export const deriveApp = (state) => {
     priceAlertStatus: priceAlertMatches(state.priceAlerts, state.shops),
     priceAnomalies: derivePriceAnomalies(state.shops, state.priceAlertConfig),
     priceAnomaliesForList: priceAnomalyForList(state.shoppingList, state.shops, state.priceAlertConfig),
-    shoppingInsights: (() => {
-      const sharedDiets = [...new Set([
-        ...(state.diets || []),
-        ...(state.members || []).flatMap((member) => member.diets || []),
-      ])];
-      const sharedAllergies = [...new Set([
-        ...(state.allergies || []),
-        ...(state.members || []).flatMap((member) => member.allergies || []),
-      ])];
-      const sharedIntolerances = [...new Set([
-        ...(state.intolerances || []),
-        ...(state.members || []).flatMap((member) => member.intolerances || []),
-      ])];
-      const byId = {};
-      const byKey = {};
-      for (const item of state.shoppingList || []) {
-        const insight = shoppingInsightFor(item, {
-          shops: state.shops,
-          pantry: state.pantry,
-          list: state.shoppingList,
-          diets: sharedDiets,
-          allergies: sharedAllergies,
-          intolerances: sharedIntolerances,
-          today: state.day,
-          learnedAliases: state.aliasMemory,
-          store: item.store || '',
-          routes: state.storeRoutes,
-          memory: state.aisleMemory,
-        });
-        byId[item.id] = insight;
-        byKey[shoppingNameKey(item.name)] = insight;
-      }
-      return {
-        byId,
-        byKey,
-        shared: Boolean(state.members?.length || state.householdName),
-        offlineMode: Boolean(state.shoppingPreferences?.offlineMode),
-        lastChangedAt: Number(state.shoppingMeta?.lastChangedAt || 0),
-        lastChangedBy: state.shoppingMeta?.lastChangedBy || '',
-      };
-    })(),
     couponVault: couponVaultStats(state.coupons, state.day),
     couponsForList: couponsForList(state.coupons, state.shoppingList, state.day),
     basket: basketProjection(state.shoppingList, {
@@ -417,10 +374,6 @@ export const deriveApp = (state) => {
         catch { return { decisions: [], primary: null, quiet: true, weekState: null, generatedAt: state.day }; }
       });
     },
-    householdEval: memoIntelligence(state, 'householdEval', () => {
-      try { return evaluateHousehold(state, { today: state.day }); }
-      catch { return null; }
-    }),
     ledgerCounts: (() => {
       try { return ledgerCounts(state); }
       catch { return { total: 0 }; }

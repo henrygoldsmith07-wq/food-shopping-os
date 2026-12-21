@@ -24,6 +24,7 @@ import { BRANDED_FOODS_MORE } from './branded-foods-more.js';
 import { BRANDED_FOODS_EVEN_MORE } from './branded-foods-even-more.js';
 import { BRANDED_FOODS_LATEST } from './branded-foods-latest.js';
 import { BRANDED_FOODS_NEXT } from './branded-foods-next.js';
+import { BRANDED_FOODS_QUALITY } from './branded-foods-quality.js';
 import { GLOBAL_PANTRY_FOODS } from './global-pantry-foods.js';
 import { STORE_CUPBOARD_FOODS } from './store-cupboard-foods.js';
 import { DELI_DESSERT_FOODS } from './deli-dessert-foods.js';
@@ -333,6 +334,7 @@ appendFoods([
   ...BRANDED_FOODS_EVEN_MORE,
   ...BRANDED_FOODS_NEXT,
   ...BRANDED_FOODS_LATEST,
+  ...BRANDED_FOODS_QUALITY,
   ...GLOBAL_PANTRY_FOODS,
   ...CATALOGUE_EXPANSION,
   ...BRANDED_CATALOGUE_EXPANSION,

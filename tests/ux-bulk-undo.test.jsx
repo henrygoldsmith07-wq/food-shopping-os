@@ -35,6 +35,7 @@ describe('bulk shopping actions are atomic and undoable', () => {
   afterEach(() => {
     cleanup();
     localStorage.clear();
+    vi.useRealTimers();
   });
 
   it('moveCheckedToPantry moves ticked rows to the pantry and undo restores them', () => {
@@ -119,6 +120,29 @@ describe('bulk shopping actions are atomic and undoable', () => {
     expect(screen.getByText('Moved to pantry.')).toBeDefined();
     fireEvent.click(screen.getByText('Undo'));
     expect(screen.getByText('Undone.')).toBeDefined();
+  });
+
+  it('keeps the bulk undo offer for the shared reading window', () => {
+    vi.useFakeTimers();
+    render(
+      <AppProvider>
+        <Probe render={(app) => (
+          <div>
+            <button onClick={() => app.toggleChecked('i3')}>tick</button>
+            <BulkListActions ticked={app.shoppingList.filter((item) => item.checked).length} />
+          </div>
+        )} />
+      </AppProvider>,
+    );
+
+    fireEvent.click(screen.getByText('tick'));
+    fireEvent.click(screen.getByText('To pantry'));
+    expect(screen.getByRole('status')).toBeDefined();
+    act(() => vi.advanceTimersByTime(7999));
+    expect(screen.getByText('Moved to pantry.')).toBeDefined();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByText('All ticked items handled.')).toBeNull();
   });
 });
 
@@ -265,7 +289,7 @@ describe('UndoNotice surfaces the recoverable moment', () => {
     rerender(<UndoNotice message="Rice removed from your pantry." onUndo={() => {}} />);
     expect(screen.getByRole('status')).toBeDefined();
     expect(within(screen.getByRole('status')).getByText('Undo')).toBeDefined();
-    act(() => vi.advanceTimersByTime(7000));
+    act(() => vi.advanceTimersByTime(9000));
     expect(screen.queryByRole('status')).toBeNull();
   });
 });

@@ -347,6 +347,64 @@ describe('reading a receipt', () => {
     expect(within(sheet).getByText(/Add 5 to the pantry/).closest('button').disabled).toBe(true);
   });
 
+  it('associates a blank receipt name with its alert and preserves the correction', async () => {
+    onboard();
+    const sheet = await openReceipt();
+    fireEvent.click(within(sheet).getByText('Example'));
+    fireEvent.click(within(sheet).getByText(/Read it/));
+    const name = within(sheet).getByLabelText('Receipt item 1 name');
+    name.focus();
+    fireEvent.change(name, { target: { value: ' ' } });
+
+    const error = within(sheet).getByText(/Add a name to every line/);
+    expect(error.id).toBeTruthy();
+    expect(name.getAttribute('aria-invalid')).toBe('true');
+    expect(name.getAttribute('aria-describedby')).toBe(error.id);
+    expect(error.closest('[role="alert"]')).toBeTruthy();
+    expect(document.activeElement).toBe(name);
+    expect(within(sheet).getByText(/Add 5 to the pantry/).closest('button').disabled).toBe(true);
+
+    fireEvent.change(name, { target: { value: 'Ripe bananas' } });
+    expect(within(sheet).queryByText(/Add a name to every line/)).toBeNull();
+    expect(name.getAttribute('aria-invalid')).toBeNull();
+    expect(name.getAttribute('aria-describedby')).toBeNull();
+    expect(within(sheet).getByText(/Add 5 to the pantry/).closest('button').disabled).toBe(false);
+  });
+
+  it('associates invalid receipt numbers with their fields and clears the error', async () => {
+    onboard();
+    const sheet = await openReceipt();
+    fireEvent.click(within(sheet).getByText('Example'));
+    fireEvent.click(within(sheet).getByText(/Read it/));
+    const quantity = within(sheet).getByLabelText('Receipt item 1 quantity');
+    fireEvent.change(quantity, { target: { value: 'not-a-qty' } });
+
+    let error = within(sheet).getByText(/non-negative quantity and price/);
+    expect(error.id).toBeTruthy();
+    expect(quantity.getAttribute('aria-invalid')).toBe('true');
+    expect(quantity.getAttribute('aria-describedby')).toBe(error.id);
+    expect(error.closest('[role="alert"]')).toBeTruthy();
+    expect(within(sheet).getByText(/Add 5 to the pantry/).closest('button').disabled).toBe(true);
+
+    fireEvent.change(quantity, { target: { value: '1' } });
+    expect(within(sheet).queryByText(/non-negative quantity and price/)).toBeNull();
+    expect(quantity.getAttribute('aria-invalid')).toBeNull();
+    expect(quantity.getAttribute('aria-describedby')).toBeNull();
+
+    const price = within(sheet).getByLabelText('Receipt item 1 price');
+    fireEvent.change(price, { target: { value: 'not-a-price' } });
+    error = within(sheet).getByText(/non-negative quantity and price/);
+    expect(price.getAttribute('aria-invalid')).toBe('true');
+    expect(price.getAttribute('aria-describedby')).toBe(error.id);
+    expect(error.closest('[role="alert"]')).toBeTruthy();
+
+    fireEvent.change(price, { target: { value: '0.83' } });
+    expect(within(sheet).queryByText(/non-negative quantity and price/)).toBeNull();
+    expect(price.getAttribute('aria-invalid')).toBeNull();
+    expect(price.getAttribute('aria-describedby')).toBeNull();
+    expect(within(sheet).getByText(/Add 5 to the pantry/).closest('button').disabled).toBe(false);
+  });
+
   it('does not offer a receipt pantry write when pantry access is off', async () => {
     onboard();
     const current = JSON.parse(localStorage.getItem(STORAGE_KEY));

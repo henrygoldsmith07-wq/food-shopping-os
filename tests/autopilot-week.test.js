@@ -5,6 +5,7 @@ import {
   autopilotWeekSummary,
   applyProposalSwaps,
   regenerateProposalMeal,
+  survivingServings,
 } from '../src/lib/autopilot-week.js';
 import { planActions } from '../src/lib/plan-actions.js';
 import { EMPTY_STATE } from '../src/lib/state.js';
@@ -134,5 +135,56 @@ describe('autopilot week', () => {
     // Without a proposal, the saved plan's dinner is locked as before.
     toggleMealLock(day, 'dinner');
     expect(state.lockedMeals[`${day}|dinner`]).toBe('saved-recipe');
+  });
+
+  it('keeps a serving override only where the proposal keeps the same dish', () => {
+    // An override is bound to the dish it was set for. A proposal that puts a
+    // different meal in the slot must not inherit "Friday for 6".
+    const kept = survivingServings(
+      {
+        plan: { [day]: { dinner: 'chickpea-curry' } },
+        planServings: { [day]: { dinner: 6 } },
+      },
+      [{ date: day, slot: 'dinner', recipeId: 'chickpea-curry' }],
+    );
+    expect(kept[day].dinner).toBe(6);
+    const dropped = survivingServings(
+      {
+        plan: { [day]: { dinner: 'chickpea-curry' } },
+        planServings: { [day]: { dinner: 6 } },
+      },
+      [{ date: day, slot: 'dinner', recipeId: 'some-other-recipe' }],
+    );
+    expect(dropped[day]).toBeUndefined();
+    // Nonsense overrides never leak into a proposal.
+    const nonsense = survivingServings(
+      {
+        plan: { [day]: { dinner: 'chickpea-curry' } },
+        planServings: { [day]: { dinner: 'lots' } },
+      },
+      [{ date: day, slot: 'dinner', recipeId: 'chickpea-curry' }],
+    );
+    expect(nonsense[day]).toBeUndefined();
+  });
+
+  it('prices a locked guests-night at its own headcount inside the proposal', () => {
+    const base = app({
+      plan: { [day]: { dinner: 'chickpea-curry' } },
+      lockedMeals: { [`${day}|dinner`]: 'chickpea-curry' },
+    });
+    const plain = autopilotWeekProposal(base);
+    const guests = autopilotWeekProposal(app({
+      plan: { [day]: { dinner: 'chickpea-curry' } },
+      planServings: { [day]: { dinner: 6 } },
+      lockedMeals: { [`${day}|dinner`]: 'chickpea-curry' },
+    }));
+    // Same week, same dishes: the only difference is the locked slot now
+    // cooks for 6 instead of the household's usual, so the proposal costs more.
+    expect(guests.stats.cost).toBeGreaterThan(plain.stats.cost);
+    // And the proposal agrees with its own per-slot arithmetic.
+    const curry = byId('chickpea-curry');
+    const delta = guests.stats.cost - plain.stats.cost;
+    expect(Math.round(delta * 100) / 100)
+      .toBe(Math.round(curry.costPerServing * (6 - plain.portions) * 100) / 100);
   });
 });

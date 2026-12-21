@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import {
-  Camera, ChevronDown, ChevronRight, ChevronUp, Clock, Heart, Link2, Mic, Plus,
+  Camera, ChevronRight, Clock, Heart, Link2, Mic, Plus,
   ScanBarcode, Search, SlidersHorizontal, Trash2, Zap,
 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
-import { searchFoods, makeCustomFood } from '../lib/foodlog.js';
+import { searchFoods } from '../lib/foodlog.js';
 import { buildQuickEntry, defaultServing, scale } from '../lib/nutrition.js';
 import { QUICK_ADD_PRESETS, RESTAURANTS } from '../data/foods.js';
-import { NUTRIENTS } from '../data/nutrients.js';
 import { dietConflicts } from '../lib/goals.js';
+import CustomFoodForm from './CustomFoodForm.jsx';
 import { Card, Chip, Pill } from './ui.jsx';
 import { Glyph } from './icons.jsx';
-import { MealPicker, NumberField } from './FoodDetail.jsx';
+import { MealPicker, useQuickEntry } from './FoodDetail.jsx';
 
 const TABS = [
   { id: 'search', label: 'Search' },
@@ -114,8 +114,8 @@ const EmptyRow = ({ children }) => (
 function QuickAddPanel({ defaultMeal, onDone }) {
   const app = useApp();
   const [meal, setMeal] = useState(defaultMeal);
-  const [v, setV] = useState({ kcal: '', protein: '', carbs: '', fat: '' });
-  const kcal = Number(v.kcal) || 0;
+  const quick = useQuickEntry();
+  const { kcal } = quick.nutrients;
 
   return (
     <Card className="space-y-3">
@@ -127,125 +127,23 @@ function QuickAddPanel({ defaultMeal, onDone }) {
       </div>
       <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
         {QUICK_ADD_PRESETS.map((p) => (
-          <Chip key={p.label} onClick={() => setV({ kcal: p.kcal, protein: p.protein, carbs: p.carbs, fat: p.fat })}>
+          <Chip key={p.label} onClick={() => quick.setPreset(p)}>
             {p.label} · {p.kcal}
           </Chip>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2.5">
-        <NumberField label="Calories" value={v.kcal} onChange={(x) => setV({ ...v, kcal: x })} suffix="kcal" step={10} />
-        <NumberField label="Protein" value={v.protein} onChange={(x) => setV({ ...v, protein: x })} suffix="g" />
-        <NumberField label="Carbs" value={v.carbs} onChange={(x) => setV({ ...v, carbs: x })} suffix="g" />
-        <NumberField label="Fat" value={v.fat} onChange={(x) => setV({ ...v, fat: x })} suffix="g" />
-      </div>
+      {quick.fields}
       <MealPicker value={meal} onChange={setMeal} />
       <button
-        disabled={kcal <= 0}
-        onClick={() => { app.logEntry(buildQuickEntry({ ...v, meal })); onDone(); }}
-        className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold disabled:opacity-40"
-        style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
-      >
-        Add {kcal || 0} kcal
-      </button>
-    </Card>
-  );
-}
-
-/* ---------- Custom food ---------- */
-
-const BLANK_FOOD = { name: '', brand: '', servingGrams: 100, unit: 'g', kcal: '', protein: '', carbs: '', fat: '', fibre: '' };
-
-function CustomFoodForm({ onCreated }) {
-  const app = useApp();
-  const [draft, setDraft] = useState(BLANK_FOOD);
-  const [errors, setErrors] = useState([]);
-  const [showAll, setShowAll] = useState(false);
-  const field = (k) => (val) => setDraft((d) => ({ ...d, [k]: val }));
-
-  // Everything past the headline macros — filled in from the packet if you have it.
-  const extraNutrients = NUTRIENTS.filter((n) => !['kcal', 'protein', 'carbs', 'fat'].includes(n.key));
-
-  const submit = () => {
-    const { errors: errs, food } = makeCustomFood(draft);
-    setErrors(errs);
-    if (food) {
-      app.addCustomFood(food);
-      setDraft(BLANK_FOOD);
-      setShowAll(false);
-      onCreated(food);
-    }
-  };
-
-  return (
-    <Card className="space-y-3">
-      <div>
-        <p className="font-extrabold text-[0.9375rem]">Create a custom food</p>
-        <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-          Nutrition per serving, straight off the packet.
-        </p>
-      </div>
-      <input
-        value={draft.name}
-        onChange={(e) => field('name')(e.target.value)}
-        placeholder="Name (e.g. Mum’s lasagne)"
-        aria-label="Custom food name"
-        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
-        style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
-      />
-      <input
-        value={draft.brand}
-        onChange={(e) => field('brand')(e.target.value)}
-        placeholder="Brand (optional)"
-        aria-label="Brand (optional)"
-        className="w-full rounded-xl border px-4 py-3 text-[0.9375rem] font-semibold outline-none"
-        style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
-      />
-      <div className="grid grid-cols-2 gap-2.5">
-        <NumberField label="Serving size" value={draft.servingGrams} onChange={field('servingGrams')} suffix={draft.unit} step={5} />
-        <div className="flex items-end gap-2 pb-1">
-          {['g', 'ml'].map((u) => (
-            <Chip key={u} active={draft.unit === u} onClick={() => field('unit')(u)}>{u}</Chip>
-          ))}
-        </div>
-        <NumberField label="Calories" value={draft.kcal} onChange={field('kcal')} suffix="kcal" step={10} />
-        <NumberField label="Protein" value={draft.protein} onChange={field('protein')} suffix="g" />
-        <NumberField label="Carbs" value={draft.carbs} onChange={field('carbs')} suffix="g" />
-        <NumberField label="Fat" value={draft.fat} onChange={field('fat')} suffix="g" />
-      </div>
-
-      <button
-        onClick={() => setShowAll((v) => !v)}
-        className="press inline-flex items-center gap-1.5 text-[0.8125rem] font-bold"
-        style={{ color: 'var(--accent)' }}
-      >
-        {showAll ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-        {showAll ? 'Hide' : 'Add'} fibre, vitamins, minerals & more
-      </button>
-      {showAll && (
-        <div className="grid grid-cols-2 gap-2.5">
-          {extraNutrients.map((n) => (
-            <NumberField
-              key={n.key}
-              label={n.label}
-              value={draft[n.key] ?? ''}
-              onChange={field(n.key)}
-              suffix={n.unit}
-              step={n.dp ? 0.1 : 1}
-            />
-          ))}
-        </div>
-      )}
-      {errors.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {errors.map((e) => <Pill key={e} tone="danger">{e}</Pill>)}
-        </div>
-      )}
-      <button
-        onClick={submit}
+        onClick={() => {
+          if (!quick.validate()) return;
+          app.logEntry(buildQuickEntry({ ...quick.nutrients, meal }));
+          onDone();
+        }}
         className="press w-full rounded-xl py-3 text-[0.9375rem] font-extrabold"
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
-        Save food
+        {kcal === null ? 'Add calories' : `Add ${kcal} kcal`}
       </button>
     </Card>
   );

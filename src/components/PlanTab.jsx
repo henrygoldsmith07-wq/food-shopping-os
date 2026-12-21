@@ -7,7 +7,7 @@ import { byId } from '../data/recipes.js';
 import { MEAL_SLOTS } from '../data/plan.js';
 import { weekDates } from '../lib/kitchen.js';
 import {
-  batchGroups, coveredByLeftovers, monthDates, monthGrid, monthLabel, planStats, mealPlanIcs, shiftMonth, shiftWeek, weekOffset,
+  batchGroups, coveredByLeftovers, monthDates, monthGrid, monthLabel, planServingsTotal, planStats, mealPlanIcs, shiftMonth, shiftWeek, weekOffset,
 } from '../lib/mealplan.js';
 import { prepChecklist, prepProgress } from '../lib/prep-checklist.js';
 import { shoppingListForPlan } from '../lib/loop-learning.js';
@@ -65,7 +65,8 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
   const cells = useMemo(() => monthGrid(anchorMonth), [anchorMonth]);
   const dates = view === 'week' ? week : month;
   const effectivePeople = householdPortionsFor(app).portions;
-  const stats = planStats(app.plan, dates, { people: effectivePeople });
+  const stats = planStats(app.plan, dates, { people: effectivePeople, servings: app.planServings });
+  const weekPortions = planServingsTotal(app.plan, dates, app.planServings, effectivePeople);
   const covered = coveredByLeftovers(app.plan, dates, app.pantry, { people: effectivePeople });
   const batches = batchGroups(app.plan, dates, { people: effectivePeople });
   const thisWeekDates = useMemo(() => weekDates(app.day), [app.day]);
@@ -119,8 +120,8 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
       {view === 'week' ? (
         <div className="px-5">
           <WeekCostCard
-            summary={weekCostSummary(stats, effectivePeople, app.plan, dates)}
-            people={effectivePeople}
+            summary={weekCostSummary(stats, weekPortions, app.plan, dates)}
+            people={weekPortions}
             title={offset === 0 ? 'This week’s food' : `Food for the ${rangeLabel.charAt(0).toLowerCase()}${rangeLabel.slice(1)}`}
             openNights={openDinnerDates(app.plan, dates, app.day, new Set((app.calendarBusy || []).map((b) => b.date))).length}
             onBuild={() => setBuilding(true)} onAddToList={sendToList} addedToList={addedToList}
@@ -432,7 +433,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
       <Sheet open={!!picking} onClose={() => setPicking(null)} title="Plan a meal">
         {picking && (picking.guard
           ? <TonightSlotGuard existing={picking.guard} item={picking.query} onReplace={() => setPicking({ ...picking, guard: null })} onKeep={() => setPicking(null)} />
-          : <RecipePicker slot={picking.slot} initialQuery={picking.query || ''} hasMeal={!!(app.plan[picking.date] || {})[picking.slot]} onPick={(id) => { const rows = picking.date === app.day && picking.slot === 'dinner' ? shoppingListForPlan({ [picking.date]: { [picking.slot]: id } }, [picking.date], { pantry: app.pantry, waste: app.waste, today: app.day, learnedAliases: app.aliasMemory || {}, app }) : []; app.setPlanSlot(picking.date, picking.slot, id); setJustPlanned(rows.length ? { id, rows } : null); setPicking(null); setAddedToList(false); }} onClear={() => { app.setPlanSlot(picking.date, picking.slot, null); setPicking(null); }} />)}
+          : <RecipePicker slot={picking.slot} date={picking.date} initialQuery={picking.query || ''} hasMeal={!!(app.plan[picking.date] || {})[picking.slot]} onPick={(id) => { const rows = picking.date === app.day && picking.slot === 'dinner' ? shoppingListForPlan({ [picking.date]: { [picking.slot]: id } }, [picking.date], { pantry: app.pantry, waste: app.waste, today: app.day, learnedAliases: app.aliasMemory || {}, app }) : []; app.setPlanSlot(picking.date, picking.slot, id); setJustPlanned(rows.length ? { id, rows } : null); setPicking(null); setAddedToList(false); }} onClear={() => { app.setPlanSlot(picking.date, picking.slot, null); setPicking(null); }} />)}
       </Sheet>
       <Sheet open={!!openDay} onClose={() => setOpenDay(null)} title={openDay ? dayLabel(openDay) : ''}>
         {openDay && (

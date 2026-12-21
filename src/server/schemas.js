@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PRODUCT_EVENT_NAMES, PRODUCT_EVENT_PROPERTY_KEYS } from '../data/analytics.js';
 
 export const stateSchema = z.object({
   schemaVersion: z.number().int().min(1).max(100).optional(),
@@ -185,29 +186,14 @@ export const scrapedPriceSchema = z.object({
   checkedAt: z.iso.datetime(),
 });
 
-const analyticsPropertyKey = z.string().refine((key) => [
-  'screen', 'source', 'intent', 'scope', 'result', 'count', 'mealCount',
-  'hasPantry', 'seasonal', 'leftoverFirst',
-].includes(key), 'Unsupported product insight property.');
+const analyticsPropertyKey = z.string().refine(
+  (key) => PRODUCT_EVENT_PROPERTY_KEYS.has(key),
+  'Unsupported product insight property.',
+);
 
 export const analyticsEventSchema = z.object({
   id: z.string().min(8).max(100).optional(),
-  name: z.enum([
-    'app_opened',
-    'onboarding_step_1_viewed',
-    'onboarding_step_2_viewed',
-    'onboarding_step_3_viewed',
-    'onboarding_completed',
-    'screen_viewed',
-    'plan_generated',
-    'plan_accepted',
-    'shopping_started',
-    'shopping_completed',
-    'recipe_cooked',
-    'pantry_reconciled',
-    'household_invite_accepted',
-    'price_comparison_opened',
-  ]),
+  name: z.enum([...PRODUCT_EVENT_NAMES]),
   properties: z.record(analyticsPropertyKey, z.union([
     z.string().max(40), z.number().finite(), z.boolean(),
   ])).default({}),

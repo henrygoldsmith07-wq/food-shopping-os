@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { PackagePlus, Trash2, Undo2 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { Card } from './ui.jsx';
+import Toast from './Toast.jsx';
 
 /**
  * Bulk actions for the ticked items on the shopping list.
@@ -14,25 +15,20 @@ import { Card } from './ui.jsx';
  *
  * The bar lingers after an action even when nothing is ticked anymore: the
  * moment the rows vanish is exactly when the undo offer is needed, and
- * disappearing with them would strand the user mid-recovery. It expires on
- * its own rather than nagging.
+ * disappearing with them would strand the person mid-recovery. Its notice uses
+ * the shared reading window, pause and dismiss behavior rather than a private
+ * timer that can pull the offer away mid-read.
  */
 export default function BulkListActions({ ticked }) {
   const app = useApp();
   const [notice, setNotice] = useState('');
-  const timer = useRef(null);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   const act = (label, run) => {
-    clearTimeout(timer.current);
     run();
     setNotice(label);
-    timer.current = setTimeout(() => setNotice(''), 6000);
   };
 
   const undo = () => {
-    clearTimeout(timer.current);
     setNotice(app.undoLast() ? 'Undone.' : 'Nothing left to undo.');
   };
 
@@ -42,13 +38,15 @@ export default function BulkListActions({ ticked }) {
     <Card className="!p-3 space-y-2" style={{ borderColor: 'var(--accent)' }}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-[0.8125rem] font-extrabold">{ticked ? `${ticked} ticked` : 'All ticked items handled.'}</p>
-        <button
-          onClick={undo}
-          className="press inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
-          style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
-        >
-          <Undo2 size={12} /> Undo
-        </button>
+        {!notice && (
+          <button
+            onClick={undo}
+            className="press inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[0.75rem] font-extrabold"
+            style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
+          >
+            <Undo2 size={12} /> Undo
+          </button>
+        )}
       </div>
       {ticked > 0 && (
         <div className="grid grid-cols-2 gap-2">
@@ -69,7 +67,9 @@ export default function BulkListActions({ ticked }) {
           </button>
         </div>
       )}
-      {notice && <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{notice}</p>}
+      {notice && (
+        <Toast message={notice} onUndo={undo} onDismiss={() => setNotice('')} />
+      )}
     </Card>
   );
 }

@@ -78,6 +78,7 @@ describe('POST /api/uploads/receipt', () => {
     );
     expect(uploadInsertOne).toHaveBeenCalledWith(expect.objectContaining({
       householdId: 'h-1', userId: 'user-1', kind: 'receipt', status: 'queued',
+      contentType: 'application/pdf',
     }));
     expect(auditInsertOne).toHaveBeenCalledWith(expect.objectContaining({
       householdId: 'h-1',
@@ -94,6 +95,22 @@ describe('POST /api/uploads/receipt', () => {
     });
 
     const response = await POST(receiptRequest(new File(['<svg/>'], 'x.svg', { type: 'image/svg+xml' })));
+
+    expect(response.status).toBe(400);
+    expect(mocks.put).not.toHaveBeenCalled();
+    expect(auditInsertOne).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['disguised active content', new File(['<svg/>'], 'x.png', { type: 'image/png' })],
+    ['a signature that contradicts the declaration', new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], 'x.jpg', { type: 'image/jpeg' })],
+  ])('rejects %s before storing a blob or an audit row', async (_label, file) => {
+    const auditInsertOne = vi.fn();
+    mocks.getDatabase.mockResolvedValue({
+      collection: vi.fn((name) => (name === 'auditEvents' ? { insertOne: auditInsertOne } : { findOne: vi.fn() })),
+    });
+
+    const response = await POST(receiptRequest(file));
 
     expect(response.status).toBe(400);
     expect(mocks.put).not.toHaveBeenCalled();

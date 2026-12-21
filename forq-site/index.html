@@ -4,71 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Forq — Plan. Shop. Cook. Honestly.</title>
-<meta name="description" content="Forq — meal planning, shopping and nutrition, local-first with honest pricing and no fake data.">
+<title>Forq — Meal planner and shopping list that cuts food waste</title>
+<meta name="description" content="Plan meals, buy exactly what you need and waste less food. Tell Forq what you are eating; it works out what to buy. Local-first meal planning and shopping.">
 <link rel="canonical" href="https://food-shopping-os.vercel.app/">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Forq — Plan. Shop. Cook. Honestly.">
-<meta property="og:description" content="Forq — one app for planning, shopping, cooking and nutrition, without the theatre.">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Forq — Meal planner and shopping list that cuts food waste">
+<meta property="og:description" content="Plan meals, buy exactly what you need and waste less food. Local-first, with no account required.">
 <meta property="og:site_name" content="Forq">
 <meta property="og:url" content="https://food-shopping-os.vercel.app/">
-<meta property="og:image" content="./icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="Forq app icon">
+<meta property="og:image" content="./og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forq's promise beside a receipt for the real example week">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Forq — Plan. Shop. Cook. Honestly.">
-<meta name="twitter:description" content="Forq — one app for planning, shopping, cooking and nutrition, without the theatre.">
-<meta name="twitter:image" content="./icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forq — Meal planner and shopping list that cuts food waste">
+<meta name="twitter:description" content="Plan meals, buy exactly what you need and waste less food. Local-first, with no account required.">
+<meta name="twitter:image" content="./og-image.png">
+<meta name="twitter:image:alt" content="Forq's promise beside a receipt for the real example week">
 <link rel="icon" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
-  :root { --ls-bg:#f4f4f6; --ls-surface:#fff; --ls-line:#dcdce1; --ls-ink:#131316; --ls-ink2:#4d4d55; --ls-ink3:#6a6a74; }
-  @media (prefers-color-scheme: dark) { :root { --ls-bg:#0b0b0d; --ls-surface:#17171a; --ls-line:#34343a; --ls-ink:#f4f4f5; --ls-ink2:#b2b2ba; --ls-ink3:#8f8f99; } }
-  * { box-sizing:border-box; margin:0; }
-  body { background:var(--ls-bg); color:var(--ls-ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:1020px; margin:0 auto; padding:0 22px; }
-  a:focus-visible, button:focus-visible { outline:2px solid var(--ls-ink); outline-offset:3px; }
-  .skip { position:absolute; left:-9999px; }
-  .skip:focus { position:fixed; left:12px; top:12px; z-index:100; padding:10px 14px; background:var(--ls-ink); color:var(--ls-bg); border-radius:10px; text-decoration:none; font-weight:700; font-size:14px; }
-  header { padding:18px 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  header img { width:34px; height:34px; border-radius:9px; }
-  header b { font-size:17px; letter-spacing:-.01em; }
-  header nav { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  header nav a { color:var(--ls-ink2); text-decoration:none; font-size:13px; font-weight:600; padding:8px 10px; }
-  header nav a:hover { color:var(--ls-ink); }
-  .hero { text-align:center; padding:48px 0 36px; }
-  .hero img { width:84px; height:84px; border-radius:22px; box-shadow:0 12px 40px rgba(0,0,0,.18); }
-  h1 { font-size:clamp(30px,6vw,52px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:22px 0 12px; }
-  .hero p.sub { font-size:clamp(15px,2.4vw,19px); color:var(--ls-ink2); max-width:640px; margin:0 auto 26px; }
-  a.cta { display:inline-block; background:var(--ls-ink); color:var(--ls-bg); font-weight:700; text-decoration:none; padding:13px 26px; border-radius:14px; font-size:15px; transition:opacity .15s ease, transform .15s ease; }
-  a.cta:hover { opacity:.85; transform:translateY(-1px); }
-  a.ghost { display:inline-block; color:var(--ls-ink); text-decoration:none; font-weight:600; padding:13px 20px; font-size:15px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
-  .card { background:var(--ls-surface); border:1px solid var(--ls-line); border-radius:18px; padding:20px; }
-  .card h3 { font-size:15px; margin:8px 0 4px; display:flex; align-items:center; gap:8px; }
-  .card p { font-size:13px; color:var(--ls-ink2); }
-  .ic { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; padding:28px 0; }
-  .stat { background:var(--ls-surface); border:1px solid var(--ls-line); border-radius:16px; padding:18px 8px; text-align:center; }
-  .stat b { display:block; font-size:26px; letter-spacing:-.02em; }
-  .stat span { font-size:12px; color:var(--ls-ink3); }
-  .privacy, .faq { background:var(--ls-surface); border:1px solid var(--ls-line); border-radius:22px; padding:28px; margin:48px 0; }
-  .privacy { text-align:center; }
-  .privacy h2, .faq h2 { font-size:clamp(20px,3.5vw,26px); letter-spacing:-.02em; margin-bottom:8px; }
-  .privacy p { color:var(--ls-ink2); max-width:560px; margin:0 auto 18px; font-size:14px; }
-  .pill { display:inline-block; background:var(--ls-bg); border:1px solid var(--ls-line); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:600; color:var(--ls-ink2); margin:0 4px 12px; }
-  details { border-top:1px solid var(--ls-line); padding:12px 0; }
-  details:first-of-type { border-top:0; }
-  summary { cursor:pointer; font-weight:700; font-size:14px; list-style:none; }
-  summary::-webkit-details-marker { display:none; }
-  details p { margin-top:8px; font-size:13px; color:var(--ls-ink2); }
-  footer { border-top:1px solid var(--ls-line); padding:26px 0 40px; text-align:center; color:var(--ls-ink3); font-size:12px; margin-top:24px; }
-  footer a { color:var(--ls-ink2); }
-  @media (prefers-reduced-motion: reduce) { a.cta { transition:none; } a.cta:hover { transform:none; } }
+  :root {
+    color-scheme: light;
+    --bg: #f4f4f6; --surface: #ffffff; --surface-2: #ececef; --line: #dcdce1;
+    --ink: #131316; --ink-2: #4d4d55; --ink-3: #6a6a74;
+    --accent: #131316; --on-accent: #ffffff;
+    --shadow-receipt: 0 6px 20px -6px rgba(19, 19, 22, .14), 0 2px 6px -2px rgba(19, 19, 22, .08);
+    --text-small: .8125rem; --text-body: 1rem; --text-section: 1.5rem;
+    --text-hero: clamp(2.5rem, 4vw, 3.5rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0d; --surface: #17171a; --surface-2: #242428; --line: #34343a;
+      --ink: #f4f4f5; --ink-2: #b2b2ba; --ink-3: #8f8f99;
+      --accent: #f4f4f5; --on-accent: #0b0b0d;
+      --shadow-receipt: 0 8px 24px -6px rgba(0, 0, 0, .6), 0 2px 8px -2px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .skip { position: absolute; left: 16px; top: -100px; z-index: 10; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); }
+  .skip:focus { top: 16px; }
+  .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+  .site-header { display: flex; align-items: center; gap: 24px; min-height: 76px; border-bottom: 1px solid var(--line); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  .brand-name { display: block; font-size: var(--text-body); font-weight: 800; line-height: 1.2; }
+  .brand-tag { display: block; color: var(--ink-2); font-size: var(--text-small); }
+  .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; color: var(--ink-2); font-size: var(--text-small); font-weight: 650; text-decoration: none; }
+  .nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .nav a.cta { margin-left: 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); align-items: center; gap: 56px; padding-block: 72px 80px; }
+  .hero-copy { max-width: 760px; }
+  h1 { margin: 0; font-size: var(--text-hero); font-weight: 750; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+  h1 span { display: block; }
+  .subline { max-width: 36rem; margin: 24px 0 0; color: var(--ink-2); font-size: var(--text-body); line-height: 1.6; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+  .button-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: var(--text-body); font-weight: 750; text-decoration: none; transition: transform 100ms ease, filter 100ms ease; }
+  .button-primary:hover { filter: brightness(.9); }
+  .button-primary:active { transform: scale(.98); }
+  .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-body); font-weight: 650; text-underline-offset: 4px; }
+  .proof { max-width: 34rem; margin: 18px 0 0; color: var(--ink-2); font-size: var(--text-small); line-height: 1.5; }
+  .receipt { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-receipt); }
+  .receipt-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .receipt-title { margin: 0; font-size: var(--text-body); font-weight: 800; }
+  .receipt-label { color: var(--ink-2); font-size: var(--text-small); }
+  .receipt-rows { margin: 0; }
+  .receipt-row { display: flex; align-items: baseline; gap: 8px; padding-block: 8px; font-size: var(--text-small); }
+  .receipt-row dt { display: flex; flex: 1; align-items: baseline; min-width: 0; color: var(--ink-2); }
+  .receipt-row dt::after { content: ""; flex: 1; min-width: 20px; margin: 0 8px 3px; border-bottom: 1px dotted var(--ink-3); }
+  .receipt-row dd { flex-shrink: 0; margin: 0; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .receipt-total { margin-top: 12px; padding-top: 14px; border-top: 1px dashed var(--ink-3); }
+  .receipt-total .receipt-row { padding-block: 4px; font-size: var(--text-body); }
+  .receipt-note { margin: 14px 0 0; color: var(--ink-2); font-size: var(--text-small); line-height: 1.5; }
+  .proof-strip { padding-block: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-small); line-height: 1.6; }
+  .proof-strip p { max-width: 80ch; margin: 0; }
+  .section { padding-block: 72px; border-bottom: 1px solid var(--line); }
+  .section-heading { max-width: 720px; margin-bottom: 32px; }
+  h2 { margin: 0 0 12px; font-size: var(--text-section); letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+  .section-intro { max-width: 65ch; margin: 0; color: var(--ink-2); font-size: var(--text-body); line-height: 1.6; }
+  .loop-list { margin: 0; padding: 0; list-style: none; }
+  .loop-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); }
+  .loop-list li:last-child { border-bottom: 1px solid var(--line); }
+  .loop-number { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--text-small); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .loop-list h3 { margin: 0 0 6px; font-size: var(--text-body); }
+  .loop-list p { max-width: 65ch; margin: 0; color: var(--ink-2); font-size: var(--text-body); line-height: 1.6; }
+  .loop-facts { max-width: 40rem; margin: 14px 0 0; padding-top: 8px; border-top: 1px dotted var(--ink-3); }
+  .loop-fact { display: flex; align-items: baseline; gap: 8px; padding-block: 3px; color: var(--ink-2); font-size: var(--text-body); line-height: 1.45; }
+  .loop-fact dt { display: flex; flex: 1; align-items: baseline; min-width: 0; }
+  .loop-fact dt::after { content: ""; flex: 1; min-width: 16px; margin: 0 8px 3px; border-bottom: 2px dotted var(--ink-3); }
+  .loop-fact dd { flex-shrink: 0; margin: 0; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .evidence-grid figure { min-width: 0; margin: 0; }
+  .evidence-grid picture { display: block; }
+  .evidence-pair { display: grid; max-width: 350px; gap: 12px; }
+  .evidence-grid img { display: block; width: 100%; max-width: 350px; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .evidence-grid figcaption { max-width: 42ch; margin-top: 12px; color: var(--ink-2); font-size: var(--text-small); line-height: 1.55; }
+  .evidence-grid strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: var(--text-body); }
+  @media (min-width: 1200px) {
+    .evidence-grid figure { display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr); align-items: start; gap: 20px; }
+    .evidence-grid figcaption { margin-top: 0; }
+  }
+  .details-list { max-width: 46rem; border-top: 1px solid var(--line); }
+  .price-proof { max-width: 46rem; margin-bottom: 32px; padding-block: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .price-proof-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .price-proof h3 { margin: 0; font-size: var(--text-body); }
+  .price-proof-label { color: var(--ink-2); font-size: var(--text-small); }
+  .price-proof .loop-facts { max-width: none; margin-top: 12px; }
+  .price-proof p { max-width: 65ch; margin: 12px 0 0; color: var(--ink-2); font-size: var(--text-body); line-height: 1.6; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-block: 14px; cursor: pointer; font-size: var(--text-body); font-weight: 750; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .summary-label { order: 1; flex: 0 1 auto; }
+  summary::before { content: ""; order: 2; flex: 1; min-width: 20px; margin-top: 4px; border-bottom: 2px dotted var(--ink-3); }
+  summary::after { content: "+"; order: 3; flex-shrink: 0; color: var(--ink-2); font-size: var(--text-section); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { max-width: 70ch; margin: 0 0 20px; color: var(--ink-2); font-size: var(--text-body); line-height: 1.65; }
+  details .detail-check { margin-top: -8px; color: var(--ink); font-size: var(--text-small); }
+  details a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+  .final-action { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px; padding-block: 80px; }
+  .final-action h2 { margin-bottom: 8px; }
+  .final-action p { max-width: 55ch; margin: 0; color: var(--ink-2); }
+  .final-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; padding-block: 20px 32px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-body); }
+  .footer span { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; color: var(--ink); font-weight: 650; }
+  .footer a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-underline-offset: 3px; }
+  @media (prefers-color-scheme: dark) { .button-primary:hover { filter: brightness(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .button-primary { transition: none; } .button-primary:active { transform: none; } }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 44px 56px; }
+    .hero-copy { max-width: 720px; }
+    .receipt { width: 100%; max-width: 560px; }
+  }
+  @media (max-width: 700px) {
+    .nav a:not(.cta) { display: none; }
+    .evidence-grid { grid-template-columns: 1fr; }
+    .footer { align-items: stretch; gap: 8px 16px; }
+    .footer span { flex: 1 1 100%; margin-right: 0; }
+    .footer a { flex: 1 1 5rem; min-width: 0; align-items: flex-start; justify-content: flex-start; text-align: left; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 32px); }
+    .site-header { gap: 12px; }
+    .nav a.cta { margin-left: 0; }
+    .hero { gap: 28px; padding-block: 32px 44px; }
+    h1 { font-size: clamp(2.15rem, 9.5vw, 2.75rem); line-height: 1.02; }
+    .subline { margin-top: 16px; }
+    .actions { gap: 12px; margin-top: 20px; }
+    .proof { margin-top: 12px; }
+    .receipt { padding: 20px; border-radius: 16px; }
+    .receipt-row { padding-block: 7px; }
+    .receipt-row dt::after { min-width: 12px; margin-inline: 6px; }
+    .section { padding-block: 56px; }
+    .loop-list li { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+    .loop-fact-long { flex-wrap: wrap; }
+    .loop-fact-long dt { flex-basis: 100%; }
+    .loop-fact-long dt::after { display: none; }
+    .loop-fact-long dd { flex-basis: 100%; text-align: left; }
+    .final-action { padding-block: 56px; }
+    .final-actions { gap: 12px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -76,13 +179,14 @@
   "@type": "SoftwareApplication",
   "name": "Forq",
   "url": "https://food-shopping-os.vercel.app/",
-  "description": "Forq — meal planning, shopping and nutrition, local-first with honest pricing and no fake data.",
-  "image": "./icon-512.png",
+  "description": "Plan meals, buy exactly what you need and waste less food. Tell Forq what you are eating; it works out what to buy. Local-first meal planning and shopping.",
+  "image": "./og-image.png",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
+    "name": "Core Forq app and instant demo",
     "price": "0",
     "priceCurrency": "GBP"
   }
@@ -92,49 +196,197 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <header>
-    <a href="https://food-shopping-os.vercel.app/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="./icon-192.png" alt="" aria-hidden="true"><b>Forq</b></a>
-    <nav aria-label="Site">
-      <a href="#features">Features</a>
-      <a href="#faq">FAQ</a>
+  <header class="site-header">
+    <a class="brand" href="https://food-shopping-os.vercel.app/">
+      <img src="./icon-192.png" alt="" aria-hidden="true" width="34" height="34">
+      <span><span class="brand-name">Forq</span><span class="brand-tag">Food, sorted.</span></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="#loop">The loop</a>
+      <a href="#screens">Real screens</a>
+      <a href="#details">Honest details</a>
       <a class="cta" href="https://food-shopping-os.vercel.app/">Open Forq</a>
     </nav>
   </header>
-  <section class="hero" id="main">
-    <img src="./icon-192.png" alt="" aria-hidden="true">
-    <p style="margin:14px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ls-ink3);font-weight:700">Local-first meal planning · Forq</p>
-    <h1>One app for food.<br>Without the theatre.</h1>
-    <p class="sub">Plan meals, shop once, cook and log — local-first with optional household sync. Meal plans export to .ics for any calendar. Only reference material ships; your history is what you log.</p>
-    <a class="cta" href="https://food-shopping-os.vercel.app/">Open Forq</a>
-    
-  </section>
-  <section class="stats" aria-label="Stats">
-    <div class="stat"><b>31</b><span>data modules</span></div>
-    <div class="stat"><b>500+</b><span>reference foods</span></div>
-    <div class="stat"><b>.ics</b><span>calendar export</span></div>
-    <div class="stat"><b>Local</b><span>first, sync optional</span></div>
-  </section>
-  <section class="grid" id="features" style="margin-top:8px">
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="M9 8l3-5 3 5"/><path d="M5 14h14v6H5z"/></svg>Starts empty</h3><p>No demo pantry or pretend history — every number comes from what you buy, cook and log.</p></div>
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Recipe + pantry</h3><p>Book, per-100g nutrients, UK reference intakes and a pantry that tolerates uncertainty.</p></div>
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 21V13M16 3v18M16 8h3"/></svg>Plan → Shop → Cook</h3><p>A single weekly flow; households share the list, not silent storage.</p></div>
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Export</h3><p>Meal plan → calendar (.ics), backups to JSON importable elsewhere.</p></div>
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><path d="M12 12v8"/></svg>Open formats</h3><p>.ics / JSON / CSV in and out; sync only if you sign in (Upstash Redis + Ably).</p></div>
-    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>What it won't do</h3><p>Invented prices or DNA diet claims — every price names its source, and the capability register says the rest plainly.</p></div>
-  </section>
-  <section class="privacy" style="margin-top:28px">
-    <h2>Honest by design</h2>
-    <p>Local-first core, optional household sync and server AI only when you choose it. No ads, no sale of data. Receipt prices recorded, not hallucinated.</p>
-    <div><span class="pill">Next.js 16</span><span class="pill">Tailwind 4</span><span class="pill">Upstash Redis</span><span class="pill">Open Food Facts</span></div>
-    <a class="cta" href="https://food-shopping-os.vercel.app/">Open Forq</a>
-  </section>
-  <section class="faq" id="faq">
-    <h2>FAQ</h2>
-    <details><summary>Do you track prices live?</summary><p>Only when you ask: an explicit check reads public shop search pages, each row labelled with its source, date and confidence — never presented as a quote. Your receipt prices stay the trusted record.</p></details>
-    <details><summary>Is there cloud?</summary><p>Optional: Auth.js + Upstash Redis household sync. Without env vars it stays 100% local.</p></details>
-    <details><summary>Can I barcode scan?</summary><p>Optional Open Food Facts lookup (signed-in, explicit action) for identity/allergens/nutrition.</p></details>
-  </section>
-  <footer>Forq · <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os">Open app</a> · <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os">Source</a></footer>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>Tell Forq what you are eating;</span><span>it works out what to buy;</span><span>it helps you waste less.</span></h1>
+        <p class="subline">Pick the week’s dinners. Forq turns them into one shopping list, takes off what your kitchen already has, then shows what to use first.</p>
+        <div class="actions">
+          <a class="button-primary" href="https://food-shopping-os.vercel.app/demo">Try the instant demo</a>
+          <a class="text-link" href="#loop">See the loop</a>
+        </div>
+        <p class="proof">No account needed. The demo saves nothing and never counts toward analytics.</p>
+      </div>
+      <aside class="receipt" aria-labelledby="receipt-title">
+        <div class="receipt-header">
+          <h2 class="receipt-title" id="receipt-title">The example week</h2>
+          <span class="receipt-label">Real demo data</span>
+        </div>
+        <dl class="receipt-rows">
+          <div class="receipt-row"><dt>Dinners on the plan</dt><dd>7</dd></div>
+          <div class="receipt-row"><dt>Staples in the demo pantry</dt><dd>4</dd></div>
+          <div class="receipt-row"><dt>Demo receipts</dt><dd>2</dd></div>
+          <div class="receipt-row"><dt>Changes to your real kitchen</dt><dd>0</dd></div>
+        </dl>
+        <div class="receipt-total">
+          <dl class="receipt-rows">
+            <div class="receipt-row"><dt>Shopping list</dt><dd>1</dd></div>
+          </dl>
+          <p class="receipt-note">Built from the plan, with the demo pantry already checked. Nothing here is saved.</p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="proof-strip">
+      <p>Local-first by default. No account required. Optional household sync. JSON backups, calendar exports and CSV reports. Delete local data or a server household from Privacy &amp; data.</p>
+    </div>
+
+    <section class="section" id="loop" aria-labelledby="loop-title">
+      <div class="section-heading">
+        <h2 id="loop-title">One traybake, with the working shown</h2>
+        <p class="section-intro">The isolated demo follows Lemon Chicken Traybake through the same loop as your week. These are its actual starting values, not claims about your kitchen.</p>
+      </div>
+      <ol class="loop-list">
+        <li>
+          <span class="loop-number" aria-hidden="true">1</span>
+          <div>
+            <h3>Plan meals</h3>
+            <p>Choose dinners for the week. The demo starts with seven, including Lemon Chicken Traybake twice.</p>
+            <dl class="loop-facts" aria-label="Demo plan evidence">
+              <div class="loop-fact"><dt>Traybake nights</dt><dd>2 of 7</dd></div>
+              <div class="loop-fact"><dt>Other dinner slots</dt><dd>5</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <span class="loop-number" aria-hidden="true">2</span>
+          <div>
+            <h3>Buy exactly what you need</h3>
+            <p>The list starts with those meals, then subtracts confirmed pantry stock and leftover cover. The chicken row exposes the working.</p>
+            <dl class="loop-facts" aria-label="Demo chicken row evidence">
+              <div class="loop-fact"><dt>Chicken thighs needed</dt><dd>8</dd></div>
+              <div class="loop-fact loop-fact-long"><dt>Confirmed pantry stock</dt><dd>None recorded</dd></div>
+              <div class="loop-fact"><dt>Shortfall</dt><dd>Buy 8</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <span class="loop-number" aria-hidden="true">3</span>
+          <div>
+            <h3>Waste less food</h3>
+            <p>Cook, save leftovers and record waste. The demo pantry starts with olive oil, rice, garlic and onion; cooking spends what the recipe used and changes the next suggestion.</p>
+            <dl class="loop-facts" aria-label="Demo pantry evidence">
+              <div class="loop-fact"><dt>Demo pantry staples</dt><dd>4</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="section-heading">
+        <h2 id="screens-title">Real screens from the isolated demo</h2>
+        <p class="section-intro">Focused crops from the running app, captured on 18 December 2026. Each keeps the decision and its working, without repeated phone navigation. Demo data is not saved and never counts toward analytics.</p>
+      </div>
+      <div class="evidence-grid">
+        <figure>
+          <picture>
+            <source srcset="./assets/week-focus-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="./assets/week-focus.webp" alt="Focused Forq Week demo crop showing the next shopping check and tonight’s Lemon Chicken Traybake with 43 percent already in the kitchen" width="350" height="330" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><strong>Week</strong>The next check and tonight’s pantry coverage, without repeated navigation.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="./assets/plan-focus-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="./assets/plan-focus.webp" alt="Focused Forq Plan demo crop showing about £27.30 for seven planned meals, seven dinner ticks and the week’s ticket rows" width="350" height="310" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><strong>Plan</strong>Seven dinners and the week cost, with the ticket working still visible.</figcaption>
+        </figure>
+        <figure>
+          <div class="evidence-pair">
+            <picture>
+              <source srcset="./assets/list-focus-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="./assets/list-focus.webp" alt="Focused Forq Shopping list crop showing the £32.64 estimated total with one row unpriced, 23 items left, By dish grouping and the Lemon Chicken Traybake heading" width="350" height="213" loading="lazy" decoding="async">
+            </picture>
+            <picture>
+              <source srcset="./assets/list-row-focus-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="./assets/list-row-focus.webp" alt="Focused Forq Shopping list row for Chicken thighs with pantry needs, Why am I buying this, a count-versus-weight price warning and Swap this item" width="350" height="306" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption><strong>List</strong>The total and dish grouping, then one row’s reason, honest price state and swap action.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="./assets/cook-focus-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="./assets/cook-focus.webp" alt="Focused Forq Cook mode crop showing step 1 of Lemon Chicken Traybake, hands-free walkthrough, read-aloud and voice controls" width="350" height="340" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><strong>Cook</strong>One complete step, the messy-hands controls and the next instruction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="details" aria-labelledby="details-title">
+      <div class="section-heading">
+        <h2 id="details-title">The small print, with the route shown</h2>
+        <p class="section-intro">Cost, storage, price confidence and data control, each tied to a Forq screen or document you can open.</p>
+      </div>
+      <aside class="price-proof" id="price-proof" aria-labelledby="price-proof-title">
+        <div class="price-proof-header">
+          <h3 id="price-proof-title">Demo Market receipt</h3>
+          <span class="price-proof-label">Trusted record</span>
+        </div>
+        <dl class="loop-facts" aria-label="Demo Market receipt evidence">
+          <div class="loop-fact"><dt>Chicken thighs</dt><dd>600 g</dd></div>
+          <div class="loop-fact"><dt>Receipt line</dt><dd>£4.50</dd></div>
+        </dl>
+        <p>Receipts are the trusted record. A count and a weight are not silently converted: the gallery row asks for a compatible weight or your price instead of inventing a total.</p>
+      </aside>
+      <div class="details-list">
+        <details>
+          <summary><span class="summary-label">What does the core loop cost?</span></summary>
+          <p>There is no account or payment step to open Forq, plan meals, build the list or cook. Optional household sync and server-backed tools are separate choices, explained where you turn them on.</p>
+          <p class="detail-check"><strong>Check:</strong> <a href="https://food-shopping-os.vercel.app/demo">open the isolated demo</a>; no sign-in comes first.</p>
+        </details>
+        <details>
+          <summary><span class="summary-label">Where is my kitchen stored?</span></summary>
+          <p>It works without an account or cloud. Your kitchen is saved in IndexedDB on this device by default. Signing in to sync a household is optional.</p>
+          <p class="detail-check"><strong>Check:</strong> the <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os/blob/main/docs/PRIVACY.md">privacy notice</a> names what stays local and what leaves only after you choose it.</p>
+        </details>
+        <details>
+          <summary><span class="summary-label">Can I trust the prices and stock?</span></summary>
+          <p>Receipt, live-check and community rows show source and age in price comparison; typical shelf estimates say “typical”. When a row’s count and a price’s weight cannot be compared, Forq leaves it unpriced and asks for a compatible weight or your price. Optional signed-in live retailer checks read shop search pages on request, with date and source. They do not prove live stock, availability or a guaranteed basket total.</p>
+          <p class="detail-check"><strong>Check:</strong> the <a href="#price-proof">Demo Market receipt above</a>, <a href="#screens">the gallery row’s honest price state</a> and <a href="https://food-shopping-os.vercel.app/?demo=1&amp;shortcut=shop&amp;view=prices">the Prices evidence screen</a>.</p>
+        </details>
+        <details>
+          <summary><span class="summary-label">How do I export or delete my data?</span></summary>
+          <p>Export and restore a JSON backup, export meals to a calendar, download CSV reports, or delete local data from Privacy &amp; data. A signed-in owner can also delete the server household.</p>
+          <p class="detail-check"><strong>Check:</strong> the <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os/blob/main/docs/DELETION.md">deletion runbook</a> gives the real server-household route.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-action" aria-labelledby="final-title">
+      <div>
+        <h2 id="final-title">Follow the traybake before you plan your week</h2>
+        <p>Open the isolated demo and follow Lemon Chicken Traybake from the plan to the chicken row and cook step. Nothing is saved; adopting it into your real kitchen is always your choice.</p>
+      </div>
+      <div class="final-actions">
+        <a class="button-primary" href="https://food-shopping-os.vercel.app/demo">Follow the traybake demo</a>
+        <a class="text-link" href="https://food-shopping-os.vercel.app/">Open Forq instead</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Forq demo evidence, captured 18 December 2026. Zero real-kitchen changes.</span>
+    <a href="https://food-shopping-os.vercel.app/demo">Try the example week</a>
+    <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os/blob/main/docs/PRIVACY.md">Privacy &amp; data</a>
+    <a href="https://github.com/henrygoldsmith07-wq/food-shopping-os">Source on GitHub</a>
+  </footer>
 </div>
 </body>
 </html>

@@ -145,6 +145,25 @@ describe.skipIf(!haveIndexedDb)('the store and its persistence', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
+  it('keeps local undo history when its own save signal returns', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded({
+      shoppingList: [{ id: 's1', name: 'Milk', qty: '1 pint', checked: true }],
+    })));
+    const getApp = await renderStore();
+    await act(async () => { await loadCanonicalState(); });
+
+    await act(async () => { getApp().moveCheckedToPantry('Cupboard'); });
+    expect(getApp().shoppingList).toHaveLength(0);
+    // Let the real IndexedDB save and its BroadcastChannel signal settle.
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+
+    let undone;
+    await act(async () => { undone = getApp().undoLast(); });
+    expect(undone).toBe(true);
+    expect(getApp().shoppingList).toHaveLength(1);
+    expect(getApp().shoppingList[0]).toMatchObject({ id: 's1', checked: true });
+  });
+
   it('clears every layer on reset so a later write cannot resurrect it', async () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded({ name: 'Sam' })));
     const getApp = await renderStore();

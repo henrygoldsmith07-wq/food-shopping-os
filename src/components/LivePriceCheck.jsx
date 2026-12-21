@@ -170,7 +170,11 @@ export default function LivePriceCheck({
   const pct = progress?.total ? Math.round((progress.done / progress.total) * 100) : 0;
   const coverage = coverageFor(state?.byKey);
   const stats = catalogueStats(catalogue);
-
+  const connectionLabel = offlineMode ? 'Live shop checks are paused while offline shopping mode is on' : 'No connection right now';
+  const connectionAction = offlineMode ? 'turn off offline mode' : 'reconnect';
+  const connectionNote = offlineMode || !isOnline
+    ? `${connectionLabel}${state ? `. Showing saved results; ${connectionAction} to check again.` : `; your list and recorded prices ${offlineMode ? 'remain available' : 'stay on this device'}; ${connectionAction} to check live shop prices.`}`
+    : '';
   // Tags are derived from the result, the item's own price history and the
   // household's declared allergies — never fetched, so this stays cheap enough
   // to recompute whenever the results change.
@@ -266,14 +270,16 @@ export default function LivePriceCheck({
           )}
         </div>
 
-        {error && <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
+        {error && <p role="alert" className="text-[0.8125rem] font-semibold" style={{ color: 'var(--danger)' }}>{error}</p>}
+
+        {state && !busy && connectionNote && <p className="mb-3 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{connectionNote}</p>}
 
         {busy && progress && (
           <div className="mb-3">
             <div className="h-2 overflow-hidden rounded-full" style={{ background: 'var(--line)' }}>
               <div
                 className="h-full rounded-full"
-                style={{ width: `${pct}%`, background: 'var(--accent)', transition: 'width 300ms ease' }}
+                style={{ width: `${pct}%`, background: 'var(--accent)' }}
               />
             </div>
             <p role="status" className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -285,9 +291,9 @@ export default function LivePriceCheck({
         {!state && !busy && !error && (
           <Card className="text-center py-6">
             <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {items.length
-                ? 'Checks every item on your list across every shop Forq knows. Results are cached for three hours, so checking again is cheap.'
-                : 'Add items to your list first.'}
+              {!items.length
+                ? 'Add items to your list first.'
+                : connectionNote || 'Checks every item on your list across every shop Forq knows. Results are cached for three hours, so checking again is cheap.'}
             </p>
           </Card>
         )}

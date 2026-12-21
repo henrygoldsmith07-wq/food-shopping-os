@@ -94,7 +94,7 @@ export default function WeekRecoveryPreview({ recovery, onApply, onUndo, goTab }
       )}
       {notice && (
         <div className="mt-2">
-          <UndoNotice message={notice} onUndo={undo} />
+          <UndoNotice message={notice} onUndo={undo} onDismiss={() => setNotice('')} />
         </div>
       )}
     </section>

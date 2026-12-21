@@ -67,7 +67,23 @@ export const expiringSoon = (pantry = [], within = 3, today = dayStamp()) =>
     .filter((p) => p.expiry && daysUntil(p.expiry, today) <= within)
     .sort((a, b) => daysUntil(a.expiry, today) - daysUntil(b.expiry, today));
 
-export const runningLow = (pantry = []) => pantry.filter((p) => p.low);
+/**
+ * Low stock: the household's own flag, plus a per-product minimum ("always
+ * keep at least N"). The minimum compares the quantity's leading number —
+ * "1 bag" against "keep 3" reads as 1 against 3. A row with no number at all
+ * stays honest and unflagged rather than guessed.
+ */
+export const belowMinStock = (p) => {
+  const min = Number(p?.minStock);
+  if (!Number.isFinite(min) || min < 1) return false;
+  const have = Number.parseFloat(String(p?.qty ?? ''));
+  return Number.isFinite(have) && have < min;
+};
+
+/** One reader for "this row is low": the manual flag or a breached minimum. */
+export const pantryLow = (p) => Boolean(p?.low) || belowMinStock(p);
+
+export const runningLow = (pantry = []) => pantry.filter((p) => p.low || belowMinStock(p));
 
 /** How sure we are that this row is still in the kitchen. Defaults to definite for old rows. */
 export const PANTRY_CONFIDENCE = ["definite", "probable", "unknown"];
@@ -154,125 +170,22 @@ export const pantryUncertaintyLabel = (item, today = dayStamp()) => {
   const evidence = pantryEvidenceConfidence(item, today);
   const c = evidence.level;
   const a = amountConfidence(item);
-  if (c === "unknown") return "unknown — not counted in coverage";
-  if (c === "probable") return "probably have" + (evidence.decayed ? " · confirm" : "") + (a === "unknown" ? " · amount unknown" : a === "approximate" ? " · amount approx." : "");
-  if (item?.low) return "running low" + (a === "unknown" ? " · amount unknown" : "");
-  return "definitely have" + (a === "exact" ? " · amount known" : a === "unknown" ? " · amount unknown" : " · amount approx.");
+  const minimumNote = belowMinStock(item) ? " · below minimum" : "";
+  if (c === "unknown") return "unknown — not counted in coverage" + minimumNote;
+  if (c === "probable") return "probably have" + (evidence.decayed ? " · confirm" : "") + (a === "unknown" ? " · amount unknown" : a === "approximate" ? " · amount approx." : "") + minimumNote;
+  if (item?.low) return "running low" + (a === "unknown" ? " · amount unknown" : "") + minimumNote;
+  return "definitely have" + (a === "exact" ? " · amount known" : a === "unknown" ? " · amount unknown" : " · amount approx.") + minimumNote;
 };
 // Exclude unknown-confidence rows from pantry-aware coverage so recommendations don't assume a perfect pantry
 
 
 export const leftovers = (pantry = []) => pantry.filter((p) => p.cat === 'Leftovers');
 
-/* ---------- Freshness: bought / opened / frozen ---------- */
 
-/** Days since an item was bought (null when no date was recorded). */
-export const daysSince = (stamp, today = dayStamp()) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(stamp || '') ? Math.max(0, Math.round((new Date(`${today}T12:00:00`) - new Date(`${stamp}T12:00:00`)) / DAY_MS)) : null;
+/* Freshness rules (bought/opened/frozen) live next door; re-exported so the
+   kitchen surface stays one import for every caller. */
+export * from './kitchen-freshness.js';
 
-/** How long an item has been open — the clock that matters for freshness. */
-export const openAge = (item, today = dayStamp()) => daysSince(item?.openedDate, today);
-
-export const purchaseAge = (item, today = dayStamp()) => daysSince(item?.purchaseDate || item?.addedAt, today);
-
-/**
- * How long an item stays good once opened, per category — an everyday rule of
- * thumb (milk ~5 days, opened sauce ~3 weeks), stated as such, never as a
- * hard food-safety claim.
- */
-export const OPENED_DAYS = {
-  'Dairy & eggs': 5,
-  Fresh: 4,
-  Meat: 2,
-  Fish: 2,
-  'Tins & jars': 21,
-  'Sauces & oils': 21,
-  'Baking & dry': 60,
-  Leftovers: 3,
-  Drinks: 7,
-  'Herbs & spices': 90,
-};
-
-export const OPENED_LABEL = {
-  'Dairy & eggs': '5 days',
-  Fresh: '4 days',
-  Meat: '2 days',
-  Fish: '2 days',
-  'Tins & jars': '3 weeks',
-  'Sauces & oils': '3 weeks',
-  'Baking & dry': '2 months',
-  Leftovers: '3 days',
-  Drinks: '1 week',
-  'Herbs & spices': '3 months',
-};
-
-/** Human wording for the frozen quality windows, matched to FROZEN_DAYS. */
-export const FROZEN_LABEL = {
-  Meat: '3 months',
-  Fish: '3 months',
-  Fresh: '4 months',
-  Bread: '2 months',
-  'Baking & dry': '6 months',
-  Leftovers: '2 months',
-  'Dairy & eggs': '2 months',
-  Drinks: '3 months',
-  'Herbs & spices': '6 months',
-};
-
-/** How long frozen food keeps its quality, per category. */
-export const FROZEN_DAYS = {
-  Meat: 90,
-  Fish: 90,
-  Fresh: 120,
-  Bread: 60,
-  'Tins & jars': null, // not frozen
-  'Baking & dry': 180,
-  Leftovers: 60,
-  'Dairy & eggs': 60,
-  Drinks: 90,
-  'Herbs & spices': 180,
-};
-
-export const freezerDays = (item, today = dayStamp()) =>
-  item?.location === 'Freezer' ? daysSince(item?.frozenAt || item?.purchaseDate || item?.addedAt, today) : null;
-
-/**
- * An honest freshness read for one row: what we know, and whether it says
- * "fine", "getting old" or "past it". Never a food-safety claim — a date the
- * user didn't record is reported as unknown, not assumed.
- */
-export const freshnessOf = (item, today = dayStamp()) => {
-  const frozen = freezerDays(item, today);
-  if (frozen !== null) {
-    const limit = FROZEN_DAYS[item?.cat] ?? 90;
-    if (limit === null) return { kind: 'not-frozen', label: 'Not usually frozen — move to the fridge.' };
-    const left = limit - frozen;
-    return {
-      kind: left < 0 ? 'past' : left <= 14 ? 'soon' : 'fine',
-      label: left < 0
-        ? `Frozen ${frozen} days — past the ${FROZEN_LABEL[item?.cat] || '3 months'} rule of thumb.`
-        : `Frozen ${frozen} days · about ${left} days of quality left.`,
-    };
-  }
-  const opened = openAge(item, today);
-  if (opened !== null) {
-    const limit = OPENED_DAYS[item?.cat] ?? 7;
-    const left = limit - opened;
-    return {
-      kind: left < 0 ? 'past' : left <= 1 ? 'soon' : 'fine',
-      label: left < 0
-        ? `Opened ${opened} days ago — past the ~${OPENED_LABEL[item?.cat] || '1 week'} rule of thumb.`
-        : opened === 0
-          ? 'Opened today.'
-          : `Opened ${opened} days ago · about ${left} day${left === 1 ? '' : 's'} left.`,
-    };
-  }
-  const bought = purchaseAge(item, today);
-  if (bought === null) return { kind: 'unknown', label: 'No date recorded.' };
-  return bought === 0
-    ? { kind: 'fine', label: 'Bought today.' }
-    : { kind: 'fine', label: `Bought ${bought} day${bought === 1 ? '' : 's'} ago.` };
-};
 
 const money = (value) => Math.round(value * 100) / 100;
 

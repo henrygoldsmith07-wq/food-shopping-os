@@ -4,8 +4,8 @@ import WasteCauseCard from './WasteCauseCard.jsx';
 import { useApp } from '../lib/store.jsx';
 import { cx, gbp, expiryStatus } from '../lib/utils.js';
 import {
-  daysUntil, expiringSoon, pantryAnalytics, pantryAvailability, pantryConfidenceLevel,
-  pantryTruthLabel, pantryTruthTone, pantryUncertaintyLabel, pantryValue,
+  belowMinStock, daysUntil, expiringSoon, pantryAnalytics, pantryAvailability, pantryConfidenceLevel,
+  pantryTruthLabel, pantryTruthTone, pantryUncertaintyLabel, pantryValue, runningLow,
 } from '../lib/kitchen.js';
 import { expiryBuckets } from '../lib/shopping.js';
 import { CATEGORIES, DEFAULT_CATEGORY, DEFAULT_LOCATION, LOCATIONS } from '../data/pantry.js';
@@ -71,12 +71,15 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
 
   const items = useMemo(() => {
     let list = app.pantry;
+    // The warning and bulk action also use belowMinStock. Keep this filter in
+    // sync without changing pantryAvailability, which recipe maths relies on.
+    const statusFor = (p) => belowMinStock(p) ? 'running_low' : pantryAvailability(p, app.day);
     if (location !== 'All') list = list.filter((p) => p.location === location);
     if (category !== 'All') list = list.filter((p) => p.cat === category);
-    if (status === 'low') list = list.filter((p) => pantryAvailability(p, app.day) === 'running_low');
-    if (status === 'unknown') list = list.filter((p) => pantryAvailability(p, app.day) === 'unknown');
-    if (status === 'sufficient') list = list.filter((p) => pantryAvailability(p, app.day) === 'confirmed_sufficient');
-    if (status === 'probable') list = list.filter((p) => pantryAvailability(p, app.day) === 'probably_available');
+    if (status === 'low') list = list.filter((p) => statusFor(p) === 'running_low');
+    if (status === 'unknown') list = list.filter((p) => statusFor(p) === 'unknown');
+    if (status === 'sufficient') list = list.filter((p) => statusFor(p) === 'confirmed_sufficient');
+    if (status === 'probable') list = list.filter((p) => statusFor(p) === 'probably_available');
     if (status === 'expiring') list = list.filter((p) => p.expiry && daysUntil(p.expiry, app.day) <= 7);
     if (status === 'undated') list = list.filter((p) => !p.expiry);
     if (status === 'dated') list = list.filter((p) => p.expiry);
@@ -95,6 +98,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
   }, [app.pantry, app.day, location, category, query, status, sort]);
 
   const expiring = expiringSoon(app.pantry, 3, app.day);
+  const lowItems = runningLow(app.pantry);
   const buckets = useMemo(
     () => expiryBuckets(app.pantry, (stamp) => daysUntil(stamp, app.day)),
     [app.pantry, app.day],
@@ -132,6 +136,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         key={removed?.at || 'idle'}
         message={removed ? `${removed.name} removed from your pantry.` : ''}
         onUndo={removed ? undoRemove : null}
+        onDismiss={() => setRemoved(null)}
       />
       {/* Receipt-ticket rows (docs/DESIGN.md): the pantry position worked
           out like a receipt instead of three boxed KPI cards. */}
@@ -224,15 +229,18 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               </p>
               <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
                 {bucket.items.map(({ item, days }) => (
-                  <div key={item.id} className="flex items-center gap-3 p-3">
+                  // flex-wrap + rem basis: the two shrink-0 action buttons
+                  // used to crush the text column to 0px (proven at 320px
+                  // normal text and at 200% text), hiding the date line.
+                  <div key={item.id} className="flex flex-wrap items-center gap-3 p-3">
                     <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-12">
                       <p className="font-bold text-[0.9375rem] truncate">{item.name}</p>
-                      <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                      <p className="text-[0.75rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                         {pantryUncertaintyLabel(item, app.day)}{days !== null ? ` · ${item.expiryEstimated ? 'est. ' : ''}${expiryStatus(days).label}` : ''}{item.cost > 0 ? ` · ${gbp(item.cost, { always: true })}` : ''}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {typeof onPlan === 'function' && (
                         <button
                           type="button"
@@ -316,12 +324,14 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             </select>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
+          {/* role="group" so the aria-label is valid (axe aria-prohibited-attr)
+              and screen readers announce the chip row as a labelled group. */}
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label="Pantry locations">
             {['All', ...LOCATIONS].map((loc) => (
               <Chip key={loc} active={location === loc} onClick={() => setLocation(loc)}>{loc}</Chip>
             ))}
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" aria-label="Pantry categories">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label="Pantry categories">
             {['All', ...CATEGORIES].map((cat) => (
               <Chip key={cat} active={category === cat} onClick={() => setCategory(cat)}>{cat}</Chip>
             ))}
@@ -381,14 +391,14 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             ))}
           </Card>
 
-          {app.pantry.some((p) => p.low) && (
+          {lowItems.length > 0 && (
             <button
-              onClick={() => app.addToList(app.pantry.filter((p) => p.low).map((p) => ({ name: p.name, emoji: p.emoji, qty: p.qty })))}
+              onClick={() => app.addToList(lowItems.map((p) => ({ name: p.name, emoji: p.emoji, qty: p.qty })))}
               className="press w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
               style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
             >
               <span className="inline-flex items-center gap-1.5">
-                <ShoppingCart size={15} /> Add {app.pantry.filter((p) => p.low).length} low items to the shopping list
+                <ShoppingCart size={15} /> Add {lowItems.length} low items to the shopping list
               </span>
             </button>
           )}

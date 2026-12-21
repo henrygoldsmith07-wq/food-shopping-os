@@ -48,7 +48,7 @@ const ROWS = [
   // ---- Condiments and sauces ----
   ['soy-sauce', 'Soy sauce', '🍶', [53, 5.5, 4.9, 0.1, 0.8, 0.4, 0, 16.3], 15, ['condiment', 'world'], null, 'ml'],
   ['balsamic-vinegar', 'Balsamic vinegar', '🍶', [88, 0.5, 17, 0, 0, 15, 0, 0.06], 15, ['condiment'], null, 'ml'],
-  ['white-wine-vinegar', 'White wine vinegar', '🍶', [19, 0.1, 0.4, 0, 0, 0.4, 0, 0.02], 15, ['condiment'], null, 'ml'],
+  ['white-wine-vinegar', 'White wine vinegar', '🍶', [19, 0.1, 0.4, 0, 0, 0.4, 0, 0.02, 1.5], 15, ['condiment'], null, 'ml'],
   ['wholegrain-mustard', 'Mustard, wholegrain', '🌭', [140, 8, 5.5, 9.5, 5, 2.5, 0.6, 3.5], 10, ['condiment'], null],
   ['tomato-ketchup-generic', 'Tomato ketchup', '🍅', [102, 1.2, 23.2, 0.1, 0.8, 22.8, 0.1, 1.8], 15, ['condiment'], null],
   ['brown-sauce-generic', 'Brown sauce', '🍶', [122, 1, 28, 0.2, 0.9, 23, 0.1, 2.1], 15, ['condiment'], null],
@@ -73,7 +73,7 @@ const ROWS = [
   ['baking-powder', 'Baking powder', '🧁', [97, 0.1, 23.2, 0, 0.2, 0, 0, 25], 3, ['baking', 'store-cupboard'], null],
   ['cornflour', 'Cornflour', '🌽', [354, 0.3, 85, 0.1, 0.9, 0, 0, 0.01], 10, ['baking', 'store-cupboard'], null],
   ['dried-yeast', 'Yeast, dried active', '🍞', [325, 40.4, 22.1, 7.6, 26.9, 0, 1, 0.13], 7, ['baking', 'store-cupboard'], null],
-  ['vanilla-extract', 'Vanilla extract', '🍦', [288, 0.1, 12.7, 0.1, 0, 12.7, 0, 0.01], 5, ['baking', 'store-cupboard', 'alcohol'], null, 'ml'],
+  ['vanilla-extract', 'Vanilla extract', '🍦', [288, 0.1, 12.7, 0.1, 0, 12.7, 0, 0.01, 27.7], 5, ['baking', 'store-cupboard', 'alcohol'], null, 'ml'],
   ['desiccated-coconut', 'Desiccated coconut', '🥥', [604, 5.6, 6.4, 62, 16.3, 6.4, 54, 0.09], 15, ['baking', 'store-cupboard'], null],
 
   // ---- Tins, jars and stock ----

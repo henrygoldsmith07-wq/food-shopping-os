@@ -12,7 +12,7 @@ import {
   applySwap, dislikeSwapsFor, makeItFit, makeItFitGoal, nutritionConfidence, safeExternalUrl, scaleRecipe,
 } from '../lib/recipe-tools.js';
 import { explainRecommendation } from '../lib/recommend.js';
-import { Card, Ring, Pill, FoodArt, Chip } from './ui.jsx';
+import { Card, Ring, Pill, Chip } from './ui.jsx';
 import { RecipeFolderPicker } from './RecipeFolders.jsx';
 import RecipeIngredients from './RecipeIngredients.jsx';
 import { Glyph } from './icons.jsx';
@@ -105,7 +105,6 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
     app.saveRecipe({ ...base, servings: original.servings || 1 });
     setSaved(true);
   };
-
   const addMissing = () => {
     if (!canShop) return;
     if (addedMissing) {
@@ -131,16 +130,15 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
 
   return (
     <div className="pb-8">
-      <div className="relative">
-        <FoodArt
-          recipe={recipe}
-          alt={`${recipe.name} recipe icon`}
-          className="h-56 w-full"
-        />
+      {/* Menu-slip header (docs/DESIGN.md): the dish leads. The old 224px art
+          banner was a centred glyph on a grey field, so the name sat below the
+          fold on a phone while saying nothing. Back and favourite now sit in a
+          plain row above the same ticket working-out the recipe cards show. */}
+      <div className="flex items-center justify-between px-5 pt-4">
         <button
           onClick={onClose}
           aria-label="Close"
-          className="tap press absolute top-4 left-4 flex h-9 w-9 items-center justify-center rounded-full border"
+          className="tap press flex h-9 w-9 items-center justify-center rounded-full border"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         >
           <ChevronLeft size={18} strokeWidth={2.4} />
@@ -150,7 +148,7 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
           aria-label={fav ? 'Unfavourite' : 'Favourite'}
           aria-pressed={fav}
           className={cx(
-            'tap press favourite-button absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border',
+            'tap press favourite-button flex h-8 w-8 items-center justify-center rounded-full border',
             fav && 'is-favourite',
           )}
           style={{
@@ -168,15 +166,38 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
         </button>
       </div>
 
-      <div className="px-5 -mt-6 relative space-y-4">
+      <div className="px-5 mt-3 space-y-4">
         <Card className="">
           <div className="flex items-start justify-between gap-2">
             <h1 className="text-[1.25rem] font-extrabold leading-tight">{recipe.name}</h1>
             <Pill tone="accent">{nutrition.kind === 'estimated' ? '≈' : ''}{recipe.kcal} kcal</Pill>
           </div>
           <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-            {recipe.cuisine} · serves {recipe.servings} · {gbp(recipe.costPerServing, { always: true })}/serving
+            {recipe.cuisine} · serves {recipe.servings}
           </p>
+          {/* The menu-slip working-out, in the header card: what you already
+              have and what a serving costs, before any scrolling. Same wording
+              and honest missing-cost line as the recipe cards. */}
+          <div className="mt-3 space-y-1 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
+            {recipe.ingredients.length > 0 && (
+              <p className="ticket-row text-[0.8125rem] font-semibold">
+                <span style={{ color: 'var(--muted)' }}>You have</span>
+                <span className="ticket-leader" aria-hidden="true" />
+                <span className="ticket-value" style={{ color: havePantry === recipe.ingredients.length ? 'var(--good-deep)' : 'var(--ink)' }}>
+                  {havePantry === recipe.ingredients.length ? `all ${recipe.ingredients.length}` : `${havePantry} of ${recipe.ingredients.length}`}
+                </span>
+              </p>
+            )}
+            {Number(recipe.costPerServing) > 0 ? (
+              <p className="ticket-row text-[0.8125rem] font-semibold">
+                <span style={{ color: 'var(--muted)' }}>Per serving</span>
+                <span className="ticket-leader" aria-hidden="true" />
+                <span className="ticket-value" style={{ color: 'var(--ink)' }}>{gbp(recipe.costPerServing, { always: true })}</span>
+              </p>
+            ) : (
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Cost estimate unavailable</p>
+            )}
+          </div>
           {recipe.sharedBy && (
             <p className="mt-1 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
               Shared with you by {recipe.sharedBy}.
@@ -465,7 +486,12 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
           className="press w-full rounded-xl py-4 text-[1rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: 'var(--shadow-lg)' }}
         >
-          <span className="inline-flex items-center gap-2"><ChefHat size={18} /> Start cooking mode</span>
+          <span className="inline-flex items-center gap-2">
+            <ChefHat size={18} />
+            {app.cookProgress?.recipeId === recipe.id && Number(app.cookProgress.step) > 0
+              ? `Resume cooking · step ${Number(app.cookProgress.step) + 1} of ${recipe.steps.length}`
+              : 'Start cooking mode'}
+          </span>
         </button>
       </div>
     </div>

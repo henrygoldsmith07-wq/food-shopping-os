@@ -12,7 +12,6 @@ import {
 import { PLANNING_STRATEGIES, strategyComparison, strategyFor } from '../lib/planning-strategies.js';
 import { formatCookTime, gbp } from '../lib/utils.js';
 import { Card, FoodArt, Pill, Stepper } from './ui.jsx';
-import { recordProductEvent } from '../lib/product-analytics.js';
 
 /** Stable empty swap map, so the proposal memo is not invalidated every render. */
 const NO_SWAPS = Object.freeze({});
@@ -120,11 +119,6 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
       removeSlots: [...eatingOut].map((date) => ({ date, slot: 'dinner' })),
     });
     setAcceptedMealCount(entries.length);
-    recordProductEvent('autopilot_week_accepted', {
-      meals: entries.length,
-      people: proposal.portions,
-      eatingOut: eatingOut.size,
-    }, undefined, app);
     setAccepted(true);
     setStatus(entries.length === 0
       ? eatingOut.size

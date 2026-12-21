@@ -33,8 +33,6 @@ import { vaultActions } from './vault-actions.js';
 import { receiptActions, shoppingActions } from './shopping-actions.js';
 import { normalisePriceAlertConfig } from './price-alerts.js';
 import { COUPON_KINDS, LOYALTY_PROGRAMMES, normaliseCoupon } from './coupons.js';
-import { duplicatePurchaseCheck } from './shopping-intelligence.js';
-import { compareBaskets } from './basket-optimizer.js';
 import { applyWasteLearning, wasteLearningProfile } from './waste-learning.js';
 import { upsertPredictions } from './shopping-predictions.js';
 import { predictionActions } from './prediction-feedback.js';
@@ -279,7 +277,6 @@ export function useStoreApi({
       // recorder: checked-rows flow and domain commands keep one shape).
       ...offerActions(set, latest),
       ...predictionActions(set),
-      compareBaskets: (items, offersByStore, options) => compareBaskets(items, offersByStore, options),
       wasteLearningProfile: () => wasteLearningProfile({
         purchases: latest.current.shops || [],
         waste: latest.current.waste || [],

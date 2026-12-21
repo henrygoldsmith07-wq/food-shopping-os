@@ -10,7 +10,6 @@
 import { AISLE_ORDER, guessAisle, RECIPE_AISLE } from '../data/stores.js';
 
 const UNFILED = new Set([undefined, null, '', 'Other', RECIPE_AISLE]);
-import { dayStamp } from './kitchen-dates.js';
 import { priceHistory } from './kitchen-spending.js';
 import { mergeQtys } from './pantry.js';
 import { entityKey } from './aliases.js';
@@ -174,6 +173,39 @@ export const groupForStore = (items = [], { store = null, routes = {}, memory = 
   return [...map.entries()].filter(([, list]) => list.length);
 };
 
+/**
+ * The dish a list row is for, if the row knows. Current-plan allocations come
+ * first (they are recomputed from the plan you have now), then the recipes the
+ * row was generated from, then the older single `fromRecipe` the row may carry.
+ * A hand-added, scanned or favourited row has none of these and gets `null` —
+ * "no dish attached" is an honest bucket, not a guessed one.
+ */
+export const dishForListItem = (item) => {
+  const allocation = (Array.isArray(item?.allocations) ? item.allocations : [])
+    .find((row) => row && (row.meal || row.recipe));
+  if (allocation) return allocation.meal || allocation.recipe;
+  const sources = (Array.isArray(item?.sourceRecipes) ? item.sourceRecipes : []).filter(Boolean);
+  if (sources.length) return sources[0];
+  return item?.fromRecipe || null;
+};
+
+/**
+ * Group a list by the dish each row is for (Paprika's by-recipe view, Mealie's
+ * linked-recipe labels), in the order dishes first appear on the list. A row
+ * shared by two dishes appears once, under its first dish; its "Why am I
+ * buying this?" details still list every meal that needs it. Rows with no dish
+ * keep their own final group so nothing disappears from the list.
+ */
+export const groupByDish = (items = []) => {
+  const groups = new Map();
+  for (const item of Array.isArray(items) ? items : []) {
+    const label = dishForListItem(item) || 'No dish attached';
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(item);
+  }
+  return [...groups.entries()];
+};
+
 /** The aisle sequence you ticked items off in — your route through that shop. */
 export const routeFromTicks = (items = []) => {
   const ticked = items
@@ -284,128 +316,10 @@ export const rowsOverHeadroom = (items = [], { headroom = 0 } = {}) => {
   return keys;
 };
 
-/* ---------- Pantry: what's going off, what ran out ---------- */
 
-export const EXPIRY_BUCKETS = [
-  { id: 'gone', label: 'Past its date', within: -1 },
-  { id: 'today', label: 'Today or tomorrow', within: 1 },
-  { id: 'soon', label: 'Within three days', within: 3 },
-  { id: 'week', label: 'This week', within: 7 },
-];
-
-/** Pantry items grouped by how urgent they are, soonest first. */
-export const expiryBuckets = (pantry = [], daysUntil) => {
-  const dated = pantry.filter((p) => p.expiry).map((p) => ({ item: p, days: daysUntil(p.expiry) }));
-  return EXPIRY_BUCKETS
-    .map((bucket, i) => {
-      const from = i === 0 ? -Infinity : EXPIRY_BUCKETS[i - 1].within;
-      return {
-        ...bucket,
-        items: dated
-          .filter((d) => d.days > from && d.days <= bucket.within)
-          .sort((a, b) => a.days - b.days),
-      };
-    })
-    .filter((b) => b.items.length);
-};
-
-/** What throwing food away has cost you, from the items you binned. */
-export const wasteSummary = (waste = []) => ({
-  count: waste.length,
-  cost: round2(waste.reduce((sum, w) => sum + (Number(w.cost) || 0), 0)),
-  worst: [...waste].sort((a, b) => (b.cost || 0) - (a.cost || 0))[0] || null,
-});
-
-/**
- * Things you buy again and again but haven't got in — read off your own
- * receipts, never a generic "people also buy" list.
- * Pantry truth: probably_available and confirmed_sufficient count as have;
- * running_low / unknown / confirmed_insufficient do not suppress the suggestion.
- */
-export const restockSuggestions = (shops = [], pantry = [], list = [], limit = 6) => {
-  const pantryCovered = new Set(
-    pantry
-      .filter((row) => {
-        const c = String(row.confidence || "definite").toLowerCase();
-        if (c === "unknown") return false;
-        if (row.low) return false;
-        // Probable counts; definite counts even when the amount wasn't recorded.
-        return true;
-      })
-      .map((p) => key(p.name)),
-  );
-  const have = new Set([...pantryCovered, ...list.map((i) => key(i.name))]);
-  const counts = new Map();
-  for (const shop of shops) {
-    for (const item of shop.items || []) {
-      const k = key(item.name);
-      if (have.has(k)) continue;
-      const found = counts.get(k) || { name: item.name, emoji: item.emoji, times: 0, last: '' };
-      found.times += 1;
-      // An undated shop still counts as a purchase but cannot say when.
-      const when = typeof shop.date === 'string' ? shop.date : '';
-      found.last = when > found.last ? when : found.last;
-      counts.set(k, found);
-    }
-  }
-  return [...counts.values()]
-    .filter((c) => c.times >= 2)
-    .sort((a, b) => b.times - a.times || String(b.last).localeCompare(String(a.last)))
-    .slice(0, limit);
-};
-
-/* ---------- Recurring staples ---------- */
-
-/**
- * Staples you buy on a rhythm, read off your own shop history. An item counts
- * as a staple when bought at least three times; its cadence is the average gap
- * between the most recent three purchases. `dueNow` means you're within 20%
- * of the cadence (a short heads-up before you run out) and it isn't in the
- * pantry or on the list.
- */
-export const recurringStaples = (shops = [], pantry = [], list = [], { today = '' } = {}) => {
-  const purchases = new Map(); // key -> [{date}]
-  for (const shop of [...shops].filter((s) => typeof s?.date === 'string' && s.date).sort((a, b) => a.date.localeCompare(b.date))) {
-    for (const item of shop.items || []) {
-      const k = key(item.name);
-      if (!k) continue;
-      if (!purchases.has(k)) purchases.set(k, { name: item.name, emoji: item.emoji, dates: [] });
-      purchases.get(k).dates.push(shop.date);
-    }
-  }
-  const have = new Set([
-    ...pantry.map((p) => key(p.name)),
-    ...list.map((i) => key(i.name)),
-  ]);
-  const gapDays = (dates) => {
-    const recent = dates.slice(-3);
-    if (recent.length < 2) return null;
-    const gaps = recent.slice(1).map((date, i) =>
-      Math.round((new Date(`${date}T12:00:00`) - new Date(`${recent[i]}T12:00:00`)) / 86400000));
-    return Math.max(1, Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length));
-  };
-  const todayKey = today || (typeof dayStamp === 'function' ? dayStamp() : '');
-  const out = [];
-  for (const row of purchases.values()) {
-    if (row.dates.length < 3 || have.has(key(row.name))) continue;
-    const last = row.dates[row.dates.length - 1];
-    const cadence = gapDays(row.dates);
-    if (cadence === null) continue;
-    const since = todayKey
-      ? Math.round((new Date(`${todayKey}T12:00:00`) - new Date(`${last}T12:00:00`)) / 86400000)
-      : null;
-    out.push({
-      name: row.name,
-      emoji: row.emoji,
-      times: row.dates.length,
-      lastBought: last,
-      cadence,
-      since: since ?? null,
-      dueNow: since !== null && since >= cadence * 0.8,
-    });
-  }
-  return out.sort((a, b) => Number(b.dueNow) - Number(a.dueNow) || (a.since ?? 0) - (b.since ?? 0));
-};
+/* Pantry-derived helpers (expiry buckets, restock, staples) live next door;
+   re-exported so the shopping surface stays one import. */
+export * from './shopping-pantry.js';
 
 /* ---------- Honest deals ---------- */
 

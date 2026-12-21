@@ -8,7 +8,8 @@
 
 import { substitutesFor } from '../data/substitutions.js';
 import { aisleFor, groupForStore, shoppingNameKey } from './shopping.js';
-import { canonicalName, sameIngredient } from './aliases.js';
+import { canonicalName } from './aliases.js';
+import { duplicatePurchaseCheck, namesMatch } from './duplicate-purchase.js';
 import { priceHistory } from './kitchen.js';
 import { compareUnitPrices, unitPriceOf } from './measure.js';
 import { rankSubstitutions as rankIntelligentSubstitutions } from './intelligent-substitutions.js';
@@ -120,39 +121,7 @@ export const priceChangeFor = (name, shops = []) => {
   };
 };
 
-const namesMatch = (left, right, learnedAliases = {}) =>
-  sameIngredient(left, right, learnedAliases) || shoppingNameKey(left) === shoppingNameKey(right);
-
-const recentlyPurchased = (name, shops = [], today = '', recentDays = 3, learnedAliases = {}) => {
-  if (!today) return null;
-  const todayTime = new Date(`${today}T12:00:00`).getTime();
-  return [...shops].reverse().flatMap((shop) => (shop.items || []).map((item) => ({ shop, item })))
-    .find(({ shop, item }) => {
-      if (!namesMatch(name, item.name, learnedAliases)) return false;
-      const date = new Date(`${shop.date}T12:00:00`).getTime();
-      const age = Math.round((todayTime - date) / 86400000);
-      return Number.isFinite(age) && age >= 0 && age <= recentDays;
-    }) || null;
-};
-
-/** Guard the list and the till against an accidental second purchase. */
-export const duplicatePurchaseCheck = (item = {}, {
-  list = [], shops = [], today = '', excludeId = null, recentDays = 3, learnedAliases = {},
-} = {}) => {
-  const exactOnList = (list || []).find((row) => row.id !== excludeId && namesMatch(item.name, row.name, learnedAliases)) || null;
-  const recent = recentlyPurchased(item.name, shops, today, recentDays, learnedAliases);
-  return {
-    duplicate: Boolean(exactOnList),
-    exactOnList,
-    recentlyPurchased: recent ? { name: recent.item.name, date: recent.shop.date, store: recent.shop.store } : null,
-    level: exactOnList ? 'blocked' : recent ? 'warning' : 'clear',
-    message: exactOnList
-      ? `Already on your list as “${exactOnList.name}”.`
-      : recent
-        ? `Bought ${recent.item.name} at ${recent.shop.store || 'your last shop'} on ${recent.shop.date}; check before buying it again.`
-        : '',
-  };
-};
+export { duplicatePurchaseCheck };
 
 export const duplicatePurchaseWarnings = (items = [], options = {}) =>
   items.map((item) => ({ item, check: duplicatePurchaseCheck(item, options) }))
@@ -256,3 +225,46 @@ export const shoppingInsightFor = (item = {}, { shops = [], pantry = [], list = 
   aisle: aisleFor(item.name, memory),
   routePosition: orderShoppingList([item], { store, routes, memory })[0]?.aisleIndex ?? null,
 });
+
+// Share one pass across list rows and prices, only while shopping.
+export const shoppingInsightsFor = (state) => {
+  const sharedDiets = [...new Set([
+    ...(state.diets || []),
+    ...(state.members || []).flatMap((member) => member.diets || []),
+  ])];
+  const sharedAllergies = [...new Set([
+    ...(state.allergies || []),
+    ...(state.members || []).flatMap((member) => member.allergies || []),
+  ])];
+  const sharedIntolerances = [...new Set([
+    ...(state.intolerances || []),
+    ...(state.members || []).flatMap((member) => member.intolerances || []),
+  ])];
+  const byId = {};
+  const byKey = {};
+  for (const item of state.shoppingList || []) {
+    const insight = shoppingInsightFor(item, {
+      shops: state.shops,
+      pantry: state.pantry,
+      list: state.shoppingList,
+      diets: sharedDiets,
+      allergies: sharedAllergies,
+      intolerances: sharedIntolerances,
+      today: state.day,
+      learnedAliases: state.aliasMemory,
+      store: item.store || '',
+      routes: state.storeRoutes,
+      memory: state.aisleMemory,
+    });
+    byId[item.id] = insight;
+    byKey[shoppingNameKey(item.name)] = insight;
+  }
+  return {
+    byId,
+    byKey,
+    shared: Boolean(state.members?.length || state.householdName),
+    offlineMode: Boolean(state.shoppingPreferences?.offlineMode),
+    lastChangedAt: Number(state.shoppingMeta?.lastChangedAt || 0),
+    lastChangedBy: state.shoppingMeta?.lastChangedBy || '',
+  };
+};

@@ -224,6 +224,17 @@ describe('recipe import', () => {
 });
 
 describe('custom foods', () => {
+  it('keeps a packet code as text, rejects collisions and leaves ordinary foods unlinked', () => {
+    const draft = { name: 'Oat bar', servingGrams: 50, kcal: 180 };
+    expect(makeCustomFood(draft).food).not.toHaveProperty('barcode');
+    const barcode = '00123456';
+    const { food } = makeCustomFood({ ...draft, barcode }, []);
+    expect(lookupBarcode(barcode, [food])).toBe(food);
+    expect(food.barcode).toBe(barcode);
+    expect(makeCustomFood({ ...draft, barcode }, [food]).food).toBeNull();
+    expect(makeCustomFood({ ...draft, barcode: '00000123456X' }, []).food).toBeNull();
+  });
+
   it('validates the form at the boundary', () => {
     expect(makeCustomFood({ name: 'x', servingGrams: 0, kcal: '' }).errors.length).toBe(3);
     expect(makeCustomFood({ name: 'Mum’s lasagne', servingGrams: 400, kcal: 620 }).errors).toHaveLength(0);

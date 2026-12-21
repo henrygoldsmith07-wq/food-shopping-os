@@ -22,6 +22,14 @@ export const cx = (...parts) => parts.filter(Boolean).join(' ');
 
 export const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
+/** Blank means unpriced; an entered price must be a finite number of 0 or more. */
+export const priceInputError = (value) => {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  const amount = Number(raw);
+  return Number.isFinite(amount) && amount >= 0 ? '' : 'Enter a price of 0 or more.';
+};
+
 /** Move one identified row directly before another without losing either. */
 export const moveBefore = (list = [], id, beforeId, key = (item) => item.id) => {
   const from = list.findIndex((item) => key(item) === id);

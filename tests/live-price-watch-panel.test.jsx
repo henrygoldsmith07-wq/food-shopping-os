@@ -86,4 +86,33 @@ describe('the watch panel', () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getByText(/next in about/)).toBeTruthy();
   });
+
+  it('explains a lost connection instead of showing the online empty prompt', () => {
+    show({ isOnline: false });
+    expect(screen.getByText(/No connection right now/)).toBeTruthy();
+    expect(screen.getByText(/recorded prices stay on this device/)).toBeTruthy();
+    expect(screen.queryByText(/Checks every item on your list across every shop/)).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('explains offline shopping mode without hiding locally available information', () => {
+    show({ isOnline: true, offlineMode: true });
+    expect(screen.getByText(/Live shop checks are paused while offline shopping mode is on/)).toBeTruthy();
+    expect(screen.getByText(/recorded prices remain available/)).toBeTruthy();
+    expect(screen.getByText(/turn off offline mode/)).toBeTruthy();
+    expect(screen.queryByText(/Checks every item on your list across every shop/)).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('announces a failed check and leaves the retry action available', async () => {
+    fetch.mockImplementation(() => Promise.reject(Object.assign(
+      new Error('Live price checking is switched off on this deployment.'),
+      { status: 503 },
+    )));
+    show({ isOnline: true });
+    fireEvent.click(screen.getByRole('button', { name: /Check all 1 item/ }));
+
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/switched off on this deployment/));
+    expect(screen.getByRole('button', { name: /Check all 1 item/ })).toBeTruthy();
+  });
 });

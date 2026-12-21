@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { spendByMonth, weekDates } from '../lib/kitchen.js';
-import { planStats } from '../lib/mealplan.js';
+import { planServingsTotal, planStats } from '../lib/mealplan.js';
 import { householdPortionsFor } from '../lib/portions.js';
 import { gbp } from '../lib/utils.js';
 import { Glyph } from './icons.jsx';
@@ -20,9 +20,10 @@ export default function BudgetPanel() {
   const [alertTarget, setAlertTarget] = useState('');
   const spend = useMemo(() => spendByMonth(app.shops, 6, app.day), [app.shops, app.day]);
   const effectivePeople = householdPortionsFor(app).portions;
-  const planned = planStats(app.plan, weekDates(app.day), { people: effectivePeople });
+  const planned = planStats(app.plan, weekDates(app.day), { people: effectivePeople, servings: app.planServings });
+  const totalServings = planServingsTotal(app.plan, weekDates(app.day), app.planServings, effectivePeople);
   const costPerMeal = planned.meals ? planned.cost / planned.meals : 0;
-  const costPerServing = planned.meals ? planned.cost / planned.meals / effectivePeople : 0;
+  const costPerServing = totalServings ? planned.cost / totalServings : 0;
   const anomalies = app.priceAnomalies;
 
   const saveBudgets = () => app.set({

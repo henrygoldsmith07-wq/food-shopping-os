@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup, waitFor, within } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { act, render, screen, fireEvent, cleanup, waitFor, within } from '@testing-library/react';
 import App from '../src/App.jsx';
 
 const onboard = () => {
@@ -68,6 +68,69 @@ describe('logging routes', () => {
     const sheet = dialogFor('Scan a barcode');
     fireEvent.change(within(sheet).getByLabelText('Barcode number'), { target: { value: '9999999999999' } });
     expect(within(sheet).getByText(/No product for 9999999999999/)).toBeDefined();
+  });
+
+  it('saves an unknown barcode once, then finds the food again by its exact number', () => {
+    openDiary();
+    const code = '0099999999999';
+    const scan = () => {
+      fireEvent.click(screen.getByText('Barcode'));
+      const scanner = within(dialogFor('Scan a barcode'));
+      fireEvent.change(scanner.getByLabelText('Barcode number'), { target: { value: code } });
+      return scanner;
+    };
+    const before = dayKcal();
+    fireEvent.click(scan().getByText('Create a custom food'));
+    const form = within(dialogFor('Create a custom food'));
+    const name = form.getByLabelText('Custom food name');
+    expect(document.activeElement).toBe(name);
+    const number = form.getByLabelText('Barcode number');
+    expect(number.value).toBe(code);
+    fireEvent.change(name, { target: { value: 'Pear oat bar' } });
+    fireEvent.change(form.getByLabelText(/Serving size/), { target: { value: '50' } });
+    fireEvent.change(form.getByLabelText(/^Calories/), { target: { value: '180' } });
+
+    for (const invalid of ['', '12345', '5000108000084']) {
+      fireEvent.change(number, { target: { value: invalid } });
+      fireEvent.click(form.getByText('Save food'));
+      expect(number.getAttribute('aria-invalid')).toBe('true');
+      expect(number.getAttribute('aria-describedby')).toBe(form.getByRole('alert').id);
+      expect(document.activeElement).toBe(number);
+      expect(name.value).toBe('Pear oat bar');
+    }
+    fireEvent.change(number, { target: { value: code } });
+    fireEvent.click(form.getByText('Save food'));
+    expect(dayKcal()).toBe(before);
+    const portion = within(dialogFor('How much?'));
+    fireEvent.click(portion.getByText(/Add 180 kcal to/));
+    expect(dayKcal()).toBe(before - 180);
+
+    const match = scan();
+    expect(match.getByText('Pear oat bar')).toBeDefined();
+    expect(match.getByText('Choose portion')).toBeDefined();
+    expect(match.queryByText('Create a custom food')).toBeNull();
+  });
+
+  it('keeps the typed packet code available for creation when an older scan finishes', async () => {
+    let finish;
+    const pending = new Promise((resolve) => { finish = resolve; });
+    vi.stubGlobal('BarcodeDetector', class { detect() { return pending; } });
+    vi.stubGlobal('createImageBitmap', async () => ({ close() {} }));
+    try {
+      openDiary();
+      fireEvent.click(screen.getByText('Barcode'));
+      const scanner = within(dialogFor('Scan a barcode'));
+      fireEvent.change(scanner.getByLabelText('Barcode image'), {
+        target: { files: [new File(['sample'], 'bar.png', { type: 'image/png' })] },
+      });
+      expect(scanner.getByText('Reading barcode…')).toBeDefined();
+      fireEvent.change(scanner.getByLabelText('Barcode number'), { target: { value: '9999999999999' } });
+      await act(async () => { finish([{ rawValue: '5000108000084' }]); });
+      fireEvent.click(scanner.getByText('Create a custom food'));
+      expect(within(dialogFor('Create a custom food')).getByLabelText('Barcode number').value).toBe('9999999999999');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('parses a spoken sentence into portions and logs them', () => {
@@ -168,9 +231,46 @@ describe('logging routes', () => {
     fireEvent.click(screen.getAllByText('+ Add food')[0]);
     const sheet = dialogFor('Add food');
     fireEvent.click(within(sheet).getByText('Quick add'));
+    fireEvent.click(within(sheet).getByText('Add calories'));
+    const calories = within(sheet).getByLabelText(/^Calories/);
+    expect(document.activeElement).toBe(calories);
+    expect(calories.getAttribute('aria-describedby')).toBe(within(sheet).getByRole('alert').id);
     fireEvent.click(within(sheet).getByText(/Full meal · 650/));
+    expect(within(sheet).queryByRole('alert')).toBeNull();
+    expect(calories.hasAttribute('aria-invalid')).toBe(false);
     fireEvent.click(within(sheet).getByText(/^Add 650 kcal$/));
     expect(screen.getAllByText('Quick add').length).toBeGreaterThan(0);
+  });
+
+  it('corrects a negative quick add amount before writing a single diary row', () => {
+    openDiary();
+    fireEvent.click(screen.getAllByText('+ Add food')[0]);
+    const sheet = within(dialogFor('Add food'));
+    fireEvent.click(sheet.getByText('Quick add'));
+    const protein = sheet.getByLabelText(/^Protein/);
+    fireEvent.click(sheet.getByText('Lunch'));
+    fireEvent.change(sheet.getByLabelText(/^Calories/), { target: { value: '275' } });
+    fireEvent.change(protein, { target: { value: '-2' } });
+    fireEvent.click(sheet.getByText('Add 275 kcal'));
+    expect(document.activeElement).toBe(protein);
+    expect(protein.getAttribute('aria-invalid')).toBe('true');
+    const error = sheet.getByRole('alert');
+    expect(error.textContent).toMatch(/protein/i);
+    expect(protein.getAttribute('aria-describedby')).toBe(error.id);
+    expect(sheet.getByText('Lunch').closest('button').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.change(protein, { target: { value: '12.5' } });
+    expect(protein.validity.valid).toBe(true);
+    expect(protein.hasAttribute('aria-describedby')).toBe(false);
+    expect(sheet.queryByRole('alert')).toBeNull();
+    fireEvent.click(sheet.getByText('Add 275 kcal'));
+    fireEvent.click(sheet.getByRole('button', { name: 'Close' }));
+    const rows = screen.getAllByText('Quick add');
+    expect(rows).toHaveLength(1);
+    fireEvent.click(rows[0]);
+    const edit = within(dialogFor('Adjust portion'));
+    expect(edit.getByLabelText(/^Protein/).value).toBe('12.5');
+    expect(edit.getByLabelText(/^Carbs/).value).toBe('');
+    expect(edit.getByLabelText(/^Calories/).value).toBe('275');
   });
 
   it('creates a custom food and offers it in My foods', () => {

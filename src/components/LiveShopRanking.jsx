@@ -81,7 +81,6 @@ export default function LiveShopRanking({ perRetailer = [], name }) {
                   width: `${Math.max(10, (magnitude(row) / dearest) * 100)}%`,
                   background: row.isCheapest ? 'var(--good)' : 'var(--accent)',
                   opacity: row.isCheapest ? 0.95 : 0.55,
-                  transition: 'width 500ms cubic-bezier(0.22,1,0.36,1)',
                 }}
               />
             </div>

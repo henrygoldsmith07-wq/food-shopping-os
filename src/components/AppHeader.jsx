@@ -7,12 +7,20 @@ import { hasQueuedCloud } from '../lib/cloud.js';
 import { downloadFile } from '../lib/notify.js';
 import { Pill } from './ui.jsx';
 
-const TITLES = {
+/**
+ * Header copy per tab. Exported for the navigation-registry test, which
+ * holds every non-home tab to a titled header.
+ */
+export const TITLES = {
   home: null, // This week says hello instead — it's the one screen that greets you
   plan: { title: 'Meal planner', eyebrow: 'Build your week' },
   log: { title: 'Food diary', eyebrow: 'Track meals and nutrition' },
   shop: { title: 'Shop', eyebrow: 'Your list, history and stores' },
   recipes: { title: 'Recipes', eyebrow: 'Find something worth cooking' },
+  // These two fell through to the home greeting, so two different screens
+  // answered to the same "Good evening, <name>" header.
+  cook: { title: 'Cook', eyebrow: 'Make the next meal' },
+  learn: { title: 'Learn', eyebrow: 'What Forq worked out from what happened' },
 };
 
 /**
@@ -164,7 +172,7 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
       )}
 
       {hasSyncStatus && !needsAttention && (
-        <div className={live || reconnecting ? 'mt-2' : 'sr-only'} aria-label={app.cloudStatus.message}>
+        <div className={live || reconnecting ? 'mt-2' : 'sr-only'} role="status">
           {live || reconnecting ? (
             <Pill tone={live ? 'accent' : 'muted'}>
               <SyncIcon size={12} className={reconnecting ? 'animate-spin' : undefined} />

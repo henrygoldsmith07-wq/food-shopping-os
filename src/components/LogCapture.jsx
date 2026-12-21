@@ -36,21 +36,30 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
   const [code, setCode] = useState('');
   const [message, setMessage] = useState('');
   const fileRef = useRef(null);
+  const scanRequest = useRef(0);
   const support = captureSupport();
 
+  useEffect(() => () => { scanRequest.current += 1; }, []);
+
   const scan = async (file) => {
+    const request = ++scanRequest.current;
     setPhase('scanning');
     setMessage('');
     try {
-      lookup(await detectBarcodeImage(file));
+      const value = await detectBarcodeImage(file);
+      if (request !== scanRequest.current) return;
+      lookup(value);
       navigator.vibrate?.(60);
     } catch (error) {
+      if (request !== scanRequest.current) return;
       setPhase('idle');
       setMessage(error.message);
     }
   };
 
   const lookup = (value) => {
+    scanRequest.current += 1;
+    setMessage('');
     setCode(value);
     if (!isBarcode(value)) return setPhase('idle');
     const hit = lookupBarcode(value, app.catalogue);
@@ -138,7 +147,7 @@ export function BarcodeScanner({ defaultMeal, onPick, onCreateCustom }) {
             Add it once as a custom food and the barcode search will find it next time.
           </p>
           <button
-            onClick={onCreateCustom}
+            onClick={() => onCreateCustom(code)}
             className="press mt-3 w-full rounded-xl border py-3 text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
           >
@@ -207,14 +216,32 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
   const [meal, setMeal] = useState(defaultMeal || mealForTime());
   const [message, setMessage] = useState('');
   const fileRef = useRef(null);
+  const sampleTimerRef = useRef(null);
+  const sampleRequestRef = useRef(0);
 
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
+  useEffect(() => () => {
+    sampleRequestRef.current += 1;
+    if (sampleTimerRef.current !== null) clearTimeout(sampleTimerRef.current);
+    sampleTimerRef.current = null;
+  }, []);
+
+  const cancelSample = () => {
+    sampleRequestRef.current += 1;
+    if (sampleTimerRef.current !== null) clearTimeout(sampleTimerRef.current);
+    sampleTimerRef.current = null;
+    setBusy(false);
+  };
 
   const analyse = (seed, url) => {
+    cancelSample();
+    const requestId = sampleRequestRef.current;
     setPreview(url);
     setBusy(true);
     setMessage('');
-    setTimeout(() => {
+    sampleTimerRef.current = setTimeout(() => {
+      if (requestId !== sampleRequestRef.current) return;
+      sampleTimerRef.current = null;
       setItems(recognisePlate(seed, app.catalogue));
       setBusy(false);
     }, 1200);
@@ -223,6 +250,7 @@ export function PhotoRecognise({ defaultMeal, onDone }) {
   const onFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    cancelSample();
     setPreview(URL.createObjectURL(file));
     setItems([]);
     setMessage('Photo added, but this offline build has no vision model to identify its pixels. Use the sample workflow or log the foods by search.');

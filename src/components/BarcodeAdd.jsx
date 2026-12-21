@@ -38,6 +38,7 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
     setPhase(hit ? 'found' : 'unknown');
     setOnline(null);
     setOnlineMessage('');
+    setMessage('');
   };
 
   const lookupOnline = async () => {
@@ -62,7 +63,7 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
   };
 
   const scan = async (file) => {
-    onlineRequestRef.current += 1;
+    const requestId = ++onlineRequestRef.current;
     setOnlineBusy(false);
     setOnline(null);
     setOnlineMessage('');
@@ -70,8 +71,11 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
     setAdded(null);
     setMessage('');
     try {
-      resolve(await detectBarcodeImage(file));
+      const value = await detectBarcodeImage(file);
+      if (requestId !== onlineRequestRef.current) return;
+      resolve(value);
     } catch (error) {
+      if (requestId !== onlineRequestRef.current) return;
       setPhase('idle');
       setMessage(error.message);
     }
@@ -137,9 +141,15 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
           value={code}
           onChange={(e) => {
             onlineRequestRef.current += 1;
+            setOnlineBusy(false);
             setCode(e.target.value);
             setOnline(null);
             setOnlineMessage('');
+            if (phase === 'scanning') {
+              setPhase('idle');
+              setFood(null);
+              setMessage('Scan cancelled. Your newer typed barcode is kept.');
+            }
           }}
           onKeyDown={(e) => e.key === 'Enter' && isBarcode(code) && resolve(code)}
           placeholder="…or type the number"

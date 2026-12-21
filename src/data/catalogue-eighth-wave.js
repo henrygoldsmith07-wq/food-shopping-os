@@ -65,8 +65,8 @@ const ROWS = [
   ['eighth-lemonade', 'Lemonade', '🥤', [40, 0, 10, 0, 0, 10, 0, 0], 330, ['drink'], null, 'ml'],
   ['eighth-ginger-ale', 'Ginger ale', '🥤', [38, 0, 9.5, 0, 0, 9.5, 0, 0], 330, ['drink'], null, 'ml'],
   ['eighth-tonic-water', 'Tonic water', '🥤', [34, 0, 8.5, 0, 0, 8.5, 0, 0], 200, ['drink'], null, 'ml'],
-  ['eighth-red-wine', 'Red wine', '🍷', [85, 0.1, 2.6, 0, 0, 0.6, 0, 0], 175, ['drink', 'alcohol'], null, 'ml'],
-  ['eighth-white-wine', 'White wine', '🥂', [82, 0.1, 2.6, 0, 0, 0.6, 0, 0], 175, ['drink', 'alcohol'], null, 'ml'],
+  ['eighth-red-wine', 'Red wine', '🍷', [85, 0.1, 2.6, 0, 0, 0.6, 0, 0, 10.3], 175, ['drink', 'alcohol'], null, 'ml'],
+  ['eighth-white-wine', 'White wine', '🥂', [82, 0.1, 2.6, 0, 0, 0.6, 0, 0, 10.2], 175, ['drink', 'alcohol'], null, 'ml'],
 ];
 
 export const CATALOGUE_EIGHTH_WAVE = ROWS.map(foodRow);

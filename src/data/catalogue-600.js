@@ -33,7 +33,7 @@ const SPECIFICS = [
   ['starfruit', 'Star fruit', '⭐', 31, 1, 7, 0.3, ['fruit']], ['tamarind', 'Tamarind', '🟤', 239, 2.8, 63, 0.6, ['fruit']],
   ['sorghum', 'Sorghum, cooked', '🌾', 119, 4, 27, 1.2, ['grain', 'gluten-free']], ['teff', 'Teff, cooked', '🌾', 101, 3.9, 20, 0.7, ['grain']],
   ['amaranth', 'Amaranth, cooked', '🌾', 102, 3.8, 19, 1.6, ['grain', 'gluten-free']], ['farro', 'Farro, cooked', '🌾', 100, 4, 26, 0.7, ['grain']],
-  ['rye-berries', 'Rye berries, cooked', '🌾', 145, 4.9, 31, 1.1, ['grain', 'high-fibre']], ['oat-bran', 'Oat bran', '🌾', 246, 17, 66, 7, ['grain', 'high-fibre']],
+  ['rye-berries', 'Rye berries, cooked', '🌾', 145, 4.9, 31, 1.1, ['grain', 'high-fibre']], ['oat-bran', 'Oat bran', '🌾', 246, 17, 50, 7, ['grain', 'high-fibre']],
   ['wheat-germ', 'Wheat germ', '🌾', 360, 23, 52, 10, ['grain', 'high-protein']], ['cornmeal', 'Cornmeal', '🌽', 362, 8, 76, 4, ['grain']],
   ['mung-beans', 'Mung beans, cooked', '🫘', 105, 7, 19, 0.4, ['vegan', 'plant-protein']], ['adzuki-beans', 'Adzuki beans, cooked', '🫘', 128, 7.5, 25, 0.1, ['vegan', 'plant-protein']],
   ['navy-beans', 'Navy beans, cooked', '🫘', 140, 9.7, 26, 0.6, ['vegan', 'plant-protein']], ['soybeans', 'Soybeans, cooked', '🫘', 173, 17, 10, 9, ['vegan', 'plant-protein']],

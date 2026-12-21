@@ -77,6 +77,28 @@ describe('security email origins', () => {
   });
 });
 
+describe('registration boundaries', () => {
+  it('ignores caller-supplied roles, household ids and verification state', async () => {
+    const created = await register(req('/api/account/register', 'POST', {
+      email: 'role@example.com',
+      password: 'a good password',
+      role: 'owner',
+      isAdmin: true,
+      householdId: '507f1f77bcf86cd799439012',
+      emailVerified: new Date().toISOString(),
+    }));
+
+    expect(created.status).toBe(201);
+    const user = state.collections.get('users').find((row) => row.email === 'role@example.com');
+    expect(user.passwordHash).toEqual(expect.any(String));
+    expect(user.role).toBeUndefined();
+    expect(user.isAdmin).toBeUndefined();
+    expect(user.householdId).toBeUndefined();
+    expect(user.emailVerified).toBeUndefined();
+    await expect(authorize('role@example.com', 'a good password')).rejects.toThrow('unverified');
+  });
+});
+
 describe('email verification', () => {
   it('sends a confirmation link on sign-up, and the password signs in only after it is used', async () => {
     const created = await register(req('/api/account/register', 'POST', { email: 'Sam@Example.com', password: 'a good password' }));

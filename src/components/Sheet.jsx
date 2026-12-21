@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { cx } from '../lib/utils.js';
+import { MOTION_EASE, SHEET_ENTER_MS, SHEET_EXIT_MS } from '../lib/motion.js';
 
 /**
  * Bottom sheet / full-screen page overlay. Dismisses on backdrop tap, Escape,
@@ -21,7 +22,7 @@ export default function Sheet({ open, onClose, children, full = false, title, la
   useEffect(() => {
     if (open) setRender(true);
     else {
-      const t = setTimeout(() => setRender(false), 200);
+      const t = setTimeout(() => setRender(false), SHEET_EXIT_MS);
       return () => clearTimeout(t);
     }
   }, [open]);
@@ -91,10 +92,13 @@ export default function Sheet({ open, onClose, children, full = false, title, la
     touch.startY = null;
   };
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center"
+      style={{ pointerEvents: open ? 'auto' : 'none' }}
+    >
       <div
-        className="absolute inset-0 transition-opacity duration-200"
-        style={{ background: 'var(--scrim)', opacity: open ? 1 : 0 }}
+        className="sheet-backdrop absolute inset-0"
+        style={{ background: 'var(--scrim)', opacity: open ? 1 : 0, transition: `opacity ${open ? SHEET_ENTER_MS : SHEET_EXIT_MS}ms ${MOTION_EASE}` }}
         onClick={onClose}
       />
       <div
@@ -108,7 +112,7 @@ export default function Sheet({ open, onClose, children, full = false, title, la
         className={cx('sheet-up relative w-full max-w-lg flex flex-col', full ? 'h-full' : 'max-h-[92%] rounded-t-3xl')}
         style={{
           background: 'var(--bg)',
-          transition: dragY ? 'none' : 'transform 200ms',
+          transition: dragY ? 'none' : `transform ${open ? SHEET_ENTER_MS : SHEET_EXIT_MS}ms ${MOTION_EASE}`,
           transform: open ? `translateY(${dragY}px)` : 'translateY(30px)',
         }}
         onTouchStart={onTouchStart}

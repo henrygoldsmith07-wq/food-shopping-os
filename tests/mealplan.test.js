@@ -316,3 +316,60 @@ describe('the shopping list for a plan', () => {
     expect(noodles[0].qty).toBe('2 nests');
   });
 });
+
+describe('per-slot servings', () => {
+  const WEEK = ['2026-07-06', '2026-07-07'];
+  it('scales one meal above the household count without touching the rest', () => {
+    // Guests on Monday: the curry buys for 6, not for the household's 2.
+    const guests = shoppingForPlan({ '2026-07-06': { dinner: CURRY } }, WEEK, {
+      pantry: [], people: 2, today: '2026-07-06',
+      servings: { '2026-07-06': { dinner: 6 } },
+    });
+    const usual = shoppingForPlan({ '2026-07-06': { dinner: CURRY } }, WEEK, {
+      pantry: [], people: 2, today: '2026-07-06',
+    });
+    const guestOnion = guests.find((r) => /onion/i.test(r.name));
+    const usualOnion = usual.find((r) => /onion/i.test(r.name));
+    expect(usualOnion.requiredQty).toBe('0.5');   // 1 x 2/4
+    expect(guestOnion.requiredQty).toBe('1.5');   // 1 x 6/4
+  });
+
+  it('keeps the household count for meals with no override', () => {
+    // Monday dinner for 6 (guests), Tuesday dinner for the usual 2: the
+    // merged onion row carries 1.5 + 0.67, not 6-everywhere arithmetic.
+    const rows = shoppingForPlan({
+      '2026-07-06': { dinner: CURRY },
+      '2026-07-07': { dinner: 'mushroom-risotto' },
+    }, WEEK, {
+      pantry: [], people: 2, today: '2026-07-06',
+      servings: { '2026-07-06': { dinner: 6 } },
+    });
+    const onion = rows.find((r) => /onion/i.test(r.name));
+    expect(onion.requiredQty).toBe('2.17');
+    expect(onion.sourceRecipes).toEqual(expect.arrayContaining(['Coconut Chickpea Curry', 'Garlic Mushroom Risotto']));
+  });
+
+  it('lets leftovers cover the usual count but not a bigger one', () => {
+    // 3 saved curry portions cover the household's 2 whole; bumped to 6,
+    // fresh portions still have to be bought.
+    const fridge = [leftoverEntry(byId(CURRY), 3, '2026-07-06')];
+    const covered = shoppingForPlan({ '2026-07-06': { dinner: CURRY } }, WEEK, {
+      pantry: fridge, people: 2, today: '2026-07-06',
+    });
+    expect(covered.some((r) => r.fromRecipe === byId(CURRY).name)).toBe(false);
+    const bumped = shoppingForPlan({ '2026-07-06': { dinner: CURRY } }, WEEK, {
+      pantry: fridge, people: 2, today: '2026-07-06',
+      servings: { '2026-07-06': { dinner: 6 } },
+    });
+    expect(bumped.some((r) => r.fromRecipe === byId(CURRY).name)).toBe(true);
+  });
+
+  it('ignores override shapes that cannot describe people', () => {
+    const rows = shoppingForPlan({ '2026-07-06': { dinner: CURRY } }, WEEK, {
+      pantry: [], people: 2, today: '2026-07-06',
+      servings: { '2026-07-06': { dinner: 0 }, '2026-07-07': { dinner: -3 } },
+    });
+    const onion = rows.find((r) => /onion/i.test(r.name));
+    expect(onion.requiredQty).toBe('0.5');
+  });
+});

@@ -20,7 +20,7 @@ import { shoppableQty } from './shoppable-qty.js';
 import { householdPermission } from './household.js';
 import { uid } from './state.js';
 import { emojiFor } from './food-lookup.js';
-import { duplicatePurchaseCheck } from './shopping-intelligence.js';
+import { duplicatePurchaseCheck } from './duplicate-purchase.js';
 import { applyWasteLearning, wasteLearningProfile } from './waste-learning.js';
 import { householdPortionsFor } from './portions.js';
 import { upsertPredictions } from './shopping-predictions.js';

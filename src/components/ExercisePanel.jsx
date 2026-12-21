@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Dumbbell, Import, Info, Trash2, Upload } from 'lucide-react';
+import { Dumbbell, Import, Info, Trash2, Upload } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { prettyDate } from '../lib/utils.js';
 import { EXTRA_FIELDS, HEALTH_SOURCES, INTENSITIES, WORKOUT_TYPES, workoutBy } from '../data/workouts.js';
@@ -7,6 +7,7 @@ import { activeStreak, burnFor, parseWorkoutCsv } from '../lib/exercise.js';
 import { Card, Chip, Meter, Pill, Toggle } from './ui.jsx';
 import { Glyph } from './icons.jsx';
 import { NumberField } from './FoodDetail.jsx';
+import Toast from './Toast.jsx';
 
 const SAMPLE = `date,type,minutes,distance,calories
 2026-07-27,Running,32,5.2,340
@@ -31,7 +32,6 @@ function LogWorkout() {
     app.logWorkout({ type, intensity, minutes: Number(minutes), ...extras });
     setSaved(true);
     setExtras({});
-    setTimeout(() => setSaved(false), 1500);
   };
 
   return (
@@ -92,9 +92,10 @@ function LogWorkout() {
         style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
       >
         <span className="inline-flex items-center gap-1.5">
-          {saved ? <><Check size={15} strokeWidth={3} /> Logged</> : <><Dumbbell size={15} /> Log workout</>}
+          <Dumbbell size={15} /> Log workout
         </span>
       </button>
+      <Toast message={saved ? 'Workout logged.' : ''} onDismiss={() => setSaved(false)} />
     </Card>
   );
 }

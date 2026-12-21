@@ -19,7 +19,7 @@ const ROWS = [
   [['graze-protein-oats', 'graze Protein Oats', '🥣', [430, 19, 45, 18, 8, 12, 3, 0.45], 50, ['breakfast', 'high-protein']], 'graze'],
   [['innocent-kids-juice', 'Innocent Kids Orange Juice', '🍊', [42, 0.6, 9, 0.1, 0.2, 8.5, 0, 0.01], 150, ['drink', 'juice']], 'Innocent'],
   [['starbucks-frappuccino', 'Starbucks Bottled Frappuccino', '☕', [67, 2.8, 9.8, 1.9, 0, 9.5, 1.2, 0.18], 250, ['drink', 'dairy'], null, 'ml'], 'Starbucks'],
-  [['monster-ultra', 'Monster Ultra White', '🥤', [2, 0, 0.9, 0, 0, 0, 0, 0.14], 500, ['drink'], null, 'ml'], 'Monster'],
+  [['monster-ultra', 'Monster Ultra White', '🥤', [4, 0, 0.9, 0, 0, 0, 0, 0.14], 500, ['drink'], null, 'ml'], 'Monster'],
   [['wagamama-gyoza-kit', 'Wagamama Gyoza Meal Kit', '🥟', [190, 7, 27, 6, 1, 2, 1.2, 1.1], 250, ['meal', 'world']], 'Wagamama'],
   [['birds-eye-chicken-nuggets', 'Birds Eye Chicken Nuggets', '🍗', [228, 14, 18, 11, 1.2, 1.1, 2.1, 1], 100, ['frozen', 'meat']], 'Birds Eye'],
   [['mccain-hash-browns', 'McCain Hash Browns', '🥔', [179, 2.5, 26, 7, 2.5, 0.5, 0.7, 0.45], 100, ['frozen']], 'McCain'],

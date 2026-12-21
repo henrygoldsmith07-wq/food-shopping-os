@@ -12,7 +12,7 @@ const ROWS = [
   ['eleventh-hazelnuts', 'Hazelnuts', '🥜', [628, 15, 17, 61, 10, 4.3, 0.1, 0.1], 30, ['nuts-seeds', 'snack'], 'real-almonds'],
   ['eleventh-white-beans', 'White beans, cooked', '🫘', [139, 9.7, 25, 0.4, 6.3, 0.4, 0.1, 0.7], 150, ['plant-protein', 'vegan'], 'kidney-beans'],
   ['eleventh-black-eyed-peas', 'Black-eyed peas, cooked', '🫘', [116, 7.7, 21, 0.5, 6.5, 2.3, 0.1, 0.2], 150, ['plant-protein', 'vegan'], 'lentils'],
-  ['eleventh-spirulina', 'Spirulina powder', '🌿', [290, 57, 24, 8, 4, 0, 0.1, 0.2], 5, ['supplement', 'vegan'], 'spinach'],
+  ['eleventh-spirulina', 'Spirulina powder', '🌿', [290, 57, 15.4, 8, 4, 0, 0.1, 0.2], 5, ['supplement', 'vegan'], 'spinach'],
   ['eleventh-artichoke', 'Artichoke hearts', '🌿', [47, 3.3, 11, 0.2, 5.4, 1, 0.1, 0.5], 100, ['veg', 'vegan'], 'broccoli'],
   ['eleventh-cabbage-red', 'Red cabbage', '🥬', [31, 1.4, 7.4, 0.2, 2.1, 3.8, 0.1, 0.1], 80, ['veg', 'vegan'], 'cabbage'],
   ['eleventh-turnip', 'Turnip', '🥬', [28, 0.9, 6.4, 0.1, 1.8, 3.8, 0.1, 0.1], 100, ['veg', 'vegan'], 'broccoli'],

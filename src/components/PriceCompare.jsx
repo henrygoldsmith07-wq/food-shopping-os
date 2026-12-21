@@ -28,7 +28,7 @@ import CheapestBasket from './CheapestBasket.jsx';
  * The receipt comparison still says how much of your list each shop can price,
  * rather than quietly totalling two items and calling it a winner.
  */
-export default function PriceCompare() {
+export default function PriceCompare({ insights }) {
   const app = useApp();
   // A daily check that fires into a dead connection just burns the rate
   // limit, so the live panel needs to know whether there is one.
@@ -154,7 +154,7 @@ export default function PriceCompare() {
             <>
               <Card className="mt-3 !p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
                 {app.shoppingList.map((item) => {
-                  const insight = app.shoppingInsights?.byId?.[item.id] || {};
+                  const insight = insights?.byId?.[item.id] || {};
                   const change = insight.priceChange;
                   const unit = insight.unitPrices;
                   const bestUnit = unit?.best?.unitPrice;

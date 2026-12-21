@@ -7,6 +7,7 @@ import {
 } from '../lib/ai-relay.js';
 import { captureSupport } from '../lib/smart-capture.js';
 import { Toggle } from './ui.jsx';
+import { preferredScrollBehavior } from '../lib/motion.js';
 
 const QUICK_PROMPTS = [
   'Generate a pantry recipe',
@@ -68,7 +69,7 @@ export default function AiAssistant() {
 
   useEffect(() => {
     if (typeof endRef.current?.scrollIntoView === 'function') {
-      endRef.current.scrollIntoView({ behavior: 'smooth' });
+      endRef.current.scrollIntoView({ behavior: preferredScrollBehavior() });
     }
   }, [messages, thinking]);
   useEffect(() => () => recognitionRef.current?.stop?.(), []);

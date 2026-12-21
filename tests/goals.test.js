@@ -5,6 +5,7 @@ import {
   resolveMaintenance, targetsFor, weekProgress,
 } from '../src/lib/goals.js';
 import { agreedDeficit } from './helpers/target-safety.js';
+import { buildQuickEntry, dayTotals } from '../src/lib/nutrition.js';
 import { BODY_GOALS, DIET_PATTERNS, KCAL_PER_G } from '../src/data/goals.js';
 import { hardFilter } from '../src/lib/planner.js';
 import { RECIPES } from '../src/data/recipes.js';
@@ -166,6 +167,21 @@ describe('weekly targets', () => {
     expect(w.loggedDays).toBe(3);
     expect(w.pct).toBe(25);
     expect(w.onTrack).toBe(true);
+  });
+
+  it('counts a saved Quick add once in the week and matches the diary after an edit', () => {
+    const quick = buildQuickEntry({ kcal: 275, protein: 12.5, meal: 'lunch' });
+    const options = { weeklyKcal: 14000, today };
+    const entries = [...log[today], quick];
+    const week = weekProgress({ ...log, [today]: entries }, options);
+    expect(week.days[2].kcal).toBe(dayTotals(entries).kcal);
+    expect(week.eaten).toBe(3775);
+    expect(week.left).toBe(10225);
+
+    const edited = { ...quick, nutrients: { kcal: 302, protein: 12.5, fat: 0 } };
+    const updated = weekProgress({ ...log, [today]: [...log[today], edited] }, options);
+    expect(updated.eaten).toBe(3802);
+    expect(updated.left).toBe(10198);
   });
 
   it('knows when the week is running hot', () => {

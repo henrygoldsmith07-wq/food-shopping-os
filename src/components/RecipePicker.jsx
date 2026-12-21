@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { Minus, Plus, Users, X } from 'lucide-react';
 import { formatCookTime, gbp } from '../lib/utils.js';
 import { useApp } from '../lib/store.jsx';
 import { filterByDiet } from '../lib/goals.js';
 import { monthOf, seasonalHits } from '../data/seasons.js';
 import { tasteScore } from '../lib/taste.js';
+import { householdPortionsFor } from '../lib/portions.js';
 import { Card, Chip, Pill, FoodArt } from './ui.jsx';
 
 /**
@@ -12,12 +13,15 @@ import { Card, Chip, Pill, FoodArt } from './ui.jsx';
  * a breakfast slot — filtered by everyone's dietary patterns, favourites first,
  * with what's in season and what your pantry covers called out.
  */
-export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQuery = '' }) {
+export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQuery = '', date = null }) {
   const app = useApp();
   const [query, setQuery] = useState(initialQuery);
   const [anyMeal, setAnyMeal] = useState(false);
   const [inSeason, setInSeason] = useState(false);
   const month = monthOf(app.day);
+  const usual = Math.max(1, householdPortionsFor(app).portions);
+  const override = date ? Number(app.planServings?.[date]?.[slot]) : NaN;
+  const servings = Number.isFinite(override) && override >= 1 ? override : usual;
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -62,6 +66,45 @@ export default function RecipePicker({ slot, onPick, onClear, hasMeal, initialQu
         >
           <span className="inline-flex items-center gap-1.5"><X size={14} /> Clear this slot</span>
         </button>
+      )}
+      {date && (
+        <div className="rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[0.8125rem] font-extrabold inline-flex items-center gap-1.5">
+              <Users size={14} style={{ color: 'var(--muted)' }} /> Cooking for
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => app.setPlanServings(date, slot, Math.max(1, servings - 1))}
+                disabled={servings <= 1}
+                aria-label="One fewer portion"
+                className="press flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-40"
+                style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
+              >
+                <Minus size={15} />
+              </button>
+              <output aria-label={`Cooking for ${servings}`} className="min-w-8 text-center text-[0.9375rem] font-extrabold">
+                {servings}
+              </output>
+              <button
+                type="button"
+                onClick={() => app.setPlanServings(date, slot, Math.min(12, servings + 1))}
+                disabled={servings >= 12}
+                aria-label="One more portion"
+                className="press flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-40"
+                style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
+              >
+                <Plus size={15} />
+              </button>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            {servings === usual
+              ? `Your usual is ${usual}. Change it for this meal only — the list follows.`
+              : `For this meal only. Your usual is ${usual}; the list buys for ${servings}.`}
+          </p>
+        </div>
       )}
       <Card className="!p-0 divide-y" style={{ borderColor: 'var(--line)' }}>
         {list.slice(0, 120).map((r) => {
