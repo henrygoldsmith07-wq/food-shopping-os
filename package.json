@@ -46,7 +46,7 @@
     "nanoid": "3.3.18",
     "zod": "$zod",
     "js-yaml": "4.3.2",
-    "vite": "7.3.7",
+    "vite": "7.3.8",
     "brace-expansion@<2": "1.1.21"
   },
   "devDependencies": {
