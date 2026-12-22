@@ -1,4 +1,5 @@
-import { addDays } from './kitchen-dates.js';
+import { addDays, dayStamp } from './kitchen-dates.js';
+import { shoppingNameKey } from './shopping-names.js';
 
 /**
  * Real household savings tracking — honest, auditable, never claimed without evidence.
@@ -15,15 +16,26 @@ import { addDays } from './kitchen-dates.js';
  * Assumptions are explicit and surfaced; no invented savings.
  */
 
-const round2 = (n) => Math.round(n * 100) / 100;
-const clean = (v) => String(v || '').trim().toLowerCase();
+/** The window the baseline median reads: the last 90 days, as the assumption states. */
+export const BASELINE_WINDOW_DAYS = 90;
 
-const priceHistoryFor = (name, shops = []) => {
-  const key = clean(name);
+const round2 = (n) => Math.round(n * 100) / 100;
+
+/**
+ * Prices paid for one product, keyed the same way as the rest of the shopping
+ * surface (shoppingNameKey), optionally limited to a calendar-day window.
+ */
+const priceHistoryFor = (name, shops = [], { from = null, to = null } = {}) => {
+  const key = shoppingNameKey(name);
+  if (!key) return [];
   const points = [];
   for (const shop of shops) {
+    const date = String(shop?.date || '').slice(0, 10);
+    if ((from || to) && !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    if (from && date < from) continue;
+    if (to && date > to) continue;
     for (const item of shop.items || []) {
-      if (clean(item.name) === key && Number(item.price) > 0) points.push(Number(item.price));
+      if (shoppingNameKey(item.name) === key && Number(item.price) > 0) points.push(Number(item.price));
     }
   }
   return points;
@@ -43,7 +55,7 @@ const median = (values = []) => {
  * @param {number} days - window size (default 30)
  * @returns {object} with explicit assumptions
  */
-export const savingsSnapshot = (state = {}, today = state.day, days = 30) => {
+export const savingsSnapshot = (state = {}, today = state.day || dayStamp(), days = 30) => {
   const shops = state.shops || [];
   const list = state.shoppingList || [];
   const waste = state.waste || [];
@@ -60,12 +72,14 @@ export const savingsSnapshot = (state = {}, today = state.day, days = 30) => {
   const actualReceiptCost = round2(windowShops.reduce((s, shop) => s + (Number(shop.total) || 0), 0));
 
   // Estimated baseline: what the same basket would have cost at median historic price
-  // Only items bought ≥2 times are counted — otherwise no baseline is stated.
+  // Only items bought ≥2 times inside the 90-day window are counted — otherwise
+  // no baseline is stated, so a stale price can never inflate today's saving.
+  const baselineFrom = addDays(today, -BASELINE_WINDOW_DAYS);
   let baselineCost = 0;
   let baselineCovered = 0;
   let baselineMissing = 0;
   for (const item of list) {
-    const history = priceHistoryFor(item.name, shops);
+    const history = priceHistoryFor(item.name, shops, { from: baselineFrom, to: today });
     if (history.length >= 2) {
       baselineCost += median(history);
       baselineCovered += 1;
@@ -73,8 +87,8 @@ export const savingsSnapshot = (state = {}, today = state.day, days = 30) => {
   }
   baselineCost = round2(baselineCost);
   const baselineAssumption = baselineCovered
-    ? `Baseline uses median of ${baselineCovered} item${baselineCovered === 1 ? '' : 's'} with ≥2 recorded purchases in 90 days; ${baselineMissing} item${baselineMissing === 1 ? '' : 's'} excluded (no history).`
-    : 'No baseline: fewer than 2 recorded purchases for items on the list.';
+    ? `Baseline uses median of ${baselineCovered} item${baselineCovered === 1 ? '' : 's'} with ≥2 recorded purchases in ${BASELINE_WINDOW_DAYS} days; ${baselineMissing} item${baselineMissing === 1 ? '' : 's'} excluded (no history).`
+    : `No baseline: fewer than 2 recorded purchases in the last ${BASELINE_WINDOW_DAYS} days for items on the list.`;
 
   const priceBasedSaving = baselineCovered ? round2(Math.max(0, baselineCost - plannedBasketCost)) : 0;
   const offerSaving = round2(windowShops.reduce((s, shop) => s + (Number(shop.saved) || 0), 0));
