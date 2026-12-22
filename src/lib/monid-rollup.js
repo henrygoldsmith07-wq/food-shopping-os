@@ -13,11 +13,11 @@
  * stopped being an answer to "is this earning its keep lately".
  */
 
+import { addDays, dayStamp } from './kitchen-dates.js';
+
 const STORAGE_KEY = 'forq.monidRollup.v1';
 /** Days kept. A trailing week, then the oldest falls off. */
 const MAX_DAYS = 7;
-
-const today = (date = new Date()) => date.toISOString().slice(0, 10);
 
 const read = () => {
   try {
@@ -47,7 +47,7 @@ const write = (store) => {
  * "Monid filled the milk" is the fact a shopper acts on, whatever number of
  * prices came back for it.
  */
-export const recordMonidOutcomes = (byKey = {}, { date = today() } = {}) => {
+export const recordMonidOutcomes = (byKey = {}, { date = dayStamp() } = {}) => {
   const tally = { filled: 0, missed: 0, failed: 0, paused: 0 };
   for (const entry of Object.values(byKey)) {
     if (!entry?.monid) continue; // Monid was never asked — not part of the story
@@ -67,7 +67,7 @@ export const recordMonidOutcomes = (byKey = {}, { date = today() } = {}) => {
     failed: day.failed + tally.failed,
     paused: day.paused + tally.paused,
   };
-  const cutoff = new Date(Date.now() - MAX_DAYS * 86400000).toISOString().slice(0, 10);
+  const cutoff = addDays(dayStamp(), -MAX_DAYS);
   for (const key of Object.keys(store)) {
     if (key < cutoff) delete store[key];
   }
@@ -78,9 +78,10 @@ export const recordMonidOutcomes = (byKey = {}, { date = today() } = {}) => {
 /** The trailing week's tally, oldest day first. Empty when nothing was asked. */
 export const monidRollup = ({ date = new Date() } = {}) => {
   const store = read();
+  const end = dayStamp(date);
   const days = [];
   for (let offset = MAX_DAYS - 1; offset >= 0; offset -= 1) {
-    const key = today(new Date(date.getTime() - offset * 86400000));
+    const key = addDays(end, -offset);
     days.push({ date: key, ...(store[key] || { filled: 0, missed: 0, failed: 0, paused: 0 }) });
   }
   const totals = days.reduce(

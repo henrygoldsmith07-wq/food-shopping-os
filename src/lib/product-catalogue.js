@@ -34,12 +34,11 @@ import { compareUnitPrices, unitPriceOf } from './measure.js';
 import {
   classifyProductMatch, comparableForRanking, majorityReference, matchDifferenceLabel,
 } from './product-matching.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const STORAGE_KEY = 'forq.productCatalogue.v1';
 /** Products kept. Beyond this the least recently seen fall off. */
 const MAX_PRODUCTS = 400;
-
-const today = (date = new Date()) => date.toISOString().slice(0, 10);
 
 const read = () => {
   try {
@@ -89,7 +88,7 @@ const prune = (store) => {
  * each shop sells, not a price history — that already exists next door, and
  * two stores of the same observations would drift apart.
  */
-export const recordProduct = (store, name, entry, date = today()) => {
+export const recordProduct = (store, name, entry, date = dayStamp()) => {
   const key = shoppingNameKey(name);
   const rows = entry?.perRetailer || [];
   if (!key || !rows.length) return store;
@@ -124,7 +123,7 @@ export const recordProduct = (store, name, entry, date = today()) => {
 };
 
 /** Persist a whole run of checks in one write. */
-export const recordProducts = (byKey = {}, { date = today() } = {}) => {
+export const recordProducts = (byKey = {}, { date = dayStamp() } = {}) => {
   let store = read();
   for (const entry of Object.values(byKey)) {
     if (!entry?.name || entry.error) continue;

@@ -11,6 +11,7 @@ import { expiringSoon, pantryValue, spentInMonth, spentInWeek } from './kitchen.
 import { leftoverItems } from './mealplan.js';
 import { shoppingNameKey } from './shopping.js';
 import { canonicalName } from './aliases.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
@@ -20,7 +21,7 @@ const round2 = (n) => Math.round(n * 100) / 100;
  * the host can tell how fresh the numbers are.
  */
 export const forqSnapshot = (state = {}, { now = new Date() } = {}) => {
-  const day = state.day || new Date().toISOString().slice(0, 10);
+  const day = state.day || dayStamp(now);
   const planSlots = Object.values(state.plan || {}).reduce(
     (n, dayPlan) => n + Object.values(dayPlan || {}).filter(Boolean).length, 0,
   );
