@@ -2,10 +2,13 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   AI_CONTEXT_ALLOWLIST,
   askServerAi,
+  budgetLine,
   buildAiContext,
   classifyAiTask,
   isRelayContextClean,
   parseAiOutput,
+  relayAvailable,
+  relayTask,
 } from '../src/lib/ai-relay.js';
 
 /**
@@ -47,6 +50,64 @@ describe('classifying a question for the server relay', () => {
     expect(classifyAiTask('hello there')).toBeNull();
     expect(classifyAiTask('')).toBeNull();
     expect(classifyAiTask(null)).toBeNull();
+  });
+
+  // The client list named the nutrition vocabulary but not the clinical one,
+  // so a health question with a shopping or cooking verb attached matched a
+  // task first and its text went to the relay. These are the same questions
+  // the server's medical guard (shared/medical-question.js) already treats as
+  // clinical rather than as a label to classify.
+  it.each([
+    "I'm coeliac — what bread should I buy?",
+    'Coeliac-safe pasta to buy',
+    "I'm anaphylactic to nuts, which biscuits can I buy?",
+    'I had food poisoning, what should I cook tonight?',
+    'Is this chicken safe to eat? What should I buy instead?',
+    'What should I buy for my kidney condition?',
+    'I have a heart condition, what can I cook?',
+    'My nurse said to buy low-salt stock',
+  ])('keeps a clinical question with a shopping verb local: "%s"', (question) => {
+    expect(classifyAiTask(question)).toBeNull();
+  });
+});
+
+describe('relay availability and per-session consent', () => {
+  it('is offered only with the assistant tool enabled', () => {
+    expect(relayAvailable({ hasAssistantTool: false })).toBe(false);
+    expect(relayAvailable({ hasAssistantTool: true })).toBe(true);
+  });
+
+  it('is never offered to an under-18 profile, even with the tool enabled', () => {
+    expect(relayAvailable({ hasAssistantTool: true, youth: { on: true } })).toBe(false);
+  });
+
+  it('is never offered in the demo sandbox', () => {
+    expect(relayAvailable({ hasAssistantTool: true, demo: true })).toBe(false);
+  });
+
+  it('answers on-device until consent is switched on for this session', () => {
+    expect(relayTask({ question: 'Optimise my shopping', consented: false, available: true })).toBeNull();
+    expect(relayTask({ question: 'Optimise my shopping', consented: true, available: true })).toBe('shopping');
+  });
+
+  it('never relays on consent alone when the relay is unavailable', () => {
+    expect(relayTask({ question: 'Optimise my shopping', consented: true, available: false })).toBeNull();
+  });
+
+  it('keeps a health question local even with consent', () => {
+    expect(relayTask({ question: "I'm coeliac, what should I buy?", consented: true, available: true })).toBeNull();
+  });
+});
+
+describe('the household budget shown beside the switch', () => {
+  it('counts spend plus in-flight requests against the monthly limit', () => {
+    expect(budgetLine({ used: 700, reserved: 300, limit: 250000, remaining: 249000 }))
+      .toMatch(/^1[.,]000 of 250[.,]000 tokens used this month$/);
+  });
+
+  it('says why the budget is unavailable rather than inventing a number', () => {
+    expect(budgetLine({ error: 'Budget unavailable — sign-in required.' })).toBe('Budget unavailable — sign-in required.');
+    expect(budgetLine(null)).toBe('');
   });
 });
 

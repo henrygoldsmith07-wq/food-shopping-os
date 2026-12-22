@@ -21,6 +21,7 @@
  */
 
 import { sanitiseAiContext } from './ai-context.js';
+import { MEDICAL_QUESTION } from '../shared/medical-question.js';
 
 export const AI_TASKS = [
   'shopping',
@@ -38,7 +39,16 @@ export const AI_TASKS = [
 /** Context keys the relay accepts. Anything else is refused server-side. */
 export const AI_CONTEXT_ALLOWLIST = ['mealNames', 'pantryItems', 'listGaps'];
 
-/** Questions that stay on-device no matter what: health and body. */
+/**
+ * Questions that stay on-device no matter what: health and body.
+ *
+ * `MEDICAL_QUESTION` is the same vocabulary the server uses to keep a
+ * classifier away from anything clinical (shared/medical-question.js). It is
+ * checked as well as the nutrition words in LOCAL_ONLY because a health
+ * question often arrives with a shopping verb attached — "I'm coeliac, what
+ * bread should I buy?" — and matching the verb first is exactly how its text
+ * used to leave the device.
+ */
 const LOCAL_ONLY = /nutri|protein|macro|calorie|kcal|diet|allerg|intoler|goal|target|weight|bmi|body|health|sleep|stress|cycle|period|fasting|exercis|workout|blood|glucose|vitamin|mineral|iron|caffeine|alcohol|breastfeed|pregnan|diabet|cholesterol|pressure|medicat|doctor|gp\b/i;
 
 const TASK_PATTERNS = [
@@ -60,11 +70,38 @@ const TASK_PATTERNS = [
 export const classifyAiTask = (question) => {
   const text = String(question || '');
   if (!text.trim()) return null;
-  if (LOCAL_ONLY.test(text)) return null;
+  if (LOCAL_ONLY.test(text) || MEDICAL_QUESTION.test(text)) return null;
   for (const [pattern, task] of TASK_PATTERNS) {
     if (pattern.test(text)) return task;
   }
   return null;
+};
+
+/**
+ * Whether the relay may be offered at all: the `assistant` tool is enabled,
+ * the profile in use is not under 18, and this is not the demo sandbox (a demo
+ * question would bill the real household).
+ */
+export const relayAvailable = ({ hasAssistantTool = false, youth = null, demo = false } = {}) =>
+  Boolean(hasAssistantTool) && !youth?.on && !demo;
+
+/**
+ * The task to send, or null to answer on this device. Consent is the
+ * per-session switch in Ask and is never remembered: without it — or without
+ * an available relay, or for a health question — nothing leaves the browser.
+ */
+export const relayTask = ({ question, consented = false, available = false } = {}) =>
+  (available && consented ? classifyAiTask(question) : null);
+
+/**
+ * The household budget line shown beside the consent switch: this month's
+ * spend plus the requests still in flight, against the monthly limit. An
+ * unavailable budget says why rather than showing a number it does not have.
+ */
+export const budgetLine = (usage) => {
+  if (!usage) return '';
+  if (usage.error) return usage.error;
+  return `${(usage.used + usage.reserved).toLocaleString()} of ${usage.limit.toLocaleString()} tokens used this month`;
 };
 
 const names = (items, pick, limit) => {
