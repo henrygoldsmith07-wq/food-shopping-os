@@ -16,14 +16,13 @@
  */
 
 import { shoppingNameKey } from './shopping.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const STORAGE_KEY = 'forq.livePriceHistory.v1';
 /** Points per item. A year of daily checks, then the oldest fall off. */
 const MAX_POINTS = 365;
 /** Items tracked. Beyond this the least recently seen are dropped. */
 const MAX_ITEMS = 200;
-
-const today = (date = new Date()) => date.toISOString().slice(0, 10);
 
 const read = () => {
   try {
@@ -73,7 +72,7 @@ const prune = (store) => {
  * point would draw a line through a day we have no price for, which is worse
  * than a gap.
  */
-export const recordLivePriceCheck = (store, name, entry, date = today()) => {
+export const recordLivePriceCheck = (store, name, entry, date = dayStamp()) => {
   const key = shoppingNameKey(name);
   const rows = entry?.perRetailer || [];
   if (!key || !rows.length) return store;
@@ -95,7 +94,7 @@ export const recordLivePriceCheck = (store, name, entry, date = today()) => {
 };
 
 /** Persist a whole run of checks in one write. */
-export const recordLivePrices = (byKey = {}, { date = today() } = {}) => {
+export const recordLivePrices = (byKey = {}, { date = dayStamp() } = {}) => {
   let store = read();
   for (const entry of Object.values(byKey)) {
     if (!entry?.name || entry.error) continue;

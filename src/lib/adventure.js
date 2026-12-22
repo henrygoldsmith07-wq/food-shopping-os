@@ -1,9 +1,9 @@
-const DAY = 86400000;
-const dateValue = (date) => new Date(`${date}T12:00:00`).getTime();
-const daysAgo = (today, days) => new Date(dateValue(today) - days * DAY).toISOString().slice(0, 10);
+import { addDays, dayStamp } from './kitchen-dates.js';
+
+const daysAgo = (today, days) => addDays(today, -days);
 
 export const adventureMissions = (state = {}) => {
-  const today = state.day || new Date().toISOString().slice(0, 10);
+  const today = state.day || dayStamp();
   const cooked = (state.cooked || []).filter((row) => row.date >= daysAgo(today, 6));
   const shops = (state.shops || []).filter((row) => row.date >= daysAgo(today, 6));
   const waste = (state.waste || []).filter((row) => row.date >= daysAgo(today, 6));

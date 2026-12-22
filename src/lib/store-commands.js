@@ -16,7 +16,7 @@ import { shoppingNameKey } from './shopping-names.js';
 import { allRecipes } from '../data/recipes.js';
 import { leftoverEntry } from './mealplan.js';
 import { createLeftover as createLeftoverRecord } from './leftover-planning.js';
-import { addDays } from './kitchen-dates.js';
+import { addDays, dayStamp } from './kitchen-dates.js';
 
 /**
  * One event onto the household's history via the shared append path, so
@@ -203,13 +203,13 @@ export const buildDomainCommands = (set) => ({
     };
   }),
   wasteIngredients: ({ name, reason = 'expired', cost = null, actor = null, origin = 'user' } = {}) => set((s) => {
-    const waste = [...(s.waste || []), { name, reason, cost, date: new Date().toISOString().slice(0, 10) }];
+    const waste = [...(s.waste || []), { name, reason, cost, date: s.day || dayStamp() }];
     return withLedger({ ...s, waste }, createLedgerEvent('IngredientWasted', { name, reason, cost }, { actor, origin }));
   }),
   createLeftover: ({ name, recipeId = null, portions = 1, safeDays = 3, actor = null, origin = 'user' } = {}) => set((s) => {
     const count = Math.max(0, Math.round(Number(portions) || 0));
     if (!count || (!name && !recipeId)) return {};
-    const day = String(s.day || new Date().toISOString().slice(0, 10)).slice(0, 10);
+    const day = String(s.day || dayStamp()).slice(0, 10);
     const targetName = String(name || '').trim().toLowerCase();
     const recipe = allRecipes().find((row) => recipeId && row.id === recipeId)
       || allRecipes().find((row) => targetName && String(row.name || '').trim().toLowerCase() === targetName)
@@ -295,7 +295,7 @@ export const buildDomainCommands = (set) => ({
     if (!adaptation?.undo) return {};
     const { undo } = adaptation;
     const stampSuppression = (next, key, eventId = null) => {
-      const day = String(next.day || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+      const day = String(next.day || '').slice(0, 10) || dayStamp();
       const existing = next.adaptationSuppression?.[key];
       // One rejection is one event: its ledger id rides the stamp, so the
       // ledger copy and the stamp copy can never be counted as two. Legacy

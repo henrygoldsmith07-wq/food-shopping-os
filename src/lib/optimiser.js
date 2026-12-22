@@ -10,6 +10,7 @@
  */
 
 import { canonicalName } from './aliases.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const round1 = (n) => Math.round(n * 10) / 10;
 const clamp = (n) => Math.max(0, Math.min(100, n));
@@ -255,7 +256,7 @@ const DEFAULT_WEIGHTS = {
  */
 export const rankPlans = (candidates = [], context = {}) => {
   const {
-    pantryItems = [], today = new Date().toISOString().slice(0, 10),
+    pantryItems = [], today = dayStamp(),
     weeklyBudget = null, budgetSpent = 0, maxTimeMins = null, preferredTimeMins = null, strictEquipment = false,
     equipmentOwned = [], packageSizes = {}, wasteScores = {},
     weights = {}, priceTable = null, people = 1, nutritionTargets = null,
