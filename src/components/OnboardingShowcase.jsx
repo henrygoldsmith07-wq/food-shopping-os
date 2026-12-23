@@ -11,7 +11,7 @@ export default function OnboardingShowcase({ ideaCards, compact = false }) {
       </div>
       <div className="max-w-xl">
         <p className="mb-3 inline-flex items-center gap-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}><Sparkles size={13} /> A calmer way to plan your week</p>
-        <h2 className="max-w-lg text-[2.25rem] font-black leading-[1.04] sm:text-[3rem] lg:text-[3rem]">Good food.<br className="hidden sm:block" /> Less guesswork.</h2>
+        <h1 className="max-w-lg text-[2.25rem] font-black leading-[1.04] sm:text-[3rem] lg:text-[3rem]">Good food.<br className="hidden sm:block" /> Less guesswork.</h1>
         <p className="mt-4 max-w-md text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>Tell Forq what you are eating; it works out what to buy; it helps you waste less.</p>
       </div>
       <div className="hidden space-y-3 lg:block">
