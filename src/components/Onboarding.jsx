@@ -240,7 +240,7 @@ export default function Onboarding() {
                 label="Weekly food budget"
                 value={budget}
                 onChange={setBudget}
-                suffix="£"
+                prefix="£"
                 step={5}
               />
               <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>

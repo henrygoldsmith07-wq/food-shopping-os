@@ -88,7 +88,7 @@ export function AddItem({ onAdd }) {
           label="Price each"
           value={price}
           onChange={(value) => { setPrice(value); setPriceError(''); }}
-          suffix="£"
+          prefix="£"
           step={0.5}
           invalid={Boolean(priceError)}
           errorId={priceErrorId}
@@ -255,7 +255,7 @@ export function FinishShop({ items, store: initial, onDone }) {
         label="Total paid"
         value={total}
         onChange={(value) => { setTotal(value); setError(''); setErrorField(''); }}
-        suffix="£"
+        prefix="£"
         step={1}
         invalid={Boolean(totalError)}
         errorId={totalErrorId}

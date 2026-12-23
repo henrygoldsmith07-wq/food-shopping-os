@@ -290,7 +290,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         <Card className="space-y-3">
           <div className="flex items-end gap-3">
             <div className="flex-1">
-              <NumberField label="Weekly budget" value={budget} onChange={setBudget} suffix="£" step={5} />
+              <NumberField label="Weekly budget" value={budget} onChange={setBudget} prefix="£" step={5} />
             </div>
             <button
               onClick={saveBudget}
