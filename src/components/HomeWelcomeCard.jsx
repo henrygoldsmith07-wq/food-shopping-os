@@ -9,7 +9,7 @@ export default function HomeWelcomeCard({ openPantry, goTab, onOpenWeekLoop }) {
   const hasMeals = Object.keys(app.plan || {}).length > 0;
   const pantryStartPending = firstRunGoal === 'pantry'
     && !app.pantry?.length && !hasMeals && !app.shops?.length && !app.cooked?.length;
-  const shoppingStartPending = firstRunGoal === 'shop'
+  const shoppingStartPending = (firstRunGoal === 'shop' || firstRunGoal === 'budget')
     && (starterDinnerCount > 0 || !hasMeals);
   const showFirstRunCard = !app.welcomeDismissed
     && !(app.shops?.length || app.cooked?.length)
@@ -40,7 +40,7 @@ export default function HomeWelcomeCard({ openPantry, goTab, onOpenWeekLoop }) {
                     Add pantry items →
                   </button>
                 </>
-              ) : firstRunGoal === 'shop' ? (
+              ) : firstRunGoal === 'shop' || firstRunGoal === 'budget' ? (
                 <>
                   <p className="text-[0.9375rem] font-extrabold">{starterDinnerCount ? 'Your shopping list is ready' : 'Build your first shopping list'}</p>
                   <p className="mt-0.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>

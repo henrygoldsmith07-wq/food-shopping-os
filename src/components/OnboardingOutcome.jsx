@@ -1,9 +1,10 @@
-import { ArrowRight, CalendarDays, Package, ShoppingCart } from 'lucide-react';
+import { ArrowRight, CalendarDays, Package, ShoppingCart, Wallet } from 'lucide-react';
 
 const outcomes = {
   plan: { Icon: CalendarDays, title: 'A week built around your dinners', steps: ['Pick dinners', 'See your plan', 'Review ingredients'] },
   shop: { Icon: ShoppingCart, title: 'One list from the meals you choose', steps: ['Choose meals', 'Combine ingredients', 'Review your list'] },
   pantry: { Icon: Package, title: 'Start with one thing in your kitchen', steps: ['Add an item', 'Confirm quantity', 'Plan around it'] },
+  budget: { Icon: Wallet, title: 'A week that fits your budget', steps: ['Pick dinners', 'See the cost', 'Keep inside budget'] },
 };
 
 /** Explains the selected route without inventing stock, meals or savings. */

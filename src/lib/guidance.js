@@ -10,6 +10,7 @@ const GOAL_ORDER = {
   plan: ['plan', 'cook', 'pantry', 'shop', 'log', 'targets'],
   shop: ['shop', 'pantry', 'plan', 'cook', 'log', 'targets'],
   pantry: ['pantry', 'plan', 'cook', 'shop', 'log', 'targets'],
+  budget: ['shop', 'pantry', 'plan', 'cook', 'log', 'targets'],
 };
 
 export const contextualSetupStep = (app, steps) => {
