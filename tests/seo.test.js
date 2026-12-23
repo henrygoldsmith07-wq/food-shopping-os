@@ -5,6 +5,7 @@ import robots from '../src/app/robots.js';
 import sitemap from '../src/app/sitemap.js';
 import { metadata as homeMeta } from '../src/app/page.jsx';
 import { metadata as demoMeta } from '../src/app/demo/page.jsx';
+import { metadata as pricingMeta } from '../src/app/pricing/page.jsx';
 import { metadata as resetMeta } from '../src/app/reset-password/page.jsx';
 import { metadata as coachMeta } from '../src/app/coach/[token]/page.jsx';
 import { metadata as rootMeta } from '../src/app/layout.jsx';
@@ -24,14 +25,17 @@ describe('search and AI crawler access', () => {
 
   it('lists only public pages in the sitemap', () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toEqual([`${SITE_URL}/`, `${SITE_URL}/demo`]);
+    expect(urls).toEqual([`${SITE_URL}/`, `${SITE_URL}/demo`, `${SITE_URL}/pricing`]);
   });
 
   it('gives each public page its own canonical, title and description', () => {
     expect(homeMeta.alternates.canonical).toBe('/');
     expect(demoMeta.alternates.canonical).toBe('/demo');
+    expect(pricingMeta.alternates.canonical).toBe('/pricing');
     expect(demoMeta.title).not.toBe(rootMeta.title);
     expect(demoMeta.description).not.toBe(rootMeta.description);
+    expect(pricingMeta.title).not.toBe(rootMeta.title);
+    expect(pricingMeta.description).not.toBe(rootMeta.description);
     expect(rootMeta.robots).toEqual({ index: true, follow: true });
   });
 
@@ -42,7 +46,7 @@ describe('search and AI crawler access', () => {
 
   it('serves one h1 per public page', () => {
     const read = (file) => readFileSync(join(process.cwd(), file), 'utf8');
-    for (const file of ['src/app/page.jsx', 'src/app/demo/page.jsx']) {
+    for (const file of ['src/app/page.jsx', 'src/app/demo/page.jsx', 'src/app/pricing/page.jsx']) {
       const source = read(file);
       expect((source.match(/<h1\b/g) || []).length, file).toBe(1);
     }

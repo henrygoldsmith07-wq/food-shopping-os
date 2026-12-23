@@ -64,6 +64,9 @@ export default async function DemoPage() {
           Start my kitchen from this week →
         </Link>
       </div>
+      <p className="mt-6 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>
+        Forq is free, with no account needed. <Link href="/pricing" className="press underline">See plans</Link>
+      </p>
     </main>
   );
 }
