@@ -16,7 +16,7 @@
  * backwards compatibility; new code should read the ledger first.
  */
 
-import { dayStamp } from './kitchen-dates.js';
+import { dayStamp, localDayOf } from './kitchen-dates.js';
 import { uid } from './state.js';
 
 export const LEDGER_EVENT_TYPES = [
@@ -75,7 +75,7 @@ export const createLedgerEvent = (type, payload = {}, { actor = null, at = null,
     id: id || (typeof uid === 'function' ? uid('e') : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
     type,
     at: stamp,
-    day: String(stamp).slice(0, 10),
+    day: localDayOf(stamp),
     actor,
     origin,
     ...payload,
@@ -93,8 +93,8 @@ const compactArchiveBatch = (events) => {
   for (const e of ordered) counts[e.type] = (counts[e.type] || 0) + 1;
   return {
     id: `arch-${ordered[0]?.id ?? '0'}`,
-    from: ordered[0]?.day || String(ordered[0]?.at || '').slice(0, 10) || null,
-    to: ordered.at(-1)?.day || String(ordered.at(-1)?.at || '').slice(0, 10) || null,
+    from: ordered[0]?.day || localDayOf(ordered[0]?.at) || null,
+    to: ordered.at(-1)?.day || localDayOf(ordered.at(-1)?.at) || null,
     archivedAt: new Date().toISOString(),
     eventCount: ordered.length,
     counts,
@@ -138,8 +138,8 @@ export const ledgerEvents = (state = {}, { type = null, since = null, until = nu
     const origins = Array.isArray(origin) ? origin : [origin];
     rows = rows.filter((e) => origins.includes(e.origin || 'user'));
   }
-  if (since) rows = rows.filter((e) => String(e.day || e.at || '') >= String(since));
-  if (until) rows = rows.filter((e) => String(e.day || e.at || '') <= String(until));
+  if (since) rows = rows.filter((e) => localDayOf(e.day || e.at) >= String(since));
+  if (until) rows = rows.filter((e) => localDayOf(e.day || e.at) <= String(until));
   if (limit) rows = rows.slice(-limit);
   return rows;
 };
@@ -203,7 +203,7 @@ export const replayLedger = (events = [], { archive = [] } = {}) => {
     byDay: {},
   };
   for (const e of rows) {
-    const day = String(e.day || String(e.at || '').slice(0, 10));
+    const day = localDayOf(e.day || e.at);
     projection.byDay[day] = projection.byDay[day] || { events: 0 };
     projection.byDay[day].events += 1;
     switch (e.type) {
