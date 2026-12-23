@@ -68,7 +68,7 @@ export const mealPlanIcs = (
       `DTSTART;TZID=${timezone}:${start}`,
       `DTEND;TZID=${timezone}:${end}`,
       `SUMMARY:${icsEscape(`Cook: ${recipe.name}`)}`,
-      `DESCRIPTION:${icsEscape(`${label} · ${prep} min prep · ${recipe.kcal} kcal · ${recipe.protein}g protein\\nOpen in Forq plan for ${date}`)}`,
+      `DESCRIPTION:${icsEscape(`${label} · ${prep} min prep · ${recipe.kcal} kcal · ${recipe.protein}g protein\nOpen in Forq plan for ${date}`)}`,
       'CATEGORIES:meal,forq,le-studio',
       'END:VEVENT',
     );
