@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppContent } from '../App.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import { AppProvider, useApp } from '../lib/store.jsx';
 import { readShopRoute } from '../lib/shop-route.js';
+import { readPointer } from '../lib/persistent-state.js';
 
 function RootSession() {
   const app = useApp();
@@ -12,6 +13,12 @@ function RootSession() {
     if (typeof window === 'undefined') return { tab: undefined, shopView: 'list', clean: false };
     return readShopRoute(window.location.search);
   });
+  // `?demo=1&adopt=1` opens the sandbox at once, but when a canonical
+  // IndexedDB record exists the adoption waits for the store to boot: the
+  // synchronous first paint is an empty kitchen, and adopting against it
+  // would replace a returning household's real plan, pantry, name and budget
+  // with the demo's.
+  const adoptPending = useRef(false);
   useEffect(() => {
     document.documentElement.dataset.forqReady = 'true';
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
@@ -30,7 +37,10 @@ function RootSession() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('demo') === '1') {
       app.enterDemoMode();
-      if (params.get('adopt') === '1') app.adoptDemoWeek();
+      if (params.get('adopt') === '1') {
+        if (readPointer()) adoptPending.current = true;
+        else app.adoptDemoWeek();
+      }
       window.history.replaceState({}, '', '/');
     }
     // Shortcut cleanup happens after demo boot, so a combined demo/shop link
@@ -48,6 +58,13 @@ function RootSession() {
   // demo-param handling — on every render.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [app.enterDemoMode, app.adoptDemoWeek, initialRoute.clean]);
+
+  useEffect(() => {
+    if (!adoptPending.current || !app.booted) return;
+    adoptPending.current = false;
+    app.adoptDemoWeek();
+  }, [app.booted, app.adoptDemoWeek]);
+
   return <AppContent initialTab={initialRoute.tab} initialShopView={initialRoute.shopView} />;
 }
 

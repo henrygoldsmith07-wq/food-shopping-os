@@ -73,6 +73,10 @@ export function AppProvider({ children }) {
   const [state, setState] = useState(initial.current.state);
   const [storageIssue, setStorageIssue] = useState(initial.current.issue);
   const [storage, setStorage] = useState(initial.current.storage);
+  // False until the canonical IndexedDB read has landed (or at once when
+  // IndexedDB is unavailable): the synchronous first paint is not the real
+  // kitchen on an IndexedDB install, so adoption must wait for this.
+  const [booted, setBooted] = useState(() => !idbSupported());
 
   /* ---- Sandbox / demonstration kitchen --------------------------------
      While a demo session is open, every read comes from the demo copy and
@@ -161,6 +165,7 @@ export function AppProvider({ children }) {
     let cancelled = false;
     loadCanonicalState().then((result) => {
       if (cancelled) return;
+      setBooted(true);
       setStorage(result.storage);
       if (result.issue) {
         setStorageIssue(result.issue);
@@ -177,7 +182,7 @@ export function AppProvider({ children }) {
       }
       if (editedSinceBoot.current) return; // the user got there first
       setState(result.state);
-    }, () => { /* a boot that cannot read keeps the first paint it already has */ });
+    }, () => { if (!cancelled) setBooted(true); /* a boot that cannot read keeps the first paint it already has */ });
     return () => { cancelled = true; };
   }, [setState, setStorage, setStorageIssue]);
 
@@ -464,6 +469,7 @@ export function AppProvider({ children }) {
     ...derived,
     ...alerts,
     isDemoMode: Boolean(demo),
+    booted,
     enterDemoMode,
     exitDemoMode,
     adoptDemoWeek,
@@ -476,7 +482,7 @@ export function AppProvider({ children }) {
       platformAvailable: platformUnlockAvailable(),
     },
     ...api,
-  }), [effectiveState, state.healthVaultEnabled, derived, alerts, api, vaultUnlocked, enterDemoMode, exitDemoMode, adoptDemoWeek, beginImportBatch, endImportBatch, demo]);
+  }), [effectiveState, state.healthVaultEnabled, derived, alerts, api, vaultUnlocked, booted, enterDemoMode, exitDemoMode, adoptDemoWeek, beginImportBatch, endImportBatch, demo]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
