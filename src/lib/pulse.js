@@ -9,8 +9,7 @@
 
 import { expiringSoon, pantryValue, spentInMonth, spentInWeek } from './kitchen.js';
 import { leftoverItems } from './mealplan.js';
-import { shoppingNameKey } from './shopping.js';
-import { canonicalName } from './aliases.js';
+import { recurringStaples } from './shopping-pantry.js';
 import { dayStamp } from './kitchen-dates.js';
 
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -40,7 +39,7 @@ export const forqSnapshot = (state = {}, { now = new Date() } = {}) => {
       listItems: list.length,
       ticked: list.filter((i) => i.checked).length,
       estimatedTotal: round2(list.reduce((sum, i) => sum + (Number(i.price) || 0), 0)),
-      recurringDue: staplesDue(state),
+      recurringDue: staplesDue(state, day),
     },
     pantry: {
       items: pantry.length,
@@ -60,30 +59,15 @@ export const forqSnapshot = (state = {}, { now = new Date() } = {}) => {
   };
 };
 
-const staplesDue = (state) => {
-  const purchases = new Map();
-  const key = (name) => canonicalName(name);
-  for (const shop of [...(state.shops || [])].sort((a, b) => a.date.localeCompare(b.date))) {
-    for (const item of shop.items || []) {
-      const k = key(item.name);
-      if (!k) continue;
-      if (!purchases.has(k)) purchases.set(k, { name: item.name, dates: [] });
-      purchases.get(k).dates.push(shop.date);
-    }
-  }
-  const have = new Set([...(state.pantry || []).map((p) => key(p.name)), ...(state.shoppingList || []).map((i) => shoppingNameKey(i.name))]);
-  const due = [];
-  for (const row of purchases.values()) {
-    if (row.dates.length < 3 || have.has(key(row.name))) continue;
-    const recent = row.dates.slice(-3);
-    const gaps = recent.slice(1).map((date, i) =>
-      Math.round((new Date(`${date}T12:00:00`) - new Date(`${recent[i]}T12:00:00`)) / 86400000));
-    const cadence = Math.max(1, Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length));
-    const since = Math.round((new Date(`${state.day}T12:00:00`) - new Date(`${recent[recent.length - 1]}T12:00:00`)) / 86400000);
-    if (since >= cadence * 0.8) due.push({ name: row.name, since, cadence });
-  }
-  return due.slice(0, 5);
-};
+const staplesDue = (state, day) => recurringStaples(
+  state.shops || [],
+  state.pantry || [],
+  state.shoppingList || [],
+  { today: day },
+)
+  .filter((row) => row.dueNow)
+  .slice(0, 5)
+  .map(({ name, since, cadence }) => ({ name, since, cadence }));
 
 /** Tell the host app, if it's listening, that a fresh snapshot is ready. */
 export const pulseForq = (state) => {
