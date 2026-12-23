@@ -23,7 +23,7 @@ export default function OnboardingShowcase({ ideaCards, compact = false }) {
           </div>
         ))}</div> : <div className="rounded-3xl border p-5 text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>Your recipe ideas will appear here once your food preferences are set.</div>}
       </div>
-      <div className="hidden items-center gap-3 border-t pt-4 text-[0.75rem] font-semibold lg:flex" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}><span className="grid h-8 w-8 place-items-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><LockKeyhole size={14} /></span><span><strong style={{ color: 'var(--ink)' }}>Private by default.</strong> No account needed. Sync is optional.</span></div>
+      <div className="hidden items-center gap-3 border-t pt-4 text-[0.75rem] font-semibold lg:flex" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}><span className="grid h-8 w-8 place-items-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><LockKeyhole size={14} /></span><span><strong style={{ color: 'var(--ink)' }}>Free.</strong> Private by default. No account needed. Sync is optional.</span></div>
     </section>
   );
 }
