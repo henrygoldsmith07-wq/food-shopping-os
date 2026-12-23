@@ -76,14 +76,14 @@ export default async function PricingPage() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <section
-          className="rounded-2xl border p-5 text-left"
+          className="rounded-xl border p-5 text-left"
           style={{ borderColor: 'var(--accent)', background: 'var(--card)' }}
           aria-labelledby="plan-free"
         >
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Free</p>
           <h2 id="plan-free" className="mt-1 text-2xl font-black tracking-tight">£0</h2>
           <p className="mt-1 text-[0.9375rem] font-extrabold">Everything on this device</p>
-          <ul className="mt-4 space-y-2 text-[0.875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <ul className="mt-4 space-y-2 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {FREE.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <Check size={15} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
@@ -104,14 +104,14 @@ export default async function PricingPage() {
         </section>
 
         <section
-          className="rounded-2xl border p-5 text-left"
+          className="rounded-xl border p-5 text-left"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
           aria-labelledby="plan-household"
         >
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>Forq Household</p>
           <h2 id="plan-household" className="mt-1 text-2xl font-black tracking-tight">Planned</h2>
           <p className="mt-1 text-[0.9375rem] font-extrabold">For the same kitchen on more than one device</p>
-          <ul className="mt-4 space-y-2 text-[0.875rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <ul className="mt-4 space-y-2 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {HOUSEHOLD.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: 'var(--faint)' }} />
@@ -136,13 +136,13 @@ export default async function PricingPage() {
 
       <section className="mt-10" aria-labelledby="plans-faq">
         <h2 id="plans-faq" className="text-xl font-black tracking-tight">Questions</h2>
-        <div className="mt-3 divide-y rounded-2xl border" style={{ borderColor: 'var(--line)' }}>
+        <div className="mt-3 divide-y rounded-xl border" style={{ borderColor: 'var(--line)' }}>
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group px-4 py-3">
               <summary className="cursor-pointer list-none text-[0.9375rem] font-extrabold">
                 {q}
               </summary>
-              <p className="mt-2 text-[0.875rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+              <p className="mt-2 text-[0.9375rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                 {a}
               </p>
             </details>
