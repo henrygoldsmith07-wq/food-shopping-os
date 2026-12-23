@@ -44,8 +44,7 @@ const metric = (value, { confidence = 'none', evidence = 0, assumption = '' } = 
 
 const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 86400000);
 
-const addDays = (stamp, days) => new Date(new Date(`${stamp}T12:00:00`).getTime() + days * 86400000)
-  .toISOString().slice(0, 10);
+const addDays = (stamp, days) => dayStamp(new Date(new Date(`${stamp}T12:00:00`).getTime() + days * 86400000));
 
 const inPeriod = (row, start, end) => {
   const date = String(row?.date || row?.day || '').slice(0, 10);

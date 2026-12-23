@@ -27,7 +27,7 @@ const windowDates = (today, days) => {
   for (let i = 0; i < days; i += 1) {
     const d = new Date(`${today}T12:00:00`);
     d.setDate(d.getDate() - i);
-    out.push(d.toISOString().slice(0, 10));
+    out.push(dayStamp(d));
   }
   return out.reverse();
 };
@@ -65,7 +65,7 @@ export const outcomeDashboard = (state = {}, { today = state.day || dayStamp(), 
   for (let w = 0; w < 4; w += 1) {
     const anchor = new Date(`${today}T12:00:00`);
     anchor.setDate(anchor.getDate() - w * 7);
-    const stamp = anchor.toISOString().slice(0, 10);
+    const stamp = dayStamp(anchor);
     const weekShops = (state.shops || []).filter((s) => {
       const week = weekDates(stamp);
       return week.includes(s.date);

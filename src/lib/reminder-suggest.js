@@ -12,6 +12,7 @@ import { DEFAULT_TEXT, kindBy, NOTIFICATION_PRESETS } from '../data/reminders.js
 import { notificationKindsForMode } from '../data/productModes.js';
 import { cleanTimes, dayIndex, minutesOf, timeOf } from './reminders.js';
 import { MEAL_SLOTS } from '../data/plan.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const median = (list) => {
   const sorted = [...list].sort((a, b) => a - b);
@@ -154,7 +155,7 @@ const local = (stamp, time) => `${stamp.replace(/-/g, '')}T${time.replace(':', '
  * that could not work.
  */
 export const icsFor = (reminders = [], { from = new Date(), now = new Date() } = {}) => {
-  const start = typeof from === 'string' ? from : from.toISOString().slice(0, 10);
+  const start = typeof from === 'string' ? from : dayStamp(from);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Forq//Reminders//EN', 'CALSCALE:GREGORIAN'];
   let count = 0;
   for (const reminder of reminders) {

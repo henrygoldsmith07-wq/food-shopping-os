@@ -1,5 +1,6 @@
 import { shoppingNameKey } from './shopping.js';
 import { evidenceConfidence } from './confidence.js';
+import { dayStamp } from './kitchen-dates.js';
 
 const DAY = 86400000;
 const round = (value, digits = 2) => Math.round((Number(value) || 0) * 10 ** digits) / 10 ** digits;
@@ -50,8 +51,8 @@ export const runoutPredictionFor = (item = {}, shops = [], { today = '', safetyD
   const currentQuantity = Number.isFinite(quantity) && quantity > 0 ? quantity : rate.averageQuantity;
   const daysRemaining = Math.max(0, Math.ceil(currentQuantity / rate.unitsPerDay));
   const lastDate = today || rate.lastPurchase?.date;
-  const runoutDate = lastDate && dateValue(lastDate) !== null ? new Date(dateValue(lastDate) + daysRemaining * DAY).toISOString().slice(0, 10) : null;
-  const buyByDate = runoutDate && dateValue(runoutDate) !== null ? new Date(dateValue(runoutDate) - safetyDays * DAY).toISOString().slice(0, 10) : null;
+  const runoutDate = lastDate && dateValue(lastDate) !== null ? dayStamp(new Date(dateValue(lastDate) + daysRemaining * DAY)) : null;
+  const buyByDate = runoutDate && dateValue(runoutDate) !== null ? dayStamp(new Date(dateValue(runoutDate) - safetyDays * DAY)) : null;
   return {
     ...rate,
     currentQuantity,

@@ -25,7 +25,7 @@ const median = (values = []) => {
 const shiftStamp = (today, days) => {
   const d = new Date(`${today}T12:00:00`);
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return dayStamp(d);
 };
 
 export const windowDates = (today, days) => {
