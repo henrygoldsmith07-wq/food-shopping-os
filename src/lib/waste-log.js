@@ -1,5 +1,6 @@
 import { LEFTOVER_CAT } from './mealplan.js';
 import { byId } from '../data/recipes.js';
+import { dayStamp } from './kitchen-dates.js';
 
 /**
  * Why food was wasted — the three causes the product cares about.
@@ -25,7 +26,7 @@ const addDays = (stamp, offset) => {
   const date = new Date(`${stamp}T12:00:00`);
   if (Number.isNaN(date.getTime())) return null;
   date.setDate(date.getDate() + offset);
-  return date.toISOString().slice(0, 10);
+  return dayStamp(date);
 };
 
 const sumCost = (rows) => Math.round(
