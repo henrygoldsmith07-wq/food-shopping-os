@@ -106,6 +106,13 @@ describe('reading a plan', () => {
     expect(text).toContain('X-WR-CALNAME:Meals\\, week\\; one');
     expect(mealPlanIcs({}, week).events).toBe(0);
   });
+
+  it('writes the description line break as one ICS newline, not a literal backslash-n', () => {
+    const { text } = mealPlanIcs({ '2026-07-06': { dinner: CURRY } }, week, { now: new Date('2026-07-01T09:00:00Z') });
+    const description = text.split('\r\n').find((line) => line.startsWith('DESCRIPTION:'));
+    expect(description).toContain('protein\\nOpen in Forq plan for 2026-07-06');
+    expect(description).not.toContain('\\\\n');
+  });
 });
 
 describe('moving a meal', () => {
