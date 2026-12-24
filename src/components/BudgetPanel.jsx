@@ -44,29 +44,35 @@ export default function BudgetPanel() {
           <div className="grid grid-cols-2 gap-2.5">
             <label>
               <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Weekly budget</span>
-              <input
-                type="number"
-                min="0"
-                step="5"
-                value={weekly}
-                onChange={(event) => setWeekly(event.target.value)}
-                aria-label="Weekly grocery budget"
-                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
-                style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
-              />
+              <span className="mt-1 flex items-center gap-1 rounded-xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
+                <span className="text-[0.75rem] font-bold shrink-0" style={{ color: 'var(--faint)' }}>£</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="5"
+                  value={weekly}
+                  onChange={(event) => setWeekly(event.target.value)}
+                  aria-label="Weekly grocery budget"
+                  className="w-full bg-transparent text-[0.9375rem] font-semibold outline-none"
+                  style={{ color: 'var(--ink)' }}
+                />
+              </span>
             </label>
             <label>
               <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Monthly budget</span>
-              <input
-                type="number"
-                min="0"
-                step="10"
-                value={monthly}
-                onChange={(event) => setMonthly(event.target.value)}
-                aria-label="Monthly grocery budget"
-                className="mt-1 w-full rounded-xl border px-3 py-2.5 text-[0.9375rem] font-semibold outline-none"
-                style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
-              />
+              <span className="mt-1 flex items-center gap-1 rounded-xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
+                <span className="text-[0.75rem] font-bold shrink-0" style={{ color: 'var(--faint)' }}>£</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="10"
+                  value={monthly}
+                  onChange={(event) => setMonthly(event.target.value)}
+                  aria-label="Monthly grocery budget"
+                  className="w-full bg-transparent text-[0.9375rem] font-semibold outline-none"
+                  style={{ color: 'var(--ink)' }}
+                />
+              </span>
             </label>
           </div>
           <button
