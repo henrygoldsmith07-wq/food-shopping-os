@@ -74,7 +74,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
               Tell Forq what you are eating; it works out what to buy; it helps you waste less.
             </p>
             )}
-            {app.hasTool?.('gamification') && <div className="mt-1.5"><Meter value={app.level.into} max={app.level.into + app.level.need} height={5} /></div>}
+            {app.hasTool?.('gamification') && <div className="mt-1.5"><Meter value={app.level.into} max={app.level.into + app.level.need} height={5} label={`Level ${app.level.level} progress`} /></div>}
           </div>
         </div>
         {/* Receipt-ticket rows (docs/DESIGN.md): the household totals
@@ -121,7 +121,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
                     {app.week.eaten.toLocaleString()} / {app.weeklyKcalTarget.toLocaleString()} kcal
                   </span>
                 </div>
-                <Meter value={app.week.eaten} max={app.weeklyKcalTarget} color={app.week.onTrack ? 'var(--accent)' : 'var(--warn)'} height={5} />
+                <Meter value={app.week.eaten} max={app.weeklyKcalTarget} color={app.week.onTrack ? 'var(--accent)' : 'var(--warn)'} height={5} label="Calories this week against weekly target" />
               </>
             ) : (
               <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -227,7 +227,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         <Card>
           <div className="flex items-center gap-5">
             <Ring value={app.kcalToday} max={app.kcalGoal} size={92} stroke={9} color="var(--series-2)"
-              label={app.kcalToday.toLocaleString()} sub={`of ${app.kcalGoal.toLocaleString()} kcal`} />
+              label={app.kcalToday.toLocaleString()} sub={`of ${app.kcalGoal.toLocaleString()} kcal`} name="Calories today against goal" />
             <div className="flex-1 space-y-2.5">
               {macros.map((m) => (
                 <div key={m.label}>
@@ -237,7 +237,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
                       {formatAmount(m.key, m.now)} / {formatAmount(m.key, m.goal)}
                     </span>
                   </div>
-                  <Meter value={m.now} max={m.goal} color={m.color} height={5} />
+                  <Meter value={m.now} max={m.goal} color={m.color} height={5} label={`${m.label} today against goal`} />
                 </div>
               ))}
             </div>
@@ -321,7 +321,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
                     <span>{c.name}</span>
                     <span style={{ color: 'var(--muted)' }}>{c.count} · {c.pct}%</span>
                   </div>
-                  <Meter value={c.pct} max={cuisines[0].pct} color={i === 0 ? 'var(--series-1)' : 'color-mix(in srgb, var(--series-1) 45%, var(--card-2))'} height={5} />
+                  <Meter value={c.pct} max={cuisines[0].pct} color={i === 0 ? 'var(--series-1)' : 'color-mix(in srgb, var(--series-1) 45%, var(--card-2))'} height={5} label={`${c.name} share of what you cook`} />
                 </div>
               ))}
             </div>
@@ -342,7 +342,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
             </div>
             <Trophy size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
           </div>
-          <div className="mt-3"><Meter value={app.level.into} max={app.level.into + app.level.need} /></div>
+          <div className="mt-3"><Meter value={app.level.into} max={app.level.into + app.level.need} label={`Level ${app.level.level} progress`} /></div>
         </Card>
         <div className="mt-3 grid grid-cols-4 gap-2.5">
           {badges.filter((b) => b.earned).slice(0, 4).map((b) => (

@@ -347,10 +347,10 @@ export default function RecipeDetail({ recipe: original, onClose, goTab, startCo
             </button>
           </div>
           <div className="flex justify-between">
-            <Ring value={recipe.kcal} max={800} size={68} color="var(--nutrition-kcal)" label={recipe.kcal} sub="kcal" />
-            <Ring value={recipe.protein} max={50} size={68} color="var(--nutrition-protein)" label={`${recipe.protein}g`} sub="protein" />
-            <Ring value={recipe.carbs} max={90} size={68} color="var(--nutrition-carbs)" label={`${recipe.carbs}g`} sub="carbs" />
-            <Ring value={recipe.fat} max={40} size={68} color="var(--nutrition-fat)" label={`${recipe.fat}g`} sub="fat" />
+            <Ring value={recipe.kcal} max={800} size={68} color="var(--nutrition-kcal)" label={recipe.kcal} sub="kcal" name="Calories per serving" />
+            <Ring value={recipe.protein} max={50} size={68} color="var(--nutrition-protein)" label={`${recipe.protein}g`} sub="protein" name="Protein per serving" />
+            <Ring value={recipe.carbs} max={90} size={68} color="var(--nutrition-carbs)" label={`${recipe.carbs}g`} sub="carbs" name="Carbs per serving" />
+            <Ring value={recipe.fat} max={40} size={68} color="var(--nutrition-fat)" label={`${recipe.fat}g`} sub="fat" name="Fat per serving" />
           </div>
           <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
             {nutrition.label}

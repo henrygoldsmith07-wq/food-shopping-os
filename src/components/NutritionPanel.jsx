@@ -139,6 +139,7 @@ export default function NutritionPanel() {
             color="var(--series-2)"
             label={totals.kcal.toLocaleString()}
             sub={`of ${targets.kcal.toLocaleString()}`}
+            name="Calories today against target"
           />
           <div className="flex-1 space-y-1.5">
             <p className="text-[0.8125rem] font-bold">
