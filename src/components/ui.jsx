@@ -270,8 +270,9 @@ export const Empty = ({ Icon, title, children, action, onAction, note }) => (
 /* ---------- Data viz ---------- */
 
 /** Circular progress ring with centred label. Exposes progressbar semantics so
-    screen readers announce the value, not just the painted text. */
-export const Ring = ({ value, max, size = 72, stroke = 7, color = 'var(--accent)', label, sub }) => {
+    screen readers announce the value, not just the painted text; `name` says
+    what is being measured (the visible `label` is the figure, not the name). */
+export const Ring = ({ value, max, size = 72, stroke = 7, color = 'var(--accent)', label, sub, name }) => {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const pct = clamp(max ? value / max : 0, 0, 1);
@@ -284,6 +285,7 @@ export const Ring = ({ value, max, size = 72, stroke = 7, color = 'var(--accent)
       aria-valuemax={Math.max(0, Math.round(max || 0))}
       aria-valuenow={Math.round(clamp(value || 0, 0, max || 0))}
       aria-valuetext={label != null ? `${label}${sub ? ` ${sub}` : ''}` : undefined}
+      aria-label={name || 'Progress'}
     >
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={stroke} />
@@ -352,7 +354,9 @@ export const Bars = ({ data, height = 96, color = 'var(--series-1)', highlight, 
 };
 
 /** Thin horizontal progress bar. Exposes progressbar semantics; pass `label`
-    wherever the surrounding text does not already name what is measured. */
+    wherever the surrounding text does not already name what is measured. A bar
+    with no label is decoration beside text that already states the value, so
+    it stays out of the accessibility tree rather than announcing a nameless bar. */
 export const Meter = ({ value, max, color = 'var(--accent)', height = 6, label }) => {
   const amount = +value || 0;
   const limit = Math.max(0, +max || 0);
@@ -367,6 +371,7 @@ export const Meter = ({ value, max, color = 'var(--accent)', height = 6, label }
       // and assistive tech must hear the overrun, not a clamped 100%.
       aria-valuenow={Math.round(amount)}
       aria-label={label}
+      aria-hidden={label ? undefined : true}
     >
       <div
         className="h-full rounded-full"

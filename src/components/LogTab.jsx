@@ -144,6 +144,7 @@ export default function LogTab({ initialSheet = null, onIntentUsed }) {
               color="var(--series-2)"
               label={totals.kcal.toLocaleString()}
               sub={`of ${app.kcalGoal.toLocaleString()}`}
+              name="Calories today against goal"
             />
             <div className="min-w-0 flex-1 basis-40">
               <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
