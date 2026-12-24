@@ -2,6 +2,8 @@
 
 > Tell Forq what you are eating; it works out what to buy; it helps you waste less.
 >
+> **Free, no account needed.** [Open Forq](https://food-shopping-os.vercel.app/) — local-first by default; sync is optional.
+>
 > **See the value in 30 seconds:** [Open the instant demo](/demo) — live at <https://food-shopping-os.vercel.app/demo>.
 
 ## Why this is different
