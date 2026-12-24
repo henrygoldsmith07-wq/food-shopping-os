@@ -24,7 +24,7 @@ describe('money fields put the pound sign before the amount', () => {
 
   it('uses prefix="£" for every currency field and never suffix="£"', () => {
     const files = [
-      'src/components/Onboarding.jsx',
+      'src/components/OnboardingDetailsStep.jsx',
       'src/components/ProfileTab.jsx',
       'src/components/ShopForms.jsx',
       'src/components/PantryAddForm.jsx',
