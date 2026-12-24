@@ -63,10 +63,7 @@ export default async function PricingPage() {
       className="mx-auto min-h-screen max-w-3xl px-5 py-10"
       style={{ background: 'var(--bg)', color: 'var(--ink)' }}
     >
-      <p className="text-[0.75rem] font-black" style={{ color: 'var(--accent)' }}>
-        Forq · plans
-      </p>
-      <h1 className="mt-3 text-4xl font-black tracking-tight">Free to plan your week.</h1>
+      <h1 className="text-4xl font-black tracking-tight">Free to plan your week.</h1>
       <p className="mt-4 max-w-2xl text-lg font-extrabold leading-snug">
         No account, no card, no trial. Every part of the loop works on this device for nothing.
       </p>
