@@ -16,6 +16,14 @@ const dialogFor = (title) => {
   return dialog;
 };
 
+/** The inline correction panel under a pantry row — one layer, no nested dialog. */
+const correctionFor = (title) => {
+  const panel = [...document.querySelectorAll('[data-correction]')]
+    .find((node) => node.getAttribute('aria-label') === title);
+  if (!panel) throw new Error(`No open correction "${title}"`);
+  return panel;
+};
+
 const openQuickAdd = () => {
   render(<App />);
   // Returning users reopen on the list; the pantry card lives on Today.
@@ -45,7 +53,7 @@ describe('what’s in my kitchen', () => {
     fireEvent.change(pantry.getByLabelText('Pantry status filter'), { target: { value: 'undated' } });
     pantry.getByLabelText('Add use-by date for Salmon').focus();
     fireEvent.click(pantry.getByLabelText('Add use-by date for Salmon'));
-    const editor = within(dialogFor('Salmon'));
+    const editor = within(correctionFor('Salmon'));
     fireEvent.click(editor.getByText('Save'));
     expect(editor.getByText(/Enter the date printed/)).toBeDefined();
     fireEvent.change(editor.getByLabelText('Add use-by date'), { target: { value: '2027-01-09' } });

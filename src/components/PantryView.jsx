@@ -37,6 +37,13 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
   const [scanning, setScanning] = useState(false);
   const [stocking, setStocking] = useState(false);
   const [editing, setEditing] = useState(null);
+  const closeCorrection = () => {
+    setEditing(null);
+    // The row can leave the filtered list while its correction is open (a
+    // date saved under "No use-by date"); hand focus back to the filter the
+    // way the sheet's focus restore did.
+    document.querySelector('[data-return-focus]')?.focus?.();
+  };
   const [removed, setRemoved] = useState(null); // { id, name } — fuels the undo offer
   const removePantryItem = (id) => {
     const item = app.pantry.find((entry) => entry.id === id);
@@ -394,7 +401,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                     inline
                     startWithDate={editing.date}
                     open
-                    onClose={() => setEditing(null)}
+                    onClose={closeCorrection}
                     title={editing.date ? p.name : `Correct “${p.name}”`}
                     corrections={pantryRowCorrections(p)}
                     context={{ item: p, pantryId: p.id }}
