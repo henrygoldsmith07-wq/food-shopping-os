@@ -121,6 +121,12 @@ export const habitAnalysis = (log = {}, { today = dayStamp(), days = 28 } = {}) 
     counts.set(e.name, (counts.get(e.name) || 0) + 1);
   }
 
+  // Consistency is "share of the last fortnight logged", so both sides of the
+  // fraction must cover the same days: the 28-day window above can hold up to
+  // 28 logged days, which used to read as 200% of a 14-day denominator.
+  const fortnightDays = Math.min(days, 14);
+  const fortnightLogged = recentDays(log, { days: fortnightDays, today }).filter((d) => d.logged).length;
+
   return {
     days: rows.length,
     entries: entries.length,
@@ -143,7 +149,7 @@ export const habitAnalysis = (log = {}, { today = dayStamp(), days = 28 } = {}) 
       .filter((f) => f.times > 1)
       .sort((a, b) => b.times - a.times)
       .slice(0, 5),
-    consistency: pct(rows.length, Math.min(days, 14)),
+    consistency: pct(fortnightLogged, fortnightDays),
   };
 };
 
