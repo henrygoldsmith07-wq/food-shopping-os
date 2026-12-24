@@ -254,6 +254,17 @@ describe('taking it out of the app', () => {
     expect(text.split('\r\n')[1]).toBe('2026-07-10,weight,84');
   });
 
+  it('reads an empty state as an empty export instead of throwing', () => {
+    const days = dailyCsv({});
+    expect(days.rows).toBe(0);
+    expect(days.text.split('\r\n')).toHaveLength(1);
+    expect(entriesCsv({}).rows).toBe(0);
+    expect(measurementsCsv({}).rows).toBe(0);
+    expect(dailyCsv().rows).toBe(0);
+    expect(entriesCsv().rows).toBe(0);
+    expect(measurementsCsv().rows).toBe(0);
+  });
+
   it('builds a printable page that states its own sample size', () => {
     const report = weeklyReport(state({ log: { [TODAY]: [entry('lunch', 2000)] } }), TODAY);
     const html = printableReport(report, { name: 'Sam', generated: new Date('2026-07-28T09:00:00Z') });
