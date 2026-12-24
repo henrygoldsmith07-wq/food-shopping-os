@@ -1,4 +1,4 @@
-import { LockKeyhole, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { LockKeyhole, UtensilsCrossed } from 'lucide-react';
 import { FoodArt } from './ui.jsx';
 
 export default function OnboardingShowcase({ ideaCards, compact = false }) {
@@ -10,7 +10,6 @@ export default function OnboardingShowcase({ ideaCards, compact = false }) {
         <span className="ml-auto hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.75rem] font-bold sm:inline-flex lg:hidden" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}><LockKeyhole size={12} /> Local first</span>
       </div>
       <div className="max-w-xl">
-        <p className="mb-3 inline-flex items-center gap-1.5 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}><Sparkles size={13} /> A calmer way to plan your week</p>
         <h1 className="max-w-lg text-[2.25rem] font-black leading-[1.04] sm:text-[3rem] lg:text-[3rem]">Good food.<br className="hidden sm:block" /> Less guesswork.</h1>
         <p className="mt-4 max-w-md text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>Tell Forq what you are eating; it works out what to buy; it helps you waste less.</p>
       </div>

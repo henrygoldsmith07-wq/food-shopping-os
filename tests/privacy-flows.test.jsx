@@ -44,7 +44,9 @@ describe('privacy and server deletion', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Privacy, storage & deletion' }));
 
-    expect(screen.getByRole('dialog', { name: 'Privacy & data' })).toBeTruthy();
+    // One layer: the disclosure expands inside the Settings sheet, never a
+    // second dialog on top of it.
+    expect(screen.queryByRole('dialog', { name: 'Privacy & data' })).toBeNull();
     expect(screen.getByText('Stored on this device')).toBeTruthy();
   });
 

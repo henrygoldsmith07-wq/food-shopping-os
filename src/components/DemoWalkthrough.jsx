@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, FlaskConical, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
-import { DEMO_BANNER, DEMO_LABEL, DEMO_WALKTHROUGH } from '../data/exampleWeek.js';
+import { DEMO_LABEL, DEMO_WALKTHROUGH } from '../data/exampleWeek.js';
 import { byId } from '../data/recipes.js';
 import { weekDates } from '../lib/kitchen.js';
 import { shoppingForPlan } from '../lib/mealplan.js';
@@ -206,7 +206,7 @@ export default function DemoWalkthrough({ onNavigate }) {
           </span>
         </button>
         <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-          Copies the 7 dinners + pantry staples into your real kitchen, rebased to this week. Meals you already planned are kept. Demo receipts stay behind.
+          Keeps meals you already planned. Demo receipts stay behind.
         </p>
         <div className="mt-3 flex gap-2">
           <button
@@ -236,9 +236,6 @@ export default function DemoWalkthrough({ onNavigate }) {
             </span>
           </button>
         </div>
-        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
-          {DEMO_BANNER}
-        </p>
       </Card>
     </div>
   );

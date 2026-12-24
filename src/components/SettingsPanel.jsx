@@ -4,7 +4,7 @@ import { useApp } from '../lib/store.jsx';
 import { DemoHouseholdEntry } from './DemoWalkthrough.jsx';
 import BackendPanel from './BackendPanel.jsx';
 import PrivacyPanel from './PrivacyPanel.jsx';
-import { Card, Section, Sheet, Toggle } from './ui.jsx';
+import { Card, Section, Toggle } from './ui.jsx';
 import { ACCENT_UNLOCKS } from '../data/quests.js';
 import StorageHealth from './StorageHealth.jsx';
 import InstallAppRow from './InstallAppRow.jsx';
@@ -160,12 +160,17 @@ export default function SettingsPanel() {
             {' '}{app.pantry.length} pantry item{app.pantry.length === 1 ? '' : 's'}, {app.shops.length} recorded shop{app.shops.length === 1 ? '' : 's'}, {' '}{app.cooked.length} meal{app.cooked.length === 1 ? '' : 's'} cooked.
           </p>
           <button
-            type="button" onClick={() => setPrivacyOpen(true)}
+            type="button" onClick={() => setPrivacyOpen((open) => !open)} aria-expanded={privacyOpen}
             className="press w-full rounded-xl border px-4 py-3 text-left text-[0.9375rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
-            Privacy, storage &amp; deletion
+            {privacyOpen ? 'Hide privacy, storage & deletion' : 'Privacy, storage & deletion'}
           </button>
+          {privacyOpen && (
+            <div className="rounded-xl border p-4" style={{ borderColor: 'var(--line)' }}>
+              <PrivacyPanel />
+            </div>
+          )}
           <div className="grid grid-cols-3 gap-2.5">
             <button
               onClick={exportData}
@@ -207,9 +212,6 @@ export default function SettingsPanel() {
         </Card>
       </Section>
 
-      <Sheet open={privacyOpen} onClose={() => setPrivacyOpen(false)} title="Privacy & data">
-        <PrivacyPanel />
-      </Sheet>
     </div>
   );
 }

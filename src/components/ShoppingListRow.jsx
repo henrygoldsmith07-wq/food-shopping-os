@@ -299,7 +299,7 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
       </div>
       {priceError && <FormError id={priceErrorId} className="mx-1 mt-2">{priceError}</FormError>}
       {['count-weight', 'unit-mismatch'].includes(borrowed?.reason) && (
-        <p className="mx-1 mt-2 border-l-2 pl-2 text-[0.75rem] font-semibold leading-relaxed" style={{ borderColor: 'var(--warn)', color: 'var(--warn)' }}>
+        <p className="mx-1 mt-2 rounded-lg px-2 py-1.5 text-[0.75rem] font-semibold leading-relaxed" style={{ background: 'var(--card-2)', color: 'var(--warn)' }}>
           {borrowed.detail}
         </p>
       )}

@@ -31,8 +31,7 @@ const STRUCTURED_DATA = {
 function LandingIntro() {
   return (
     <section className="mx-auto max-w-3xl px-5 pb-8 pt-10 text-center sm:pt-16">
-      <p className="text-[0.75rem] font-black" style={{ color: 'var(--accent)' }}>Forq</p>
-      <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-6xl">{PRODUCT.promise}</h1>
+      <h1 className="text-4xl font-black tracking-tight sm:text-6xl">{PRODUCT.promise}</h1>
       <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>{PRODUCT.promiseLong}</p>
       <Link href="/demo" className="press mt-6 inline-flex rounded-xl px-5 py-3.5 text-sm font-black" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>Explore the instant demo →</Link>
     </section>
