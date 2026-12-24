@@ -93,15 +93,21 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
       const q = query.trim().toLowerCase();
       list = list.filter((p) => p.name.toLowerCase().includes(q) || (p.cat || '').toLowerCase().includes(q));
     }
-    return [...list].sort((a, b) => {
+    const bySort = (a, b) => {
       if (sort === 'name') return a.name.localeCompare(b.name);
       if (sort === 'value') return (Number(b.cost) || 0) - (Number(a.cost) || 0) || a.name.localeCompare(b.name);
       if (sort === 'recent') return String(b.addedAt || '').localeCompare(String(a.addedAt || '')) || a.name.localeCompare(b.name);
       const da = a.expiry ? daysUntil(a.expiry, app.day) : 9999;
       const db = b.expiry ? daysUntil(b.expiry, app.day) : 9999;
       return da - db;
-    });
-  }, [app.pantry, app.day, location, category, query, status, sort]);
+    };
+    const sorted = [...list].sort(bySort);
+    // The row being corrected stays put while its inline editor is open, even
+    // after a saved date moves it out of the active filter.
+    const open = editing?.id ? app.pantry.find((p) => p.id === editing.id) : null;
+    if (open && !sorted.some((p) => p.id === open.id)) sorted.push(open);
+    return sorted.sort(bySort);
+  }, [app.pantry, app.day, location, category, query, status, sort, editing?.id]);
 
   const expiring = expiringSoon(app.pantry, 3, app.day);
   const lowItems = runningLow(app.pantry);
