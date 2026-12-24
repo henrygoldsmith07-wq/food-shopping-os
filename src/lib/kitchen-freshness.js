@@ -86,7 +86,7 @@ export const freezerDays = (item, today = dayStamp()) =>
 export const freshnessOf = (item, today = dayStamp()) => {
   const frozen = freezerDays(item, today);
   if (frozen !== null) {
-    const limit = FROZEN_DAYS[item?.cat] ?? 90;
+    const limit = item?.cat in FROZEN_DAYS ? FROZEN_DAYS[item.cat] : 90;
     if (limit === null) return { kind: 'not-frozen', label: 'Not usually frozen — move to the fridge.' };
     const left = limit - frozen;
     return {

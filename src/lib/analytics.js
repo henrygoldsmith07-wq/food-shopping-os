@@ -1,4 +1,4 @@
-import { addDays, pantryAnalytics, spendByMonth } from './kitchen.js';
+import { addDays, dayStamp, pantryAnalytics, spendByMonth } from './kitchen.js';
 import { dayTotals } from './nutrition.js';
 import { periodFootprint, shopFootprint } from './footprint.js';
 import { shoppingNameKey } from './shopping.js';
@@ -42,7 +42,7 @@ const nutritionForDates = (state, dates) => {
   return { rows: totals, loggedDays: totals.length, averages };
 };
 
-export const shoppingAnalytics = (state, today = state.day) => {
+export const shoppingAnalytics = (state = {}, today = state.day || dayStamp()) => {
   const shops = state.shops || [];
   const month = today.slice(0, 7);
   const year = today.slice(0, 4);
@@ -102,7 +102,7 @@ export const shoppingAnalytics = (state, today = state.day) => {
   };
 };
 
-export const nutritionAnalytics = (state, { days = 30, today = state.day } = {}) => {
+export const nutritionAnalytics = (state = {}, { days = 30, today = state.day || dayStamp() } = {}) => {
   const dates = Array.from({ length: days }, (_, index) => addDays(today, index - days + 1));
   const report = nutritionForDates(state, dates);
   const targets = state.targets || {};
@@ -119,7 +119,7 @@ export const nutritionAnalytics = (state, { days = 30, today = state.day } = {})
   };
 };
 
-export const pantryDashboard = (state, today = state.day) => {
+export const pantryDashboard = (state = {}, today = state.day || dayStamp()) => {
   const report = pantryAnalytics(state.pantry || [], today);
   return {
     ...report,
@@ -129,7 +129,7 @@ export const pantryDashboard = (state, today = state.day) => {
 
 export { householdWasteMetrics } from './waste-metrics.js';
 
-export const wasteAnalytics = (state, today = state.day) => {
+export const wasteAnalytics = (state = {}, today = state.day || dayStamp()) => {
   const waste = state.waste || [];
   const month = today.slice(0, 7);
   const year = today.slice(0, 4);
@@ -414,7 +414,7 @@ const pantryConfirmationMeasurement = (state, today, start) => {
  * recorded actions; a reduction is withheld until four dated shop trips can
  * provide an earlier and later comparison period.
  */
-export const measurementAnalytics = (state, today = state.day) => {
+export const measurementAnalytics = (state = {}, today = state.day || dayStamp()) => {
   const { start } = measurementWindow(today);
   const shops = state.shops || [];
   return {
@@ -428,12 +428,12 @@ export const measurementAnalytics = (state, today = state.day) => {
   };
 };
 
-export const carbonAnalytics = (state, today = state.day) => ({
+export const carbonAnalytics = (state = {}, today = state.day || dayStamp()) => ({
   food: periodFootprint(state.log || {}, { days: 30, today }),
   shopping: shopFootprint(state.shops || [], { days: 30, today }),
 });
 
-export const calendarAnalyticsReport = (state, period = 'month', today = state.day) => {
+export const calendarAnalyticsReport = (state = {}, period = 'month', today = state.day || dayStamp()) => {
   const prefix = period === 'year' ? today.slice(0, 4) : today.slice(0, 7);
   const shops = (state.shops || []).filter((row) => String(row.date || '').startsWith(prefix));
   const waste = (state.waste || []).filter((row) => String(row.date || '').startsWith(prefix));
