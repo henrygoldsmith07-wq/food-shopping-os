@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Package, ShoppingCart, SlidersHorizontal } from 'lucide-react';
 import { STEP_META, GOAL_FINISH } from './onboarding-config.js';
 import OnboardingWelcomeStep from './OnboardingWelcomeStep.jsx';
+import OnboardingDetailsStep from './OnboardingDetailsStep.jsx';
 import { useApp } from '../lib/store.jsx';
 import { DEFAULT_TARGETS } from '../data/nutrients.js';
-import { BODY_GOALS, DIET_PATTERNS, SEXES } from '../data/goals.js';
+import { BODY_GOALS, SEXES } from '../data/goals.js';
 import { bmr, computeTargets, maintenanceFrom, targetsFor } from '../lib/goals.js';
 import { assessTarget } from '../lib/target-safety.js';
 import {
@@ -14,7 +15,7 @@ import { byId } from '../data/recipes.js';
 import { MAX_STARTER_PICKS, starterOptions, starterSuitable } from '../lib/starter-recipes.js';
 import { haptic } from '../lib/haptics.js';
 import { recordProductEvent } from '../lib/product-analytics.js';
-import { Card, Chip, Stepper, Toggle } from './ui.jsx';
+import { Card, Chip, Toggle } from './ui.jsx';
 import StarterPicker from './StarterPicker.jsx';
 import { NumberField } from './FoodDetail.jsx';
 import { TargetPreview } from './TargetSafety.jsx';
@@ -146,7 +147,9 @@ export default function Onboarding() {
   const stepNote = step === 0
     ? 'Plan a few meals, use what is already in your kitchen, and get one clear list. You stay in control of every choice.'
     : step === 1
-      ? 'These details shape portions and suggestions. Skip anything you do not want to share.'
+      ? entryGoal === 'budget'
+        ? 'Start with your weekly budget — Forq shows what the list costs against it. Skip anything you do not want to share.'
+        : 'These details shape portions and suggestions. Skip anything you do not want to share.'
       : goalFinish.note;
   const ideaCards = starters.options.slice(0, 3);
   const starterRecipes = (entryGoal === 'pantry' ? [] : picked).map(byId).filter(Boolean);
@@ -201,61 +204,19 @@ export default function Onboarding() {
             <div className="space-y-4">
         {step === 0 && <OnboardingWelcomeStep name={name} setName={setName} entryGoal={entryGoal} setEntryGoal={setEntryGoal} setStep={setStep} />}
         {step === 1 && (
-          <>
-            {/* Ordered by what actually changes the first output: how many
-                people scales the list and what you eat filters the meals.
-                Age and budget are asked last, optional, and explained. */}
-            <Card className="flex items-center justify-between">
-              <div>
-                <p className="font-bold text-[0.9375rem]">People you cook for</p>
-                <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>Including you — scales the shopping list</p>
-              </div>
-              <Stepper value={household} onChange={setHousehold} min={1} max={10} />
-            </Card>
-            <Card>
-              <p className="text-[0.75rem] font-bold mb-2" style={{ color: 'var(--faint)' }}>
-                How you eat
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {DIET_PATTERNS.map((d) => (
-                  <Chip key={d.id} active={diets.includes(d.id)} onClick={() => toggleDiet(d.id)}>{d.label}</Chip>
-                ))}
-              </div>
-              <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                Pick any that apply, or none. They filter the meals offered next — nothing else is locked in.
-              </p>
-            </Card>
-            <Card>
-              <NumberField label="Your age" value={age} onChange={setAge} suffix="yrs" step={1} />
-              <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                Optional, and only used for nutrition targets. Leave it blank and Forq stays as it is.
-              </p>
-              {youth && (
-                <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
-                  <p className="text-[0.8125rem] font-extrabold">Forq is set up for under-18s</p>
-                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                    <li>{YOUTH_COPY.targets}</li>
-                    <li>{YOUTH_COPY.balance}</li>
-                    <li>Fasting, alcohol targets and weight predictions are not part of it.</li>
-                  </ul>
-                </div>
-              )}
-            </Card>
-            <Card>
-              <NumberField
-                label="Weekly food budget"
-                value={budget}
-                onChange={setBudget}
-                prefix="£"
-                step={5}
-              />
-              <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                Leave it at 0 if you'd rather not track spending.
-              </p>
-            </Card>
-          </>
+          <OnboardingDetailsStep
+            entryGoal={entryGoal}
+            household={household}
+            setHousehold={setHousehold}
+            diets={diets}
+            toggleDiet={toggleDiet}
+            age={age}
+            setAge={setAge}
+            youth={youth}
+            budget={budget}
+            setBudget={setBudget}
+          />
         )}
-
         {step === 2 && entryGoal === 'pantry' && (
           <div className="rounded-3xl border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
             <div className="flex items-start gap-3">
