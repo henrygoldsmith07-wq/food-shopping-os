@@ -1,4 +1,4 @@
-import { addDays } from './kitchen.js';
+import { addDays, dayStamp } from './kitchen.js';
 
 const round = (value, places = 2) => {
   const scale = 10 ** places;
@@ -37,7 +37,7 @@ const monthEnd = (date) => addDays(addDays(monthStart(date), 32).slice(0, 7) + '
  * estimated only from the reduction between comparable periods and never
  * presented as money saved with certainty.
  */
-export const householdWasteMetrics = (state = {}, today = state.day) => {
+export const householdWasteMetrics = (state = {}, today = state.day || dayStamp()) => {
   const currentStart = monthStart(today);
   const currentEnd = String(today).slice(0, 10);
   const previousEnd = addDays(currentStart, -1);

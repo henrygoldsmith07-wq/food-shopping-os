@@ -35,7 +35,7 @@ export const monthDates = (stamp = dayStamp()) => {
  * A day's report: what you ate, against what you were aiming at, split by meal
  * and by when you ate it. Empty is reported as empty.
  */
-export const dailyReport = (state, stamp = state.day) => {
+export const dailyReport = (state = {}, stamp = state.day || dayStamp()) => {
   const entries = state.log?.[stamp] || [];
   const targets = state.targets || {};
   const totals = dayTotals(entries);
@@ -118,16 +118,16 @@ export const periodReport = (state, dates, label = 'Period') => {
   };
 };
 
-export const weeklyReport = (state, today = state.day) =>
+export const weeklyReport = (state = {}, today = state.day || dayStamp()) =>
   periodReport(state, weekDates(today), 'This week');
 
-export const monthlyReport = (state, today = state.day) =>
+export const monthlyReport = (state = {}, today = state.day || dayStamp()) =>
   periodReport(state, monthDates(today), 'This month');
 
 /* ---------- Trends across months ---------- */
 
 /** The last `months` calendar months, each summarised, oldest first. */
-export const monthlyTrend = (state, { months = 6, today = state.day } = {}) => {
+export const monthlyTrend = (state = {}, { months = 6, today = state.day || dayStamp() } = {}) => {
   const out = [];
   const [y, m] = today.split('-').map(Number);
   for (let back = months - 1; back >= 0; back -= 1) {
@@ -142,7 +142,7 @@ export const monthlyTrend = (state, { months = 6, today = state.day } = {}) => {
 /* ---------- Weight ---------- */
 
 /** Your weight readings as a chart-ready series, with the movement across it. */
-export const weightChart = (state, { days = 90, today = state.day } = {}) => {
+export const weightChart = (state = {}, { days = 90, today = state.day || dayStamp() } = {}) => {
   const from = addDays(today, -(days - 1));
   const points = series(state.measurements, 'weight').filter((m) => m.date >= from);
   if (!points.length) return { points: [], readings: 0 };
@@ -168,7 +168,7 @@ export const weightChart = (state, { days = 90, today = state.day } = {}) => {
  * actually had food in them. Needs a week of records before it will say
  * anything — one thin Tuesday is not a deficiency.
  */
-export const deficiencyAlerts = (state, { days = 14, today = state.day, minDays = 7 } = {}) => {
+export const deficiencyAlerts = (state = {}, { days = 14, today = state.day || dayStamp(), minDays = 7 } = {}) => {
   const dates = Array.from({ length: days }, (_, i) => addDays(today, -i));
   const { logged } = spanTotals(state.log, dates);
   if (logged.length < minDays) {
@@ -204,7 +204,7 @@ export const deficiencyAlerts = (state, { days = 14, today = state.day, minDays 
 /* ---------- Patterns ---------- */
 
 /** When you eat, over the window: the hour each meal usually lands. */
-export const timingReport = (state, { days = 28, today = state.day } = {}) => {
+export const timingReport = (state = {}, { days = 28, today = state.day || dayStamp() } = {}) => {
   const dates = Array.from({ length: days }, (_, i) => addDays(today, -i));
   const byMeal = new Map();
   let logged = 0;
@@ -239,7 +239,7 @@ export const timingReport = (state, { days = 28, today = state.day } = {}) => {
 };
 
 /** How often you hit each target, day by day. */
-export const adherenceReport = (state, { days = 28, today = state.day } = {}) => {
+export const adherenceReport = (state = {}, { days = 28, today = state.day || dayStamp() } = {}) => {
   const dates = Array.from({ length: days }, (_, i) => addDays(today, -i)).reverse();
   const { logged } = spanTotals(state.log, dates);
   const targets = state.targets || {};
