@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Activity, Banknote, Bell, Dumbbell, Flame, HeartPulse, NotebookPen,
   Settings2, SlidersHorizontal, Sparkles, Target, Trophy, Users,
@@ -56,6 +56,24 @@ const PANELS = {
 export default function ProfileTab({ openGuidance, onNotice, view = null, setView = () => {} }) {
   const app = useApp();
   const [budget, setBudget] = useState(app.weeklyBudget || '');
+  const opener = useRef(null);
+  const openView = (id) => {
+    opener.current = document.activeElement;
+    setView(id);
+  };
+  // One layer: opening a panel moves focus into it (the sheet's Close control,
+  // as the old stacked sheet did) and returning to the hub puts focus back on
+  // the card that opened it.
+  useEffect(() => {
+    if (!view) return undefined;
+    const dialog = document.querySelector('[role="dialog"][aria-modal="true"]:not([aria-hidden="true"])');
+    dialog?.querySelector('[aria-label="Close"]')?.focus?.();
+    return () => {
+      const target = opener.current;
+      opener.current = null;
+      if (target?.isConnected) target.focus?.();
+    };
+  }, [view]);
   const snacks = snackSummary(app.entries);
   const timing = timingInsight(app.entries);
   const highlights = nutrientRows(app.totals, app.targets)
@@ -128,7 +146,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
       </div>
       <YouthNotice />
 <Section title="Goals & targets" className="">
-        <Card onClick={() => setView('goals')}>
+        <Card onClick={() => openView('goals')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">{app.goalSummary}</p>
@@ -161,7 +179,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </Card>
       </Section>
 <Section title="Household" className="" hidden={!app.moduleOn('household')}>
-        <Card onClick={() => setView('family')}>
+        <Card onClick={() => openView('family')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -192,7 +210,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
               <Sparkles size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
             </div>
           </Card>
-          <Card onClick={() => setView('preferences')}>
+          <Card onClick={() => openView('preferences')}>
             <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Preferences</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -209,7 +227,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             section with no way in, and the nutrition breakdown unreachable. */}
         {(app.hasTool?.('health-vault') || app.hasTool?.('exercise') || app.hasTool?.('fasting') || app.hasTool?.('bloods') || app.hasTool?.('cycle') || app.moduleOn('nutrition')) ? (
         <div className="grid grid-cols-2 gap-2.5">
-          <Card onClick={() => setView('health')}>
+          <Card onClick={() => openView('health')}>
             <HeartPulse size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Health</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -218,7 +236,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
                 : `Weight, vitals, sleep${app.trackCycle ? ', cycle' : ''}`}
             </p>
           </Card>
-          <Card onClick={() => setView('exercise')}>
+          <Card onClick={() => openView('exercise')}>
             <Dumbbell size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Exercise</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -237,7 +255,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         )}
       </Section>
 <Section title="Reminders" className="" hidden={!app.moduleOn('reminders')}>
-        <Card onClick={() => setView('reminders')}>
+        <Card onClick={() => openView('reminders')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Reminders</p>
@@ -287,7 +305,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             </p>
           )}
           <button
-            onClick={() => setView('nutrition')}
+            onClick={() => openView('nutrition')}
             className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
@@ -358,7 +376,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </Section>
       )}
 <Section title="Achievements" className="" hidden={!app.moduleOn('progress') || !app.hasTool?.('gamification')}>
-        <Card onClick={() => setView('progress')}>
+        <Card onClick={() => openView('progress')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -388,7 +406,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </div>
       </Section>
 <Section title="Settings" className="">
-        <Card onClick={() => setView('settings')} label="Settings">
+        <Card onClick={() => openView('settings')} label="Settings">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Settings</p>

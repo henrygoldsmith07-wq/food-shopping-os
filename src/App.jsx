@@ -315,6 +315,9 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
      the sheet behind the avatar. Routing it here means nothing that pointed at
      it had to learn where it went. */
   const closeProfile = () => (profileView ? setProfileView(null) : setProfileOpen(false));
+  // A reset drops the app back to onboarding; the sheet's sub-view must not
+  // survive into the restored session.
+  useEffect(() => { if (!app.onboarded) setProfileView(null); }, [app.onboarded]);
   const goTab = (id, context = null) => {
     if (id === 'profile') { setProfileView(null); return setProfileOpen(true); }
     if (id === 'plan') { setPlanFocus(context?.date || null); setPlanItem(context?.tonight ? null : (context?.item || null)); setTonightItem(context?.tonight && context?.item ? context.item : null); }
