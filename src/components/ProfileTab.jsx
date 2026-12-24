@@ -42,7 +42,7 @@ export const PROFILE_VIEWS = {
 };
 
 const PANELS = {
-  settings: SettingsPanel,
+  settings: () => <SettingsPanel />,
   nutrition: NutritionPanel,
   goals: GoalsPanel,
   family: FamilyPanel,
