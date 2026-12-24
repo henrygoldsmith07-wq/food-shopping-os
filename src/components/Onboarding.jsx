@@ -485,7 +485,7 @@ export default function Onboarding() {
       {step === 0 && <OnboardingRecovery />}
 
           <p className="mt-4 text-center text-[0.75rem] font-semibold lg:hidden" style={{ color: 'var(--faint)' }}>
-            Private by default · No account needed · Sync is optional
+            Free · No account needed · Sync is optional
           </p>
         </section>
       </div>

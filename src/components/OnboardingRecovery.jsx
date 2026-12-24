@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { FlaskConical, Upload } from 'lucide-react';
+import Link from 'next/link';
 import { useApp } from '../lib/store.jsx';
 
 export default function OnboardingRecovery() {
@@ -49,6 +50,9 @@ export default function OnboardingRecovery() {
             onChange={restore}
           />
           {restoreStatus && <p role="status" className="mt-1 text-[0.75rem] font-semibold">{restoreStatus}</p>}
+          <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            Forq is free, with no account needed. <Link href="/pricing" className="press underline">See plans</Link>
+          </p>
         </div>
   );
 }
