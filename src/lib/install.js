@@ -65,4 +65,3 @@ export function isIos(win = typeof window !== 'undefined' ? window : null) {
   if (/iPad|iPhone|iPod/.test(ua)) return true;
   return nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1;
 }
-[exit status 0]

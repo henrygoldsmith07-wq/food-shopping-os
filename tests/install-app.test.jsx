@@ -98,4 +98,3 @@ describe('Install Forq row', () => {
     }
   });
 });
-[exit status 0]

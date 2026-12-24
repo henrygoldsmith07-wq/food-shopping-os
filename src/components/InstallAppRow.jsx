@@ -57,4 +57,3 @@ export default function InstallAppRow() {
     </Section>
   );
 }
-[exit status 0]
