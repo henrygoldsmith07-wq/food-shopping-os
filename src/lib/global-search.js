@@ -6,6 +6,7 @@ export const GLOBAL_COMMANDS = [
   ['home', 'Open Home', 'Go to your dashboard'],
   ['plan', 'Open meal plan', 'Weekly and monthly planning'],
   ['log', 'Open food diary', 'Log and review food'],
+  ['learn', 'Open Learn', 'What Forq worked out from what happened'],
   ['shop', 'Open shopping list', 'Lists, shops and prices'],
   ['recipes', 'Open recipes', 'Browse and filter recipes'],
   ['profile', 'Open Profile', 'Goals, reports and settings'],
