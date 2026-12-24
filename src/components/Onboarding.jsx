@@ -21,6 +21,7 @@ import { TargetPreview } from './TargetSafety.jsx';
 import { QUICK_START_DEFAULTS, firstSessionPlan } from '../lib/onboarding-quick-start.js';
 import OnboardingShowcase from './OnboardingShowcase.jsx';
 import OnboardingRecovery from './OnboardingRecovery.jsx';
+import OnboardingCostLine from './OnboardingCostLine.jsx';
 
 const num = (value) => Math.max(0, Number(value) || 0) || null;
 
@@ -294,6 +295,7 @@ export default function Onboarding() {
                       <p className="mt-0.5 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>
                         {picked.length} dinner{picked.length === 1 ? '' : 's'} · {firstSession.shoppingList.length} ingredients · {household} person{household === 1 ? '' : 's'}
                       </p>
+                      <OnboardingCostLine recipes={starterRecipes} household={household} budget={budget} picked={picked.length} />
                       <div className="mt-3 space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
                         {firstSession.shoppingList.slice(0, 4).map((item) => (
                           <div key={item.id} className="flex items-center justify-between gap-3 text-[0.75rem]">
