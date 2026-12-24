@@ -69,9 +69,11 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
     const dialog = document.querySelector('[role="dialog"][aria-modal="true"]:not([aria-hidden="true"])');
     dialog?.querySelector('[aria-label="Close"]')?.focus?.();
     return () => {
-      const target = opener.current;
+      // The hub unmounted while the panel was open, so the opener element is
+      // gone; find the card again by its view id.
+      const target = opener.current?.isConnected ? opener.current : document.querySelector(`[data-profile-card="${view}"]`);
       opener.current = null;
-      if (target?.isConnected) target.focus?.();
+      target?.focus?.();
     };
   }, [view]);
   const snacks = snackSummary(app.entries);
@@ -146,7 +148,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
       </div>
       <YouthNotice />
 <Section title="Goals & targets" className="">
-        <Card onClick={() => openView('goals')}>
+        <Card onClick={() => openView('goals')} data-profile-card="goals">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">{app.goalSummary}</p>
@@ -179,7 +181,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </Card>
       </Section>
 <Section title="Household" className="" hidden={!app.moduleOn('household')}>
-        <Card onClick={() => openView('family')}>
+        <Card onClick={() => openView('family')} data-profile-card="family">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -210,7 +212,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
               <Sparkles size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
             </div>
           </Card>
-          <Card onClick={() => openView('preferences')}>
+          <Card onClick={() => openView('preferences')} data-profile-card="preferences">
             <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Preferences</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -227,7 +229,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             section with no way in, and the nutrition breakdown unreachable. */}
         {(app.hasTool?.('health-vault') || app.hasTool?.('exercise') || app.hasTool?.('fasting') || app.hasTool?.('bloods') || app.hasTool?.('cycle') || app.moduleOn('nutrition')) ? (
         <div className="grid grid-cols-2 gap-2.5">
-          <Card onClick={() => openView('health')}>
+          <Card onClick={() => openView('health')} data-profile-card="health">
             <HeartPulse size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Health</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -236,7 +238,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
                 : `Weight, vitals, sleep${app.trackCycle ? ', cycle' : ''}`}
             </p>
           </Card>
-          <Card onClick={() => openView('exercise')}>
+          <Card onClick={() => openView('exercise')} data-profile-card="exercise">
             <Dumbbell size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Exercise</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -255,7 +257,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         )}
       </Section>
 <Section title="Reminders" className="" hidden={!app.moduleOn('reminders')}>
-        <Card onClick={() => openView('reminders')}>
+        <Card onClick={() => openView('reminders')} data-profile-card="reminders">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Reminders</p>
@@ -305,7 +307,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             </p>
           )}
           <button
-            onClick={() => openView('nutrition')}
+            onClick={() => openView('nutrition')} data-profile-card="nutrition"
             className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
@@ -376,7 +378,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </Section>
       )}
 <Section title="Achievements" className="" hidden={!app.moduleOn('progress') || !app.hasTool?.('gamification')}>
-        <Card onClick={() => openView('progress')}>
+        <Card onClick={() => openView('progress')} data-profile-card="progress">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -406,7 +408,7 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
         </div>
       </Section>
 <Section title="Settings" className="">
-        <Card onClick={() => openView('settings')} label="Settings">
+        <Card onClick={() => openView('settings')} label="Settings" data-profile-card="settings">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Settings</p>

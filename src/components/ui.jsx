@@ -26,8 +26,9 @@ export const Section = ({ title, action, onAction, children, className, hidden }
   </section>
 ));
 
-export const Card = ({ children, className, onClick, style, label }) => (
+export const Card = ({ children, className, onClick, style, label, ...rest }) => (
   <div
+    {...rest}
     onClick={onClick}
     style={style}
     // A card you can tap is a button in everything but the tag, so it gets the
