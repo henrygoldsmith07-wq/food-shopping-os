@@ -91,6 +91,18 @@ describe('habits', () => {
     expect(h.consistency).toBe(50); // 7 of the last 14 days
   });
 
+  it('keeps consistency inside the last fortnight when the window is longer', () => {
+    const h = habitAnalysis(logOf(20, DAY), { today: TODAY });
+    expect(h.days).toBe(20);
+    expect(h.consistency).toBe(100); // 14 of the last 14 days, not 20 of 14
+  });
+
+  it('does not count logged days older than the last fortnight', () => {
+    const h = habitAnalysis(logOf(7, DAY, addDays(TODAY, -15)), { today: TODAY });
+    expect(h.days).toBe(7);
+    expect(h.consistency).toBe(0); // none of the last 14 days logged
+  });
+
   it('spots a meal that rarely reaches the diary', () => {
     const h = habitAnalysis(logOf(6, [DAY[1], DAY[2]]), { today: TODAY });
     expect(h.skipped.map((s) => s.key)).toEqual(['breakfast']);
