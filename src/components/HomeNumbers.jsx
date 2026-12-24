@@ -47,7 +47,7 @@ export default function HomeNumbers({ app, goTab, goLog }) {
             </>
           ) : (
             <p className="mt-2 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              No budget set — add one in your profile to track spending.
+              No budget set — set one in Shop → Budget to track spending.
             </p>
           )}
         </Card>
