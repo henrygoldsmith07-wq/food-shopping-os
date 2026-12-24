@@ -5,7 +5,6 @@ import { AppContent } from '../App.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import { AppProvider, useApp } from '../lib/store.jsx';
 import { readShopRoute } from '../lib/shop-route.js';
-import { initInstallPrompt } from '../lib/install.js';
 
 function RootSession() {
   const app = useApp();
@@ -15,7 +14,6 @@ function RootSession() {
   });
   useEffect(() => {
     document.documentElement.dataset.forqReady = 'true';
-    const stopInstallPrompt = initInstallPrompt();
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
@@ -43,7 +41,6 @@ function RootSession() {
       delete document.documentElement.dataset.forqOnline;
       window.removeEventListener('online', announceOnlineState);
       window.removeEventListener('offline', announceOnlineState);
-      stopInstallPrompt();
     };
   // `enterDemoMode`/`adoptDemoWeek` are stable callbacks; the whole `app`
   // object is not (a new identity each store update), so depending on it
