@@ -183,7 +183,9 @@ export default function OffersPanel() {
               label={draftCoupon.kind === 'money' ? 'Coupon value' : draftCoupon.kind === 'percent' ? 'Coupon percentage' : draftCoupon.kind === 'multibuy' ? 'Coupon quantity' : 'Coupon value (optional)'}
               value={draftCoupon.value}
               onChange={(v) => setDraftCoupon((d) => ({ ...d, value: v }))}
-              suffix={draftCoupon.kind === 'money' ? '£' : draftCoupon.kind === 'percent' ? '%' : draftCoupon.kind === 'multibuy' ? 'for' : ''}
+              prefix={draftCoupon.kind === 'money' ? '£' : undefined}
+
+              suffix={draftCoupon.kind === 'money' ? undefined : draftCoupon.kind === 'percent' ? '%' : draftCoupon.kind === 'multibuy' ? 'for' : ''}
               step={draftCoupon.kind === 'percent' ? 5 : 1}
             />
           </div>
@@ -311,7 +313,9 @@ export default function OffersPanel() {
             label={draftOffer.kind === 'money' ? 'Amount off' : draftOffer.kind === 'percent' ? 'Per cent off' : 'Buy this many'}
             value={draftOffer.value}
             onChange={(v) => setDraftOffer((d) => ({ ...d, value: v }))}
-            suffix={draftOffer.kind === 'money' ? '£' : draftOffer.kind === 'percent' ? '%' : 'for'}
+            prefix={draftOffer.kind === 'money' ? '£' : undefined}
+
+            suffix={draftOffer.kind === 'money' ? undefined : draftOffer.kind === 'percent' ? '%' : 'for'}
             step={draftOffer.kind === 'percent' ? 5 : 1}
           />
         </div>

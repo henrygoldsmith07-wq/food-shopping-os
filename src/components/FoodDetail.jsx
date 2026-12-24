@@ -41,10 +41,11 @@ export const MacroSummary = ({ macros, size = 'lg' }) => {
   );
 };
 
-export const NumberField = ({ label, value, onChange, onBlur, suffix, step = 1, min = 0, invalid = false, errorId, inputRef, required }) => (
+export const NumberField = ({ label, value, onChange, onBlur, prefix, suffix, step = 1, min = 0, invalid = false, errorId, inputRef, required }) => (
   <label className="block">
     <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{label}</span>
     <div className="mt-1 flex items-center gap-1 rounded-xl border px-3 py-2.5" style={{ background: 'var(--card)', borderColor: 'var(--line)' }}>
+      {prefix && <span className="text-[0.75rem] font-bold shrink-0" style={{ color: 'var(--faint)' }}>{prefix}</span>}
       <input
         ref={inputRef}
         type="number"

@@ -72,7 +72,7 @@ export default function PantryAddForm() {
                 style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </label>
-            <NumberField label="Cost" value={draft.cost} onChange={field('cost')} suffix="£" step={0.5} />
+            <NumberField label="Cost" value={draft.cost} onChange={field('cost')} prefix="£" step={0.5} />
             <label className="block">
               <span className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Use by</span>
               <input
