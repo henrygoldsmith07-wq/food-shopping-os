@@ -21,19 +21,40 @@ import RemindersPanel from './RemindersPanel.jsx';
 import PreferencesPanel from './PreferencesPanel.jsx';
 import SettingsPanel from './SettingsPanel.jsx';
 import YouthNotice from './YouthNotice.jsx';
-import { Section, Card, Ring, Pill, Meter, Bars, Sheet } from './ui.jsx';
+import { Section, Card, Ring, Pill, Meter, Bars } from './ui.jsx';
 import { NumberField } from './FoodDetail.jsx';
-export default function ProfileTab({ openGuidance, onNotice }) {
+
+/**
+ * The You sheet is one layer: a hub and the panel it opens share the same
+ * sheet, swapping content instead of stacking a second dialog on top (rule 3
+ * of docs/DESIGN.md). The title is what the sheet's header shows.
+ */
+export const PROFILE_VIEWS = {
+  settings: 'Settings',
+  nutrition: 'Nutrition today',
+  goals: 'Goals & targets',
+  family: 'Family',
+  progress: 'Progress',
+  health: 'Health',
+  preferences: 'Preferences',
+  reminders: 'Reminders',
+  exercise: 'Exercise',
+};
+
+const PANELS = {
+  settings: SettingsPanel,
+  nutrition: NutritionPanel,
+  goals: GoalsPanel,
+  family: FamilyPanel,
+  progress: QuestsPanel,
+  health: HealthPanel,
+  preferences: PreferencesPanel,
+  reminders: RemindersPanel,
+  exercise: ExercisePanel,
+};
+
+export default function ProfileTab({ openGuidance, onNotice, view = null, setView = () => {} }) {
   const app = useApp();
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [nutritionOpen, setNutritionOpen] = useState(false);
-  const [goalsOpen, setGoalsOpen] = useState(false);
-  const [familyOpen, setFamilyOpen] = useState(false);
-  const [questsOpen, setQuestsOpen] = useState(false);
-  const [healthOpen, setHealthOpen] = useState(false);
-  const [exerciseOpen, setExerciseOpen] = useState(false);
-  const [remindersOpen, setRemindersOpen] = useState(false);
-  const [prefsOpen, setPrefsOpen] = useState(false);
   const [budget, setBudget] = useState(app.weeklyBudget || '');
   const snacks = snackSummary(app.entries);
   const timing = timingInsight(app.entries);
@@ -56,6 +77,14 @@ export default function ProfileTab({ openGuidance, onNotice }) {
     { key: 'fat', label: 'Fat', now: app.fatToday, goal: app.fatGoal, color: 'var(--series-2)' },
   ];
   const saveBudget = () => { app.set({ weeklyBudget: Math.max(0, Number(budget) || 0) }); onNotice?.('Budget saved'); };
+  const Panel = view ? PANELS[view] : null;
+  if (Panel) {
+    return (
+      <div className="pb-6 space-y-6">
+        <Panel />
+      </div>
+    );
+  }
   return (
     <div className="pb-6 space-y-6">
 <div className="hero-gradient px-5 pt-2 pb-2">
@@ -99,7 +128,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
       </div>
       <YouthNotice />
 <Section title="Goals & targets" className="">
-        <Card onClick={() => setGoalsOpen(true)}>
+        <Card onClick={() => setView('goals')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">{app.goalSummary}</p>
@@ -132,7 +161,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         </Card>
       </Section>
 <Section title="Household" className="" hidden={!app.moduleOn('household')}>
-        <Card onClick={() => setFamilyOpen(true)}>
+        <Card onClick={() => setView('family')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -163,7 +192,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
               <Sparkles size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
             </div>
           </Card>
-          <Card onClick={() => setPrefsOpen(true)}>
+          <Card onClick={() => setView('preferences')}>
             <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Preferences</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -180,7 +209,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
             section with no way in, and the nutrition breakdown unreachable. */}
         {(app.hasTool?.('health-vault') || app.hasTool?.('exercise') || app.hasTool?.('fasting') || app.hasTool?.('bloods') || app.hasTool?.('cycle') || app.moduleOn('nutrition')) ? (
         <div className="grid grid-cols-2 gap-2.5">
-          <Card onClick={() => setHealthOpen(true)}>
+          <Card onClick={() => setView('health')}>
             <HeartPulse size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Health</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -189,7 +218,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
                 : `Weight, vitals, sleep${app.trackCycle ? ', cycle' : ''}`}
             </p>
           </Card>
-          <Card onClick={() => setExerciseOpen(true)}>
+          <Card onClick={() => setView('exercise')}>
             <Dumbbell size={17} style={{ color: 'var(--muted)' }} />
             <p className="mt-1.5 font-extrabold text-[0.9375rem]">Exercise</p>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -208,7 +237,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         )}
       </Section>
 <Section title="Reminders" className="" hidden={!app.moduleOn('reminders')}>
-        <Card onClick={() => setRemindersOpen(true)}>
+        <Card onClick={() => setView('reminders')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Reminders</p>
@@ -258,7 +287,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
             </p>
           )}
           <button
-            onClick={() => setNutritionOpen(true)}
+            onClick={() => setView('nutrition')}
             className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)' }}
           >
@@ -329,7 +358,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         </Section>
       )}
 <Section title="Achievements" className="" hidden={!app.moduleOn('progress') || !app.hasTool?.('gamification')}>
-        <Card onClick={() => setQuestsOpen(true)}>
+        <Card onClick={() => setView('progress')}>
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem] truncate">
@@ -359,7 +388,7 @@ export default function ProfileTab({ openGuidance, onNotice }) {
         </div>
       </Section>
 <Section title="Settings" className="">
-        <Card onClick={() => setSettingsOpen(true)} label="Settings">
+        <Card onClick={() => setView('settings')} label="Settings">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="font-extrabold text-[0.9375rem]">Settings</p>
@@ -371,33 +400,6 @@ export default function ProfileTab({ openGuidance, onNotice }) {
           </div>
         </Card>
       </Section>
-      <Sheet open={settingsOpen} onClose={() => setSettingsOpen(false)} title="Settings">
-        <SettingsPanel />
-      </Sheet>
-      <Sheet open={nutritionOpen} onClose={() => setNutritionOpen(false)} title="Nutrition today">
-        <NutritionPanel />
-      </Sheet>
-      <Sheet open={goalsOpen} onClose={() => setGoalsOpen(false)} title="Goals & targets">
-        <GoalsPanel />
-      </Sheet>
-      <Sheet open={familyOpen} onClose={() => setFamilyOpen(false)} title="Family">
-        <FamilyPanel />
-      </Sheet>
-      <Sheet open={questsOpen} onClose={() => setQuestsOpen(false)} title="Progress">
-        <QuestsPanel />
-      </Sheet>
-      <Sheet open={healthOpen} onClose={() => setHealthOpen(false)} title="Health">
-        <HealthPanel />
-      </Sheet>
-      <Sheet open={prefsOpen} onClose={() => setPrefsOpen(false)} title="Preferences">
-        <PreferencesPanel />
-      </Sheet>
-      <Sheet open={remindersOpen} onClose={() => setRemindersOpen(false)} title="Reminders">
-        <RemindersPanel />
-      </Sheet>
-      <Sheet open={exerciseOpen} onClose={() => setExerciseOpen(false)} title="Exercise">
-        <ExercisePanel />
-      </Sheet>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { BarChart3, Camera, Check, Package, Plus, ScanLine, ShoppingCart, Sparkles, X } from 'lucide-react';
 import WasteCauseCard from './WasteCauseCard.jsx';
 import { useApp } from '../lib/store.jsx';
@@ -37,7 +37,6 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
   const [scanning, setScanning] = useState(false);
   const [stocking, setStocking] = useState(false);
   const [editing, setEditing] = useState(null);
-  const correcting = editing && app.pantry.find((item) => item.id === editing.id);
   const [removed, setRemoved] = useState(null); // { id, name } — fuels the undo offer
   const removePantryItem = (id) => {
     const item = app.pantry.find((entry) => entry.id === id);
@@ -386,8 +385,22 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
 
           <Card className={cx('!p-0 divide-y', items.length === 0 && 'hidden')} style={{ borderColor: 'var(--line)' }}>
             {items.map((p) => (
-              <PantryRow key={p.id} item={p} app={app} onRemove={removePantryItem} onCorrect={(item) => setEditing({ id: item.id })}
-                onDate={status === 'undated' ? (item) => setEditing({ id: item.id, date: true }) : undefined} />
+              <Fragment key={p.id}>
+                <PantryRow item={p} app={app} onRemove={removePantryItem} onCorrect={(item) => setEditing({ id: item.id })}
+                  onDate={status === 'undated' ? (item) => setEditing({ id: item.id, date: true }) : undefined} />
+                {editing?.id === p.id && (
+                  <CorrectionSheet
+                    key={`${p.id}-${editing.date ? 'date' : 'menu'}`}
+                    inline
+                    startWithDate={editing.date}
+                    open
+                    onClose={() => setEditing(null)}
+                    title={editing.date ? p.name : `Correct “${p.name}”`}
+                    corrections={pantryRowCorrections(p)}
+                    context={{ item: p, pantryId: p.id }}
+                  />
+                )}
+              </Fragment>
             ))}
           </Card>
 
@@ -456,15 +469,6 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
         </>
       )}
       <PantryShare />
-      <CorrectionSheet
-        key={editing?.id || 'closed'}
-        startWithDate={editing?.date}
-        open={Boolean(correcting)}
-        onClose={() => setEditing(null)}
-        title={editing?.date ? correcting?.name : correcting ? `Correct “${correcting.name}”` : 'Correct this'}
-        corrections={correcting ? pantryRowCorrections(correcting) : []}
-        context={{ item: correcting || {}, pantryId: correcting?.id }}
-      />
     </div>
   );
 }

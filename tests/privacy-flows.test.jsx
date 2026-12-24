@@ -2,7 +2,7 @@ import {
   afterEach, beforeEach, describe, expect, it, vi,
 } from 'vitest';
 import {
-  cleanup, fireEvent, render, screen, waitFor,
+  cleanup, fireEvent, render, screen, waitFor, within,
 } from '@testing-library/react';
 import PrivacyPanel from '../src/components/PrivacyPanel.jsx';
 import App from '../src/App.jsx';
@@ -42,12 +42,16 @@ describe('privacy and server deletion', () => {
     // Settings are separated from the dashboard scroll; the disclosure lives
     // behind the Settings card, under Privacy & data.
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Privacy, storage & deletion' }));
+    const settings = screen.getByRole('dialog', { name: 'Settings' });
+    const disclosure = screen.getByRole('button', { name: 'Privacy, storage & deletion' });
+    fireEvent.click(disclosure);
 
-    // One layer: the disclosure expands inside the Settings sheet, never a
-    // second dialog on top of it.
+    // One layer: the disclosure expands inside the Settings sheet instead of
+    // stacking a second dialog on top of it.
+    expect(disclosure.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
     expect(screen.queryByRole('dialog', { name: 'Privacy & data' })).toBeNull();
-    expect(screen.getByText('Stored on this device')).toBeTruthy();
+    expect(within(settings).getByText('Stored on this device')).toBeTruthy();
   });
 
   it('confirms, deletes the selected server household and keeps the local copy', async () => {

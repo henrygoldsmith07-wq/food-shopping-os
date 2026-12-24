@@ -26,6 +26,7 @@ const readJson = async (response) => response.json().catch(() => ({}));
 export default function PrivacyPanel({
   request = defaultRequest,
   signOutUser = signOut,
+  inline = false,
 } = {}) {
   // This panel is also rendered on its own in tests, so a missing provider
   // means "no under-18 mode" rather than a crash.
@@ -110,7 +111,7 @@ export default function PrivacyPanel({
   };
 
   return (
-    <div className="px-5 pb-10 space-y-4">
+    <div className={inline ? 'space-y-4' : 'px-5 pb-10 space-y-4'} data-privacy-panel>
       <Card className="space-y-2">
         <div className="flex items-start gap-3">
           <ShieldCheck size={20} className="mt-0.5 shrink-0" />

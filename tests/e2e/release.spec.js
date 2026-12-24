@@ -150,13 +150,15 @@ test('privacy disclosure is reachable and accessible without an account', async 
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await settings.getByRole('button', { name: 'Privacy, storage & deletion' }).click();
 
-  // One layer: the disclosure expands inside the Settings sheet.
-  await expect(page.getByRole('dialog', { name: 'Privacy & data' })).toHaveCount(0);
-  await expect(settings.getByText('Stored on this device')).toBeVisible();
-  await expect(settings.getByText('Stored on Forq’s servers after sign-in')).toBeVisible();
-  await expect(settings.getByText('Transmitted when you choose a service')).toBeVisible();
-  await expect(settings.getByRole('button', { name: 'Delete server household' })).toBeDisabled();
-  await settings.evaluate((element) => { element.dataset.axeTarget = 'privacy'; });
+  // One layer: the disclosure expands inside the Settings sheet, never a
+  // second dialog stacked on top of it.
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  const panel = settings.locator('[data-privacy-panel]');
+  await expect(panel.getByText('Stored on this device')).toBeVisible();
+  await expect(panel.getByText('Stored on Forq’s servers after sign-in')).toBeVisible();
+  await expect(panel.getByText('Transmitted when you choose a service')).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Delete server household' })).toBeDisabled();
+  await panel.evaluate((element) => { element.dataset.axeTarget = 'privacy'; });
   const results = await new AxeBuilder({ page }).include('[data-axe-target="privacy"]').analyze();
   expect(results.violations).toEqual([]);
 });

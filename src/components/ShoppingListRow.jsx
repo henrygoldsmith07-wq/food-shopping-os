@@ -7,7 +7,7 @@ import { haptic } from '../lib/haptics.js';
 import { shoppingNameKey, unitPrice } from '../lib/shopping.js';
 import { gbp } from '../lib/utils.js';
 import { Glyph } from './icons.jsx';
-import { Chip, FormError, GestureMenu, Pill } from './ui.jsx';
+import { Chip, FormError, GestureMenu } from './ui.jsx';
 import CorrectionSheet from './CorrectionSheet.jsx';
 import { listRowCorrections } from '../lib/corrections.js';
 import { isOutOfStock, outOfStockPatch } from '../lib/out-of-stock.js';
@@ -217,9 +217,9 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
               freshly added item crashed its own list row. */}
           {insight.price && insight.price.level !== 'unknown' && (
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <Pill tone={insight.price.level === 'high' ? 'good' : insight.price.level === 'medium' ? 'accent' : 'warn'}>
+              <span className="text-[0.75rem] font-bold" style={{ color: insight.price.level === 'high' ? 'var(--good-deep)' : insight.price.level === 'medium' ? 'var(--accent-deep)' : 'var(--warn-deep)' }}>
                 {insight.price.label}
-              </Pill>
+              </span>
               {change?.status === 'tracked' && change.pct !== null && (
                 <span className="text-[0.75rem] font-bold" style={{ color: change.direction === 'up' ? 'var(--danger)' : change.direction === 'down' ? 'var(--good)' : 'var(--faint)' }}>
                   {change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '·'} {Math.abs(change.pct)}% since last receipt
@@ -228,14 +228,13 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
             </div>
           )}
           {observedPrice && !observedPrice.error && typeof observedPrice.price === 'number' && (
-            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.75rem] font-semibold" style={{ color: observedPrice.staleness?.tone === 'danger' ? 'var(--muted)' : 'var(--muted)' }}>
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               <span className="inline-flex items-center gap-1">
                 {gbp(observedPrice.price, { always: true })} · {observedPrice.store || 'Shop not named'}
               </span>
-              <Pill tone={observedPrice.staleness?.tone === 'good' ? 'good' : observedPrice.staleness?.tone === 'warn' ? 'warn' : observedPrice.staleness?.tone === 'danger' ? 'danger' : 'muted'}>
+              <span className="font-bold" style={{ color: observedPrice.staleness?.tone === 'good' ? 'var(--good-deep)' : observedPrice.staleness?.tone === 'warn' ? 'var(--warn-deep)' : observedPrice.staleness?.tone === 'danger' ? 'var(--danger-deep)' : 'var(--muted)' }}>
                 {observedPrice.staleness?.label || 'community observed'}
-              </Pill>
-              <span className="text-[0.75rem]" style={{ color: 'var(--faint)' }}>community observed — not live</span>
+              </span>
             </p>
           )}
           {borrowed?.price > 0 && borrowed.source !== 'observed' && (
@@ -299,7 +298,7 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
       </div>
       {priceError && <FormError id={priceErrorId} className="mx-1 mt-2">{priceError}</FormError>}
       {['count-weight', 'unit-mismatch'].includes(borrowed?.reason) && (
-        <p className="mx-1 mt-2 rounded-lg px-2 py-1.5 text-[0.75rem] font-semibold leading-relaxed" style={{ background: 'var(--card-2)', color: 'var(--warn)' }}>
+        <p className="mx-1 mt-2 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--warn)' }}>
           {borrowed.detail}
         </p>
       )}

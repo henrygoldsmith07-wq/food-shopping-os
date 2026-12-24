@@ -76,9 +76,11 @@ export default function CheapestBasket({ items = [], liveResults = {}, shops = [
                       {row.delivery || row.travel ? ` · ${gbp(row.delivery + row.travel, { always: true })} travel/delivery` : ''}
                     </p>
                   </div>
-                  <Pill tone={row.complete ? 'good' : 'muted'}>
-                    {row.complete ? 'complete' : `${row.unavailable} missing`}
-                  </Pill>
+                  {row.complete ? (
+                    <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>complete</span>
+                  ) : (
+                    <Pill tone="muted">{row.unavailable} missing</Pill>
+                  )}
                 </div>
                 {row.matchedItems.length > 0 && (
                   <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>

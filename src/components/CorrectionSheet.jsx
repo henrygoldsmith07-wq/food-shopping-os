@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, PenLine } from 'lucide-react';
+import { Check, PenLine, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { applyCorrection } from '../lib/corrections.js';
 import { Sheet } from './ui.jsx';
@@ -11,7 +11,7 @@ import { Sheet } from './ui.jsx';
  * catalogue's `apply` reports back, so no claim is ever made about a write
  * that did not happen).
  */
-export default function CorrectionSheet({ open, onClose, title, corrections, context = {}, startWithDate = false }) {
+export default function CorrectionSheet({ open, onClose, title, corrections, context = {}, startWithDate = false, inline = false }) {
   const app = useApp();
   const [pending, setPending] = useState(() => startWithDate ? corrections.find((row) => row.kind === 'expiry') : null);
   const [value, setValue] = useState('');
@@ -42,9 +42,8 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
     setStatus(changed ? remembers : 'That correction could not be saved.');
   };
 
-  return (
-    <Sheet open={open} onClose={onClose} title={title || 'Correct this'}>
-      <div className="px-5 pb-8 pt-1">
+  const body = (
+    <div className={inline ? 'pt-1' : 'px-5 pb-8 pt-1'}>
         {!startWithDate && (
           <>
             <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -104,7 +103,25 @@ export default function CorrectionSheet({ open, onClose, title, corrections, con
             {status}
           </p>
         )}
+    </div>
+  );
+  if (inline) {
+    if (!open) return null;
+    return (
+      <div role="group" aria-label={title || 'Correct this'} data-correction className="p-3" style={{ background: 'var(--card-2)' }}>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[0.8125rem] font-extrabold">{title || 'Correct this'}</p>
+          <button type="button" onClick={onClose} aria-label="Close" className="press p-1" style={{ color: 'var(--muted)' }}>
+            <X size={15} />
+          </button>
+        </div>
+        {body}
       </div>
+    );
+  }
+  return (
+    <Sheet open={open} onClose={onClose} title={title || 'Correct this'}>
+      {body}
     </Sheet>
   );
 }

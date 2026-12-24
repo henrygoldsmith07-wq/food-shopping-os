@@ -2471,3 +2471,39 @@ were rewritten.
   backend status endpoint was absent in this component preview. No build
   configuration changed. A physical keypad and spoken feedback remain
   untested. No usage or cost data was collected.
+
+## UI unslop rules (24 Dec 2026)
+
+Source: @gkurttech, "How to unslop your UI, part 1" —
+https://x.com/gkurttech/status/2136014514784989589. Henry's standing rule
+(24 Dec 2026): every screen follows these ten, and each round audits against
+them before shipping.
+
+1. **No coloured left borders.** No accent bar on the left of a card, row,
+   callout or alert. Use spacing, weight, a neutral border or a plain
+   background. (Removed from the list-row warning note, `.home-hero` and the
+   printed recipe note.)
+2. **Delete extra text.** Cut helper sentences that repeat a label, eyebrows,
+   subtitles and filler. If a label says it, the paragraph under it usually
+   does not need to.
+3. **Never nest modals.** One layer: inline expansion, a popover, a separate
+   page or a sheet — never a modal on a modal. The You sheet swaps its content
+   between the hub and the panel it opens; Privacy & data expands inline
+   inside Settings; a pantry correction expands inline under its row.
+4. **Write plain copy.** Short, concrete words. No jargon, no marketing voice
+   ("seamlessly", "effortlessly", "unlock", "supercharge"), no exclamation
+   marks. Say what the thing does and what happens next.
+5. **Critique it, then delete more.** After the first pass, review the screen
+   like a picky designer and remove what does not earn its place.
+6. **Badges are for exceptions.** Pills and badges only for the unusual state
+   (a warning, a missing item, a confirmation needed). Normal states — price
+   source, staleness, "recognised", "complete", "Built" — are plain text.
+7. **No layout shift.** Reserve space for images, fonts, async data and
+   banners: fixed aspect boxes, skeletons with the final size, system fonts.
+8. **Make the full row clickable.** A list row is one target — the whole row
+   is the button or link, not a small "View" button repeated on the right.
+9. **Study real apps.** Copy the patterns of well-made products in the niche
+   (Linear, Stripe, Notion, Vercel, Apple) — spacing, type scale, density,
+   empty states — instead of inventing a look.
+10. **Use one skeleton.** One loading skeleton style across the app (`.skeleton`
+    in `src/index.css`), matching the real content's layout.
