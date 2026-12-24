@@ -104,7 +104,8 @@ describe('settings are separated from the dashboard scroll', () => {
 
     fireEvent.keyDown(dialog, { key: 'Escape' });
     expect(screen.getByRole('dialog', { name: 'You' })).toBeTruthy();
-    expect(document.activeElement).toBe(goals);
+    // The hub re-renders, so focus lands on the new card element.
+    expect(document.activeElement).toBe(document.querySelector('[data-profile-card="goals"]'));
   });
 });
 
