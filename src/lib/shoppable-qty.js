@@ -9,7 +9,7 @@
  */
 
 import { guessAisle } from '../data/stores.js';
-import { parseQuantity } from './measure.js';
+import { parseQuantity, singularUnit } from './measure.js';
 
 const SPOONS = /^(tsps?|teaspoons?|tbsps?|tablespoons?|pinch(es)?|dash(es)?)$/i;
 const MEASURES = /^(g|grams?|kg|ml|millilitres?|l|litres?|oz|lb|cups?)$/i;
@@ -42,6 +42,15 @@ const SINGULAR = {
   sticks: 'stick', stalks: 'stalk', sheets: 'sheet', pieces: 'piece', tins: 'tin', cans: 'can',
   packs: 'pack', bags: 'bag', bunches: 'bunch', balls: 'ball', nests: 'nest',
   cups: 'cup', jars: 'jar', bottles: 'bottle', loaves: 'loaf', cartons: 'carton', boxes: 'box', punnets: 'punnet',
+};
+
+/** Singular for any count word, so a rounded-up 1 reads "1 pepper", not "1 peppers". */
+const singularOf = (unit) => {
+  const u = unit.toLowerCase();
+  if (SINGULAR[u]) return SINGULAR[u];
+  if (/(?:ch|sh|x|z|ss)es$/.test(u)) return u.slice(0, -2);
+  if (/(?:ss|us|is)$/.test(u)) return u;
+  return singularUnit(u);
 };
 
 const containerFor = (name) =>
@@ -180,7 +189,7 @@ export function shoppableQty(qty, name = '') {
   if (Number.isInteger(amount)) return range ? text : raw;
   const roundedUp = Math.ceil(amount);
   if (!unit) return String(roundedUp);
-  return `${roundedUp} ${roundedUp === 1 ? SINGULAR[unit.toLowerCase()] || unit : unit}`;
+  return `${roundedUp} ${roundedUp === 1 ? singularOf(unit) : unit}`;
 }
 
 const PACK_WORDS = 'tins?|cans?|jars?|packs?|packets?|cartons?|bottles?|bags?|boxes|box';

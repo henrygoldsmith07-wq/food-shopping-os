@@ -174,3 +174,26 @@ describe('shoppableQty same-unit amounts from different recipes', () => {
     expect(shoppableQty('1 tbsp + 2 tbsp', 'paprika')).toBe('1 jar');
   });
 });
+
+describe('fractional counts round up to a singular unit', () => {
+  it('reads "0.7 peppers" as "1 pepper", not "1 peppers"', () => {
+    expect(shoppableQty('0.7 peppers', 'Peppers')).toBe('1 pepper');
+    expect(shoppableQty('0.5 onions', 'Onions')).toBe('1 onion');
+    expect(shoppableQty('0.4 lemons', 'Lemons')).toBe('1 lemon');
+    expect(shoppableQty('0.6 eggs', 'Eggs')).toBe('1 egg');
+    expect(shoppableQty('0.3 tomatoes', 'Tomatoes')).toBe('1 tomato');
+    expect(shoppableQty('0.5 carrots', 'Carrots')).toBe('1 carrot');
+    expect(shoppableQty('0.5 bulbs', 'Garlic')).toBe('1 bulb');
+    expect(shoppableQty('0.5 anchovies', 'Anchovies')).toBe('1 anchovy');
+  });
+
+  it('keeps the plural when the count stays above one', () => {
+    expect(shoppableQty('1.5 peppers', 'Peppers')).toBe('2 peppers');
+    expect(shoppableQty('2.4 eggs', 'Eggs')).toBe('3 eggs');
+  });
+
+  it('leaves words that are already singular alone', () => {
+    expect(shoppableQty('0.5 hummus', 'Hummus')).toBe('1 hummus');
+    expect(shoppableQty('0.5 glass', 'Glass')).toBe('1 glass');
+  });
+});
