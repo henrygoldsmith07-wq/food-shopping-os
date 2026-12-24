@@ -18,6 +18,15 @@ export const dayStamp = (date = new Date()) => {
 
 export const addDays = (stamp, n) => dayStamp(new Date(`${stamp}T12:00:00`).getTime() + n * DAY_MS);
 
+/** A 'YYYY-MM-DD' day from a day stamp, ISO timestamp or epoch millis, on the local calendar. */
+export const localDayOf = (value) => {
+  if (!value) return '';
+  const text = String(value);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const date = new Date(typeof value === 'number' ? value : text);
+  return Number.isNaN(date.getTime()) ? text.slice(0, 10) : dayStamp(date);
+};
+
 /** Days from today until a date; negative once it's in the past. */
 export const daysUntil = (stamp, today = dayStamp()) =>
   stamp ? Math.round((new Date(`${stamp}T12:00:00`) - new Date(`${today}T12:00:00`)) / DAY_MS) : null;

@@ -10,7 +10,7 @@
  * Forq windows, gated on enough data in BOTH windows to be worth reading.
  */
 
-import { dayStamp } from './kitchen.js';
+import { dayStamp, localDayOf } from './kitchen.js';
 import { planOutcome } from './plan-outcome.js';
 import { pantryConfidenceLevel } from './pantry-intelligence.js';
 
@@ -176,7 +176,7 @@ const coreMetrics = (state = {}, { from, to, today }) => {
     substitutions: { count: substitutions },
     planningTimeMs: (() => {
       const rows = (state.planningTimeHistory || []).filter((r) => {
-        const stamp = r?.date || (r?.at ? new Date(r.at).toISOString().slice(0, 10) : null);
+        const stamp = r?.date || localDayOf(r?.at) || null;
         return inWindow(stamp, from, to) && Number(r.durationMs) > 0;
       }).map((r) => Number(r.durationMs));
       return { median: rows.length ? Math.round(median(rows)) : null, samples: rows.length };

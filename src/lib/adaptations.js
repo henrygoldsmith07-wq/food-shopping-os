@@ -20,6 +20,7 @@
  */
 
 import { canonicalName } from './aliases.js';
+import { localDayOf } from './kitchen-dates.js';
 import { householdPortionsFor } from './portions.js';
 import {
   adaptationRejections,
@@ -39,7 +40,7 @@ const daysBetweenStamps = (from, to) => {
   return Math.round((new Date(`${to}${NOON}`) - new Date(`${from}${NOON}`)) / 86400000);
 };
 
-const dayOf = (stamp) => String(stamp || '').slice(0, 10);
+const dayOf = localDayOf;
 
 /**
  * How many times the household undid each kind of change, from the one
