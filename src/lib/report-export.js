@@ -31,7 +31,7 @@ export const csvCell = (value) => {
 export const toCsv = (rows = []) => `\uFEFF${rows.map((row) => row.map(csvCell).join(',')).join('\r\n')}`;
 
 /** One row per logged day, one column per headline nutrient. */
-export const dailyCsv = (state, { days = 90, today = state.day } = {}) => {
+export const dailyCsv = (state = {}, { days = 90, today = state.day || dayStamp() } = {}) => {
   const header = ['Date', 'Entries', ...HEADLINE_KEYS.map((k) => `${nutrientBy[k].label} (${nutrientBy[k].unit})`),
     ...HEADLINE_KEYS.map((k) => `${nutrientBy[k].label} target`)];
   const rows = [];
@@ -51,7 +51,7 @@ export const dailyCsv = (state, { days = 90, today = state.day } = {}) => {
 };
 
 /** One row per food, for anyone who wants to do their own arithmetic. */
-export const entriesCsv = (state, { days = 90, today = state.day } = {}) => {
+export const entriesCsv = (state = {}, { days = 90, today = state.day || dayStamp() } = {}) => {
   const header = ['Date', 'Time', 'Meal', 'Food', 'Grams', ...HEADLINE_KEYS.map((k) => nutrientBy[k].label)];
   const rows = [];
   for (let i = days - 1; i >= 0; i -= 1) {
@@ -68,7 +68,7 @@ export const entriesCsv = (state, { days = 90, today = state.day } = {}) => {
 };
 
 /** Your weight readings, so they can go anywhere else you keep them. */
-export const measurementsCsv = (state) => {
+export const measurementsCsv = (state = {}) => {
   const header = ['Date', 'Measurement', 'Value'];
   const rows = (state.measurements || [])
     .slice()
