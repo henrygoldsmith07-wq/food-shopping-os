@@ -53,5 +53,9 @@ describe('search and AI crawler access', () => {
     // The onboarding step title renders inside the home page, so it is an h2.
     const onboarding = read('src/components/Onboarding.jsx');
     expect(onboarding.match(/<h1\b/g)).toBeNull();
+    // The hydrated landing page's visible heading: the launch shell's h1 is
+    // hidden once the app is ready, so the showcase carries the page's h1.
+    const showcase = read('src/components/OnboardingShowcase.jsx');
+    expect((showcase.match(/<h1\b/g) || []).length, 'OnboardingShowcase.jsx').toBe(1);
   });
 });
