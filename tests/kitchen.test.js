@@ -20,6 +20,20 @@ describe('freshness', () => {
     expect(result.label).toContain('past the 3 months rule of thumb');
     expect(result.label).not.toContain('2 days');
   });
+
+  it('keeps tins and jars out of the freezer rule of thumb', () => {
+    const row = { cat: 'Tins & jars', location: 'Freezer', frozenAt: '2026-12-01' };
+    const result = freshnessOf(row, '2026-12-23');
+    expect(result.kind).toBe('not-frozen');
+    expect(result.label).toContain('Not usually frozen');
+  });
+
+  it('still defaults an unlisted category to the 90-day freezer window', () => {
+    const row = { cat: 'Other', location: 'Freezer', frozenAt: '2026-12-01' };
+    const result = freshnessOf(row, '2026-12-23');
+    expect(result.kind).toBe('fine');
+    expect(result.label).toContain('about 68 days of quality left');
+  });
 });
 
 describe('dates', () => {
