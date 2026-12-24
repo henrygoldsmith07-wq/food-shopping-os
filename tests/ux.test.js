@@ -51,6 +51,13 @@ describe('global search', () => {
     expect(commands.every((result) => result.type === 'command')).toBe(true);
     expect(commands.some((result) => result.title === 'Open pantry')).toBe(true);
   });
+
+  it('offers the Learn screen, which has no bar slot, as a command', () => {
+    const found = buildGlobalResults(app, 'learn');
+    const command = found.find((result) => result.type === 'command' && result.target === 'learn');
+    expect(command?.title).toBe('Open Learn');
+    expect(buildGlobalResults(app, '').some((result) => result.target === 'learn')).toBe(true);
+  });
 });
 
 describe('drag ordering', () => {

@@ -51,6 +51,16 @@ describe('global UX controls', () => {
     expect(screen.getByText('Smart pantry')).toBeTruthy();
   });
 
+  it('opens Learn from the command palette', () => {
+    onboard();
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const palette = screen.getByText('Command palette').closest('[role="dialog"]');
+    const input = within(palette).getByLabelText('Search Forq');
+    fireEvent.change(input, { target: { value: 'learn' } });
+    fireEvent.click(within(palette).getByText('Open Learn'));
+    expect(screen.getByText('Make the next week easier')).toBeTruthy();
+  });
+
   it('opens quick add with Q and undoes an action with Ctrl+Z', () => {
     onboard();
     // The hydration counter lives on the diary — the simplified Home shows
