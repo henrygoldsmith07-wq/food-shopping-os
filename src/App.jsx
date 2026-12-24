@@ -19,6 +19,7 @@ import { haptic } from './lib/haptics.js';
 import { flushProductEvents, recordProductEvent } from './lib/product-analytics.js';
 import { pulseForq } from './lib/pulse.js';
 import { isBlockingStorageIssue } from './lib/store-persistence.js';
+import { initInstallPrompt } from './lib/install.js';
 
 export { SCREENS, titleFor };
 
@@ -143,7 +144,8 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
     const update = () => setOnline(navigator.onLine);
     window.addEventListener('online', update);
     window.addEventListener('offline', update);
-    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+    const stopInstallPrompt = initInstallPrompt();
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); stopInstallPrompt(); };
   }, []);
   // The bar is the five-tab hierarchy, minus whatever a product mode has
   // turned off. Week is never one, so there is always somewhere to be. A mode

@@ -7,6 +7,7 @@ import PrivacyPanel from './PrivacyPanel.jsx';
 import { Card, Section, Sheet, Toggle } from './ui.jsx';
 import { ACCENT_UNLOCKS } from '../data/quests.js';
 import StorageHealth from './StorageHealth.jsx';
+import InstallAppRow from './InstallAppRow.jsx';
 
 const THEME_OPTIONS = [['system', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']];
 
@@ -141,6 +142,8 @@ export default function SettingsPanel() {
           </div>
         </Card>
       </Section>
+
+      <InstallAppRow />
 
       <BackendPanel />
 
