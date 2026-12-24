@@ -68,10 +68,11 @@ export const ADAPTATION_REJECTION_HOLD_DAYS = 7;
 export const EVIDENCE_RECOVERY_THRESHOLD = 2;
 
 import { canonicalName } from './aliases.js';
+import { localDayOf } from './kitchen-dates.js';
 
 const NOON = 'T12:00:00';
 
-const dayOf = (value) => String(value || '').slice(0, 10);
+const dayOf = localDayOf;
 
 const daysBetween = (from, to) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dayOf(from)) || !/^\d{4}-\d{2}-\d{2}$/.test(dayOf(to))) return null;
@@ -168,7 +169,7 @@ const eventDay = (event) => {
   const day = dayOf(event?.day || event?.date);
   if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
   const at = event?.at;
-  if (typeof at === 'number' && Number.isFinite(at)) return new Date(at).toISOString().slice(0, 10);
+  if (typeof at === 'number' && Number.isFinite(at)) return dayOf(at);
   const stamp = dayOf(at);
   return /^\d{4}-\d{2}-\d{2}$/.test(stamp) ? stamp : '';
 };

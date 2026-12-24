@@ -17,7 +17,7 @@ import {
 } from './spend-metrics.js';
 
 export { spendAccuracy, basketReconciliation, shoppingQuantityError, snapshotCosts } from './spend-metrics.js';
-import { dayStamp } from './kitchen-dates.js';
+import { dayStamp, localDayOf } from './kitchen-dates.js';
 // Evidence-boundary names, re-exported for stable consumer import paths
 // (task: one correction-proof function everywhere). `directionalLearning`
 // is the aggregate view over censored "3+" evidence: counts and minimum
@@ -136,7 +136,7 @@ export const householdLearningStage = (state = {}, { today = dayStamp() } = {}) 
   const allDates = [
     ...cooked.map((r) => r.date),
     ...shops.map((r) => r.date),
-    ...ledger.map((r) => r.day || String(r.at || '').slice(0, 10)),
+    ...ledger.map((r) => r.day || localDayOf(r.at)),
   ].map((date) => String(date || '').slice(0, 10)).filter(Boolean).sort();
   const earliest = allDates[0] || null;
   if (!earliest) return { stage: 'cold-start', daysOfHistory: 0, earliest: null };
@@ -224,7 +224,7 @@ export const evaluateHouseholdTrend = (state = {}, { today = dayStamp() } = {}) 
     ...waste.map((r) => r.date),
     ...shops.map((r) => r.date),
     ...mealPlanEvents.map((r) => r.date),
-    ...ledger.map((r) => r.day || r.at),
+    ...ledger.map((r) => r.day || localDayOf(r.at)),
   ].map((date) => String(date || '').slice(0, 10)).filter(Boolean).sort();
   const earliest = allDates[0] || null;
   const baselineStart = earliest || baselineEnd;
