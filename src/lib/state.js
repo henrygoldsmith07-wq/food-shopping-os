@@ -61,7 +61,7 @@ export const EMPTY_STATE = {
   onboarded: false,
   /** meal_planning · shopping_budget · nutrition · household · everything */
   productMode: 'meal_planning',
-  entryGoal: 'plan', // plan · shop · pantry — derived from product mode
+  entryGoal: 'plan', // plan · shop · pantry · budget — derived from product mode
   /** AdvancedPanel views shown initially; null = use mode default */
   advancedToolsVisible: null,
   /**

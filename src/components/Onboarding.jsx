@@ -19,6 +19,7 @@ import StarterPicker from './StarterPicker.jsx';
 import { NumberField } from './FoodDetail.jsx';
 import { TargetPreview } from './TargetSafety.jsx';
 import { QUICK_START_DEFAULTS, firstSessionPlan } from '../lib/onboarding-quick-start.js';
+import { applyProductMode } from '../data/productModes.js';
 import OnboardingShowcase from './OnboardingShowcase.jsx';
 import OnboardingRecovery from './OnboardingRecovery.jsx';
 
@@ -106,6 +107,9 @@ export default function Onboarding() {
   });
 
   const finish = () => {
+    // The money goal starts in the Shopping and Budgeting mode: budget widget,
+    // spend tracking and budget-first guidance, with the goal kept as budget.
+    const modeStart = entryGoal === 'budget' ? applyProductMode('shopping_budget', { entryGoal: 'budget' }) : {};
     const state = {
       goal: chosenGoal,
       diets,
@@ -115,6 +119,7 @@ export default function Onboarding() {
     };
     app.finishOnboarding({
       ...state,
+      ...modeStart,
       name: name.trim() || 'you',
       household,
       trackCycle,
