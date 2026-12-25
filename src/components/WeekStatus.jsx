@@ -79,7 +79,7 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
                 <button
                   type="button"
                   onClick={() => goTab?.(exception.goTab)}
-                  className="press flex w-full flex-wrap items-start gap-x-2.5 gap-y-1 rounded-xl border p-3 text-left"
+                  className="press flex w-full flex-wrap items-start gap-x-2.5 gap-y-1 rounded-xl border p-2 sm:p-3 text-left"
                   style={{
                     borderColor: exception.severity === 'warn' ? 'var(--warn)' : 'var(--line)',
                     background: exception.severity === 'warn' ? 'color-mix(in srgb, var(--warn) 8%, transparent)' : 'var(--card)',
