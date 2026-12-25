@@ -284,8 +284,9 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
 
           <Section className="">
             {/* Four across at normal text; the tracks are sized in rem, so large
-                text drops them to two rather than spilling the labels sideways. */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] gap-2.5 mb-3">
+                text drops them to two rather than spilling the labels sideways.
+                The 45% cap keeps two tracks inside a 240px box at 320px + 200%. */}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(4.5rem,45%),1fr))] gap-2.5 mb-3">
               <button
                 onClick={() => setAdding((v) => !v)}
                 className="press col-span-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
