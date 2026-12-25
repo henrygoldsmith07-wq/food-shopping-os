@@ -216,6 +216,7 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
     else if (target === 'log') setTab('log');
     else if (target === 'learn') setTab('learn');
     else if (target === 'pantry') setPantryOpen(true);
+    else if (target === 'profile') setProfileOpen(true);
     else if (target === 'add-food') goLog('add');
     else if (target === 'barcode') goLog('barcode');
     else if (target === 'assistant') { setGuidanceView('ask'); setGuidanceOpen(true); }

@@ -61,6 +61,16 @@ describe('global UX controls', () => {
     expect(await screen.findByText('Make the next week easier')).toBeTruthy();
   });
 
+  it('opens the You sheet from the command palette', () => {
+    onboard();
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const palette = screen.getByText('Command palette').closest('[role="dialog"]');
+    const input = within(palette).getByLabelText('Search Forq');
+    fireEvent.change(input, { target: { value: 'profile' } });
+    fireEvent.click(within(palette).getByText('Open Profile'));
+    expect(dialogFor('You')).toBeTruthy();
+  });
+
   it('opens quick add with Q and undoes an action with Ctrl+Z', () => {
     onboard();
     // The hydration counter lives on the diary — the simplified Home shows
