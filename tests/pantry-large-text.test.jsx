@@ -57,6 +57,33 @@ describe('populated pantry markup at 200% text', () => {
     expect(text).toContain('min-w-0 flex-1 basis-24');
     expect(text).toContain('[overflow-wrap:anywhere]');
   });
+
+  it('keeps the sort select inside its grid column at 200% text', () => {
+    // Measured on the production build of 6a7bc91 at 390px + 200% text: the
+    // sort select's longest option ("Highest value") gave it a 351px
+    // min-content width in a 2fr track, pushing the sheet's scroll area to
+    // 457px. The status select already carried min-w-0; the sort select did not.
+    const text = read('src/components/PantryView.jsx');
+    const at = text.indexOf('aria-label="Sort pantry"');
+    expect(at).toBeGreaterThan(-1);
+    expect(text.slice(at, at + 220)).toContain('min-w-0');
+  });
+
+  it('never shrinks a ticket value below its figure at 200% text', () => {
+    // At 390px + 200% text the 260px ticket row (label 165 + leader 48 +
+    // gaps 32) left the value 15px for a 21px digit, clipping "7" and "0".
+    // The label wraps (overflow-wrap: anywhere); the figure must not shrink.
+    const css = read('src/index.css');
+    const start = css.indexOf('.ticket-value {');
+    expect(start).toBeGreaterThan(-1);
+    expect(css.slice(start, css.indexOf('}', start))).toContain('flex-shrink: 0');
+  });
+
+  it('lets the pantry analytics column labels break at 200% text', () => {
+    const text = read('src/components/PantryView.jsx');
+    expect(text).toMatch(/\[overflow-wrap:anywhere\][^>]*>By location</);
+    expect(text).toMatch(/\[overflow-wrap:anywhere\][^>]*>By category</);
+  });
 });
 
 describe('pantry chip rows in the accessibility tree', () => {

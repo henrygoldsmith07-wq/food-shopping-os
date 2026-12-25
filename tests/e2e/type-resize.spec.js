@@ -61,3 +61,63 @@ test('main screens reflow at 200% text without page-level horizontal overflow', 
     });
   }
 });
+
+test('the pantry sheet stays inside the viewport at 200% text', async ({ page }) => {
+  // The bar tabs above are not the whole app: the pantry is a sheet opened
+  // from the list. On the production build of 6a7bc91 at 390px + 200% text
+  // its scroll area was 457px wide — the sort select's longest option gave
+  // it a 351px min-content width in a 2fr track — and the ticket rows
+  // clipped their figures ("7" in 15px for 21px of glyph).
+  await page.addInitScript(() => {
+    const stamp = (offset) => {
+      const d = new Date(Date.now() + offset * 86400000);
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
+    };
+    localStorage.setItem('forq-state-v2', JSON.stringify({
+      onboarded: true,
+      name: 'Sam',
+      day: stamp(0),
+      pantry: [
+        { id: 'p1', name: 'Spinach', qty: '200 g', location: 'Fridge', expiry: stamp(1), cost: 1.6 },
+        { id: 'p2', name: 'Rice', qty: '1 kg', location: 'Cupboard', expiry: stamp(60), cost: 1.9 },
+        { id: 'p3', name: 'Milk', qty: '2 l', location: 'Fridge', expiry: stamp(3), cost: 1.45 },
+        { id: 'p4', name: 'Cheddar cheese', qty: '350 g', location: 'Fridge', expiry: stamp(10), cost: 3.2 },
+        { id: 'p5', name: 'Chopped tomatoes', qty: '400 g', location: 'Cupboard', cat: 'Tins & jars', cost: 0.65 },
+        { id: 'p6', name: 'Bananas', qty: '6', location: 'Cupboard', expiry: stamp(2), cost: 1.1 },
+        { id: 'p7', name: 'Greek yoghurt', qty: '500 g', location: 'Fridge', expiry: stamp(5), cost: 2.2 },
+      ],
+    }));
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'List', exact: true }).click();
+  await page.getByRole('button', { name: /Check pantry before buying/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Smart pantry' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByText('Pantry analytics')).toBeVisible({ timeout: 15000 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await settle(page);
+  await page.waitForTimeout(600);
+  await settle(page);
+  const overflow = await page.evaluate(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    const scrollers = [...dialog.querySelectorAll('*')].filter((el) => getComputedStyle(el).overflowY === 'auto');
+    const clipped = [...dialog.querySelectorAll('span, p, button')]
+      .filter((el) => el.children.length === 0
+        && !el.closest('.overflow-x-auto')
+        && !String(el.className).includes('truncate')
+        && !String(el.className).includes('sr-only')
+        && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => el.textContent.trim());
+    return {
+      docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      dialogOverflow: dialog.scrollWidth - dialog.clientWidth,
+      scrollerOverflow: Math.max(0, ...scrollers.map((el) => el.scrollWidth - el.clientWidth)),
+      clipped,
+    };
+  });
+  expect(overflow.docOverflow, 'the page scrolls sideways at 200% text').toBeLessThanOrEqual(1);
+  expect(overflow.dialogOverflow, 'the pantry sheet is wider than the viewport').toBeLessThanOrEqual(1);
+  expect(overflow.scrollerOverflow, 'the pantry sheet scrolls sideways at 200% text').toBeLessThanOrEqual(1);
+  expect(overflow.clipped, 'pantry text is clipped at 200% text').toEqual([]);
+});
