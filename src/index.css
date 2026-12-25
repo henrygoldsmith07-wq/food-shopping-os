@@ -497,7 +497,7 @@ body:has(.demo-walkthrough) .app-main {
    leader joins a label to its figure so the working-out is visible.
    Static by design: readable with no scripts, still under reduced
    motion, and the value keeps tabular figures when it counts. */
-.ticket-row { display: flex; align-items: baseline; gap: 0.5rem; }
+.ticket-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
 .ticket-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .ticket-leader {
   flex: 1 1 auto; min-width: 1.5rem;

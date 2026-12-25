@@ -72,11 +72,16 @@ describe('populated pantry markup at 200% text', () => {
   it('never shrinks a ticket value below its figure at 200% text', () => {
     // At 390px + 200% text the 260px ticket row (label 165 + leader 48 +
     // gaps 32) left the value 15px for a 21px digit, clipping "7" and "0".
-    // The label wraps (overflow-wrap: anywhere); the figure must not shrink.
+    // The label wraps (overflow-wrap: anywhere); the figure must not shrink,
+    // and when the figure no longer fits beside the label the row wraps it
+    // onto its own right-aligned line instead of crushing the label to 0px.
     const css = read('src/index.css');
     const start = css.indexOf('.ticket-value {');
     expect(start).toBeGreaterThan(-1);
     expect(css.slice(start, css.indexOf('}', start))).toContain('flex-shrink: 0');
+    const row = css.indexOf('.ticket-row {');
+    expect(row).toBeGreaterThan(-1);
+    expect(css.slice(row, css.indexOf('}', row))).toContain('flex-wrap: wrap');
   });
 
   it('lets the pantry analytics column labels break at 200% text', () => {
