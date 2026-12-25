@@ -285,10 +285,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
           <Section className="">
             {/* Four across at normal text; the tracks are sized in rem, so large
                 text drops them to two rather than spilling the labels sideways.
-                The 45% cap keeps two tracks inside a 240px content box at
-                320px + 200% text (2 × 4.5rem + gap = 308px there), where the
-                col-span-2 Add button would otherwise create an implicit third
-                column and push the grid 71px past the viewport. */}
+                The 45% cap keeps two tracks inside a 240px box at 320px + 200%. */}
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(4.5rem,45%),1fr))] gap-2.5 mb-3">
               <button
                 onClick={() => setAdding((v) => !v)}
