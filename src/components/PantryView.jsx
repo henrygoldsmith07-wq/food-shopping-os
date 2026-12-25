@@ -471,9 +471,9 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             >
               <Check size={13} strokeWidth={3} />
             </span>
-            <span>
-              <span className="block font-bold text-[0.9375rem]">Auto-remove cooked ingredients</span>
-              <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <span className="min-w-0">
+              <span className="block font-bold text-[0.9375rem] [overflow-wrap:anywhere]">Auto-remove cooked ingredients</span>
+              <span className="block text-[0.75rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                 Completing a recipe removes matching inventory rows.
               </span>
             </span>
