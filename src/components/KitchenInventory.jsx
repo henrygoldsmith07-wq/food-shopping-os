@@ -259,7 +259,9 @@ export default function KitchenInventory({ onDone }) {
                     className="min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[0.9375rem] font-bold outline-none"
                     style={field}
                   />
-                  <Pill tone={row.matched ? 'good' : 'warn'}>{row.matched ? 'recognised' : 'confirm'}</Pill>
+                  {row.matched
+                    ? <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>recognised</span>
+                    : <Pill tone="warn">confirm</Pill>}
                   <button
                     onClick={() => setRows((list) => list.filter((_, i) => i !== index))}
                     aria-label={`Remove ${row.name}`}

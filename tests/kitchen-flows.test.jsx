@@ -19,6 +19,14 @@ const dialogFor = (title) => {
   return dialog;
 };
 
+/** The inline correction panel under a pantry row — one layer, no nested dialog. */
+const correctionFor = (title) => {
+  const panel = [...document.querySelectorAll('[data-correction]')]
+    .find((d) => d.getAttribute('aria-label') === title);
+  if (!panel) throw new Error(`No open correction "${title}"`);
+  return panel;
+};
+
 const openPantry = () => {
   fireEvent.click(screen.getByText('Open pantry →'));
   return dialogFor('Smart pantry');
@@ -149,7 +157,7 @@ describe('pantry', () => {
     const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
     fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
     fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
-    const correction = dialogFor('Correct “Eggs”');
+    const correction = correctionFor('Correct “Eggs”');
     fireEvent.click(within(correction).getByText('Always keep a minimum in stock'));
     fireEvent.change(within(correction).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
     fireEvent.click(within(correction).getByText('Save'));
@@ -172,7 +180,7 @@ describe('pantry', () => {
     const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
     fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
     fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
-    const minimumSheet = dialogFor('Correct “Eggs”');
+    const minimumSheet = correctionFor('Correct “Eggs”');
     fireEvent.click(within(minimumSheet).getByText('Always keep a minimum in stock'));
     fireEvent.change(within(minimumSheet).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
     fireEvent.click(within(minimumSheet).getByText('Save'));
@@ -183,7 +191,7 @@ describe('pantry', () => {
     fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Close' }));
     fireEvent.click(within(sheet).getByRole('button', { name: 'Review Eggs stock' }));
 
-    const correction = dialogFor('Correct “Eggs”');
+    const correction = correctionFor('Correct “Eggs”');
     fireEvent.click(within(correction).getByText('Still have some left'));
     fireEvent.change(within(correction).getByLabelText('Still have some left'), { target: { value: '6' } });
     fireEvent.click(within(correction).getByText('Save'));
@@ -205,7 +213,7 @@ describe('pantry', () => {
     const row = within(sheet).getByRole('group', { name: 'Actions for Eggs' });
     fireEvent.keyDown(row, { key: 'F10', shiftKey: true });
     fireEvent.click(within(sheet).getByRole('menuitem', { name: 'Correct this…' }));
-    const correction = dialogFor('Correct “Eggs”');
+    const correction = correctionFor('Correct “Eggs”');
     fireEvent.click(within(correction).getByText('Always keep a minimum in stock'));
     fireEvent.change(within(correction).getByLabelText('Always keep a minimum in stock'), { target: { value: '6' } });
     fireEvent.click(within(correction).getByText('Save'));

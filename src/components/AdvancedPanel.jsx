@@ -444,7 +444,9 @@ function RegisterView() {
         <Card key={c.id} className="space-y-1.5">
           <div className="flex items-start justify-between gap-2">
             <p className="font-bold text-[0.9375rem]">{c.name}</p>
-            <Pill tone={STATUS_LABELS[c.status].tone}>{STATUS_LABELS[c.status].label}</Pill>
+            {c.status === 'built'
+              ? <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{STATUS_LABELS[c.status].label}</span>
+              : <Pill tone={STATUS_LABELS[c.status].tone}>{STATUS_LABELS[c.status].label}</Pill>}
           </div>
           <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{c.detail}</p>
           {c.instead && (

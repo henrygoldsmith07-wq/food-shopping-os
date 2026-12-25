@@ -248,11 +248,11 @@ export default function BarcodeAdd({ onPick, action = 'Add' }) {
               <ul className="mt-1 space-y-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                 {online.prices.slice(0, 3).map((price, index) => {
                   const stale = observedStaleness(price.observedAt);
-                  const tone = stale.tone === 'good' ? 'good' : stale.tone === 'warn' ? 'warn' : stale.tone === 'danger' ? 'danger' : 'muted';
+                  const staleColor = stale.tone === 'good' ? 'var(--good-deep)' : stale.tone === 'warn' ? 'var(--warn-deep)' : stale.tone === 'danger' ? 'var(--danger-deep)' : 'var(--muted)';
                   return (
                     <li key={`${price.id || price.store || 'price'}-${index}`} className="flex flex-wrap items-center gap-1.5">
                       <span>{gbp(price.price, { always: true })} · {price.store || 'Shop not named'}</span>
-                      <Pill tone={tone}>{stale.label}</Pill>
+                      <span className="font-bold" style={{ color: staleColor }}>{stale.label}</span>
                       <span className="text-[0.75rem]" style={{ color: 'var(--faint)' }}>{price.observedAt ? String(price.observedAt).slice(0, 10) : 'date unknown'}</span>
                     </li>
                   );

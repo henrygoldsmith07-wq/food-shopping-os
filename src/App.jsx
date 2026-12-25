@@ -5,7 +5,7 @@ import {
 import { AppProvider, useApp } from './lib/store.jsx';
 import Onboarding from './components/Onboarding.jsx';
 import HomeTab from './components/HomeTab.jsx';
-import ProfileTab from './components/ProfileTab.jsx';
+import ProfileTab, { PROFILE_VIEWS } from './components/ProfileTab.jsx';
 import DemoWalkthrough, { DemoBanner } from './components/DemoWalkthrough.jsx';
 import Toast from './components/Toast.jsx';
 import { Sheet } from './components/ui.jsx';
@@ -179,6 +179,7 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
   const [weekLoopStep, setWeekLoopStep] = useState(null);
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [profileView, setProfileView] = useState(null);
   const [guidanceView, setGuidanceView] = useState('next');
   const [launcher, setLauncher] = useState(null); // search · quick
   const [notice, setNotice] = useState('');
@@ -313,8 +314,12 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
   /* Screens still ask to go to "profile" — it just isn't a tab any more, it's
      the sheet behind the avatar. Routing it here means nothing that pointed at
      it had to learn where it went. */
+  const closeProfile = () => (profileView ? setProfileView(null) : setProfileOpen(false));
+  // A reset drops the app back to onboarding; the sheet's sub-view must not
+  // survive into the restored session.
+  useEffect(() => { if (!app.onboarded) setProfileView(null); }, [app.onboarded]);
   const goTab = (id, context = null) => {
-    if (id === 'profile') return setProfileOpen(true);
+    if (id === 'profile') { setProfileView(null); return setProfileOpen(true); }
     if (id === 'plan') { setPlanFocus(context?.date || null); setPlanItem(context?.tonight ? null : (context?.item || null)); setTonightItem(context?.tonight && context?.item ? context.item : null); }
     setTab(id);
     recordProductEvent('screen_viewed', { screen: id }, undefined, app);
@@ -428,9 +433,10 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
           />
         </Suspense>
       </Sheet>
-      <Sheet open={profileOpen} onClose={() => setProfileOpen(false)} title="You">
-        <ProfileTab onNotice={flash} openGuidance={() => {
+      <Sheet open={profileOpen} onClose={closeProfile} title={profileView ? PROFILE_VIEWS[profileView] : 'You'}>
+        <ProfileTab view={profileView} setView={setProfileView} onNotice={flash} openGuidance={() => {
           setProfileOpen(false);
+          setProfileView(null);
           setGuidanceView('next');
           setGuidanceOpen(true);
         }} />

@@ -37,7 +37,6 @@ export default function AutopilotCard({ onOpenPantry, goTab }) {
                 {primary.needsConfirmation ? 'Check first — ' : ''}{primary.caution}
               </p>
             )}
-            {primary.score > 0 && !primary.caution && <p className="mt-1 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Ranked for likely impact and ease of completion.</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Pill tone={primary.priority === 'high' ? 'warn' : 'muted'}>{primary.evidence}</Pill>
               {primary.confidenceEvidence && (

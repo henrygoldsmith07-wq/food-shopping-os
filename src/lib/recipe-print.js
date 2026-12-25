@@ -58,7 +58,7 @@ export const printableRecipe = (recipe, { note = '' } = {}) => {
   ul { padding-left: 1.1rem; } ol { padding-left: 1.3rem; }
   li { margin: 3px 0; } ol li { margin: 8px 0; }
   .qty { font-weight: 700; }
-  .note { border-left: 3px solid #999; padding: 4px 10px; margin-top: 18px; white-space: pre-line; }
+  .note { background: #f2f2f2; padding: 8px 12px; margin-top: 18px; white-space: pre-line; }
   .src { color: #555; margin-top: 18px; font-size: 0.8rem; word-break: break-all; }
   @media print { body { margin: 0; } }
 </style></head><body>

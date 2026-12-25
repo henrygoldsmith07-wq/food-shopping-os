@@ -5,7 +5,7 @@ import { cx } from '../lib/utils.js';
 import { NUTRIENTS, formatAmount } from '../data/nutrients.js';
 import { MEALS, entryNumbers, mealForTime, nutrientNumber, scale, servingOptions, timeStamp } from '../lib/nutrition.js';
 import { healthierSwaps } from '../lib/advice.js';
-import { Card, Chip, FormError, Pill, Stepper } from './ui.jsx';
+import { Card, Chip, FormError, Stepper } from './ui.jsx';
 import { Glyph } from './icons.jsx';
 
 /* ---------- Shared bits reused by the other logging surfaces ---------- */
@@ -366,12 +366,6 @@ export default function FoodDetail({ food, entry, defaultMeal, onSave, onDelete 
           </span>
         </button>
       </div>
-
-      {!entry && (
-        <p className="text-center">
-          <Pill tone="faint">Logged foods appear in Recent for one-tap re-logging</Pill>
-        </p>
-      )}
     </div>
   );
 }

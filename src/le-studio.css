@@ -287,7 +287,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .home-hero {
   position: relative;
   overflow: hidden;
-  border-left: 4px solid var(--speak);
   background: var(--surface);
 }
 .home-hero::after {

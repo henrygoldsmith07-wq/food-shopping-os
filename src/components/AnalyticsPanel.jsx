@@ -245,7 +245,7 @@ function HabitsView({ report }) {
           <div className="mt-2 space-y-2">
             {report.products.slice(0, 8).map((row) => (
               <div key={row.name} className="flex justify-between text-[0.8125rem] font-bold">
-                <span>{row.name}</span><Pill tone="muted">{row.times}×</Pill>
+                <span>{row.name}</span><span className="font-bold" style={{ color: 'var(--muted)' }}>{row.times}×</span>
               </div>
             ))}
           </div>

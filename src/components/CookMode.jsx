@@ -256,7 +256,7 @@ export default function CookMode({ recipe, onExit, onClose, recommendationId = n
       {finished ? (
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
           <PartyPopper size={56} strokeWidth={1.4} style={{ color: 'var(--accent)' }} />
-          <h2 className="mt-4 text-[1.375rem] font-extrabold">Chef’s kiss!</h2>
+          <h2 className="mt-4 text-[1.375rem] font-extrabold">Chef’s kiss</h2>
           <p className="mt-2 text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {app.hasTool?.('gamification')
               ? <>+60 XP · cooking streak: {app.streak} days.<br />Nutrition logged to today’s totals.</>

@@ -89,6 +89,24 @@ describe('settings are separated from the dashboard scroll', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Match phone' }));
     expect(snap.theme).toBe('system');
   });
+
+  it('opens a panel inside the same sheet and returns focus to its card', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /^You — profile/ }));
+    const goals = screen.getByText('Goals & targets').closest('section').querySelector('[role="button"]');
+    goals.focus();
+    fireEvent.keyDown(goals, { key: 'Enter' });
+
+    // One layer: the hub and the panel share one dialog, never two.
+    const dialog = screen.getByRole('dialog', { name: 'Goals & targets' });
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+    expect(within(dialog).getByRole('button', { name: 'Close' })).toBe(document.activeElement);
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.getByRole('dialog', { name: 'You' })).toBeTruthy();
+    // The hub re-renders, so focus lands on the new card element.
+    expect(document.activeElement).toBe(document.querySelector('[data-profile-card="goals"]'));
+  });
 });
 
 function Probe({ render }) {
