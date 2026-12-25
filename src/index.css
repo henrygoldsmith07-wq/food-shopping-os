@@ -506,6 +506,7 @@ body:has(.demo-walkthrough) .app-main {
 }
 .ticket-value {
   min-width: 0;
+  flex-shrink: 0;
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: right;
