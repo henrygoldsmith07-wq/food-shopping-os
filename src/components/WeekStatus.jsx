@@ -94,14 +94,14 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
                         200% text the column it lands in is narrower than its
                         longest word, so it must be allowed to break mid-word
                         rather than run past the card. */}
-                    <span className="block text-[0.9375rem] font-extrabold [overflow-wrap:anywhere]">{exception.title}</span>
+                    <span className="block hyphens-auto text-[0.9375rem] font-extrabold [overflow-wrap:anywhere]">{exception.title}</span>
                     {exception.detail && (
                       <span className="mt-0.5 block text-[0.75rem] font-semibold leading-snug [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                         {exception.detail}
                       </span>
                     )}
                   </span>
-                  <span className="ml-auto shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
+                  <span className="ml-auto min-w-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
                     {exception.actionLabel || 'Open'}
                   </span>
                 </button>
@@ -115,12 +115,12 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
         {coldStart && (
           <div className="mt-3 rounded-xl border p-2 sm:p-3" style={{ borderColor: 'var(--line)' }}>
             <button type="button" onClick={openPantry} className="press w-full text-left">
-              <span className="block text-[0.9375rem] font-extrabold wrap-anywhere">Nothing tracked yet</span>
-              <span className="mt-0.5 block text-[0.8125rem] font-semibold leading-relaxed wrap-anywhere" style={{ color: 'var(--muted)' }}>
+              <span className="block hyphens-auto text-[0.9375rem] font-extrabold wrap-anywhere">Nothing tracked yet</span>
+              <span className="mt-0.5 block hyphens-auto text-[0.8125rem] font-semibold leading-relaxed wrap-anywhere" style={{ color: 'var(--muted)' }}>
                 Add a few ingredients and Forq can stop buying things you already own.
               </span>
             </button>
-            <p className="mt-1.5 text-[0.75rem] font-semibold wrap-anywhere" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1.5 hyphens-auto text-[0.75rem] font-semibold wrap-anywhere" style={{ color: 'var(--muted)' }}>
               Empty — add items or send a recipe’s ingredients over.
             </p>
           </div>
