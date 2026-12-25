@@ -34,6 +34,7 @@ function LandingIntro() {
       <h1 className="text-[clamp(1.125rem,11.25vw,2.25rem)] font-black tracking-tight sm:text-6xl">{PRODUCT.promise}</h1>
       <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>{PRODUCT.promiseLong}</p>
       <Link href="/demo" className="press mt-6 inline-flex rounded-xl px-5 py-3.5 text-sm font-black" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>Explore the instant demo →</Link>
+      <p className="mt-3 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>Free, with no account needed.</p>
     </section>
   );
 }

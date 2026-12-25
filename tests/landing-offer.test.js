@@ -15,6 +15,12 @@ describe('the landing page states the offer', () => {
     expect(read('src/components/Onboarding.jsx')).toContain('Free · No account needed · Sync is optional');
   });
 
+  it('states the offer on the server-rendered landing intro', () => {
+    const page = read('src/app/page.jsx');
+    expect(page).toContain('Free, with no account needed.');
+    expect(page).not.toMatch(/free trial|money-back|guaranteed/i);
+  });
+
   it('links the plans page from the landing card', () => {
     const recovery = read('src/components/OnboardingRecovery.jsx');
     expect(recovery).toContain('href="/pricing"');
