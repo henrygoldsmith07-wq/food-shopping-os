@@ -249,7 +249,7 @@ export default function Onboarding() {
               onMore={() => setStarterRound((round) => round + 1)}
             />
 
-            <div className="rounded-3xl border p-3 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+            <div className="rounded-3xl border p-2.5 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                   <ShoppingCart size={16} />
@@ -292,14 +292,14 @@ export default function Onboarding() {
               type="button"
               onClick={() => setShowPersonalisation((value) => !value)}
               aria-expanded={showPersonalisation}
-              className="press flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left"
+              className="press flex w-full items-center justify-between rounded-xl border px-2.5 py-3 text-left sm:px-4"
               style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
             >
               <span>
                 <span className="block text-[0.9375rem] font-extrabold">Personalise nutrition</span>
                 <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Optional goals, body metrics and cycle tracking</span>
               </span>
-              <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
+              <SlidersHorizontal size={17} className="hidden shrink-0 sm:block" style={{ color: 'var(--muted)' }} />
             </button>
 
             {showPersonalisation && (

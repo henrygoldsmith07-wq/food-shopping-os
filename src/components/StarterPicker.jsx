@@ -52,7 +52,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
                 </span>
               </span>
               <span className="block p-3">
-                <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight">{recipe.name}</span>
+                <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight hyphens-auto">{recipe.name}</span>
                 <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {formatCookTime(recipe.time)} · £{recipe.costPerServing.toFixed(2)}/<wbr />serving
                 </span>

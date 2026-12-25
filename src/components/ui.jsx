@@ -57,7 +57,7 @@ export const Chip = ({ active, children, onClick, tone, ...props }) => (
   <button
     onClick={onClick}
     aria-pressed={active}
-    className="tap press max-w-full shrink-0 rounded-full px-3.5 py-2 text-[0.8125rem] font-semibold border transition-colors"
+    className="tap press max-w-full shrink-0 rounded-full px-3 py-2 text-[0.8125rem] font-semibold border transition-colors hyphens-auto sm:px-3.5"
     style={
       active
         ? { background: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' }
