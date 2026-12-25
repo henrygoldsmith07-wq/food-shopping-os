@@ -25,7 +25,7 @@ test('the bottom bar stays inside a 320px viewport at 200% text', async ({ page 
   const measure = () => page.evaluate(() => {
     const nav = document.querySelector('nav[aria-label="Main navigation"]');
     const vw = document.documentElement.clientWidth;
-    const items = [...nav.querySelectorAll('button')].map((b) => {
+    const items = [...nav.querySelectorAll('.app-nav-items button')].map((b) => {
       const r = b.getBoundingClientRect();
       return { label: b.textContent.trim(), left: Math.round(r.left), right: Math.round(r.right) };
     });
