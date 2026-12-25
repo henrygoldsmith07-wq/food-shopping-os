@@ -99,9 +99,13 @@ test('the pantry sheet stays inside the viewport at 200% text', async ({ page })
   await settle(page);
   await page.waitForTimeout(600);
   await settle(page);
-  const overflow = await page.evaluate(() => {
+  const measure = () => page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"]');
-    const scrollers = [...dialog.querySelectorAll('*')].filter((el) => getComputedStyle(el).overflowY === 'auto');
+    // The location and category chip rows are deliberate horizontal
+    // scrollers (overflow-x-auto); the sheet's own vertical scroller is the
+    // one that must never scroll sideways.
+    const scrollers = [...dialog.querySelectorAll('*')].filter((el) => getComputedStyle(el).overflowY === 'auto'
+      && !String(el.className).includes('overflow-x-auto'));
     const clipped = [...dialog.querySelectorAll('span, p, button')]
       .filter((el) => el.children.length === 0
         && !el.closest('.overflow-x-auto')
@@ -116,8 +120,17 @@ test('the pantry sheet stays inside the viewport at 200% text', async ({ page })
       clipped,
     };
   });
-  expect(overflow.docOverflow, 'the page scrolls sideways at 200% text').toBeLessThanOrEqual(1);
-  expect(overflow.dialogOverflow, 'the pantry sheet is wider than the viewport').toBeLessThanOrEqual(1);
-  expect(overflow.scrollerOverflow, 'the pantry sheet scrolls sideways at 200% text').toBeLessThanOrEqual(1);
-  expect(overflow.clipped, 'pantry text is clipped at 200% text').toEqual([]);
+  const check = async (label) => {
+    const overflow = await measure();
+    expect(overflow.docOverflow, `${label}: the page scrolls sideways at 200% text`).toBeLessThanOrEqual(1);
+    expect(overflow.dialogOverflow, `${label}: the pantry sheet is wider than the viewport`).toBeLessThanOrEqual(1);
+    expect(overflow.scrollerOverflow, `${label}: the pantry sheet scrolls sideways at 200% text`).toBeLessThanOrEqual(1);
+    expect(overflow.clipped, `${label}: pantry text is clipped at 200% text`).toEqual([]);
+  };
+  await check('project viewport');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await settle(page);
+  await page.waitForTimeout(600);
+  await settle(page);
+  await check('320px');
 });

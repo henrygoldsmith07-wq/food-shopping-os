@@ -84,6 +84,23 @@ describe('populated pantry markup at 200% text', () => {
     expect(text).toMatch(/\[overflow-wrap:anywhere\][^>]*>By location</);
     expect(text).toMatch(/\[overflow-wrap:anywhere\][^>]*>By category</);
   });
+
+  it('lets the auto-remove toggle wrap its text at 200% text', () => {
+    // At 320px + 200% text the toggle's text span (no min-w-0) pushed 15px
+    // past the viewport; the longest word ("Auto-remove") is wider than the
+    // 112px left beside the 48px check circle.
+    const text = read('src/components/PantryView.jsx');
+    expect(text).toContain('<span className="min-w-0">');
+    expect(text).toContain('block font-bold text-[0.9375rem] [overflow-wrap:anywhere]">Auto-remove cooked ingredients');
+  });
+
+  it('lets the predicted-waste row wrap its Tonight action below the text at 200% text', () => {
+    // At 320px + 200% text the 141px Tonight button left the reason span 6px
+    // wide for 25px of text; the row wraps and the main button takes the line.
+    const text = read('src/components/PantryIntelligenceCard.jsx');
+    expect(text).toContain('press flex flex-wrap items-stretch overflow-hidden rounded-xl border');
+    expect(text).toContain('flex min-w-0 flex-1 basis-20 flex-col justify-center');
+  });
 });
 
 describe('pantry chip rows in the accessibility tree', () => {
