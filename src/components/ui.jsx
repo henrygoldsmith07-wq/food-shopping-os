@@ -13,7 +13,7 @@ import { useFoodIcons } from './food-icon-loader.js';
 export const Section = ({ title, action, onAction, children, className, hidden }) => (hidden ? null : (
   <section className={cx('px-5', className)}>
     {title && (
-      <div className="flex items-baseline justify-between mb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
         <h2 className="text-[0.9375rem] font-bold tracking-tight">{title}</h2>
         {action && (
           <button onClick={onAction} className="tap press text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>

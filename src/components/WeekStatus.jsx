@@ -113,14 +113,14 @@ export function NeedsAttentionCard({ manager, app, goTab, openPantry }) {
         {/* Cold start: nothing tracked and nothing listed — the empty states
             lead straight into value instead of showing zeros. */}
         {coldStart && (
-          <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <div className="mt-3 rounded-xl border p-2 sm:p-3" style={{ borderColor: 'var(--line)' }}>
             <button type="button" onClick={openPantry} className="press w-full text-left">
-              <span className="block text-[0.9375rem] font-extrabold">Nothing tracked yet</span>
-              <span className="mt-0.5 block text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+              <span className="block text-[0.9375rem] font-extrabold wrap-anywhere">Nothing tracked yet</span>
+              <span className="mt-0.5 block text-[0.8125rem] font-semibold leading-relaxed wrap-anywhere" style={{ color: 'var(--muted)' }}>
                 Add a few ingredients and Forq can stop buying things you already own.
               </span>
             </button>
-            <p className="mt-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1.5 text-[0.75rem] font-semibold wrap-anywhere" style={{ color: 'var(--muted)' }}>
               Empty — add items or send a recipe’s ingredients over.
             </p>
           </div>

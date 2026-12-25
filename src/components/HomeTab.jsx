@@ -224,7 +224,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       {/* 2 — Tonight's meal (one decision engine) */}
       <section className="px-5" aria-label="Tonight's meal">
         <Card className="!p-0 overflow-hidden">
-          <div className="px-4 pt-3 pb-1 flex items-baseline justify-between">
+          <div className="px-4 pt-3 pb-1 flex flex-wrap items-baseline justify-between gap-x-3">
             <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               {!planLed ? 'Tonight — from what you have' : planState.mode === 'cooked' ? 'Tonight — done' : 'Tonight — on your plan'}
             </p>
@@ -267,7 +267,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                     style={{ borderColor: 'var(--line)' }}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block hyphens-auto text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+                      <span className="block hyphens-auto wrap-anywhere text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                         Alternative
                       </span>
                       <span className="block text-[0.8125rem] font-extrabold truncate">{tonightAlternative.recipe.name}</span>
@@ -451,7 +451,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       */}
       <details className="home-more group">
         <summary
-          className="mx-5 flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="mx-5 flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           Explore more

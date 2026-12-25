@@ -151,11 +151,11 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
   return (
     <section aria-label="Your week is ready">
       <Card className="!p-4 space-y-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex h-[32px] w-[32px] items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             <Sparkles size={16} />
           </span>
-          <h2 className="text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
+          <h2 className="min-w-0 flex-1 basis-32 text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
         </div>
 
         <ul className="space-y-1">
@@ -258,7 +258,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   >
                     <FoodArt recipe={recipe} className="h-[40px] w-[40px] shrink-0 rounded-xl" />
                     <span className="min-w-0">
-                      <span className="block text-[0.9375rem] font-extrabold truncate">{recipe.name}</span>
+                      <span className="block text-[0.9375rem] font-extrabold line-clamp-2">{recipe.name}</span>
                       <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                         {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/serving
                       </span>

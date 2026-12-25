@@ -14,8 +14,8 @@ export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, open
   return (
     <section className="px-5" aria-labelledby="food-loop-title">
       <Card className="!p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 basis-32">
             <p id="food-loop-title" className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               This week’s food loop
             </p>

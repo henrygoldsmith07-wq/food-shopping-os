@@ -38,25 +38,25 @@ export default function RecommendationExplanation({ explanation, compact = false
     return (
       <div className="space-y-1.5">
         <div className="flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: coverage.pct >= 60 ? 'color-mix(in srgb, var(--good) 14%, transparent)' : 'var(--card-2)', color: coverage.pct >= 60 ? 'var(--good-deep)' : 'var(--muted)' }}>
-            <Package size={11} /> {pantryLine}
+          <span className="inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold wrap-anywhere" style={{ background: coverage.pct >= 60 ? 'color-mix(in srgb, var(--good) 14%, transparent)' : 'var(--card-2)', color: coverage.pct >= 60 ? 'var(--good-deep)' : 'var(--muted)' }}>
+            <Package size={11} className="shrink-0" /> {pantryLine}
           </span>
           {expiringLine && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: 'color-mix(in srgb, var(--warn) 14%, transparent)', color: 'var(--warn-deep)' }}>
-              <AlarmClock size={11} /> {expiringLine}
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold wrap-anywhere" style={{ background: 'color-mix(in srgb, var(--warn) 14%, transparent)', color: 'var(--warn-deep)' }}>
+              <AlarmClock size={11} className="shrink-0" /> {expiringLine}
             </span>
           )}
           {leftoverLine && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
-              <Snowflake size={11} /> {leftoverLine}
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold wrap-anywhere" style={{ background: 'var(--card-2)', color: 'var(--muted)' }}>
+              <Snowflake size={11} className="shrink-0" /> {leftoverLine}
             </span>
           )}
         </div>
         <p className="text-[0.75rem] font-semibold flex flex-wrap gap-x-3 gap-y-0.5" style={{ color: 'var(--muted)' }}>
-          <span className="inline-flex items-center gap-1"><Clock size={11} /> {timeLine}</span>
-          <span className="inline-flex items-center gap-1"><Coins size={11} /> {costLine}</span>
-          {seasonalLine && <span className="inline-flex items-center gap-1"><Leaf size={11} /> {seasonalLine}</span>}
-          {taste > 6 && <span className="inline-flex items-center gap-1"><Star size={11} /> matches your taste</span>}
+          <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Clock size={11} className="shrink-0" /> {timeLine}</span>
+          <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Coins size={11} className="shrink-0" /> {costLine}</span>
+          {seasonalLine && <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Leaf size={11} className="shrink-0" /> {seasonalLine}</span>}
+          {taste > 6 && <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Star size={11} className="shrink-0" /> matches your taste</span>}
         </p>
       </div>
     );
