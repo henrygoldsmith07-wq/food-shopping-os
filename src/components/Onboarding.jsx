@@ -296,7 +296,7 @@ export default function Onboarding() {
               style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
             >
               <span>
-                <span className="block text-[0.9375rem] font-extrabold">Personalise nutrition</span>
+                <span className="block text-[0.8125rem] font-extrabold sm:text-[0.9375rem]">Personalise nutrition</span>
                 <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Optional goals, body metrics and cycle tracking</span>
               </span>
               <SlidersHorizontal size={17} className="hidden shrink-0 sm:block" style={{ color: 'var(--muted)' }} />
