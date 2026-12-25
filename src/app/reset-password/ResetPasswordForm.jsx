@@ -51,9 +51,9 @@ export default function ResetPasswordForm() {
   const fieldStyle = { background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' };
 
   return (
-    <main className="mx-auto min-h-screen max-w-md px-5 py-12" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+    <main className="mx-auto min-h-screen max-w-md px-4 py-12 wrap-anywhere sm:px-5" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
       <p className="text-[0.75rem] font-black" style={{ color: 'var(--accent)' }}>Forq</p>
-      <h1 className="mt-3 text-[1.75rem] font-extrabold tracking-tight">Choose a new password</h1>
+      <h1 className="mt-3 text-[clamp(1.375rem,6vw,1.75rem)] font-extrabold tracking-tight">Choose a new password</h1>
       {done ? (
         <div className="mt-4 space-y-4">
           <p className="text-[0.9375rem] font-semibold" style={{ color: 'var(--muted)' }}>
