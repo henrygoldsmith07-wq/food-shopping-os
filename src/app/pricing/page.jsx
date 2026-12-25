@@ -80,7 +80,7 @@ export default async function PricingPage() {
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Free</p>
           <h2 id="plan-free" className="mt-1 text-xl font-black tracking-tight sm:text-2xl">£0</h2>
           <p className="mt-1 text-[0.9375rem] font-extrabold">Everything on this device</p>
-          <ul className="mt-4 space-y-2 text-[0.875rem] font-semibold sm:text-[0.9375rem]" style={{ color: 'var(--muted)' }}>
+          <ul className="mt-4 space-y-2 text-[0.8125rem] font-semibold sm:text-[0.9375rem]" style={{ color: 'var(--muted)' }}>
             {FREE.map((item) => (
               <li key={item} className="flex items-start gap-1.5">
                 <Check size={15} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
@@ -108,7 +108,7 @@ export default async function PricingPage() {
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>Forq Household</p>
           <h2 id="plan-household" className="mt-1 text-xl font-black tracking-tight sm:text-2xl">Planned</h2>
           <p className="mt-1 text-[0.9375rem] font-extrabold">For the same kitchen on more than one device</p>
-          <ul className="mt-4 space-y-2 text-[0.875rem] font-semibold sm:text-[0.9375rem]" style={{ color: 'var(--muted)' }}>
+          <ul className="mt-4 space-y-2 text-[0.8125rem] font-semibold sm:text-[0.9375rem]" style={{ color: 'var(--muted)' }}>
             {HOUSEHOLD.map((item) => (
               <li key={item} className="flex items-start gap-1.5">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: 'var(--faint)' }} />
