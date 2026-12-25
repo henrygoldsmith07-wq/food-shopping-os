@@ -29,7 +29,7 @@ export default function OnboardingRecovery() {
           >
             <span className="inline-flex items-center gap-1.5"><FlaskConical size={14} /> Explore an example week first</span>
           </button>
-          <p className="mt-0.5 px-6 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
+          <p className="mt-0.5 px-2 text-[0.75rem] font-semibold sm:px-6" style={{ color: 'var(--faint)' }}>
             A fully stocked demo kitchen — plan, list, receipts. Nothing is saved and your own start is untouched.
           </p>
           <div className="mt-3 border-t pt-2" style={{ borderColor: 'var(--line)' }}>
