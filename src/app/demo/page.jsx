@@ -23,10 +23,10 @@ export default async function DemoPage() {
   await headers();
   return (
     <main
-      className="mx-auto min-h-screen max-w-3xl px-5 py-10 text-center"
+      className="mx-auto min-h-screen max-w-3xl px-4 py-10 text-center wrap-anywhere sm:px-5"
       style={{ background: 'var(--bg)', color: 'var(--ink)' }}
     >
-      <h1 className="text-4xl font-black tracking-tight">Try a sample week of meals, shopping and pantry</h1>
+      <h1 className="text-[clamp(1.5rem,7vw,2.25rem)] font-black tracking-tight">Try a sample week of meals, shopping and pantry</h1>
       <p className="mx-auto mt-4 max-w-2xl text-lg font-extrabold leading-snug">Tell Forq what you are eating; it works out what to buy; it helps you waste less.</p>
       <p className="mx-auto mt-3 max-w-2xl text-base font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
         Seven dinners, a pantry-aware shopping list and receipts. Nothing is saved.
@@ -43,7 +43,7 @@ export default async function DemoPage() {
       >
         Explore an example week →
       </Link>
-      <div className="mx-auto mt-8 max-w-xl rounded-xl border px-5 py-4 text-left" style={{ borderColor: 'var(--line)' }}>
+      <div className="mx-auto mt-8 max-w-xl rounded-xl border px-4 py-4 text-left sm:px-5" style={{ borderColor: 'var(--line)' }}>
         <p className="text-[0.9375rem] font-extrabold">Like this week? Start your kitchen from it.</p>
         <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
           Copies the 7 dinners and pantry staples into your real kitchen for the next seven days.
