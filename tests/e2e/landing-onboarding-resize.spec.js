@@ -47,8 +47,14 @@ test('the pre-hydration launch shell stays inside a 320px viewport at 200% text'
   const baseURL = testInfo.project.use.baseURL || 'http://127.0.0.1:4173';
   const context = await browser.newContext({ viewport: { width: 320, height: 640 }, javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
+  // JavaScript is off, so the 200% root font has to arrive in the HTML.
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.continue();
+    const response = await route.fetch();
+    const body = (await response.text()).replace('</head>', '<style>html { font-size: 200% !important; }</style></head>');
+    return route.fulfill({ response, body });
+  });
   await page.goto('/');
-  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   await page.waitForTimeout(300);
   const m = await page.evaluate(() => {
     const vw = document.documentElement.clientWidth;
