@@ -95,12 +95,12 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                   );
                 }
                 return (
-                  <div key={key} className="press flex items-stretch overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
+                  <div key={key} className="press flex flex-wrap items-stretch overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
                     <button
                       type="button"
                       onClick={() => onPlanItem(row.name)}
                       aria-label={`Plan a meal using ${row.name}`}
-                      className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 px-2.5 py-2 text-left"
+                      className="flex min-w-0 flex-1 basis-20 flex-col justify-center gap-0.5 px-2.5 py-2 text-left"
                     >
                       {inner}
                     </button>
@@ -137,10 +137,10 @@ export default function PantryIntelligenceCard({ onPlanItem } = {}) {
                     type="button"
                     onClick={() => onPlanItem(row.name, 'tonight')}
                     aria-label={`Swap or confirm the meal using ${row.name}`}
-                    className="press flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left"
+                    className="press flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left"
                     style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
                   >
-                    <span className="min-w-0 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                    <span className="min-w-0 text-[0.75rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                       {row.name} · {row.qty} — used by {row.mealCount} planned meal{row.mealCount === 1 ? '' : 's'} before its date
                     </span>
                     <span className="shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>

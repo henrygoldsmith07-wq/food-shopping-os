@@ -326,7 +326,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               value={sort}
               onChange={(event) => setSort(event.target.value)}
               aria-label="Sort pantry"
-              className="rounded-xl border px-3 py-2.5 text-[0.75rem] font-bold"
+              className="min-w-0 rounded-xl border px-3 py-2.5 text-[0.75rem] font-bold"
               style={{ background: 'var(--card)', borderColor: 'var(--line)' }}
             >
               <option value="expiry">Expiry first</option>
@@ -439,7 +439,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>By location</p>
+                  <p className="text-[0.75rem] font-bold [overflow-wrap:anywhere]" style={{ color: 'var(--faint)' }}>By location</p>
                   {analytics.byLocation.slice(0, 4).map((row) => (
                     <p key={row.label} className="mt-1 flex justify-between text-[0.75rem] font-semibold">
                       <span>{row.label}</span><span>{row.count}</span>
@@ -447,7 +447,7 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
                   ))}
                 </div>
                 <div>
-                  <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>By category</p>
+                  <p className="text-[0.75rem] font-bold [overflow-wrap:anywhere]" style={{ color: 'var(--faint)' }}>By category</p>
                   {analytics.byCategory.slice(0, 4).map((row) => (
                     <p key={row.label} className="mt-1 flex justify-between text-[0.75rem] font-semibold">
                       <span>{row.label}</span><span>{row.count}</span>
@@ -471,9 +471,9 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
             >
               <Check size={13} strokeWidth={3} />
             </span>
-            <span>
-              <span className="block font-bold text-[0.9375rem]">Auto-remove cooked ingredients</span>
-              <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <span className="min-w-0">
+              <span className="block font-bold text-[0.9375rem] [overflow-wrap:anywhere]">Auto-remove cooked ingredients</span>
+              <span className="block text-[0.75rem] font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--muted)' }}>
                 Completing a recipe removes matching inventory rows.
               </span>
             </span>
