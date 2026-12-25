@@ -12,7 +12,8 @@ describe('the money entry goal on the first screen', () => {
     expect(budget.title).toBe('Spend less on my food shop');
     expect(budget.text).toMatch(/budget/i);
     expect(GOAL_FINISH.budget).toBeTruthy();
-    expect(GOAL_FINISH.budget.title).toMatch(/budget/i);
+    expect(GOAL_FINISH.budget.title).toMatch(/dinners/i);
+    expect(GOAL_FINISH.budget.note).toMatch(/weekly budget/i);
   });
 
   it('explains the budget route without inventing savings', () => {

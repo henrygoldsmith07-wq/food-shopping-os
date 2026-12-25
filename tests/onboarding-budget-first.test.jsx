@@ -49,6 +49,17 @@ describe('the budget goal leads the context step with the budget field', () => {
     expect(screen.getByText(/your weekly budget is £60/)).toBeTruthy();
   });
 
+  it('finishes the budget goal on choosing dinners, not setting the budget again', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Spend less on my food shop/ }));
+    fireEvent.click(screen.getByText('Continue'));
+    fireEvent.change(screen.getByLabelText(/Weekly food budget/), { target: { value: '60' } });
+    fireEvent.click(screen.getByText('Continue'));
+    expect(screen.getByRole('heading', { level: 2, name: 'Choose your first dinners' })).toBeTruthy();
+    expect(screen.getByText(/what they cost against your weekly budget/)).toBeTruthy();
+    expect(screen.queryByText('Set your weekly budget')).toBeNull();
+  });
+
   it('keeps the onboarding screen inside the 500-line boundary', () => {
     const onboarding = read('src/components/Onboarding.jsx');
     expect(onboarding).toContain('<OnboardingDetailsStep');
