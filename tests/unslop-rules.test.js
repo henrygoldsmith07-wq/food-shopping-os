@@ -54,4 +54,14 @@ describe('unslop UI rules (Henry, 24 Dec 2026)', () => {
     expect(rules).toContain('No coloured left borders');
     expect(rules).toContain('Never nest modals');
   });
+
+  it('keeps one copy of the rules: DESIGN.md points at DESIGN_RULES.md', () => {
+    // Both files carried the ten rules with different wording after #227 and
+    // #228; the test only read DESIGN_RULES.md, so the DESIGN.md copy could
+    // drift unnoticed. DESIGN.md now points at the one list.
+    const design = read('docs/DESIGN.md');
+    expect(design).toContain('docs/DESIGN_RULES.md');
+    expect(design).not.toContain('1. **No coloured left borders.**');
+    expect(design).not.toContain('10. **Use one skeleton.**');
+  });
 });
