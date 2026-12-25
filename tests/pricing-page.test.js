@@ -40,6 +40,15 @@ describe('the plans page sells the real offer honestly', () => {
     expect(source).not.toMatch(banned);
   });
 
+  it('puts both plan CTAs on one baseline (taste rule 5)', () => {
+    // Equal-height cards, CTAs pushed to the bottom, footnotes reserved at two
+    // lines and both buttons carrying a border so their heights match.
+    expect(source.match(/flex flex-col rounded-xl border p-3 text-left sm:p-5/g) || []).toHaveLength(2);
+    expect(source.match(/mt-auto pt-5/g) || []).toHaveLength(2);
+    expect(source.match(/min-h-\[2\.25rem\]/g) || []).toHaveLength(2);
+    expect(source.match(/rounded-xl border px-5 py-3 text-sm/g) || []).toHaveLength(2);
+  });
+
   it('is reachable from the demo page', () => {
     expect(demo).toContain('href="/pricing"');
   });

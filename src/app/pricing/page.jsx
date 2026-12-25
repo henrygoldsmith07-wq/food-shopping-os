@@ -73,7 +73,7 @@ export default async function PricingPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <section
-          className="rounded-xl border p-3 text-left sm:p-5"
+          className="flex flex-col rounded-xl border p-3 text-left sm:p-5"
           style={{ borderColor: 'var(--accent)', background: 'var(--card)' }}
           aria-labelledby="plan-free"
         >
@@ -88,20 +88,22 @@ export default async function PricingPage() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/"
-            className="press mt-5 inline-flex rounded-xl px-5 py-3 text-sm font-black"
-            style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
-          >
-            Start free →
-          </Link>
-          <p className="mt-3 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
-            No account · works offline · your kitchen stays in this browser
-          </p>
+          <div className="mt-auto pt-5">
+            <Link
+              href="/"
+              className="press inline-flex rounded-xl border px-5 py-3 text-sm font-black"
+              style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' }}
+            >
+              Start free →
+            </Link>
+            <p className="mt-3 min-h-[2.25rem] text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+              No account · works offline · your kitchen stays in this browser
+            </p>
+          </div>
         </section>
 
         <section
-          className="rounded-xl border p-3 text-left sm:p-5"
+          className="flex flex-col rounded-xl border p-3 text-left sm:p-5"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
           aria-labelledby="plan-household"
         >
@@ -116,18 +118,20 @@ export default async function PricingPage() {
               </li>
             ))}
           </ul>
-          <a
-            href={ISSUE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="press mt-5 inline-flex rounded-xl border px-5 py-3 text-sm font-extrabold"
-            style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
-          >
-            Tell us what you would pay →
-          </a>
-          <p className="mt-3 text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
-            Not on sale yet · these need a server · the live app runs local-first only today
-          </p>
+          <div className="mt-auto pt-5">
+            <a
+              href={ISSUE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="press inline-flex rounded-xl border px-5 py-3 text-sm font-extrabold"
+              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+            >
+              Tell us what you would pay →
+            </a>
+            <p className="mt-3 min-h-[2.25rem] text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+              Not on sale yet · these need a server · the live app runs local-first only today
+            </p>
+          </div>
         </section>
       </div>
 
