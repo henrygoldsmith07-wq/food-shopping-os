@@ -267,7 +267,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                     style={{ borderColor: 'var(--line)' }}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+                      <span className="block hyphens-auto text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                         Alternative
                       </span>
                       <span className="block text-[0.8125rem] font-extrabold truncate">{tonightAlternative.recipe.name}</span>
@@ -291,11 +291,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                   </p>
                 )}
                 {(planLed ? planState.mode === 'planned' : tonight) && (
-                  <div className="mt-3 flex gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => acceptTonight(planLed ? { recipe: planState.recipe, confidence: 'high' } : tonight)}
-                      className="press flex-1 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
                       // One bright action per screen: while the lead card
                       // above carries a filled action, Tonight stays outlined.
                       style={(leading?.cta || leading?.id === 'plan-week')
@@ -317,7 +317,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                           dismissTonight(tonight);
                         }
                       }}
-                      className="press rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold"
                       style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                     >
                       Not tonight

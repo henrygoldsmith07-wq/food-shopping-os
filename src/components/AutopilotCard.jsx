@@ -21,11 +21,11 @@ export default function AutopilotCard({ onOpenPantry, goTab }) {
   return (
     <section className="px-5" aria-labelledby="autopilot-title">
       <Card className="!p-4" style={{ borderColor: primary.priority === 'high' ? 'var(--accent)' : 'var(--line)' }}>
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-start gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             <Bot size={18} />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-32">
             <div className="flex items-center justify-between gap-2">
               <p id="autopilot-title" className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>Forq autopilot</p>
               <Sparkles size={13} style={{ color: 'var(--accent)' }} />

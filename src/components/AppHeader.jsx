@@ -74,8 +74,8 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
   return (
     <header className="app-header px-5 pt-12 pb-3">
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-32">
           {screen ? (
             <>
               <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{screen.eyebrow}</p>
@@ -93,14 +93,14 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           {/* The coach used to float over the bottom-right corner, which is
               exactly where the screen's primary action now lives. It reads
               better up here anyway: it's a thing you ask, not a thing you do. */}
           <button
             onClick={onGuidance}
             aria-label="Guidance — what matters now"
-            className="press flex h-11 w-11 items-center justify-center rounded-full border"
+            className="press flex h-[44px] w-[44px] items-center justify-center rounded-full border"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
             <Sparkles size={19} strokeWidth={1.9} />
@@ -110,7 +110,7 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
             onClick={onProfile}
             // The one control that is in the same place on every screen.
             aria-label={`You — profile and settings${setup.done < setup.total ? `, ${setup.total - setup.done} setup step${setup.total - setup.done === 1 ? '' : 's'} left` : ''}`}
-            className="press relative flex h-11 w-11 items-center justify-center rounded-full text-lg font-extrabold"
+            className="press relative flex h-[44px] w-[44px] items-center justify-center rounded-full text-lg font-extrabold"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             {app.name[0]?.toUpperCase() || '?'}

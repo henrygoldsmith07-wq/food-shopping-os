@@ -31,7 +31,7 @@ export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, open
           </Pill>
         </div>
         <details className="mt-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-2 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
             <span>Week progress</span>
             <span style={{ color: 'var(--muted)' }}>{foodLoop.steps.filter((step) => step.done).length}/3 complete</span>
           </summary>
