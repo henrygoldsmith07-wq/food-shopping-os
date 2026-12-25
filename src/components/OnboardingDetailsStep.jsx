@@ -33,7 +33,7 @@ export default function OnboardingDetailsStep({
   return (
     <>
       {budgetFirst && budgetCard}
-      <Card className="flex items-center justify-between">
+      <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-bold text-[0.9375rem]">People you cook for</p>
           <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>Including you — scales the shopping list</p>

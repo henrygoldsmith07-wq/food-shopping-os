@@ -28,7 +28,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
       <p className="mt-1 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>
         Start small. Each pick becomes a planned dinner and helps build your first list.
       </p>
-      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
         {starters.options.map(({ recipe, reasons }) => {
           const selected = picked.includes(recipe.id);
           return (
@@ -54,7 +54,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
               <span className="block p-3">
                 <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight">{recipe.name}</span>
                 <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                  {formatCookTime(recipe.time)} · £{recipe.costPerServing.toFixed(2)}/serving
+                  {formatCookTime(recipe.time)} · £{recipe.costPerServing.toFixed(2)}/<wbr />serving
                 </span>
                 {/* Why this one, in its own words — a suggestion nobody can see
                     the reason for is just a guess with a photo on it. */}

@@ -174,15 +174,15 @@ export default function Onboarding() {
 
   return (
     <main className="min-h-screen px-4 py-5 sm:px-6 sm:py-7 lg:px-10">
-      <div className="mx-auto grid min-h-[calc(100vh-2.5rem)] w-full max-w-6xl gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] lg:gap-12">
+      <div className="mx-auto grid min-h-[calc(100vh-2.5rem)] w-full max-w-6xl grid-cols-1 gap-5 wrap-anywhere lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] lg:gap-12">
         <OnboardingShowcase ideaCards={ideaCards} compact={step > 0} />
         <section className="flex min-w-0 flex-col justify-center py-1 lg:py-6">
           <div
-            className="w-full rounded-3xl border p-5 sm:p-7 lg:p-8"
+            className="w-full rounded-3xl border p-2.5 sm:p-7 lg:p-8"
             style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 96%, transparent)', boxShadow: '0 28px 90px color-mix(in srgb, var(--ink) 9%, transparent)' }}
           >
             <div className="mb-7">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Step {step + 1} <span style={{ color: 'var(--faint)' }}>/ 3</span></p>
                 <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{currentStep.label}</p>
               </div>
@@ -196,7 +196,7 @@ export default function Onboarding() {
             <header className="mb-6">
               <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>{currentStep.note}</p>
               {/* h2: the page's one h1 is the product promise in the landing intro. */}
-              <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[1.75rem] font-black leading-tight sm:text-[2.25rem]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
+              <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[clamp(1.125rem,9vw,1.75rem)] font-black leading-tight sm:text-[clamp(1.125rem,9vw,2.25rem)] lg:text-[clamp(1.125rem,5vw,2.25rem)]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
               <p className="sr-only" role="status">{`Step ${step + 1} of 3`}</p>
               <p className="mt-2 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
             </header>
@@ -219,7 +219,7 @@ export default function Onboarding() {
         )}
         {step === 2 && entryGoal === 'pantry' && (
           <div className="rounded-3xl border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-            <div className="flex items-start gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                 <Package size={18} />
               </span>
@@ -249,8 +249,8 @@ export default function Onboarding() {
               onMore={() => setStarterRound((round) => round + 1)}
             />
 
-            <div className="rounded-3xl border p-4 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-              <div className="flex items-start gap-3">
+            <div className="rounded-3xl border p-3 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                   <ShoppingCart size={16} />
                 </span>
@@ -403,7 +403,7 @@ export default function Onboarding() {
             )}
       </div>
 
-      <div className="mt-7 flex gap-2.5">
+      <div className="mt-7 flex flex-wrap gap-2.5">
         {step > 0 && (
           <button
             onClick={() => setStep(step - 1)}
@@ -421,7 +421,7 @@ export default function Onboarding() {
           className="press flex min-h-12 flex-1 items-center justify-center rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-50"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: '0 10px 24px color-mix(in srgb, var(--accent) 22%, transparent)' }}
         >
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex flex-wrap items-center justify-center gap-2">
             {step === 2 ? (
               <>
                 <Check size={16} strokeWidth={3} />

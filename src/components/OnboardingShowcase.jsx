@@ -10,7 +10,7 @@ export default function OnboardingShowcase({ ideaCards, compact = false }) {
         <span className="ml-auto hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.75rem] font-bold sm:inline-flex lg:hidden" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}><LockKeyhole size={12} /> Local first</span>
       </div>
       <div className="max-w-xl">
-        <h1 className="max-w-lg text-[2.25rem] font-black leading-[1.04] sm:text-[3rem] lg:text-[3rem]">Good food.<br className="hidden sm:block" /> Less guesswork.</h1>
+        <h1 className="max-w-lg text-[clamp(1.125rem,11.25vw,2.25rem)] font-black leading-[1.04] sm:text-[clamp(1.125rem,11.25vw,3rem)] lg:text-[clamp(1.125rem,5vw,3rem)]">Good food.<br className="hidden sm:block" /> Less guesswork.</h1>
         <p className="mt-4 max-w-md text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>Tell Forq what you are eating; it works out what to buy; it helps you waste less.</p>
       </div>
       <div className="hidden space-y-3 lg:block">
