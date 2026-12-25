@@ -206,13 +206,14 @@ select { font-size: 1rem !important; }
 .app-nav-item {
   display: flex;
   min-height: 3.75rem;
+  min-width: 0;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
 }
-.app-nav-label { font-size: 0.6875rem; }
+.app-nav-label { font-size: 0.6875rem; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 .app-brand,
 .app-nav-hint { display: none; }
 
