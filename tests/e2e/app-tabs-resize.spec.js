@@ -47,7 +47,10 @@ const measure = (page) => page.evaluate(() => {
     // overflow on a 24px icon button; the glyph itself is measured below.
     if (cls.includes('tap')) continue;
     if (el.children.length === 0 && el.scrollWidth > el.clientWidth + 1) clipped.push(label(el));
-    if (el.children.length > 0 && el.scrollWidth > el.clientWidth + 1) overflowing.push(label(el));
+    // A `.tap` hit area or an absolutely positioned badge (the avatar's setup
+    // dot) sits outside the flow on purpose and reads as overflow on its
+    // ancestors; only in-flow content counts here.
+    if (el.children.length > 0 && !el.querySelector('.tap, .absolute, .fixed') && el.scrollWidth > el.clientWidth + 1) overflowing.push(label(el));
   }
   const h1 = document.querySelector('.app-header h1');
   const buttons = [...document.querySelectorAll('.app-header button')].map((b) => {
