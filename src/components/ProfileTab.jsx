@@ -213,11 +213,15 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             </div>
           </Card>
           <Card onClick={() => openView('preferences')} data-profile-card="preferences">
-            <SlidersHorizontal size={17} style={{ color: 'var(--muted)' }} />
-            <p className="mt-1.5 font-extrabold text-[0.9375rem]">Preferences</p>
-            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.prefsSummary}
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-extrabold text-[0.9375rem]">Preferences</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  {app.prefsSummary}
+                </p>
+              </div>
+              <SlidersHorizontal size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
+            </div>
           </Card>
         </div>
       </Section>
@@ -228,24 +232,32 @@ export default function ProfileTab({ openGuidance, onNotice, view = null, setVie
             off the section rendered its heading and nothing else — a visible
             section with no way in, and the nutrition breakdown unreachable. */}
         {(app.hasTool?.('health-vault') || app.hasTool?.('exercise') || app.hasTool?.('fasting') || app.hasTool?.('bloods') || app.hasTool?.('cycle') || app.moduleOn('nutrition')) ? (
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid gap-2.5">
           <Card onClick={() => openView('health')} data-profile-card="health">
-            <HeartPulse size={17} style={{ color: 'var(--muted)' }} />
-            <p className="mt-1.5 font-extrabold text-[0.9375rem]">Health</p>
-            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.body_.readings.weight
-                ? `${app.body_.readings.weight.value} kg${app.body_.bmi ? ` · BMI ${app.body_.bmi.value}` : ''}`
-                : `Weight, vitals, sleep${app.trackCycle ? ', cycle' : ''}`}
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-extrabold text-[0.9375rem]">Health</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  {app.body_.readings.weight
+                    ? `${app.body_.readings.weight.value} kg${app.body_.bmi ? ` · BMI ${app.body_.bmi.value}` : ''}`
+                    : `Weight, vitals, sleep${app.trackCycle ? ', cycle' : ''}`}
+                </p>
+              </div>
+              <HeartPulse size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
+            </div>
           </Card>
           <Card onClick={() => openView('exercise')} data-profile-card="exercise">
-            <Dumbbell size={17} style={{ color: 'var(--muted)' }} />
-            <p className="mt-1.5 font-extrabold text-[0.9375rem]">Exercise</p>
-            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {app.training.sessions
-                ? `${app.training.sessions} session${app.training.sessions === 1 ? '' : 's'} · ${app.training.minutes} min`
-                : 'Log a workout or import one'}
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-extrabold text-[0.9375rem]">Exercise</p>
+                <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                  {app.training.sessions
+                    ? `${app.training.sessions} session${app.training.sessions === 1 ? '' : 's'} · ${app.training.minutes} min`
+                    : 'Log a workout or import one'}
+                </p>
+              </div>
+              <Dumbbell size={18} className="shrink-0" style={{ color: 'var(--muted)' }} />
+            </div>
           </Card>
         </div>
         ) : (
