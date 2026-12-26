@@ -240,17 +240,17 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                 role="button" tabIndex={0}
                 onClick={() => openRecipe(tonightRecipe)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecipe(tonightRecipe); } }}
-                className="press flex items-center gap-3 px-3 sm:px-4 pb-3 pt-1 cursor-pointer"
+                className="press flex flex-wrap items-center gap-3 px-3 sm:px-4 pb-3 pt-1 cursor-pointer"
                 aria-label={planState.mode === 'cooked' && planLed ? `Open ${tonightRecipe.name}` : `Cook ${tonightRecipe.name} tonight`}
               >
                 <FoodArt recipe={tonightRecipe} className="h-[56px] w-[56px] rounded-xl shrink-0" px={26} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-32">
                   <p className="font-extrabold text-[0.9375rem] truncate">{tonightRecipe.name}</p>
                   <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                     {tonightRecipe.cuisine} · {formatCookTime(tonightRecipe.time)} · {gbp(tonightRecipe.costPerServing, { always: true })}/serving
                   </p>
                 </div>
-                <ChevronRight size={16} style={{ color: 'var(--faint)' }} />
+                <ChevronRight size={16} className="hidden shrink-0 sm:block" style={{ color: 'var(--faint)' }} />
               </div>
               <div className="px-3 sm:px-4 pb-4">
                 {planLed && planState.mode === 'cooked' && (
