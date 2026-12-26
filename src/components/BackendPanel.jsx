@@ -14,7 +14,7 @@ function IntegrationStatus({ integrations = {} }) {
   const entries = Object.entries(integrations);
   if (!entries.length) return null;
   return (
-    <div className="mt-3 rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+    <div className="mt-3 border p-3" style={{ borderColor: 'var(--line)' }}>
       <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>
         Connected services
       </p>
@@ -84,7 +84,7 @@ function BackendPanelContent({ backend }) {
         <IntegrationStatus integrations={backend.integrations} />
 
         {aiUsage && (
-          <div className="rounded-xl border p-3" style={{ borderColor: 'var(--line)' }}>
+          <div className="border p-3" style={{ borderColor: 'var(--line)' }}>
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-[0.75rem] font-extrabold">AI relay allowance</p>
               <span className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{aiUsage.month}</span>

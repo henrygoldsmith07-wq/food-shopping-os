@@ -162,18 +162,6 @@ export default function SettingsPanel() {
             Your local copy contains {Object.keys(app.log).length} logged day{Object.keys(app.log).length === 1 ? '' : 's'},
             {' '}{app.pantry.length} pantry item{app.pantry.length === 1 ? '' : 's'}, {app.shops.length} recorded shop{app.shops.length === 1 ? '' : 's'}, {' '}{app.cooked.length} meal{app.cooked.length === 1 ? '' : 's'} cooked.
           </p>
-          <button
-            type="button" onClick={() => setPrivacyOpen((open) => !open)} aria-expanded={privacyOpen}
-            className="press w-full rounded-xl border px-4 py-3 text-left text-[0.9375rem] font-extrabold"
-            style={{ borderColor: 'var(--line)' }}
-          >
-            {privacyOpen ? 'Hide privacy, storage & deletion' : 'Privacy, storage & deletion'}
-          </button>
-          {privacyOpen && (
-            <div className="rounded-xl border p-4" style={{ borderColor: 'var(--line)' }}>
-              <PrivacyPanel />
-            </div>
-          )}
           <div className="grid grid-cols-3 gap-2.5">
             <button
               onClick={exportData}
@@ -212,7 +200,15 @@ export default function SettingsPanel() {
               {dataStatus}
             </p>
           )}
+          <button
+            type="button" onClick={() => setPrivacyOpen((open) => !open)} aria-expanded={privacyOpen}
+            className="press w-full rounded-xl border px-4 py-3 text-left text-[0.9375rem] font-extrabold"
+            style={{ borderColor: 'var(--line)' }}
+          >
+            {privacyOpen ? 'Hide privacy, storage & deletion' : 'Privacy, storage & deletion'}
+          </button>
         </Card>
+        {privacyOpen && <PrivacyPanel inline />}
       </Section>
 
     </div>
