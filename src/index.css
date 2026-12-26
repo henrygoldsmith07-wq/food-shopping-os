@@ -222,7 +222,7 @@ select { font-size: 1rem !important; }
 /* Menu-slip recipe cards: one column on phones so names and ticket rows read
    at full width like the rest of the app; auto-fit from small tablets up. */
 .recipe-grid {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
 }
 @media (min-width: 640px) {
@@ -248,9 +248,10 @@ body:has(.demo-walkthrough) .app-main {
 }
 
 /* Phone bottom toolbar: search and quick add sit on the primary action's row,
-   so the action starts after them (2 × 3rem buttons + gaps). */
+   so the action starts after them (2 × 48px buttons + gap). The buttons are
+   fixed px so they do not double at 200% text and eat the whole row. */
 @media (max-width: 1023.98px) {
-  body:has(.launcher-buttons) .primary-action { padding-left: calc(1.25rem + 6.5rem + 0.5rem); }
+  body:has(.launcher-buttons) .primary-action { padding-left: calc(1.25rem + 104px + 0.5rem); }
 
   /* The demo walkthrough clears the whole floating toolbar row, not just the
      tab bar: launchers and the primary action peeking out from behind the
@@ -509,6 +510,7 @@ body:has(.demo-walkthrough) .app-main {
 }
 .ticket-value {
   min-width: 0;
+  margin-left: auto;
   flex-shrink: 0;
   white-space: normal;
   overflow-wrap: anywhere;

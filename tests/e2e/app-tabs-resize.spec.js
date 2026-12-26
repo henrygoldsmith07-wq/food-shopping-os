@@ -17,6 +17,19 @@ import { expect, test } from '@playwright/test';
  * Each state now stays inside the viewport: the header wraps its buttons
  * under the title, rows wrap and stack, and the cards sit on the same px-5
  * gutter as the rest of the screen.
+ *
+ * The Recipes tab at 320px + 200% text on dd3dfff (docScroll 338):
+ *   - the recipe grid's single `1fr` column took the card's 298px min-content
+ *     (the ticket rows' label + leader + value), so every card ran 58px past
+ *     the section;
+ *   - the "More recipe tools" panel's 3-column grid (67px columns, 108-122px
+ *     labels) and the "Taste match" banner (text column 30px beside the 80px
+ *     heart) overflowed when opened;
+ *   - the fixed primary action was 16px wide: the two launcher buttons are
+ *     `h-12 w-12` (96px each at 200%) and the bar's rem padding-left became
+ *     264px.
+ * The grid column is `minmax(0, 1fr)`, the tools grid is rem-based auto-fit,
+ * the banner wraps, and the launchers are fixed 48px with a px-based offset.
  */
 const seed = (page) => page.addInitScript(() => {
   const stamp = (offset) => {
@@ -68,26 +81,43 @@ const measure = (page) => page.evaluate(() => {
   };
 });
 
+const checkPage = async (page, label) => {
+  const m = await measure(page);
+  expect(m.docScroll, `${label}: the page scrolls sideways`).toBeLessThanOrEqual(m.vw + 1);
+  expect(m.wide, `${label}: an element ends past the viewport`).toEqual([]);
+  expect(m.clipped, `${label}: text is clipped`).toEqual([]);
+  expect(m.overflowing, `${label}: content overflows its box`).toEqual([]);
+  expect(m.h1Clipped, `${label}: the header title clips`).toBe(false);
+  expect(m.buttons, `${label}: the header buttons keep their 44px target`).toEqual(['44x44', '44x44']);
+};
+
 test('the Week tab and header stay inside a 320px viewport at 200% text', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await seed(page);
   await page.goto('/');
   await page.waitForSelector('html[data-forq-ready="true"]', { timeout: 20000 });
   await expect(page.getByText(/Good (morning|afternoon|evening), Sam/)).toBeVisible();
-  const check = async (label) => {
-    const m = await measure(page);
-    expect(m.docScroll, `${label}: the page scrolls sideways`).toBeLessThanOrEqual(m.vw + 1);
-    expect(m.wide, `${label}: an element ends past the viewport`).toEqual([]);
-    expect(m.clipped, `${label}: text is clipped`).toEqual([]);
-    expect(m.overflowing, `${label}: content overflows its box`).toEqual([]);
-    expect(m.h1Clipped, `${label}: the header title clips`).toBe(false);
-    expect(m.buttons, `${label}: the header buttons keep their 44px target`).toEqual(['44x44', '44x44']);
-  };
-  await check('Week at 100% text');
+  await checkPage(page, 'Week at 100% text');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await page.waitForTimeout(500);
-  await check('Week at 200% text');
+  await checkPage(page, 'Week at 200% text');
   await page.locator('details.home-more > summary').click();
   await page.waitForTimeout(400);
-  await check('Week with Explore more open at 200% text');
+  await checkPage(page, 'Week with Explore more open at 200% text');
+});
+
+test('the Recipes tab stays inside a 320px viewport at 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seed(page);
+  await page.goto('/');
+  await page.waitForSelector('html[data-forq-ready="true"]', { timeout: 20000 });
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Recipes', exact: true }).click();
+  await expect(page.locator('.recipe-grid')).toBeVisible({ timeout: 15000 });
+  await checkPage(page, 'Recipes at 100% text');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await page.waitForTimeout(500);
+  await checkPage(page, 'Recipes at 200% text');
+  await page.locator('details summary', { hasText: 'More recipe tools' }).click();
+  await page.waitForTimeout(400);
+  await checkPage(page, 'Recipes with More recipe tools open at 200% text');
 });
