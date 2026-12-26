@@ -222,7 +222,7 @@ select { font-size: 1rem !important; }
 /* Menu-slip recipe cards: one column on phones so names and ticket rows read
    at full width like the rest of the app; auto-fit from small tablets up. */
 .recipe-grid {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: stretch;
 }
 @media (min-width: 640px) {
@@ -233,7 +233,7 @@ select { font-size: 1rem !important; }
     );
   }
 }
-.recipe-grid > * { height: 100%; }
+.recipe-grid > * { height: 100%; min-width: 0; }
 .type-responsive-pair {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
