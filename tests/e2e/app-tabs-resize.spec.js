@@ -28,8 +28,15 @@ import { expect, test } from '@playwright/test';
  *   - the fixed primary action was 16px wide: the two launcher buttons are
  *     `h-12 w-12` (96px each at 200%) and the bar's rem padding-left became
  *     264px.
- * The grid column is `minmax(0, 1fr)`, the tools grid is rem-based auto-fit,
- * the banner wraps, and the launchers are fixed 48px with a px-based offset.
+ * The grid items get min-width: 0 (the locked-in `1fr` track then fits the
+ * section), the tools grid is rem-based auto-fit, the banner wraps, and the
+ * launchers are fixed 48px with a px-based offset.
+ *
+ * The card's meta line also clipped at 200% (caught in CI): at 24px semibold
+ * "Mediterranean" did not fit the 144px text column (240px card - 24px left
+ * padding - 72px `pr-9`). The heart button and the right padding are fixed px
+ * now (24px at 8px, `pr-[36px]`), so the column is 180px at 200%, and the
+ * name and meta lines can hyphenate and break anywhere.
  */
 const seed = (page) => page.addInitScript(() => {
   const stamp = (offset) => {

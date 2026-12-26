@@ -165,7 +165,7 @@ export default function RecipesTab({ openRecipe }) {
             >
               <Heart size={19} fill="currentColor" />
             </span>
-            <span className="min-w-0 flex-1 basis-32">
+            <span className="min-w-0 flex-1 basis-16">
               <span className="block text-[0.9375rem] font-black">Taste match</span>
               <span className="block text-[0.75rem] font-bold opacity-80">
                 Swipe recipes to tune your AI plans
@@ -339,9 +339,9 @@ export default function RecipesTab({ openRecipe }) {
                     aria-label={`Open ${r.name}`}
                     className="press flex h-full w-full flex-col text-left"
                   >
-                      <div className="px-3 pb-2.5 pt-3 pr-9">
-                        <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2">{r.name}</p>
-                        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{meta}</p>
+                      <div className="px-3 pb-2.5 pt-3 pr-[36px]">
+                        <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2 hyphens-auto wrap-anywhere">{r.name}</p>
+                        <p className="mt-1 text-[0.75rem] font-semibold hyphens-auto wrap-anywhere" style={{ color: 'var(--muted)' }}>{meta}</p>
                         {(Boolean(r.generated || r.shared) || fit?.warnings?.length > 0) && (
                           <p className="mt-1.5">
                             {r.generated ? <Pill tone="accent"><Sparkles size={11} /> yours</Pill>
@@ -385,7 +385,7 @@ export default function RecipesTab({ openRecipe }) {
                       aria-label={fav ? 'Unfavourite' : 'Favourite'}
                       aria-pressed={fav}
                       className={cx(
-                        'tap press favourite-button absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border',
+                        'tap press favourite-button absolute top-[8px] right-[8px] z-10 flex h-[24px] w-[24px] items-center justify-center rounded-full border',
                         fav && 'is-favourite',
                       )}
                       style={{
