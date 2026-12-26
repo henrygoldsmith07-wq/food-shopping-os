@@ -14,8 +14,8 @@ export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, open
   return (
     <section className="px-5" aria-labelledby="food-loop-title">
       <Card className="!p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 basis-32">
             <p id="food-loop-title" className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               This week’s food loop
             </p>
@@ -31,7 +31,7 @@ export default function HomeFoodLoop({ app, foodLoop, expiring, low, goTab, open
           </Pill>
         </div>
         <details className="mt-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-2 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
             <span>Week progress</span>
             <span style={{ color: 'var(--muted)' }}>{foodLoop.steps.filter((step) => step.done).length}/3 complete</span>
           </summary>

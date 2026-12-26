@@ -13,7 +13,7 @@ import { useFoodIcons } from './food-icon-loader.js';
 export const Section = ({ title, action, onAction, children, className, hidden }) => (hidden ? null : (
   <section className={cx('px-5', className)}>
     {title && (
-      <div className="flex items-baseline justify-between mb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
         <h2 className="text-[0.9375rem] font-bold tracking-tight">{title}</h2>
         {action && (
           <button onClick={onAction} className="tap press text-[0.8125rem] font-semibold" style={{ color: 'var(--accent)' }}>
@@ -399,9 +399,9 @@ export const Stepper = ({ value, onChange, min = 1, max = 12, label = 'value' })
   // it must be allowed to sit on its own line, so the parent row wraps it
   // rather than letting the pair push the page sideways at large text sizes.
   <div className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1 py-1 sm:gap-3 sm:px-2" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-    <button className="tap press h-6 w-6 rounded-full font-bold sm:h-7 sm:w-7" style={{ background: 'var(--card-2)' }} onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Decrease ${label}`}>−</button>
-    <span aria-live="polite" aria-atomic="true" className="w-3 text-center font-extrabold text-[0.9375rem] sm:w-5">{value}</span>
-    <button className="tap press h-6 w-6 rounded-full font-bold sm:h-7 sm:w-7" style={{ background: 'var(--accent-soft)', color: 'var(--accent-deep)' }} onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Increase ${label}`}>+</button>
+    <button className="tap press h-[24px] w-[24px] rounded-full text-[0.75rem] font-bold sm:h-7 sm:w-7 sm:text-[1rem]" style={{ background: 'var(--card-2)' }} onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Decrease ${label}`}>−</button>
+    <span aria-live="polite" aria-atomic="true" className="min-w-3 text-center font-extrabold text-[0.9375rem] sm:min-w-5">{value}</span>
+    <button className="tap press h-[24px] w-[24px] rounded-full text-[0.75rem] font-bold sm:h-7 sm:w-7 sm:text-[1rem]" style={{ background: 'var(--accent-soft)', color: 'var(--accent-deep)' }} onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Increase ${label}`}>+</button>
   </div>
 );
 

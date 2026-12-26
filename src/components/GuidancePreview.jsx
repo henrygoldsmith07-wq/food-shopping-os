@@ -11,7 +11,7 @@ export default function GuidancePreview({ onOpen, onAction }) {
   return (
     <Card className="!p-4">
       <button type="button" onClick={onOpen} className="press w-full text-left" aria-label="Open Guidance">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
             What matters now
           </p>

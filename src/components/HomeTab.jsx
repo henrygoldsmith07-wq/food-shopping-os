@@ -224,7 +224,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       {/* 2 — Tonight's meal (one decision engine) */}
       <section className="px-5" aria-label="Tonight's meal">
         <Card className="!p-0 overflow-hidden">
-          <div className="px-4 pt-3 pb-1 flex items-baseline justify-between">
+          <div className="px-3 sm:px-4 pt-3 pb-1 flex flex-wrap items-baseline justify-between gap-x-3">
             <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
               {!planLed ? 'Tonight — from what you have' : planState.mode === 'cooked' ? 'Tonight — done' : 'Tonight — on your plan'}
             </p>
@@ -240,19 +240,19 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                 role="button" tabIndex={0}
                 onClick={() => openRecipe(tonightRecipe)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecipe(tonightRecipe); } }}
-                className="press flex items-center gap-3 px-4 pb-3 pt-1 cursor-pointer"
+                className="press flex flex-wrap items-center gap-3 px-3 sm:px-4 pb-3 pt-1 cursor-pointer"
                 aria-label={planState.mode === 'cooked' && planLed ? `Open ${tonightRecipe.name}` : `Cook ${tonightRecipe.name} tonight`}
               >
-                <FoodArt recipe={tonightRecipe} className="h-14 w-14 rounded-xl shrink-0" px={26} />
-                <div className="min-w-0 flex-1">
+                <FoodArt recipe={tonightRecipe} className="h-[56px] w-[56px] rounded-xl shrink-0" px={26} />
+                <div className="min-w-0 flex-1 basis-32">
                   <p className="font-extrabold text-[0.9375rem] truncate">{tonightRecipe.name}</p>
                   <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                     {tonightRecipe.cuisine} · {formatCookTime(tonightRecipe.time)} · {gbp(tonightRecipe.costPerServing, { always: true })}/serving
                   </p>
                 </div>
-                <ChevronRight size={16} style={{ color: 'var(--faint)' }} />
+                <ChevronRight size={16} className="hidden shrink-0 sm:block" style={{ color: 'var(--faint)' }} />
               </div>
-              <div className="px-4 pb-4">
+              <div className="px-3 sm:px-4 pb-4">
                 {planLed && planState.mode === 'cooked' && (
                   <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     Dinner is cooked and logged. Anything saved for later is in the pantry under Leftovers.
@@ -263,11 +263,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                   <button
                     type="button"
                     onClick={() => openRecipe(tonightAlternative.recipe)}
-                    className="press mt-2 flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left"
+                    className="press mt-2 flex w-full items-center gap-2 rounded-xl border px-2 sm:px-3 py-2 text-left"
                     style={{ borderColor: 'var(--line)' }}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+                      <span className="block hyphens-auto wrap-anywhere text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
                         Alternative
                       </span>
                       <span className="block text-[0.8125rem] font-extrabold truncate">{tonightAlternative.recipe.name}</span>
@@ -275,7 +275,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                         {tonightAlternative.explanation?.coverage?.pct ?? 0}% in your kitchen · {formatCookTime(tonightAlternative.recipe.time)}
                       </span>
                     </span>
-                    <ChevronRight size={14} style={{ color: 'var(--faint)' }} />
+                    <ChevronRight size={14} className="hidden shrink-0 sm:block" style={{ color: 'var(--faint)' }} />
                   </button>
                 )}
                 {tonightReasons && !tonightExplanation && (
@@ -291,11 +291,11 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                   </p>
                 )}
                 {(planLed ? planState.mode === 'planned' : tonight) && (
-                  <div className="mt-3 flex gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => acceptTonight(planLed ? { recipe: planState.recipe, confidence: 'high' } : tonight)}
-                      className="press flex-1 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
                       // One bright action per screen: while the lead card
                       // above carries a filled action, Tonight stays outlined.
                       style={(leading?.cta || leading?.id === 'plan-week')
@@ -317,7 +317,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                           dismissTonight(tonight);
                         }
                       }}
-                      className="press rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold"
                       style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                     >
                       Not tonight
@@ -451,7 +451,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       */}
       <details className="home-more group">
         <summary
-          className="mx-5 flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="mx-5 flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           Explore more

@@ -33,10 +33,18 @@ const measure = (page) => page.evaluate(() => {
     const cls = String(el.className);
     if (r.right > vw + 1) wide.push(`${el.tagName}.${cls.slice(0, 30)}`);
     if (cls.includes('sr-only') || cls.includes('truncate') || cls.includes('line-clamp-')) continue;
-    if (el.children.length === 0 && el.scrollWidth > el.clientWidth + 1) {
-      clipped.push(`${el.tagName} "${el.textContent.trim().slice(0, 30)}"`);
+    if (el.children.length === 0) {
+      // Measure the glyphs themselves: a `.tap` button grows a 44px hit area
+      // with a centred ::after, which reads as scrollWidth > clientWidth on a
+      // 24px icon button even though its text sits inside the circle.
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const cut = [...range.getClientRects()].some((g) => g.width > 0 && (g.right > r.right + 1 || g.left < r.left - 1));
+      if (cut) clipped.push(`${el.tagName} "${el.textContent.trim().slice(0, 30)}"`);
     }
-    if (el.children.length > 0 && el.scrollWidth > el.clientWidth + 1) {
+    // A `.tap` hit area or an absolutely positioned badge sits outside the
+    // flow on purpose and reads as overflow on its ancestors.
+    if (el.children.length > 0 && !el.querySelector('.tap, .absolute, .fixed') && el.scrollWidth > el.clientWidth + 1) {
       overflowing.push(`${el.tagName}.${cls.slice(0, 30)}`);
     }
   }

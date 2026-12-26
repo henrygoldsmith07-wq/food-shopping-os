@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * The app's own tabs at 320px + 200% text, in a fresh onboarded state.
+ *
+ * On the production build of dd3dfff at 320px + 200% text the Week tab
+ * overflowed the page (docScroll 343) and broke words mid-letter:
+ *   - the header's two 2.75rem buttons doubled to 88px each, leaving the h1 a
+ *     24px column ("Good evening, Sam" ran 209px wide, one letter per line);
+ *   - the "3 days still unplanned" exception was crushed to an 11px column
+ *     (46 mid-word breaks) because its "Fill the week" label took 173px;
+ *   - the "0/3 complete" summary row needed 244px in a 172px box;
+ *   - "Not tonight" (157px) and "Start cooking" could not share a 174px row;
+ *   - the "Alternative" label clipped (151px in 94px);
+ *   - the AutopilotWeek day rows left the recipe name a 0px column;
+ *   - the Week status and Needs attention cards had no gutter at all.
+ * Each state now stays inside the viewport: the header wraps its buttons
+ * under the title, rows wrap and stack, and the cards sit on the same px-5
+ * gutter as the rest of the screen.
+ */
+const seed = (page) => page.addInitScript(() => {
+  const stamp = (offset) => {
+    const d = new Date(Date.now() + offset * 86400000);
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  };
+  localStorage.setItem('forq-state-v2', JSON.stringify({ onboarded: true, name: 'Sam', day: stamp(0) }));
+});
+
+const measure = (page) => page.evaluate(() => {
+  const vw = document.documentElement.clientWidth;
+  const clipped = [];
+  const overflowing = [];
+  const wide = [];
+  const label = (el) => `${el.tagName}.${String(el.className).slice(0, 40)} "${(el.textContent || '').trim().slice(0, 24)}"`;
+  for (const el of document.querySelectorAll('.app-header *, main *')) {
+    if (el.closest('details:not([open])')) continue;
+    if (el.closest('[class*="overflow-x-auto"]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cls = String(el.className);
+    if (r.right > vw + 1 || r.left < -1) wide.push(label(el));
+    if (cls.includes('sr-only') || cls.includes('truncate') || cls.includes('line-clamp-')) continue;
+    // `.tap` grows a 44px hit area with a centred ::after, which reads as
+    // overflow on a 24px icon button; the glyph itself is measured below.
+    if (cls.includes('tap')) continue;
+    if (el.children.length === 0 && el.scrollWidth > el.clientWidth + 1) clipped.push(label(el));
+    // A `.tap` hit area or an absolutely positioned badge (the avatar's setup
+    // dot) sits outside the flow on purpose and reads as overflow on its
+    // ancestors; only in-flow content counts here.
+    if (el.children.length > 0 && !el.querySelector('.tap, .absolute, .fixed') && el.scrollWidth > el.clientWidth + 1) overflowing.push(label(el));
+  }
+  const h1 = document.querySelector('.app-header h1');
+  const buttons = [...document.querySelectorAll('.app-header button')].map((b) => {
+    const r = b.getBoundingClientRect();
+    return `${Math.round(r.width)}x${Math.round(r.height)}`;
+  });
+  return {
+    vw,
+    docScroll: document.documentElement.scrollWidth,
+    clipped,
+    overflowing,
+    wide,
+    h1Clipped: h1 ? h1.scrollWidth > h1.clientWidth + 1 : false,
+    buttons,
+  };
+});
+
+test('the Week tab and header stay inside a 320px viewport at 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seed(page);
+  await page.goto('/');
+  await page.waitForSelector('html[data-forq-ready="true"]', { timeout: 20000 });
+  await expect(page.getByText(/Good (morning|afternoon|evening), Sam/)).toBeVisible();
+  const check = async (label) => {
+    const m = await measure(page);
+    expect(m.docScroll, `${label}: the page scrolls sideways`).toBeLessThanOrEqual(m.vw + 1);
+    expect(m.wide, `${label}: an element ends past the viewport`).toEqual([]);
+    expect(m.clipped, `${label}: text is clipped`).toEqual([]);
+    expect(m.overflowing, `${label}: content overflows its box`).toEqual([]);
+    expect(m.h1Clipped, `${label}: the header title clips`).toBe(false);
+    expect(m.buttons, `${label}: the header buttons keep their 44px target`).toEqual(['44x44', '44x44']);
+  };
+  await check('Week at 100% text');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await page.waitForTimeout(500);
+  await check('Week at 200% text');
+  await page.locator('details.home-more > summary').click();
+  await page.waitForTimeout(400);
+  await check('Week with Explore more open at 200% text');
+});

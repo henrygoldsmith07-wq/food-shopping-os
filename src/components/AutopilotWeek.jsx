@@ -151,11 +151,11 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
   return (
     <section aria-label="Your week is ready">
       <Card className="!p-4 space-y-3">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex h-[32px] w-[32px] items-center justify-center rounded-xl" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             <Sparkles size={16} />
           </span>
-          <h2 className="text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
+          <h2 className="min-w-0 flex-1 basis-32 text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
         </div>
 
         <ul className="space-y-1">
@@ -242,7 +242,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
           const isLocked = lockedDates.has(date);
           return (
             <Card key={date} className="!p-3">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="w-12 shrink-0 text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>
                   {dayShort(date)}
                 </span>
@@ -254,11 +254,11 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
                   <button
                     type="button"
                     onClick={() => onOpenRecipe?.(recipe)}
-                    className="press min-w-0 flex-1 flex items-center gap-3 text-left"
+                    className="press min-w-0 flex-1 basis-32 flex items-center gap-3 text-left"
                   >
-                    <FoodArt recipe={recipe} className="h-10 w-10 shrink-0 rounded-xl" />
+                    <FoodArt recipe={recipe} className="h-[40px] w-[40px] shrink-0 rounded-xl" />
                     <span className="min-w-0">
-                      <span className="block text-[0.9375rem] font-extrabold truncate">{recipe.name}</span>
+                      <span className="block text-[0.9375rem] font-extrabold line-clamp-2">{recipe.name}</span>
                       <span className="block text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                         {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/serving
                       </span>
@@ -316,11 +316,11 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
         <p role="status" className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--accent)' }}>{status}</p>
       )}
 
-      <div className="mt-3 flex gap-2">
+      <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={acceptWeek}
-          className="press flex-1 rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
+          className="press flex-1 basis-28 rounded-xl py-3.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
           Accept week <ArrowRight size={15} className="ml-1 inline" />
