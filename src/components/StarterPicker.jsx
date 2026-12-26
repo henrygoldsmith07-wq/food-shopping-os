@@ -12,7 +12,7 @@
 import { Check, CheckCircle2, RefreshCw } from 'lucide-react';
 import { MAX_STARTER_PICKS } from '../lib/starter-recipes.js';
 import { FoodArt } from './ui.jsx';
-import { formatCookTime } from '../lib/utils.js';
+import { formatCookTime, gbp } from '../lib/utils.js';
 
 export default function StarterPicker({ starters, picked, onToggle, onMore }) {
   return (
@@ -38,7 +38,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
               aria-pressed={selected}
               onClick={() => onToggle(recipe.id)}
               disabled={!selected && picked.length >= MAX_STARTER_PICKS}
-              className="press relative overflow-hidden rounded-3xl border text-left transition-colors disabled:opacity-55"
+              className="press relative flex flex-col overflow-hidden rounded-3xl border text-left transition-colors disabled:opacity-55"
               style={{
                 background: 'var(--card)',
                 borderColor: selected ? 'var(--accent)' : 'var(--line)',
@@ -51,10 +51,10 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
                   {selected ? <Check size={15} strokeWidth={3} /> : <span className="h-2 w-2 rounded-full" style={{ background: 'var(--line)' }} />}
                 </span>
               </span>
-              <span className="block p-3">
+              <span className="flex flex-1 flex-col p-3">
                 <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight hyphens-auto">{recipe.name}</span>
                 <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-                  {formatCookTime(recipe.time)} · £{recipe.costPerServing.toFixed(2)}/<wbr />serving
+                  {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/<wbr />serving
                 </span>
                 {/* Why this one, in its own words — a suggestion nobody can see
                     the reason for is just a guess with a photo on it. */}
@@ -65,12 +65,14 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
                     </span>
                   ))}
                 </span>
-                <span className="mt-2 inline-flex min-h-8 items-center gap-1.5 border-t pt-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', color: selected ? 'var(--accent)' : 'var(--muted)' }}>
-                  {selected ? (
-                    <><CheckCircle2 size={13} /><span aria-hidden="true">In your week</span><span className="sr-only">Selected</span></>
-                  ) : (
-                    <><span aria-hidden="true">Add this dinner</span><span className="sr-only">Choose</span></>
-                  )}
+                <span className="mt-auto pt-2">
+                  <span className="flex min-h-8 items-center gap-1.5 border-t pt-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', color: selected ? 'var(--accent)' : 'var(--muted)' }}>
+                    {selected ? (
+                      <><CheckCircle2 size={13} /><span aria-hidden="true">In your week</span><span className="sr-only">Selected</span></>
+                    ) : (
+                      <><span aria-hidden="true">Add this dinner</span><span className="sr-only">Choose</span></>
+                    )}
+                  </span>
                 </span>
               </span>
             </button>
