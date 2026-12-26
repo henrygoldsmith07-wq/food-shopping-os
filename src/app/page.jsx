@@ -24,6 +24,8 @@ const STRUCTURED_DATA = {
       description: PRODUCT.metaDescription,
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Any (runs in a web browser)',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
     },
   ],
 };
