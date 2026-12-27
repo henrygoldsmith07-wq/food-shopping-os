@@ -84,6 +84,17 @@ const suggestion = (kind, times, days, why) => ({
 });
 
 /**
+ * The budget check-in, offered once a weekly budget is set — the reminder
+ * quotes the weekly figure, so a monthly-only budget is not offered one.
+ */
+export const budgetSuggestion = (state = {}) => {
+  const weekly = Number(state.weeklyBudget) || 0;
+  if (!(weekly > 0)) return null;
+  return suggestion('budget', ['20:00'], EVERY_DAY,
+    `Your £${weekly} weekly budget is set — a daily check-in shows what your recorded shops have spent against it.`);
+};
+
+/**
  * What the app would set up for you, each with the record behind it. Anything
  * it can't support from your data simply isn't offered.
  */
@@ -120,6 +131,9 @@ export const suggestedReminders = (state = {}) => {
     out.push(suggestion('grocery', ['18:00'], [4],
       `${low ? `${low} item${low === 1 ? '' : 's'} marked low` : `${state.shoppingList.length} on your list`} — Friday evening, before the weekend shop.`));
   }
+
+  const budget = budgetSuggestion(state);
+  if (budget) out.push(budget);
 
   return out;
 };
