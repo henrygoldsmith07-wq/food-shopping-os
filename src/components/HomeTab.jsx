@@ -26,6 +26,7 @@ import AdaptationsCard from './AdaptationsCard.jsx';
 import GuidancePreview from './GuidancePreview.jsx';
 import HomeNumbers from './HomeNumbers.jsx';
 import HomeWelcomeCard from './HomeWelcomeCard.jsx';
+import InstallPromptCard from './InstallPromptCard.jsx';
 import HomeFoodLoop from './HomeFoodLoop.jsx';
 import LoopCheck from './LoopCheck.jsx';
 import UseFirstStrip from './UseFirstStrip.jsx';
@@ -433,6 +434,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
       )}
 
       <HomeWelcomeCard openPantry={openPantry} goTab={goTab} onOpenWeekLoop={onOpenWeekLoop} />
+      <InstallPromptCard />
 
       {widgets.has('loop') && (
         <>
