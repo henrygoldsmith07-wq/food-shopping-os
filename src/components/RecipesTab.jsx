@@ -146,7 +146,7 @@ export default function RecipesTab({ openRecipe }) {
 
       <details className="mt-3 px-5">
         <summary
-          className="flex cursor-pointer list-none items-center justify-between rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
+          className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 rounded-xl border px-4 py-3 text-[0.8125rem] font-extrabold"
           style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
         >
           More recipe tools
@@ -158,47 +158,47 @@ export default function RecipesTab({ openRecipe }) {
           className="press relative w-full overflow-hidden rounded-xl px-4 py-3 text-left"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
-          <span className="relative z-10 flex items-center gap-3">
+          <span className="relative z-10 flex flex-wrap items-center gap-3">
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-full"
+              className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full"
               style={{ background: 'color-mix(in srgb, var(--on-accent) 15%, transparent)' }}
             >
               <Heart size={19} fill="currentColor" />
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 basis-16">
               <span className="block text-[0.9375rem] font-black">Taste match</span>
               <span className="block text-[0.75rem] font-bold opacity-80">
                 Swipe recipes to tune your AI plans
                 {Object.keys(app.tasteRatings).length ? ` · ${Object.keys(app.tasteRatings).length} rated` : ''}
               </span>
             </span>
-            <Sparkles size={18} />
+            <Sparkles size={18} className="ml-auto shrink-0" />
           </span>
         </button>
       </div>
 
       {app.householdAccess.recipes ? (
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2">
         <button
           onClick={() => setSheet('import')}
           className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
         >
-          <span className="inline-flex items-center gap-1"><Link2 size={13} /> Link, photo or paste</span>
+          <span className="inline-flex items-center gap-1"><Link2 size={13} className="shrink-0" /> Link, photo or paste</span>
         </button>
         <button
           onClick={() => setSheet('generate')}
           className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
-          <span className="inline-flex items-center gap-1"><Sparkles size={13} /> Invent a recipe</span>
+          <span className="inline-flex items-center gap-1"><Sparkles size={13} className="shrink-0" /> Invent a recipe</span>
         </button>
         <button
           onClick={() => setSheet('shared')}
           className="press rounded-xl border py-2.5 px-1 text-[0.75rem] font-extrabold"
           style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
         >
-          <span className="inline-flex items-center gap-1"><Inbox size={13} /> Add a shared one</span>
+          <span className="inline-flex items-center gap-1"><Inbox size={13} className="shrink-0" /> Add a shared one</span>
         </button>
       </div>
       ) : (
@@ -339,9 +339,9 @@ export default function RecipesTab({ openRecipe }) {
                     aria-label={`Open ${r.name}`}
                     className="press flex h-full w-full flex-col text-left"
                   >
-                      <div className="px-3 pb-2.5 pt-3 pr-9">
-                        <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2">{r.name}</p>
-                        <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{meta}</p>
+                      <div className="px-3 pb-2.5 pt-3 pr-[36px]">
+                        <p className="font-bold text-[0.9375rem] leading-tight line-clamp-2 hyphens-auto wrap-anywhere">{r.name}</p>
+                        <p className="mt-1 text-[0.75rem] font-semibold hyphens-auto wrap-anywhere" style={{ color: 'var(--muted)' }}>{meta}</p>
                         {(Boolean(r.generated || r.shared) || fit?.warnings?.length > 0) && (
                           <p className="mt-1.5">
                             {r.generated ? <Pill tone="accent"><Sparkles size={11} /> yours</Pill>
@@ -385,7 +385,7 @@ export default function RecipesTab({ openRecipe }) {
                       aria-label={fav ? 'Unfavourite' : 'Favourite'}
                       aria-pressed={fav}
                       className={cx(
-                        'tap press favourite-button absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border',
+                        'tap press favourite-button absolute top-[8px] right-[8px] z-10 flex h-[24px] w-[24px] items-center justify-center rounded-full border',
                         fav && 'is-favourite',
                       )}
                       style={{

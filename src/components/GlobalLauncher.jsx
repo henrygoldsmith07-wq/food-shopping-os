@@ -206,7 +206,7 @@ export function QuickAdd({ open, onClose, onRun, onAddShopping }) {
 export function LauncherButtons({ onSearch, onQuickAdd }) {
   return (
     <div
-        className="launcher-buttons fixed z-40 flex gap-2"
+        className="launcher-buttons fixed z-40 flex gap-[8px]"
       // One bottom toolbar: these sit on the same row as the screen's primary
       // action (which makes room for them, see .primary-action in index.css),
       // at the left edge of the same column. They used to float a row higher,
@@ -220,7 +220,7 @@ export function LauncherButtons({ onSearch, onQuickAdd }) {
       <button
         onClick={onSearch}
         aria-label="Global search"
-        className="press flex h-12 w-12 items-center justify-center rounded-full border"
+        className="press flex h-[48px] w-[48px] items-center justify-center rounded-full border"
         style={{ background: 'var(--card)', borderColor: 'var(--line)', boxShadow: 'var(--shadow-sm)' }}
       >
         <Search size={18} />
@@ -228,7 +228,7 @@ export function LauncherButtons({ onSearch, onQuickAdd }) {
       <button
         onClick={onQuickAdd}
         aria-label="Quick add"
-        className="press flex h-12 w-12 items-center justify-center rounded-full"
+        className="press flex h-[48px] w-[48px] items-center justify-center rounded-full"
         style={{ background: 'var(--ink)', color: 'var(--bg)', boxShadow: 'var(--shadow-sm)' }}
       >
         <Plus size={19} />
