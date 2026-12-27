@@ -41,10 +41,15 @@ export async function promptInstall() {
   const event = deferredPrompt;
   if (!event) return 'unavailable';
   deferredPrompt = null;
-  event.prompt();
-  const choice = await event.userChoice;
-  notify();
-  return choice?.outcome ?? 'dismissed';
+  try {
+    await event.prompt();
+    const choice = await event.userChoice;
+    notify();
+    return choice?.outcome ?? 'dismissed';
+  } catch {
+    notify();
+    return 'unavailable';
+  }
 }
 
 export function subscribeInstall(listener) {

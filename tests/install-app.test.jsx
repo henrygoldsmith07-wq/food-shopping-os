@@ -35,6 +35,27 @@ describe('install prompt plumbing', () => {
     stop();
   });
 
+  it('returns unavailable instead of throwing when the browser prompt rejects', async () => {
+    const win = new EventTarget();
+    const stop = initInstallPrompt(win);
+    const event = promptEvent('accepted');
+    event.userChoice = Promise.reject(new Error('blocked'));
+    win.dispatchEvent(event);
+    expect(await promptInstall()).toBe('unavailable');
+    expect(canPromptInstall()).toBe(false);
+    stop();
+  });
+
+  it('returns unavailable when prompt() throws', async () => {
+    const win = new EventTarget();
+    const stop = initInstallPrompt(win);
+    const event = promptEvent('accepted');
+    event.prompt = () => { throw new Error('not allowed'); };
+    win.dispatchEvent(event);
+    expect(await promptInstall()).toBe('unavailable');
+    stop();
+  });
+
   it('clears the prompt when the app is installed', () => {
     const win = new EventTarget();
     const stop = initInstallPrompt(win);
