@@ -206,7 +206,7 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
           )}
           {comparablePrice && (
             <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>
-              £{comparablePrice.value.toFixed(2)} / {comparablePrice.unit}
+              {gbp(comparablePrice.value, { always: true })} / {comparablePrice.unit}
             </p>
           )}
           {/* `insight.price?.level !== 'unknown'` looked like a guard and was

@@ -1,4 +1,5 @@
 import { LockKeyhole, UtensilsCrossed } from 'lucide-react';
+import { gbp } from '../lib/utils.js';
 import { FoodArt } from './ui.jsx';
 
 export default function OnboardingShowcase({ ideaCards, compact = false }) {
@@ -18,7 +19,7 @@ export default function OnboardingShowcase({ ideaCards, compact = false }) {
         {ideaCards.length ? <div className="grid grid-cols-2 gap-3">{ideaCards.map(({ recipe }, index) => (
           <div key={recipe.id} className={`overflow-hidden rounded-3xl border ${index === 0 ? 'row-span-2' : ''}`} style={{ borderColor: 'var(--line)', background: 'var(--card)', boxShadow: '0 18px 50px color-mix(in srgb, var(--ink) 7%, transparent)' }}>
             <FoodArt recipe={recipe} className={index === 0 ? 'h-52 w-full' : 'h-24 w-full'} px={index === 0 ? 36 : 22} />
-            <div className="p-3"><p className="line-clamp-2 text-[0.8125rem] font-extrabold leading-snug">{recipe.name}</p>{Number(recipe.costPerServing) > 0 ? <p className="ticket-row mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}><span>Per serving</span><span className="ticket-leader" aria-hidden="true" /><span className="ticket-value" style={{ color: 'var(--ink)' }}>£{Number(recipe.costPerServing).toFixed(2)}</span></p> : <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Cost estimate unavailable</p>}</div>
+            <div className="p-3"><p className="line-clamp-2 text-[0.8125rem] font-extrabold leading-snug">{recipe.name}</p>{Number(recipe.costPerServing) > 0 ? <p className="ticket-row mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}><span>Per serving</span><span className="ticket-leader" aria-hidden="true" /><span className="ticket-value" style={{ color: 'var(--ink)' }}>{gbp(Number(recipe.costPerServing), { always: true })}</span></p> : <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>Cost estimate unavailable</p>}</div>
           </div>
         ))}</div> : <div className="rounded-3xl border p-5 text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>Your recipe ideas will appear here once your food preferences are set.</div>}
       </div>

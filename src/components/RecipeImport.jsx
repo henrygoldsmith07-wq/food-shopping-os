@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BookmarkPlus, Check, ClipboardPaste, ShoppingCart, Sparkles } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
+import { gbp } from '../lib/utils.js';
 import { importRecipeText, recipeTextFromMarkup } from '../lib/foodlog.js';
 import { isVideoLink, recipeFromImport } from '../lib/recipe-tools.js';
 import { provenanceFrom } from '../lib/recipe-import.js';
@@ -234,7 +235,7 @@ export default function RecipeImport({ defaultMeal, onDone }) {
                 {importContext.missingCount > 0 && (
                   <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                     {importContext.missingCost > 0
-                      ? `About £${importContext.missingCost.toFixed(2)} to buy`
+                      ? `About ${gbp(importContext.missingCost, { always: true })} to buy`
                       : `${importContext.missingCount} to buy`}
                   </p>
                 )}
