@@ -7,6 +7,7 @@ import { spendByMonth, weekDates } from '../lib/kitchen.js';
 import { planServingsTotal, planStats } from '../lib/mealplan.js';
 import { householdPortionsFor } from '../lib/portions.js';
 import { gbp } from '../lib/utils.js';
+import { budgetSuggestion } from '../lib/reminder-suggest.js';
 import { Glyph } from './icons.jsx';
 import { Bars, Card, Meter, Pill, Section } from './ui.jsx';
 
@@ -25,6 +26,8 @@ export default function BudgetPanel() {
   const costPerMeal = planned.meals ? planned.cost / planned.meals : 0;
   const costPerServing = totalServings ? planned.cost / totalServings : 0;
   const anomalies = app.priceAnomalies;
+  const budgetCheckIn = budgetSuggestion(app);
+  const hasBudgetReminder = app.reminders.some((r) => r.kind === 'budget');
 
   const saveBudgets = () => app.set({
     weeklyBudget: Math.max(0, Number(weekly) || 0),
@@ -102,6 +105,27 @@ export default function BudgetPanel() {
           </div>
         </Card>
       </Section>
+
+      {budgetCheckIn && !hasBudgetReminder && (
+        <Section className="" title="Budget check-in">
+          <Card className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-bold text-[0.9375rem]">{budgetCheckIn.label}</p>
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                {budgetCheckIn.times.join(', ')} · {budgetCheckIn.why}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => app.addSuggestedReminders([budgetCheckIn])}
+              className="press shrink-0 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
+              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+            >
+              Add reminder
+            </button>
+          </Card>
+        </Section>
+      )}
 
       <Section className="" title="Spending trends">
         <Card>
