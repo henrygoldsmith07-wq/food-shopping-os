@@ -174,6 +174,7 @@ export function useStoreApi({
             : [...s.dismissedSetupSteps, id],
         })),
       dismissWelcome: () => set({ welcomeDismissed: true }),
+      dismissInstallPrompt: () => set({ installPromptDismissed: true }),
       ...vaultActions({
         latest, set, setVaultUnlocked, undoHistory, vaultKey, vaultSalt, vaultWrites,
       }),
