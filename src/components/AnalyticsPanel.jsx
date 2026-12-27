@@ -313,7 +313,7 @@ function MeasurementView({ report }) {
         <Stat
           label="Food waste reduction"
           value={changeValue(waste.trend)}
-          detail={waste.trend ? `${changeDetail(waste, 'waste cost per shop')} · £${waste.window.cost.toFixed(2)} in 30 days` : `£${waste.observedCost.toFixed(2)} observed waste`}
+          detail={waste.trend ? `${changeDetail(waste, 'waste cost per shop')} · ${gbp(waste.window.cost, { always: true })} in 30 days` : `${gbp(waste.observedCost, { always: true })} observed waste`}
         />
         <Stat
           label="Planned meal completion"

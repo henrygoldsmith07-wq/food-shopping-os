@@ -1,4 +1,5 @@
 import { AlarmClock, Clock, Coins, Package, Snowflake, Leaf, Star } from 'lucide-react';
+import { gbp } from '../lib/utils.js';
 
 /**
  * Every recommendation explains itself in the same five checkable lines the
@@ -30,7 +31,7 @@ export default function RecommendationExplanation({ explanation, compact = false
       }).join(', ')}`
     : null;
   const timeLine = `${timeMins} minutes — ${schedule.fits ? `fits ${schedule.reason || "today's schedule"}` : schedule.reason || "too long for this day"}`;
-  const costLine = `£${cost.toFixed(2)}/person`;
+  const costLine = `${gbp(cost, { always: true })}/person`;
   const leftoverLine = leftover.note;
   const seasonalLine = seasonal ? `In season: ${seasonal} ingredient${seasonal === 1 ? '' : 's'} at its best` : null;
 
@@ -54,7 +55,7 @@ export default function RecommendationExplanation({ explanation, compact = false
         </div>
         <p className="text-[0.75rem] font-semibold flex flex-wrap gap-x-3 gap-y-0.5" style={{ color: 'var(--muted)' }}>
           <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Clock size={11} className="shrink-0" /> {timeLine}</span>
-          <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Coins size={11} className="shrink-0" /> £{cost.toFixed(2)}/<wbr />person</span>
+          <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Coins size={11} className="shrink-0" /> {gbp(cost, { always: true })}/<wbr />person</span>
           {seasonalLine && <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Leaf size={11} className="shrink-0" /> {seasonalLine}</span>}
           {taste > 6 && <span className="inline-flex max-w-full items-center gap-1 wrap-anywhere"><Star size={11} className="shrink-0" /> matches your taste</span>}
         </p>

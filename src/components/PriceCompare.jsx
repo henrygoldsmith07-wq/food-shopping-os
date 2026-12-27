@@ -172,7 +172,7 @@ export default function PriceCompare({ insights }) {
                           ? <span style={{ color: change.direction === 'up' ? 'var(--danger)' : change.direction === 'down' ? 'var(--good)' : 'var(--muted)' }}>{change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '·'} {Math.abs(change.pct)}% since the previous receipt</span>
                           : <span>{change?.observations === 1 ? 'One receipt — one more gives a price change.' : 'No recorded price change yet.'}</span>}
                         {unit?.comparable > 1 && bestUnit
-                          ? <span>Best like-for-like: £{bestUnit.value.toFixed(2)} / {bestUnit.unit}{bestSource ? ` · ${bestSource}` : ''}</span>
+                          ? <span>Best like-for-like: {gbp(bestUnit.value, { always: true })} / {bestUnit.unit}{bestSource ? ` · ${bestSource}` : ''}</span>
                           : <span>Unit value needs a matching, readable quantity.</span>}
                       </div>
                     </div>

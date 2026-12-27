@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Check, ChefHat, Clock3, Leaf, RotateCcw, ShoppingCart } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
+import { gbp } from '../lib/utils.js';
 import { collectAdaptations } from '../lib/adaptations.js';
 import { outcomeMetrics } from '../lib/outcome-metrics.js';
 import { Card, Meter, Pill, Section } from './ui.jsx';
@@ -242,7 +243,7 @@ export default function LearnTab({ goTab, openGuidance }) {
                   </p>
                 </div>
                 <p className="shrink-0 text-[1.125rem] font-extrabold tabular-nums">
-                  {metric.unit === '£' ? `£${Number(metric.value).toFixed(2)}` : metric.value}
+                  {metric.unit === '£' ? gbp(Number(metric.value), { always: true }) : metric.value}
                 </p>
               </div>
             ))}

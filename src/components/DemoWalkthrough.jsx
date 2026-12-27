@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, FlaskConical, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
+import { gbp } from '../lib/utils.js';
 import { DEMO_LABEL, DEMO_WALKTHROUGH } from '../data/exampleWeek.js';
 import { byId } from '../data/recipes.js';
 import { weekDates } from '../lib/kitchen.js';
@@ -98,7 +99,7 @@ export default function DemoWalkthrough({ onNavigate }) {
         toPantry: true,
         location: 'Cupboard',
       });
-      setNote(`${checked.length} item${checked.length === 1 ? '' : 's'} recorded with your £${total.toFixed(2)} demo total. Your real kitchen is untouched.`);
+      setNote(`${checked.length} item${checked.length === 1 ? '' : 's'} recorded with your ${gbp(total, { always: true })} demo total. Your real kitchen is untouched.`);
       return true;
     }
     if (action === 'cookToday') {
