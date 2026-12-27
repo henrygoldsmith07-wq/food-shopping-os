@@ -52,7 +52,7 @@ export function WeekGrid({
               : isToday ? { borderColor: 'var(--accent)' } : undefined}
           >
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
-              <p className="font-extrabold text-[0.9375rem]">
+              <p className="flex flex-wrap items-baseline font-extrabold text-[0.9375rem]">
                 {WEEK_DAYS[i % 7]}
                 <span className="ml-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                   {dayNumber(date)}

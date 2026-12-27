@@ -35,7 +35,7 @@ export default function WeekCostCard({
         </div>
       </div>
 
-      <ol className="mt-4 grid grid-cols-7 gap-0.5 sm:gap-1.5" aria-label={`${dinnersPlanned} of ${nights.length} dinners planned`}>
+      <ol className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,1.25rem),1fr))] gap-0.5 sm:gap-1.5" aria-label={`${dinnersPlanned} of ${nights.length} dinners planned`}>
         {nights.map((night) => (
           <li key={night.date} className="flex flex-col items-center gap-1" aria-hidden="true">
             <span
