@@ -31,7 +31,7 @@ export default function StorageHealth() {
   const words = LEVEL_COPY[level];
 
   return (
-    <div className="flex items-start gap-2.5 rounded-xl border p-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+    <div className="flex items-start gap-2.5 border p-3" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
       <HardDrive size={16} className="mt-0.5 shrink-0" style={{ color: 'var(--muted)' }} />
       <div className="min-w-0">
         <p className="text-[0.75rem] font-bold">

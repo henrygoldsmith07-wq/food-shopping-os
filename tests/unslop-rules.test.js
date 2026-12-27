@@ -30,7 +30,7 @@ describe('unslop UI rules (Henry, 24 Dec 2026)', () => {
     const settings = read('src/components/SettingsPanel.jsx');
     expect(settings).not.toContain('<Sheet');
     expect(settings).toContain('aria-expanded={privacyOpen}');
-    expect(settings).toContain('<PrivacyPanel />');
+    expect(settings).toContain('<PrivacyPanel inline />');
     expect(read('src/components/ProfileTab.jsx')).toContain('<SettingsPanel />');
   });
 
