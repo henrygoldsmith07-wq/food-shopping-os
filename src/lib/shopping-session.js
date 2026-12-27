@@ -24,18 +24,24 @@ const writeSession = (session) => {
 export function useShoppingSession() {
   const [session, setSession] = useState(() => readSession() || { active: false, store: '' });
   const [trips, setTrips] = useState(readTrips);
+  const [finished, setFinished] = useState(null);
   const start = (store = '') => {
     const next = { active: true, store };
     writeSession(next);
     markTripStart();
     setSession(next);
+    setFinished(null);
   };
   const stop = (ticked) => {
     // Called bare or from an onClick: only a real number of ticked items counts as a finished trip.
-    if (typeof ticked === 'number') setTrips(finishTrip(ticked)); else clearTripStart();
+    if (typeof ticked === 'number') {
+      setTrips(finishTrip(ticked));
+      setFinished({ ticked });
+    } else clearTripStart();
     writeSession(null);
     setSession((current) => ({ ...current, active: false }));
   };
+  const clearFinished = () => setFinished(null);
   const selectStore = (store = '') => {
     setSession((current) => {
       const next = { ...current, store };
@@ -44,5 +50,5 @@ export function useShoppingSession() {
     });
   };
   const minutesLeft = (remaining) => (session.active ? estimateMinutesLeft(trips, remaining) : null);
-  return { active: session.active, store: session.store, start, stop, selectStore, minutesLeft };
+  return { active: session.active, store: session.store, start, stop, selectStore, minutesLeft, finished, clearFinished };
 }

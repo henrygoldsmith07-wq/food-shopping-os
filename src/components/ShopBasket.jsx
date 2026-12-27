@@ -55,9 +55,32 @@ export default function ShopBasket({
     : fromRecipes ? planEstimate : basket.projected;
   const about = fromRecipes || Boolean(estimated);
   const unpricedLeft = estimated ? estimated.unknownCount : basket.unpriced;
+  const lastShop = app.shops?.at(-1);
+  const lastShopItems = lastShop?.items?.length || 0;
 
   return (
     <Section className="">
+      {shoppingSession.finished && lastShop && (
+        <Card className="!p-3 mb-3 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--good)' }}>Shop recorded</p>
+            <p className="mt-0.5 text-[0.8125rem] font-semibold">
+              {gbp(lastShop.total, { always: true })}{lastShop.store ? ` at ${lastShop.store}` : ''}{lastShopItems ? ` · ${lastShopItems} item${lastShopItems === 1 ? '' : 's'}` : ''}
+            </p>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              {lastShop.pantryReconciled ? 'Counted in your spending, budget and pantry.' : 'Counted in your spending and budget.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={shoppingSession.clearFinished}
+            className="tap press shrink-0 text-[0.75rem] font-bold"
+            style={{ color: 'var(--muted)' }}
+          >
+            Dismiss
+          </button>
+        </Card>
+      )}
       <Card>
         <div className="flex items-center justify-between">
           <div>
