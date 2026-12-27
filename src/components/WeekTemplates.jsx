@@ -87,10 +87,10 @@ export default function WeekTemplates({ dates = [] }) {
         <button
           onClick={save}
           disabled={!name.trim()}
-          className="press shrink-0 rounded-xl px-3 py-2 text-[0.8125rem] font-extrabold disabled:opacity-40"
+          className="press max-w-full rounded-xl px-3 py-2 text-center text-[0.8125rem] font-extrabold disabled:opacity-40"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
-          <span className="inline-flex items-center gap-1.5"><BookmarkPlus size={14} /> Save week</span>
+          <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5"><BookmarkPlus size={14} className="shrink-0" /> Save week</span>
         </button>
       </div>
 
