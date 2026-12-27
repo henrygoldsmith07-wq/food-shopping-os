@@ -25,6 +25,9 @@ export default function BudgetPanel() {
   const costPerMeal = planned.meals ? planned.cost / planned.meals : 0;
   const costPerServing = totalServings ? planned.cost / totalServings : 0;
   const anomalies = app.priceAnomalies;
+  const anomalyEmpty = anomalies.config.risePct === anomalies.config.bargainPct
+    ? `No item is ${anomalies.config.risePct}% above or below its earlier median yet.`
+    : `No item is ${anomalies.config.risePct}% above or ${anomalies.config.bargainPct}% below its earlier median yet.`;
 
   const saveBudgets = () => app.set({
     weeklyBudget: Math.max(0, Number(weekly) || 0),
@@ -202,7 +205,7 @@ export default function BudgetPanel() {
 
           {anomalies.rises.length === 0 && anomalies.bargains.length === 0 ? (
             <p className="rounded-xl border px-3 py-3 text-[0.8125rem] font-semibold" style={{ borderColor: 'var(--line)', color: 'var(--muted)', background: 'var(--card-2)' }}>
-              {app.shops.length < 2 ? 'Record at least two shops with the same item to spot rises or bargains.' : 'No item is 15% above or below its earlier median yet. Adjust the thresholds or keep shopping.'}
+              {app.shops.length < 2 ? 'Record at least two shops with the same item to spot rises or bargains.' : `${anomalyEmpty} Adjust the thresholds or keep shopping.`}
               {anomalies.summary.watchable > 0 && ` · ${anomalies.summary.watchable} item${anomalies.summary.watchable === 1 ? '' : 's'} watched.`}
             </p>
           ) : (
