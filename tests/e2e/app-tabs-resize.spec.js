@@ -37,6 +37,21 @@ import { expect, test } from '@playwright/test';
  * padding - 72px `pr-9`). The heart button and the right padding are fixed px
  * now (24px at 8px, `pr-[36px]`), so the column is 180px at 200%, and the
  * name and meta lines can hyphenate and break anywhere.
+ *
+ * The Plan tab at 320px + 200% text on 71bd338 (docScroll 342):
+ *   - the Week/Month chips could not wrap (row sw286 in 261px) and the
+ *     prev/next arrows are `h-11 w-11` (88px each at 200%), leaving the
+ *     "This week" label 48px for 91px of text;
+ *   - the Week cost card's hero figure `text-[2.25rem]` ran 196px in a
+ *     174px column ("£0.00"), its seven day dots left 15px cells for 19px
+ *     letters (gap-1.5 is 24px at 200%), and its two-button row gave 77px
+ *     columns to "Swipe to fill 1" (83px);
+ *   - the week templates "Save week" row (sw273 in 182px) and the day
+ *     card header ("Night off" ended at 341px) could not wrap, and the
+ *     3-column slot grid gave 53px columns to "+ Breakfast" (77px).
+ * The arrows are a fixed 44px, the chips, template row and day header wrap,
+ * the hero figure clamps to `clamp(1.5rem, 11vw, 2.25rem)`, and the dot and
+ * slot rows are rem-based auto-fit so they drop to one column at 200%.
  */
 const seed = (page) => page.addInitScript(() => {
   const stamp = (offset) => {
@@ -127,4 +142,17 @@ test('the Recipes tab stays inside a 320px viewport at 200% text', async ({ page
   await page.locator('details summary', { hasText: 'More recipe tools' }).click();
   await page.waitForTimeout(400);
   await checkPage(page, 'Recipes with More recipe tools open at 200% text');
+});
+
+test('the Plan tab stays inside a 320px viewport at 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seed(page);
+  await page.goto('/');
+  await page.waitForSelector('html[data-forq-ready="true"]', { timeout: 20000 });
+  await page.getByLabel('Main navigation').getByRole('button', { name: 'Plan', exact: true }).click();
+  await expect(page.locator('[data-testid="week-cost"]')).toBeVisible({ timeout: 15000 });
+  await checkPage(page, 'Plan at 100% text');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await page.waitForTimeout(500);
+  await checkPage(page, 'Plan at 200% text');
 });

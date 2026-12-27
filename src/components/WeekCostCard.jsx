@@ -19,7 +19,7 @@ export default function WeekCostCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>{title}</p>
-          <p className="mt-0.5 text-[2.25rem] font-extrabold leading-none tabular-nums" data-testid="week-cost">
+          <p className="mt-0.5 text-[clamp(1.5rem,11vw,2.25rem)] font-extrabold leading-none tabular-nums" data-testid="week-cost">
             {meals ? `about ${gbp(cost, { always: true })}` : gbp(0, { always: true })}
           </p>
           <p className="mt-1.5 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
@@ -35,7 +35,7 @@ export default function WeekCostCard({
         </div>
       </div>
 
-      <ol className="mt-4 grid grid-cols-7 gap-1.5" aria-label={`${dinnersPlanned} of ${nights.length} dinners planned`}>
+      <ol className="mt-4 grid grid-cols-7 gap-0.5 sm:gap-1.5" aria-label={`${dinnersPlanned} of ${nights.length} dinners planned`}>
         {nights.map((night) => (
           <li key={night.date} className="flex flex-col items-center gap-1" aria-hidden="true">
             <span
@@ -58,7 +58,7 @@ export default function WeekCostCard({
         <p className="ticket-row"><span>Open nights</span><span className="ticket-leader" aria-hidden="true" /><span className="ticket-value" style={{ color: 'var(--ink)' }}>{openNights}</span></p>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5rem),1fr))] gap-2">
         <button
           type="button"
           onClick={onBuild}

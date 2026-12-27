@@ -73,7 +73,7 @@ export default function WeekTemplates({ dates = [] }) {
         </p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -81,7 +81,7 @@ export default function WeekTemplates({ dates = [] }) {
           placeholder="Name this week's plan…"
           aria-label="Template name"
           maxLength={40}
-          className="min-w-0 flex-1 rounded-xl border px-3 py-2 text-[0.8125rem] font-semibold outline-none"
+          className="min-w-0 flex-1 basis-24 rounded-xl border px-3 py-2 text-[0.8125rem] font-semibold outline-none"
           style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}
         />
         <button
@@ -99,7 +99,7 @@ export default function WeekTemplates({ dates = [] }) {
           {templates.map((template) => (
             <li key={template.id} className="py-2.5">
               {renaming?.id === template.id ? (
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <input
                     value={renaming.name}
                     onChange={(e) => setRenaming({ id: template.id, name: e.target.value })}
