@@ -38,7 +38,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
               aria-pressed={selected}
               onClick={() => onToggle(recipe.id)}
               disabled={!selected && picked.length >= MAX_STARTER_PICKS}
-              className="press relative flex flex-col overflow-hidden rounded-3xl border text-left transition-colors disabled:opacity-55"
+              className="press relative flex flex-col overflow-hidden rounded-xl border text-left transition-colors disabled:opacity-55"
               style={{
                 background: 'var(--card)',
                 borderColor: selected ? 'var(--accent)' : 'var(--line)',

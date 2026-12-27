@@ -218,7 +218,7 @@ export default function Onboarding() {
           />
         )}
         {step === 2 && entryGoal === 'pantry' && (
-          <div className="rounded-3xl border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+          <div className="rounded-xl border p-5 sm:p-6" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                 <Package size={18} />
@@ -230,7 +230,7 @@ export default function Onboarding() {
                 </p>
               </div>
             </div>
-            <div className="mt-4 rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+            <div className="mt-4 border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>Your next step</p>
               <p className="mt-1 text-[0.9375rem] font-extrabold">Add one cupboard or fridge item</p>
               <p className="mt-1 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>Then plan a meal to see what you can make before you shop.</p>
@@ -249,7 +249,7 @@ export default function Onboarding() {
               onMore={() => setStarterRound((round) => round + 1)}
             />
 
-            <div className="rounded-3xl border p-2.5 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+            <div className="rounded-xl border p-2.5 sm:p-5" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                   <ShoppingCart size={16} />

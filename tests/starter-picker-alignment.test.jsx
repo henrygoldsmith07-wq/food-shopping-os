@@ -13,7 +13,7 @@ describe('onboarding dinner cards line up their action row (taste rule 5)', () =
     const starters = starterOptions({ diets: [] });
     render(<StarterPicker starters={starters} picked={[]} onToggle={() => {}} onMore={() => {}} />);
     const cards = screen.getAllByRole('button', { pressed: false })
-      .filter((el) => el.tagName === 'BUTTON' && el.className.includes('rounded-3xl'));
+      .filter((el) => el.tagName === 'BUTTON' && el.className.includes('rounded-xl'));
     expect(cards.length).toBeGreaterThanOrEqual(2);
     for (const card of cards) {
       expect(card.className).toContain('flex');
