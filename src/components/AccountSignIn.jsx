@@ -204,7 +204,7 @@ export default function OnboardingAccount() {
   if (!status?.enabled || !(providers.google || providers.password)) return null;
 
   return (
-    <details open={status.authenticated || accountOpen} onToggle={(event) => setAccountOpen(event.currentTarget.open)} className="rounded-3xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+    <details open={status.authenticated || accountOpen} onToggle={(event) => setAccountOpen(event.currentTarget.open)} className="rounded-xl border p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
       <summary className="cursor-pointer py-1 text-[0.8125rem] font-bold">
         {status.authenticated ? `Signed in as ${status.user?.email || status.user?.name}` : 'Already use Forq? Sign in (optional)'}
       </summary>
