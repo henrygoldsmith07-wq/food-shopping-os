@@ -140,7 +140,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
 
       <Section className="">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {/* These switch the calendar's range, so they say what they switch.
                 Labelling them "Week"/"Month" alone collides with the nav's own
                 Week tab, and tells a screen-reader user nothing about scope. */}
@@ -160,11 +160,11 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             </Chip>
           </div>
           {/* Arrows keep their tap target; the date label gives way rather than pushing the page sideways. */}
-          <div className="flex min-w-0 items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-1">
             <button
               onClick={() => { setOffset((o) => o - 1); clearRangeStatus(); }}
               aria-label={view === 'week' ? 'Previous week' : 'Previous month'}
-              className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border"
+              className="press flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               <ChevronLeft size={15} />
@@ -172,7 +172,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             <button
               onClick={() => { setOffset(0); clearRangeStatus(); }}
               aria-label={offset ? `Back to this ${view === 'week' ? 'week' : 'month'}` : rangeLabel}
-              className="tap press min-w-0 rounded-full px-3 py-1.5 text-[0.8125rem] font-extrabold"
+              className="tap press min-w-0 rounded-full px-2 py-1.5 text-[0.8125rem] font-extrabold sm:px-3"
               style={{ background: offset ? 'var(--card-2)' : 'transparent', color: offset ? 'var(--ink)' : 'var(--faint)' }}
             >
               {offset ? 'Today' : rangeLabel}
@@ -180,7 +180,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             <button
               onClick={() => { setOffset((o) => o + 1); clearRangeStatus(); }}
               aria-label={view === 'week' ? 'Next week' : 'Next month'}
-              className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border"
+              className="press flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               <ChevronRight size={15} />

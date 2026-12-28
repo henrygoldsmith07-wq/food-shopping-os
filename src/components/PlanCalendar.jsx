@@ -51,8 +51,8 @@ export function WeekGrid({
               ? { borderColor: 'var(--warn, #a55a12)', background: 'color-mix(in srgb, var(--warn, #a55a12) 6%, var(--card))' }
               : isToday ? { borderColor: 'var(--accent)' } : undefined}
           >
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-extrabold text-[0.9375rem]">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
+              <p className="flex flex-wrap items-baseline font-extrabold text-[0.9375rem]">
                 {WEEK_DAYS[i % 7]}
                 <span className="ml-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
                   {dayNumber(date)}
@@ -82,7 +82,7 @@ export function WeekGrid({
                 ) : null;
               })()}
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,3.25rem),1fr))] gap-2">
               {MEAL_SLOTS.map(({ key, label }) => {
                 const recipe = slots[key] ? byId(slots[key]) : null;
                 const target = { date, slot: key };
