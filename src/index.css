@@ -484,14 +484,13 @@ body:has(.demo-walkthrough) .app-main {
  */
 .scroll-x-fade {
   padding-right: 1.5rem;
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent 100%);
   mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent 100%);
 }
 
 /* A fade is decoration; someone who has asked for fewer effects still needs
    to see the edge, and a hard edge is the honest fallback. */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-x-fade { -webkit-mask-image: none; mask-image: none; }
+  .scroll-x-fade { mask-image: none; }
 }
 
 .press { transition: transform var(--motion-press) var(--motion-ease), opacity var(--motion-press) var(--motion-ease); }
