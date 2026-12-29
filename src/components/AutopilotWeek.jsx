@@ -164,11 +164,14 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
 
         <ul
           aria-label="This week at a glance"
-          className="grid grid-cols-3 divide-x rounded-xl border"
-          style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-1.5"
         >
           {facts.map((fact) => (
-            <li key={fact.label} className="px-3 py-2.5" style={{ borderColor: 'var(--line)' }}>
+            <li
+              key={fact.label}
+              className="rounded-xl border px-3 py-2.5"
+              style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
+            >
               <p className="text-[1.75rem] font-black leading-none tracking-tight tabular-nums">{fact.value}</p>
               <p className="mt-1 text-[0.75rem] font-semibold leading-tight" style={{ color: 'var(--muted)' }}>{fact.short}</p>
             </li>
