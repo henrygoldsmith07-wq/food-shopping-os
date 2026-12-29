@@ -3,6 +3,7 @@ import { ArrowRight, Check, Lock, RefreshCw, Sparkles, UtensilsCrossed, X } from
 import { useApp } from '../lib/store.jsx';
 import { byId } from '../data/recipes.js';
 import {
+  autopilotWeekFacts,
   autopilotWeekProposal,
   autopilotWeekSummary,
   applyProposalSwaps,
@@ -78,6 +79,9 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
   }, [app, base, peopleOverride, swaps]);
 
   const summary = autopilotWeekSummary(proposal);
+  const facts = autopilotWeekFacts(proposal);
+  const factLines = new Set(facts.map((fact) => `${fact.prefix || ''}${fact.value} ${fact.label}`));
+  const notes = summary.filter((line) => !factLines.has(line));
   const dates = proposal.model.planDates;
 
   const regenerateMeal = (date) => {
@@ -158,13 +162,28 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
           <h2 className="min-w-0 flex-1 basis-32 text-[1.125rem] font-extrabold tracking-tight">Your week is ready</h2>
         </div>
 
-        <ul className="space-y-1">
-          {summary.map((line) => (
-            <li key={line} className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              · {line}
+        <ul
+          aria-label="This week at a glance"
+          className="grid grid-cols-3 divide-x rounded-xl border"
+          style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
+        >
+          {facts.map((fact) => (
+            <li key={fact.label} className="px-3 py-2.5" style={{ borderColor: 'var(--line)' }}>
+              <p className="text-[1.75rem] font-black leading-none tracking-tight tabular-nums">{fact.value}</p>
+              <p className="mt-1 text-[0.75rem] font-semibold leading-tight" style={{ color: 'var(--muted)' }}>{fact.short}</p>
             </li>
           ))}
         </ul>
+
+        {notes.length > 0 && (
+          <ul className="space-y-1">
+            {notes.map((line) => (
+              <li key={line} className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                · {line}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
           <div className="min-w-0">
