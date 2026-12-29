@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Card } from './ui.jsx';
 import StarterAccount from './AccountSignIn.jsx';
 import OnboardingOutcome from './OnboardingOutcome.jsx';
-import { ENTRY_GOALS } from './onboarding-config.js';
+import { ENTRY_GOALS, HOLDING_BACK } from './onboarding-config.js';
 
 export default function OnboardingWelcomeStep({ name, setName, entryGoal, setEntryGoal, setStep }) {
+  const [blocker, setBlocker] = useState(null);
+  const chosen = HOLDING_BACK.find((item) => item.id === blocker);
   return <>
     <fieldset>
       <legend className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What would you like help with first?</legend>
@@ -15,6 +18,30 @@ export default function OnboardingWelcomeStep({ name, setName, entryGoal, setEnt
           <span className="ml-auto hidden shrink-0 sm:block" style={{ color: entryGoal === id ? 'var(--accent)' : 'var(--line)' }}><CheckCircle2 size={19} strokeWidth={entryGoal === id ? 2.5 : 1.7} /></span>
         </button>
       ))}</div>
+    </fieldset>
+    <fieldset>
+      <legend className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>What gets in the way?</legend>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {HOLDING_BACK.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={blocker === id}
+            onClick={() => setBlocker(blocker === id ? null : id)}
+            className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
+            style={{
+              borderColor: blocker === id ? 'var(--accent)' : 'var(--line)',
+              background: blocker === id ? 'var(--accent-soft)' : 'transparent',
+              color: blocker === id ? 'var(--accent)' : 'var(--muted)',
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {chosen && (
+        <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{chosen.payoff}</p>
+      )}
     </fieldset>
     <OnboardingOutcome goal={entryGoal} />
     <Card className="space-y-3"><label className="block">
