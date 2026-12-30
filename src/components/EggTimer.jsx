@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { EGG_PRESETS, drainedFraction, formatClock, presetFor, yolkSet } from '../lib/egg-timer.js';
+import { useEffect, useSyncExternalStore } from 'react';
+import { EGG_PRESETS, createEggTimerStore, drainedFraction, formatClock, presetFor, yolkSet } from '../lib/egg-timer.js';
 
 const RADIUS = 86;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -29,47 +29,31 @@ function playChime() {
   }
 }
 
+const timer = createEggTimerStore({ onDone: playChime });
+const subscribe = (listener) => timer.subscribe(listener);
+const snapshot = () => timer.getSnapshot();
+
 /**
  * The egg timer is one object: a shell whose ring drains and a yolk that sets
  * as the minutes go. The three presets and the clock are the only controls.
+ * The state lives in a module store, so switching tabs does not stop the egg.
  */
 export default function EggTimer() {
-  const [presetId, setPresetId] = useState('jammy');
+  const state = useSyncExternalStore(subscribe, snapshot, snapshot);
+  const { presetId, running, remaining } = state;
   const preset = presetFor(presetId);
   const total = preset.minutes * 60;
-  const [remaining, setRemaining] = useState(total);
-  const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    setRemaining(total);
-    setRunning(false);
-  }, [total]);
-
-  useEffect(() => {
-    if (!running) return undefined;
-    const id = setInterval(() => setRemaining((value) => Math.max(0, value - 1)), 1000);
-    return () => clearInterval(id);
-  }, [running]);
-
-  useEffect(() => {
-    if (!running || remaining > 0) return;
-    setRunning(false);
-    playChime();
-  }, [remaining, running]);
+    const onVisible = () => timer.reconcile();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
 
   const drained = drainedFraction(remaining, total);
   const set = yolkSet(remaining, total);
   const done = remaining === 0;
   const started = running || drained > 0;
-
-  const toggle = () => {
-    if (done) {
-      setRemaining(total);
-      setRunning(true);
-      return;
-    }
-    setRunning((value) => !value);
-  };
 
   return (
     <section aria-label="Egg timer" className="flex flex-col items-center pt-2">
@@ -109,7 +93,7 @@ export default function EggTimer() {
             key={option.id}
             type="button"
             aria-pressed={presetId === option.id}
-            onClick={() => setPresetId(option.id)}
+            onClick={() => timer.select(option.id)}
             className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
             style={{
               borderColor: presetId === option.id ? 'var(--accent)' : 'var(--line)',
@@ -125,7 +109,7 @@ export default function EggTimer() {
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
-          onClick={toggle}
+          onClick={() => timer.toggle()}
           className="press rounded-xl px-5 py-2.5 text-[0.9375rem] font-extrabold"
           style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
         >
@@ -134,7 +118,7 @@ export default function EggTimer() {
         {started && !done && (
           <button
             type="button"
-            onClick={() => { setRunning(false); setRemaining(total); }}
+            onClick={() => timer.reset()}
             className="press rounded-xl border px-4 py-2.5 text-[0.8125rem] font-extrabold"
             style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
           >
