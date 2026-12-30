@@ -116,7 +116,6 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
   return (
     <div className="pb-6 space-y-6">
       <PlanConflictCard app={app} />
-      {view === 'week' && <><WeekBudgetGuard dates={week} people={effectivePeople} /><ExpiryRescueCard /><BatchCookCard dates={week} /></>}
       {view === 'week' ? (
         <div className="px-5">
           <WeekCostCard
@@ -126,6 +125,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             openNights={openDinnerDates(app.plan, dates, app.day, new Set((app.calendarBusy || []).map((b) => b.date))).length}
             onBuild={() => setBuilding(true)} onAddToList={sendToList} addedToList={addedToList}
             aheadNextWeek={aheadNextWeek} onNextWeek={() => setOffset(1)}
+            plan={app.plan} myRecipes={app.myRecipes}
           />
         </div>
       ) : (
@@ -140,24 +140,28 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
 
       <Section className="">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div className="flex flex-wrap gap-2">
+          <div className="segmented" role="group" aria-label="Calendar range">
             {/* These switch the calendar's range, so they say what they switch.
                 Labelling them "Week"/"Month" alone collides with the nav's own
                 Week tab, and tells a screen-reader user nothing about scope. */}
-            <Chip
-              active={view === 'week'}
+            <button
+              type="button"
+              aria-pressed={view === 'week'}
               aria-label="Show week view"
+              className="press segmented-btn"
               onClick={() => { setView('week'); setOffset(0); clearRangeStatus(); }}
             >
               Week
-            </Chip>
-            <Chip
-              active={view === 'month'}
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === 'month'}
               aria-label="Show month view"
+              className="press segmented-btn"
               onClick={() => { setView('month'); setOffset(0); clearRangeStatus(); }}
             >
               Month
-            </Chip>
+            </button>
           </div>
           {/* Arrows keep their tap target; the date label gives way rather than pushing the page sideways. */}
           <div className="flex min-w-0 flex-wrap items-center gap-1">
@@ -346,6 +350,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
           </div>
         )}
       </Section>
+      {view === 'week' && <><WeekBudgetGuard dates={week} people={effectivePeople} /><ExpiryRescueCard /><BatchCookCard dates={week} /></>}
       <Section className="">
         <button
           onClick={() => setShowGenerator((v) => !v)}

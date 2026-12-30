@@ -3,10 +3,14 @@ import { gbp } from '../lib/utils.js';
 import { listTotals } from '../lib/basket-estimate.js';
 
 /**
- * The list's total, pinned to the top while you scroll a long list (the
- * NeatEat header): what is in the trolley, what is still to get, and how many
- * items are left. "about" appears whenever any row's price is borrowed rather
- * than yours, and unpriced rows are counted, not treated as free.
+ * The list's running total, pinned to the top while you scroll a long list
+ * (the NeatEat header): what is in the trolley, what is still to get, and how
+ * many items are left. "about" appears whenever any row's price is borrowed
+ * rather than yours, and unpriced rows are counted, not treated as free.
+ *
+ * 29 Dec 2026: the left figure is the oversized numeral for the list, the
+ * card is a soft floating pill-card, and the trolley figure wears the screen
+ * accent so what is done stands out from what is left.
  */
 export default function ListTotalBar({ items, evidence }) {
   const totals = listTotals(items, evidence);
@@ -15,13 +19,13 @@ export default function ListTotalBar({ items, evidence }) {
   const partial = totals.unpriced > 0 && !noPrices;
   return (
     <div
-      className="sticky top-0 z-10 -mx-1 mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 backdrop-blur"
-      style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 92%, transparent)' }}
+      className="sticky top-0 z-10 -mx-1 mb-3 flex flex-wrap items-center justify-between gap-3 rounded-3xl border px-4 py-3 backdrop-blur"
+      style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 92%, transparent)', boxShadow: 'var(--shadow-md), var(--edge-top)' }}
       data-testid="list-total-bar"
     >
       <div className="min-w-0">
-        <p className="text-[1.125rem] font-extrabold leading-tight tabular-nums">
-          {noPrices ? 'No prices yet' : `${about}${gbp(totals.total, { always: true })}`}
+        <p className="numeral text-[1.75rem]">
+          {noPrices ? <span className="text-[1.125rem] font-extrabold">No prices yet</span> : `${about}${gbp(totals.total, { always: true })}`}
         </p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
           {totals.left} item{totals.left === 1 ? '' : 's'} left
@@ -36,7 +40,7 @@ export default function ListTotalBar({ items, evidence }) {
           </>
         ) : (
           <>
-            <p className="inline-flex items-center gap-1 text-[0.8125rem] font-extrabold tabular-nums" style={{ color: totals.inTrolley > 0 ? 'var(--good)' : 'var(--muted)' }}>
+            <p className="inline-flex items-center gap-1 text-[1rem] font-extrabold tabular-nums" style={{ color: totals.inTrolley > 0 ? 'var(--screen-accent)' : 'var(--muted)' }}>
               <ShoppingCart size={14} /> {gbp(totals.inTrolley, { always: true })}
             </p>
             <p className="text-[0.75rem] font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>

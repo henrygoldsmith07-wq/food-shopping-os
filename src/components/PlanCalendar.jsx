@@ -52,12 +52,10 @@ export function WeekGrid({
               : isToday ? { borderColor: 'var(--accent)' } : undefined}
           >
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
-              <p className="flex flex-wrap items-baseline font-extrabold text-[0.9375rem]">
-                {WEEK_DAYS[i % 7]}
-                <span className="ml-1.5 text-[0.75rem] font-semibold" style={{ color: 'var(--faint)' }}>
-                  {dayNumber(date)}
-                </span>
-                {isToday && <span className="ml-2 text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>Today</span>}
+              <p className="flex flex-wrap items-baseline gap-x-1.5 font-extrabold">
+                <span className="numeral text-[1.25rem]" style={{ color: isToday ? 'var(--screen-accent)' : 'var(--ink)' }}>{dayNumber(date)}</span>
+                <span className="text-[0.8125rem] font-bold">{WEEK_DAYS[i % 7]}</span>
+                {isToday && <span className="ml-1 text-[0.75rem] font-bold" style={{ color: 'var(--screen-accent)' }}>Today</span>}
                 {isBusy && (
                   <span className="ml-2 text-[0.75rem] font-bold" style={{ color: 'var(--warn, #a55a12)' }} title={off ? 'You marked this evening off' : 'Busy evening from calendar'}>
                     {off ? off.label : 'Busy evening'}
@@ -98,9 +96,11 @@ export function WeekGrid({
                     }}
                     onDragEnd={() => setDragging(null)}
                     {...dropProps(target, onMove, setDragging, dragging)}
-                    className="relative rounded-xl p-2 text-left"
+                    className="relative rounded-xl border p-2 text-left"
                     style={{
-                      background: 'var(--card-2)',
+                      background: 'var(--card)',
+                      borderColor: 'var(--line)',
+                      boxShadow: 'var(--shadow-sm)',
                       outline: armed ? '1.5px dashed var(--accent)' : 'none',
                     }}
                   >
@@ -146,8 +146,9 @@ export function WeekGrid({
                     {...dropProps(target, onMove, setDragging, dragging)}
                     className="press rounded-xl p-2 flex flex-col items-center justify-center gap-1 text-[0.75rem] font-semibold min-h-[60px]"
                     style={{
-                      background: 'var(--card-2)',
+                      background: 'transparent',
                       color: 'var(--faint)',
+                      border: '1.5px dashed var(--line)',
                       outline: moving ? '1.5px dashed var(--accent)' : 'none',
                     }}
                   >

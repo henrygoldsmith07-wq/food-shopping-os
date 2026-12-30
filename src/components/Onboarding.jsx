@@ -14,6 +14,7 @@ import {
 import { byId } from '../data/recipes.js';
 import { MAX_STARTER_PICKS, starterOptions, starterSuitable } from '../lib/starter-recipes.js';
 import { haptic } from '../lib/haptics.js';
+import { askPermission } from '../lib/notify.js';
 import { recordProductEvent } from '../lib/product-analytics.js';
 import { Card, Chip, Toggle } from './ui.jsx';
 import StarterPicker from './StarterPicker.jsx';
@@ -34,6 +35,8 @@ export default function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
   const [entryGoal, setEntryGoal] = useState('plan');
+  const [blocker, setBlocker] = useState(null);
+  const [reminderAsk, setReminderAsk] = useState('');
   const [starterRecipeIds, setStarterRecipeIds] = useState([]);
   const [starterRound, setStarterRound] = useState(0);
   const [showPersonalisation, setShowPersonalisation] = useState(false);
@@ -151,7 +154,6 @@ export default function Onboarding() {
         ? 'Start with your weekly budget — Forq shows what the list costs against it. Skip anything you do not want to share.'
         : 'These details shape portions and suggestions. Skip anything you do not want to share.'
       : goalFinish.note;
-  const ideaCards = starters.options.slice(0, 3);
   const starterRecipes = (entryGoal === 'pantry' ? [] : picked).map(byId).filter(Boolean);
   const firstSession = firstSessionPlan({
     day: app.day,
@@ -173,36 +175,34 @@ export default function Onboarding() {
   }, [step, app, body]);
 
   return (
-    <main className="min-h-screen px-4 py-5 sm:px-6 sm:py-7 lg:px-10">
+    <main className="screen-paprika min-h-screen px-4 py-5 sm:px-6 sm:py-7 lg:px-10">
       <div className="mx-auto grid min-h-[calc(100vh-2.5rem)] w-full max-w-6xl grid-cols-1 gap-5 wrap-anywhere lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] lg:gap-12">
-        <OnboardingShowcase ideaCards={ideaCards} compact={step > 0} />
+        <OnboardingShowcase compact={step > 0} />
         <section className="flex min-w-0 flex-col justify-center py-1 lg:py-6">
           <div
-            className="w-full rounded-3xl border p-2.5 sm:p-7 lg:p-8"
-            style={{ borderColor: 'var(--line)', background: 'color-mix(in srgb, var(--card) 96%, transparent)', boxShadow: '0 28px 90px color-mix(in srgb, var(--ink) 9%, transparent)' }}
+            className="card-anchor w-full rounded-3xl border p-2.5 sm:p-7 lg:p-8"
+            style={{ borderColor: 'var(--line)' }}
           >
-            <div className="mb-7">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Step {step + 1} <span style={{ color: 'var(--faint)' }}>/ 3</span></p>
-                <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{currentStep.label}</p>
-              </div>
-              <div className="grid grid-cols-3 gap-1.5" role="progressbar" aria-label={`Onboarding: step ${step + 1} of 3`} aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
-                {[0, 1, 2].map((index) => (
-                  <span key={index} className="h-1.5 rounded-full transition-colors" style={{ background: index <= step ? 'var(--accent)' : 'var(--line)' }} />
-                ))}
+            <div className="mb-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5" role="progressbar" aria-label={`Onboarding: step ${step + 1} of 3`} aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
+                  {[0, 1, 2].map((index) => (
+                    <span key={index} className="h-2 rounded-full transition-all" style={{ width: index === step ? 28 : 8, background: index <= step ? 'var(--screen-accent)' : 'var(--line)' }} />
+                  ))}
+                </div>
+                <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--screen-accent)' }}>Step {step + 1} <span style={{ color: 'var(--faint)' }}>/ 3</span></p>
               </div>
             </div>
 
-            <header className="mb-6">
-              <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>{currentStep.note}</p>
+            <header className="mb-5">
               {/* h2: the page's one h1 is the product promise in the landing intro. */}
-              <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[clamp(1.125rem,9vw,1.75rem)] font-black leading-tight sm:text-[clamp(1.125rem,9vw,2.25rem)] lg:text-[clamp(1.125rem,5vw,2.25rem)]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
+              <h2 ref={headingRef} tabIndex={-1} className="text-[clamp(1.5rem,8vw,1.75rem)] font-black leading-tight sm:text-[clamp(1.5rem,8vw,2.25rem)] lg:text-[clamp(1.5rem,4.5vw,2.25rem)]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
               <p className="sr-only" role="status">{`Step ${step + 1} of 3`}</p>
-              <p className="mt-2 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
+              <p className="mt-1.5 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
             </header>
 
             <div className="space-y-4">
-        {step === 0 && <OnboardingWelcomeStep name={name} setName={setName} entryGoal={entryGoal} setEntryGoal={setEntryGoal} setStep={setStep} />}
+        {step === 0 && <OnboardingWelcomeStep name={name} setName={setName} entryGoal={entryGoal} setEntryGoal={setEntryGoal} setStep={setStep} blocker={blocker} setBlocker={setBlocker} />}
         {step === 1 && (
           <OnboardingDetailsStep
             entryGoal={entryGoal}
@@ -401,14 +401,41 @@ export default function Onboarding() {
                 </p>
               </Card>
             )}
+            {/* Permissions late (Bevel playbook): after the jar and the picks
+                have shown the value, and never required to start. */}
+            {step === 2 && (
+              <div className="rounded-xl border p-3.5 sm:p-4" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="min-w-0 flex-1 basis-40">
+                    <p className="text-[0.8125rem] font-extrabold">Reminders on this phone</p>
+                    <p className="mt-0.5 text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+                      {reminderAsk || 'One nudge when something needs using up — only while Forq is open. You can turn this on later.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const result = await askPermission();
+                      setReminderAsk(result === 'granted'
+                        ? 'Reminders are on.'
+                        : result === 'denied'
+                          ? 'Notifications are blocked — Forq will show reminders in the app instead.'
+                          : 'No problem — reminders still appear in the app.');
+                    }}
+                    className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.75rem]"
+                  >
+                    Turn on reminders
+                  </button>
+                </div>
+              </div>
+            )}
       </div>
 
-      <div className="mt-7 flex flex-wrap gap-2.5">
+      <div className="mt-6 flex flex-wrap items-center gap-2.5">
         {step > 0 && (
           <button
             onClick={() => setStep(step - 1)}
-            className="press min-h-12 rounded-xl border px-5 py-3.5 text-[0.9375rem] font-extrabold"
-            style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
+            className="press pill-btn pill-btn-soft shrink-0 px-5"
           >
             Back
           </button>
@@ -418,13 +445,12 @@ export default function Onboarding() {
           onClick={() => (step === 2 ? finish() : setStep(step + 1))}
           disabled={step === 2 && youth && !youthConsent}
           aria-describedby={step === 2 ? 'onboarding-next-action' : undefined}
-          className="press flex min-h-12 flex-1 items-center justify-center rounded-xl py-3.5 text-[0.9375rem] font-extrabold disabled:opacity-50"
-          style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: '0 10px 24px color-mix(in srgb, var(--accent) 22%, transparent)' }}
+          className="press pill-btn flex-1 text-[1rem] disabled:opacity-50"
         >
           <span className="inline-flex flex-wrap items-center justify-center gap-2">
             {step === 2 ? (
               <>
-                <Check size={16} strokeWidth={3} />
+                <Check size={17} strokeWidth={3} />
                 <span>Start using Forq</span>
                 <span aria-hidden="true" className="ml-1 rounded-full border px-2 py-1 text-[0.75rem]" style={{ borderColor: 'color-mix(in srgb, var(--on-accent) 36%, transparent)' }}>
                   {goalFinish.actionLabel}

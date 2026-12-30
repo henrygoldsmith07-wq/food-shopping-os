@@ -77,10 +77,7 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-32">
           {screen ? (
-            <>
-              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{screen.eyebrow}</p>
-              <h1 className="text-[1.75rem] font-extrabold tracking-tight leading-tight">{screen.title}</h1>
-            </>
+            <h1 className="text-[1.75rem] font-extrabold tracking-tight leading-tight">{screen.title}</h1>
           ) : (
             <>
               <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate()}</p>

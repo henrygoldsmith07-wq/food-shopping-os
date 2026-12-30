@@ -25,10 +25,11 @@ const files = [...scanRoots.flatMap(jsxFiles), path.join(root, 'src/App.jsx')];
 const texts = files.map((f) => ({ rel: path.relative(root, f), text: fs.readFileSync(f, 'utf8') }));
 
 // Core ramp + the recorded display steps (onboarding hero, week-cost
-// figure). See docs/DESIGN.md "Tokens and lock-in".
+// figure, and the 29 Dec 2026 anchor numerals: 3.5rem / 4.5rem). See
+// docs/DESIGN.md "Tokens and lock-in".
 const ALLOWED_SIZES = new Set([
   '0.75rem', '0.8125rem', '0.9375rem', '1rem', '1.125rem', '1.25rem',
-  '1.375rem', '1.75rem', '2.25rem', '3rem',
+  '1.375rem', '1.75rem', '2.25rem', '3rem', '3.5rem', '4.5rem',
 ]);
 // Radius scale: lg inputs/menus, xl cards/buttons, 3xl sheets/heroes,
 // full pills; `t` is the recorded waiver for bar-chart data ends.

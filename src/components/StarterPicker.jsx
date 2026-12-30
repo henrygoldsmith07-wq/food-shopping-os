@@ -8,11 +8,15 @@
  *
  * Each card says why the recipe is there, and what the filters removed is
  * stated as a count rather than as rows you can tap through.
+ *
+ * 29 Dec 2026: the step opens with the Week Jar filling up (one marble per
+ * pick) and the big numeral; each card is dish-first with a pill to add it.
  */
 import { Check, CheckCircle2, RefreshCw } from 'lucide-react';
 import { MAX_STARTER_PICKS } from '../lib/starter-recipes.js';
 import { FoodArt } from './ui.jsx';
 import { formatCookTime, gbp } from '../lib/utils.js';
+import WeekJar from './WeekJar.jsx';
 
 export default function StarterPicker({ starters, picked, onToggle, onMore }) {
   return (
@@ -20,12 +24,20 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
       <legend className="text-[0.8125rem] font-extrabold tracking-tight">
         Choose your first dinners
       </legend>
-      <div className="flex items-end justify-between gap-3">
-        <span className="shrink-0 text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
-          {picked.length} of {MAX_STARTER_PICKS} selected
-        </span>
+      <div className="card card-anchor mt-2.5 flex items-center gap-3 !p-4">
+        <WeekJar filled={picked.length} total={MAX_STARTER_PICKS} size={64} label={`${picked.length} of ${MAX_STARTER_PICKS} dinners picked`} />
+        <div className="min-w-0 flex-1">
+          <p className="numeral text-[2.25rem]" style={{ color: 'var(--screen-accent)' }}>
+            {picked.length}<span className="text-[1.125rem] font-extrabold" style={{ color: 'var(--ink-3)' }}>/{MAX_STARTER_PICKS}</span>
+          </p>
+          <p className="text-[0.8125rem] font-extrabold leading-tight">dinners picked</p>
+          <p className="mt-0.5 text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
+            Each pick fills a marble and lands in your week.
+          </p>
+        </div>
+        <span className="sr-only">{picked.length} of {MAX_STARTER_PICKS} selected</span>
       </div>
-      <p className="mt-1 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>
+      <p className="mt-2 text-[0.75rem] font-medium" style={{ color: 'var(--muted)' }}>
         Start small. Each pick becomes a planned dinner and helps build your first list.
       </p>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
@@ -41,18 +53,18 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
               className="press relative flex flex-col overflow-hidden rounded-xl border text-left transition-colors disabled:opacity-55"
               style={{
                 background: 'var(--card)',
-                borderColor: selected ? 'var(--accent)' : 'var(--line)',
-                boxShadow: selected ? '0 0 0 1px var(--accent), 0 12px 30px color-mix(in srgb, var(--accent) 10%, transparent)' : '0 4px 18px color-mix(in srgb, var(--ink) 4%, transparent)',
+                borderColor: selected ? 'var(--screen-accent)' : 'var(--line)',
+                boxShadow: selected ? '0 0 0 1px var(--screen-accent), 0 14px 30px -16px color-mix(in srgb, var(--screen-accent) 65%, transparent)' : 'var(--shadow-sm)',
               }}
             >
               <span className="relative block">
-                <FoodArt recipe={recipe} className="h-28 w-full sm:h-32" px={30} />
-                <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full border" style={{ background: selected ? 'var(--accent)' : 'color-mix(in srgb, var(--card) 92%, transparent)', borderColor: selected ? 'var(--accent)' : 'var(--line)', color: selected ? 'var(--on-accent)' : 'var(--muted)' }}>
+                <FoodArt recipe={recipe} className="h-24 w-full" px={28} />
+                <span className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full border" style={{ background: selected ? 'var(--screen-accent)' : 'color-mix(in srgb, var(--card) 92%, transparent)', borderColor: selected ? 'var(--screen-accent)' : 'var(--line)', color: selected ? 'var(--on-accent)' : 'var(--muted)' }}>
                   {selected ? <Check size={15} strokeWidth={3} /> : <span className="h-2 w-2 rounded-full" style={{ background: 'var(--line)' }} />}
                 </span>
               </span>
               <span className="flex flex-1 flex-col p-3">
-                <span className="block min-h-[2.2rem] text-[0.8125rem] font-extrabold leading-tight hyphens-auto">{recipe.name}</span>
+                <span className="block min-h-[2.2rem] text-[0.9375rem] font-extrabold leading-tight hyphens-auto">{recipe.name}</span>
                 <span className="mt-1 block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
                   {formatCookTime(recipe.time)} · {gbp(recipe.costPerServing, { always: true })}/<wbr />serving
                 </span>
@@ -65,8 +77,13 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
                     </span>
                   ))}
                 </span>
-                <span className="mt-auto pt-2">
-                  <span className="flex min-h-8 items-center gap-1.5 border-t pt-2 text-[0.75rem] font-extrabold" style={{ borderColor: 'var(--line)', color: selected ? 'var(--accent)' : 'var(--muted)' }}>
+                <span className="mt-auto pt-2.5">
+                  <span
+                    className="flex min-h-9 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[0.75rem] font-extrabold"
+                    style={selected
+                      ? { background: 'var(--screen-accent)', color: 'var(--on-accent)' }
+                      : { background: 'var(--surface-2)', color: 'var(--ink-2)' }}
+                  >
                     {selected ? (
                       <><CheckCircle2 size={13} /><span aria-hidden="true">In your week</span><span className="sr-only">Selected</span></>
                     ) : (
@@ -85,8 +102,7 @@ export default function StarterPicker({ starters, picked, onToggle, onMore }) {
         <button
           type="button"
           onClick={onMore}
-          className="press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-          style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
+          className="press pill-btn pill-btn-soft mt-3 w-full !min-h-0 !py-2.5 text-[0.8125rem]"
         >
           <RefreshCw size={14} /> Show me different choices
         </button>

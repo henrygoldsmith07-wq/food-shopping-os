@@ -24,6 +24,7 @@ import PantryShare from './PantryShare.jsx';
 import PantryEmptyState from './PantryEmptyState.jsx';
 import PantryIntelligenceCard from './PantryIntelligenceCard.jsx';
 import UndoNotice from './UndoNotice.jsx';
+import WeekJar from './WeekJar.jsx';
 
 export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan, onNotice }) {
   const app = useApp();
@@ -143,71 +144,74 @@ export default function PantryView({ quickAddKey = 0, initialQuery = '', onPlan,
   }
 
   return (
-    <div className="px-5 pb-8 space-y-5">
+    <div className="screen-clay px-5 pb-8 space-y-5">
       <UndoNotice
         key={removed?.at || 'idle'}
         message={removed ? `${removed.name} removed from your pantry.` : ''}
         onUndo={removed ? undoRemove : null}
         onDismiss={() => setRemoved(null)}
       />
-      {/* Receipt-ticket rows (docs/DESIGN.md): the pantry position worked
-          out like a receipt instead of three boxed KPI cards. */}
-      <Card className="!p-3 space-y-1.5">
-        {[
-          [gbp(pantryValue(app.pantry), { always: true }), 'pantry value'],
-          [app.pantry.length, 'items tracked'],
-          [expiring.length, 'use soon'],
-        ].map(([v, label]) => (
-          <p key={label} className="ticket-row text-[0.9375rem] font-bold">
-            <span>{label}</span>
-            <span className="ticket-leader" aria-hidden="true" />
-            <span className="ticket-value font-extrabold">{v}</span>
-          </p>
-        ))}
+      {/* The pantry jar: one marble per item tracked (up to seven on show),
+          the count as the oversized numeral, and the receipt-ticket rows for
+          value and use-soon underneath (docs/DESIGN.md, 29 Dec 2026). */}
+      <Card className="card-anchor !p-5">
+        <div className="flex items-center gap-4">
+          <WeekJar
+            filled={Math.min(7, app.pantry.length)}
+            total={7}
+            size={92}
+            label={`${app.pantry.length} item${app.pantry.length === 1 ? '' : 's'} tracked in your pantry`}
+          />
+          <div className="min-w-0 flex-1">
+            <p className="numeral text-[3.5rem]" style={{ color: 'var(--screen-accent)' }}>{app.pantry.length}</p>
+            <p className="text-[0.9375rem] font-extrabold leading-tight">items tracked</p>
+            <p className="mt-0.5 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+              {expiring.length ? `${expiring.length} to use soon` : empty ? 'Add what you already own' : 'Nothing needs using first'}
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--line)' }}>
+          {[
+            [gbp(pantryValue(app.pantry), { always: true }), 'pantry value'],
+            [expiring.length, 'use soon'],
+          ].map(([v, label]) => (
+            <p key={label} className="ticket-row text-[0.8125rem] font-bold">
+              <span>{label}</span>
+              <span className="ticket-leader" aria-hidden="true" />
+              <span className="ticket-value font-extrabold">{v}</span>
+            </p>
+          ))}
+        </div>
       </Card>
 
       {!empty && <PantryIntelligenceCard onPlanItem={onPlan} />}
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={() => { setAdding((v) => !v); setCapturing(false); setScanning(false); setStocking(false); }}
-          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
-          style={adding ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
+          className={`press pill-btn !min-h-0 !px-4 !py-2.5 text-[0.8125rem] ${adding ? 'pill-btn-soft' : ''}`}
         >
-          <span className="inline-flex items-center gap-1.5">
-            {adding ? <><X size={14} /> Close</> : <><Plus size={15} /> Add an item</>}
-          </span>
+          {adding ? <><X size={14} /> Close</> : <><Plus size={15} /> Add an item</>}
         </button>
         <button
           onClick={() => { setCapturing((v) => !v); setAdding(false); setScanning(false); setStocking(false); }}
-          className="press rounded-xl border py-3 text-[0.9375rem] font-extrabold"
-          style={capturing ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
+          className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
         >
-          <span className="inline-flex items-center gap-1.5">
-            {capturing ? <><X size={14} /> Close</> : <><Camera size={15} /> Add by photo</>}
-          </span>
+          {capturing ? <><X size={14} /> Close</> : <><Camera size={15} /> Add by photo</>}
+        </button>
+        <button
+          onClick={() => { setScanning((v) => !v); setAdding(false); setCapturing(false); setStocking(false); }}
+          className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+        >
+          {scanning ? <><X size={14} /> Close</> : <><ScanLine size={14} /> Scan a barcode in</>}
+        </button>
+        <button
+          onClick={() => { setStocking((v) => !v); setAdding(false); setCapturing(false); setScanning(false); }}
+          className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+        >
+          {stocking ? <><X size={14} /> Close</> : <><Sparkles size={14} /> What’s in my kitchen</>}
         </button>
       </div>
-      <button
-        onClick={() => { setScanning((v) => !v); setAdding(false); setCapturing(false); setStocking(false); }}
-        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-        style={scanning ? { borderColor: 'var(--line)' } : { borderColor: 'var(--line)', color: 'var(--muted)' }}
-      >
-        <span className="inline-flex items-center gap-1.5">
-          {scanning ? <><X size={14} /> Close</> : <><ScanLine size={14} /> Scan a barcode in</>}
-        </span>
-      </button>
-      <button
-        onClick={() => { setStocking((v) => !v); setAdding(false); setCapturing(false); setScanning(false); }}
-        className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-        style={stocking
-          ? { borderColor: 'var(--line)', color: 'var(--muted)' }
-          : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
-      >
-        <span className="inline-flex items-center gap-1.5">
-          {stocking ? <><X size={14} /> Close</> : <><Sparkles size={14} /> What’s in my kitchen</>}
-        </span>
-      </button>
       {stocking && <Card className="!px-0"><KitchenInventory onDone={() => setStocking(false)} /></Card>}
       {adding && <PantryAddForm />}
       {capturing && <PantryCapture onDone={() => setCapturing(false)} />}

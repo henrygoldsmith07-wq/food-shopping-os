@@ -33,6 +33,7 @@ import UseFirstStrip from './UseFirstStrip.jsx';
 import WasteReportCard from './WasteReportCard.jsx';
 import OutcomeDashboard from './OutcomeDashboard.jsx';
 import WeekRecoveryPreview from './WeekRecoveryPreview.jsx';
+import WeekAnchor from './WeekAnchor.jsx';
 
 
 export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, goLog, onOpenWeekLoop }) {
@@ -205,6 +206,9 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
           wins over a split chunk nobody's first paint can feel. */}
       <AdoptionCard goTab={goTab} />
 
+      {/* 0.5 — The week at a glance: the Week Jar and the one big number. */}
+      <WeekAnchor app={app} goTab={goTab} />
+
       {/* 1 — One next action. The ranking lives in lib/next-action.js so a
           screen can add urgency without adding a card; the cards it can name
           are all still further down this page. When the week has no plan, the
@@ -230,7 +234,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
               {!planLed ? 'Tonight — from what you have' : planState.mode === 'cooked' ? 'Tonight — done' : 'Tonight — on your plan'}
             </p>
             {tonightExplanation && planState.mode !== 'cooked' && (
-              <span className="text-[0.75rem] font-bold" style={{ color: 'var(--accent)' }}>
+              <span className="text-[0.75rem] font-extrabold" style={{ color: 'var(--screen-accent)' }}>
                 {tonightExplanation.coverage.pct}% in your kitchen
               </span>
             )}
@@ -244,9 +248,9 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                 className="press flex flex-wrap items-center gap-3 px-3 sm:px-4 pb-3 pt-1 cursor-pointer"
                 aria-label={planState.mode === 'cooked' && planLed ? `Open ${tonightRecipe.name}` : `Cook ${tonightRecipe.name} tonight`}
               >
-                <FoodArt recipe={tonightRecipe} className="h-[56px] w-[56px] rounded-xl shrink-0" px={26} />
+                <FoodArt recipe={tonightRecipe} className="h-16 w-16 rounded-xl shrink-0" px={28} />
                 <div className="min-w-0 flex-1 basis-32">
-                  <p className="font-extrabold text-[0.9375rem] truncate">{tonightRecipe.name}</p>
+                  <p className="font-extrabold text-[1.125rem] leading-snug [overflow-wrap:anywhere]">{tonightRecipe.name}</p>
                   <p className="text-[0.75rem] font-semibold truncate" style={{ color: 'var(--muted)' }}>
                     {tonightRecipe.cuisine} · {formatCookTime(tonightRecipe.time)} · {gbp(tonightRecipe.costPerServing, { always: true })}/serving
                   </p>
@@ -296,7 +300,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                     <button
                       type="button"
                       onClick={() => acceptTonight(planLed ? { recipe: planState.recipe, confidence: 'high' } : tonight)}
-                      className="press flex-1 basis-28 rounded-xl px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-full px-4 py-3 text-[0.8125rem] font-extrabold"
                       // One bright action per screen: while the lead card
                       // above carries a filled action, Tonight stays outlined.
                       style={(leading?.cta || leading?.id === 'plan-week')
@@ -318,7 +322,7 @@ export default function HomeTab({ openRecipe, openPantry, openGuidance, goTab, g
                           dismissTonight(tonight);
                         }
                       }}
-                      className="press flex-1 basis-28 rounded-xl border px-3 py-2.5 text-[0.8125rem] font-extrabold"
+                      className="press flex-1 basis-28 rounded-full border px-4 py-3 text-[0.8125rem] font-extrabold"
                       style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
                     >
                       Not tonight

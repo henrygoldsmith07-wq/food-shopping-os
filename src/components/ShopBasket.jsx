@@ -19,19 +19,21 @@ const estimateLine = (basket, estimate) => {
     observed && `${observed} community`,
     typical && `${typical} typical`,
   ].filter(Boolean).join(', ');
-  const borrowed = `about ${gbp(estimate.estimated, { always: true })} for ${estimate.estimatedCount} item${estimate.estimatedCount === 1 ? '' : 's'} at ${parts} price${estimate.estimatedCount === 1 ? '' : 's'}`;
+  const count = `${estimate.estimatedCount} item${estimate.estimatedCount === 1 ? '' : 's'}`;
   return basket.projected > 0
-    ? `${gbp(basket.projected, { always: true })} from your prices + ${borrowed}.`
-    : `Estimated: ${borrowed}. Type a price or read a receipt to replace it.`;
+    ? `${gbp(basket.projected, { always: true })} from your prices + ${gbp(estimate.estimated, { always: true })} estimated for ${count} at ${parts} price${estimate.estimatedCount === 1 ? '' : 's'}.`
+    : `${count} at ${parts} price${estimate.estimatedCount === 1 ? '' : 's'}. Type a price or read a receipt to replace it.`;
 };
 
 /**
  * What this shop is going to cost, and what that does to the budget.
  *
- * Two numbers, and they mean different things: before a shop starts it is an
- * estimate built only from prices you have recorded, so unpriced items are
- * counted as unpriced rather than as free. Once you are walking round it
- * becomes the running total of what you have actually ticked off.
+ * The list's visual anchor (29 Dec 2026): one oversized numeral for the
+ * basket, the provenance line underneath, the budget meter, and the pantry
+ * check as a pill. Before a shop starts the figure is an estimate built only
+ * from prices you have recorded, so unpriced items are counted as unpriced
+ * rather than as free. Once you are walking round it becomes the running
+ * total of what you have actually ticked off.
  */
 export default function ShopBasket({
   app, insights, basket, ticked, visibleList, shoppingMode, shoppingSession, isOnline, setSheet, onOpenPantry,
@@ -57,6 +59,7 @@ export default function ShopBasket({
   const unpricedLeft = estimated ? estimated.unknownCount : basket.unpriced;
   const lastShop = app.shops?.at(-1);
   const lastShopItems = lastShop?.items?.length || 0;
+  const listCount = visibleList.length;
 
   return (
     <Section className="">
@@ -81,25 +84,25 @@ export default function ShopBasket({
           </button>
         </Card>
       )}
-      <Card>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+      <Card className="card-anchor !p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--screen-accent)' }}>
               {shoppingMode ? 'Running total' : 'Estimated basket'}
             </p>
-            <p className="text-[1.375rem] font-extrabold">
+            <p className="numeral mt-1 text-[3.5rem]">
               {/* Keyed on the value, so a changed total animates in
                   instead of silently swapping under your eyes. */}
               <span key={shoppingMode ? checkedTotal : projected} className="count-up inline-block">
-                {!shoppingMode && about && 'about '}{gbp(shoppingMode ? checkedTotal : projected, { always: true })}
+                {gbp(shoppingMode ? checkedTotal : projected, { always: true })}
               </span>
-              {shoppingMode && (
-                <span className="text-[0.8125rem] font-semibold ml-1.5" style={{ color: 'var(--muted)' }}>
-                  of {about && 'about '}{gbp(projected, { always: true })}
-                </span>
-              )}
             </p>
-            {!shoppingMode && <p className="mt-1 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <p className="mt-1 text-[0.8125rem] font-bold" style={{ color: 'var(--muted)' }}>
+              {shoppingMode
+                ? <>of {about && 'about '}{gbp(projected, { always: true })} estimated</>
+                : <>{listCount} item{listCount === 1 ? '' : 's'} · {ticked} in the trolley</>}
+            </p>
+            {!shoppingMode && <p className="mt-1 text-[0.75rem] font-semibold leading-snug" style={{ color: 'var(--muted)' }}>
               {estimated ? estimateLine(basket, estimated)
                 : fromRecipes ? 'Rough estimate from this week’s recipes — a receipt replaces it with what you paid.'
                   : 'Estimate from your receipts (“you paid this”) — not live prices.'}
@@ -109,43 +112,44 @@ export default function ShopBasket({
                 {gbp(basket.total, { always: true })} less {gbp(basket.saved, { always: true })} of your offers
               </p>
             )}
-        {unpricedLeft > 0 && !shoppingMode && (
-          <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-            {unpricedLeft} item{unpricedLeft === 1 ? '' : 's'} with no price yet{about ? '.' : ' — the total is only what you’ve typed in.'}
-          </p>
-        )}
-        {onOpenPantry && app.pantry.length > 0 && !shoppingMode && (
-          <button
-            type="button"
-            onClick={onOpenPantry}
-            className="press mt-3 inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[0.75rem] font-extrabold"
-            style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
-          >
-            <Package size={13} /> Check pantry before buying <span className="font-semibold">· {app.pantry.length} items</span>
-          </button>
-        )}
+            {unpricedLeft > 0 && !shoppingMode && (
+              <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                {unpricedLeft} item{unpricedLeft === 1 ? '' : 's'} with no price yet{about ? '.' : ' — the total is only what you’ve typed in.'}
+              </p>
+            )}
           </div>
           {/* Starting a shop is the primary action at the bottom of the
               screen now; only the way out of it belongs up here. */}
           {shoppingMode && (
             <button
               onClick={() => shoppingSession.stop()}
-              className="press rounded-xl px-4 py-3 text-[0.8125rem] font-extrabold shrink-0"
-              style={{ background: 'var(--card-2)', color: 'var(--ink)' }}
+              className="press pill-btn pill-btn-soft shrink-0 !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
             >
               <span className="inline-flex items-center gap-1.5"><X size={14} /> Exit mode</span>
             </button>
           )}
         </div>
 
+        {onOpenPantry && app.pantry.length > 0 && !shoppingMode && (
+          <button
+            type="button"
+            onClick={onOpenPantry}
+            className="press pill-btn pill-btn-quiet mt-3 !min-h-0 !whitespace-nowrap !px-3.5 !py-2 text-[0.75rem]"
+          >
+            <Package size={14} className="shrink-0" /> Check pantry before buying <span className="font-semibold" style={{ color: 'var(--muted)' }}>· {app.pantry.length}</span>
+          </button>
+        )}
+
         {app.weeklyBudget > 0 ? (
-          <div className="mt-3">
+          <div className="mt-4">
             <Meter
               value={basket.spent + (shoppingMode ? checkedTotal : basket.projected)}
               max={app.weeklyBudget}
-              color={basket.over ? 'var(--warn)' : 'var(--accent)'}
+              color={basket.over ? 'var(--warn)' : 'var(--screen-accent)'}
+              height={8}
+              label="Weekly budget spent"
             />
-            <div className="mt-1.5 flex items-center justify-between text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+            <div className="mt-2 flex items-center justify-between text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
               <span>{gbp(basket.spent, { always: true })} spent this week</span>
               <span className="inline-flex items-center gap-1" style={basket.over ? { color: 'var(--warn)', fontWeight: 700 } : {}}>
                 {basket.over && <TriangleAlert size={12} />}
@@ -158,8 +162,7 @@ export default function ShopBasket({
               <div className="mt-2 rounded-xl border p-2.5 space-y-2" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
                 <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--warn)' }}>
                   <span className="font-extrabold">What you can afford now:</span> the cheapest{' '}
-                  {cap.fitCount} priced item{cap.fitCount === 1 ? '' : 's'} ({gbp(cap.fitsCost, { always: true })})
-                  {' '}fit your {gbp(cap.headroom, { always: true })} headroom
+                  {cap.fitCount} priced item{cap.fitCount === 1 ? '' : 's'} ({gbp(cap.fitsCost, { always: true })}) fit your {gbp(cap.headroom, { always: true })} headroom
                   {cap.outsideCount > 0
                     ? ` — ${cap.outsideCount} priced item${cap.outsideCount === 1 ? '' : 's'} (${gbp(cap.outsideCost, { always: true })}) sit past it`
                     : ''}
@@ -170,7 +173,7 @@ export default function ShopBasket({
                     type="button"
                     onClick={onReRank}
                     aria-label={reRanked ? 'Back to my order' : 'Rank by what I can afford'}
-                    className="press rounded-xl px-3 py-2 text-[0.75rem] font-extrabold"
+                    className="press rounded-full px-3 py-2 text-[0.75rem] font-extrabold"
                     style={reRanked ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : { background: 'var(--accent)', color: 'var(--on-accent)' }}
                   >
                     {reRanked ? 'Back to my order' : 'Rank by what I can afford'}
@@ -180,7 +183,7 @@ export default function ShopBasket({
             )}
           </div>
         ) : (
-          <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+          <p className="mt-3 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
             Set a weekly budget in your profile to see headroom here.
           </p>
         )}
@@ -237,12 +240,9 @@ export default function ShopBasket({
         {ticked > 0 && (
           <button
             onClick={() => setSheet('finish')}
-            className="press mt-3 w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-            style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+            className="press pill-btn mt-4 w-full"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <Receipt size={14} /> Finish shop · {ticked} item{ticked === 1 ? '' : 's'}
-            </span>
+            <Receipt size={15} /> Finish shop · {ticked} item{ticked === 1 ? '' : 's'}
           </button>
         )}
       </Card>
