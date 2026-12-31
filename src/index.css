@@ -1057,3 +1057,9 @@ body:has(.demo-walkthrough) .app-main {
   color: var(--screen-accent, var(--accent));
   transform: rotate(-1.5deg);
 }
+
+/* 320px / 200% text: the anchor numerals scale with the viewport so the
+   anchor rows reflow instead of pushing the page sideways. */
+.card-anchor .numeral,
+.receipt .numeral { font-size: min(3.5rem, 17vw); }
+.receipt-line-wrap span { overflow-wrap: anywhere; }

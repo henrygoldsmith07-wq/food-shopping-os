@@ -30,7 +30,7 @@ export default function WeekAnchor({ app, goTab }) {
 
   return (
     <section className="px-5" aria-label="This week at a glance">
-      <div className="card card-anchor flex items-center gap-4 p-4 sm:gap-5 sm:p-5">
+      <div className="card card-anchor flex flex-wrap items-center gap-4 p-4 sm:gap-5 sm:p-5">
         <WeekJar filled={planned} total={total} size={104} />
         <div className="min-w-0 flex-1">
           <p className="numeral text-[3.5rem]" style={{ color: 'var(--screen-accent)' }}>
