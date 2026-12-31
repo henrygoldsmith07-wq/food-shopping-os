@@ -229,18 +229,23 @@ export function autopilotWeekProposal(app = {}, { seed = 0, emphasis = null } = 
  *
  * @param {ReturnType<typeof autopilotWeekProposal>} proposal
  */
-export function autopilotWeekSummary(proposal) {
-  const lines = [];
+export function autopilotWeekFacts(proposal) {
+  const facts = [];
   const meals = proposal.stats.meals;
-  if (meals) lines.push(`${meals} dinner${meals === 1 ? '' : 's'} planned`);
+  if (meals) facts.push({ value: String(meals), label: meals === 1 ? 'dinner planned' : 'dinners planned', short: meals === 1 ? 'dinner' : 'dinners' });
+  facts.push({ prefix: 'about ', value: `£${(proposal.plannedCost || 0).toFixed(0)}`, label: 'of food', short: 'on food' });
+  facts.push({ value: String(proposal.itemCount), label: proposal.itemCount === 1 ? 'item to buy' : 'items to buy', short: proposal.itemCount === 1 ? 'item' : 'items' });
+  return facts;
+}
+
+export function autopilotWeekSummary(proposal) {
+  const lines = autopilotWeekFacts(proposal).map((fact) => `${fact.prefix || ''}${fact.value} ${fact.label}`);
   if (proposal.rescuedExpiring > 0) {
     lines.push(`${proposal.rescuedExpiring} ingredient${proposal.rescuedExpiring === 1 ? '' : 's'} rescued before expiry`);
   }
   if (proposal.leftoverMeals > 0) {
     lines.push(`${proposal.leftoverMeals} meal${proposal.leftoverMeals === 1 ? '' : 's'} covered by leftovers`);
   }
-  lines.push(`about £${(proposal.plannedCost || 0).toFixed(0)} of food`);
-  lines.push(`${proposal.itemCount} item${proposal.itemCount === 1 ? '' : 's'} to buy`);
   if (proposal.coverage.coveredByPantry > 0) {
     lines.push(`${proposal.coverage.coveredByPantry} ingredient${proposal.coverage.coveredByPantry === 1 ? '' : 's'} already in your kitchen`);
   }
