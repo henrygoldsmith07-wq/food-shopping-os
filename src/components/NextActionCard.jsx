@@ -45,16 +45,16 @@ export default function NextActionCard({ action, onRun }) {
       <Card>
         <div className="flex items-start gap-3">
           <span
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: 'var(--accent-soft)' }}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+            style={{ background: 'var(--accent-soft)', color: 'var(--screen-accent)' }}
           >
-            {(() => { const Icon = ACTION_ICON[action.id] || UtensilsCrossed; return <Icon size={18} strokeWidth={1.8} aria-hidden="true" />; })()}
+            {(() => { const Icon = ACTION_ICON[action.id] || UtensilsCrossed; return <Icon size={19} strokeWidth={2} aria-hidden="true" />; })()}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+            <p className="text-[0.75rem] font-bold" style={{ color: 'var(--screen-accent)' }}>
               Next
             </p>
-            <p className="mt-0.5 text-[0.9375rem] font-extrabold">{action.title}</p>
+            <p className="mt-0.5 text-[1.125rem] font-extrabold leading-snug">{action.title}</p>
             {action.detail && (
               <p className="mt-1 text-[0.8125rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
                 {action.detail}
@@ -64,8 +64,7 @@ export default function NextActionCard({ action, onRun }) {
               <button
                 type="button"
                 onClick={onRun}
-                className="press mt-2.5 rounded-xl px-4 py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+                className="press pill-btn mt-3"
               >
                 {action.cta}
               </button>

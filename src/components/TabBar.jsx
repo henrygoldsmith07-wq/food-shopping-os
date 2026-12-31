@@ -40,7 +40,7 @@ export default function TabBar({ tabs, active, onNavigate, children }) {
               // again, for anyone who can't see the difference.
               style={{ color: current ? 'var(--accent)' : 'var(--muted)' }}
             >
-              <Icon size={21} strokeWidth={current ? 2.4 : 1.8} aria-hidden="true" />
+              <span className="nav-icon"><Icon size={20} strokeWidth={current ? 2.4 : 1.8} aria-hidden="true" /></span>
               <span className={cx('app-nav-label', current ? 'font-extrabold' : 'font-semibold')}>{label}</span>
             </button>
           );

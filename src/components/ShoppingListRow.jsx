@@ -79,18 +79,18 @@ export default function ShoppingListRow({ item, insight = {}, onAisle, onStore, 
         setDragging(null);
       }}
     >
-      <div className={largeTouch ? 'p-5' : 'p-3'} style={{ borderColor: 'var(--line)' }}>
-      <div className="flex items-start gap-2.5">
+      <div className={largeTouch ? 'p-5' : 'p-3.5'} style={{ borderColor: 'var(--line)', background: item.checked ? 'color-mix(in srgb, var(--screen-accent) 5%, transparent)' : undefined }}>
+      <div className="flex items-start gap-3">
         <button
           onClick={toggle}
           aria-label={`Tick ${item.name}`}
           aria-pressed={item.checked}
-          className={cx('tap press flex items-center justify-center rounded-full border-2 shrink-0', largeTouch ? 'h-10 w-10' : 'h-6 w-6')}
+          className={cx('tap press flex items-center justify-center rounded-full border-2 shrink-0', largeTouch ? 'h-10 w-10' : 'h-7 w-7')}
           style={item.checked
-            ? { background: 'var(--accent)', borderColor: 'var(--accent)', color: 'var(--on-accent)' }
-            : { borderColor: 'var(--line)', color: 'transparent' }}
+            ? { background: 'var(--screen-accent)', borderColor: 'var(--screen-accent)', color: 'var(--on-accent)', boxShadow: '0 6px 14px -6px color-mix(in srgb, var(--screen-accent) 75%, transparent)' }
+            : { borderColor: 'color-mix(in srgb, var(--ink) 22%, var(--line))', background: 'var(--card)', color: 'transparent' }}
         >
-          {item.checked && <Check className="check-in" size={13} strokeWidth={3} />}
+          {item.checked && <Check className="check-in" size={15} strokeWidth={3.2} />}
         </button>
         <button onClick={() => setMoving((v) => !v)} aria-label={`Move ${item.name} to another aisle`} className="press shrink-0">
           <Glyph e={item.emoji} name={item.name} size={20} style={{ color: 'var(--muted)' }} />

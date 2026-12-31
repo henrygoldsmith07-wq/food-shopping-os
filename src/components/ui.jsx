@@ -259,8 +259,7 @@ export const Empty = ({ Icon, title, children, action, onAction, note }) => (
     {action && onAction && (
       <button
         onClick={onAction}
-        className="press mt-3.5 rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold"
-        style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+        className="press pill-btn mt-4"
       >
         {action}
       </button>
@@ -398,10 +397,10 @@ export const Stepper = ({ value, onChange, min = 1, max = 12, label = 'value' })
   // shrink-0 is deliberate — a stepper whose buttons squash is unusable — but
   // it must be allowed to sit on its own line, so the parent row wraps it
   // rather than letting the pair push the page sideways at large text sizes.
-  <div className="inline-flex shrink-0 items-center gap-1 rounded-full border px-1 py-1 sm:gap-3 sm:px-2" style={{ borderColor: 'var(--line)', background: 'var(--card)' }}>
-    <button className="tap press h-[24px] w-[24px] rounded-full text-[0.75rem] font-bold sm:h-7 sm:w-7 sm:text-[1rem]" style={{ background: 'var(--card-2)' }} onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Decrease ${label}`}>−</button>
-    <span aria-live="polite" aria-atomic="true" className="min-w-3 text-center font-extrabold text-[0.9375rem] sm:min-w-5">{value}</span>
-    <button className="tap press h-[24px] w-[24px] rounded-full text-[0.75rem] font-bold sm:h-7 sm:w-7 sm:text-[1rem]" style={{ background: 'var(--accent-soft)', color: 'var(--accent-deep)' }} onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Increase ${label}`}>+</button>
+  <div className="inline-flex shrink-0 items-center gap-2 rounded-full border px-1.5 py-1.5 sm:gap-3 sm:px-2" style={{ borderColor: 'var(--line)', background: 'var(--card)', boxShadow: 'var(--shadow-sm)' }}>
+    <button className="tap press grid h-9 w-9 place-items-center rounded-full text-[1rem] font-bold" style={{ background: 'var(--card-2)' }} onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Decrease ${label}`}>−</button>
+    <span aria-live="polite" aria-atomic="true" className="numeral min-w-5 text-center text-[1.375rem] sm:min-w-7">{value}</span>
+    <button className="tap press grid h-9 w-9 place-items-center rounded-full text-[1rem] font-bold" style={{ background: 'var(--screen-accent)', color: 'var(--on-accent)' }} onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Increase ${label}`}>+</button>
   </div>
 );
 

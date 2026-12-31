@@ -60,10 +60,10 @@ export default async function PricingPage() {
   await headers();
   return (
     <main
-      className="mx-auto min-h-screen max-w-3xl px-4 py-10 wrap-anywhere sm:px-5"
+      className="screen-basil mx-auto min-h-screen max-w-3xl px-4 py-10 wrap-anywhere sm:px-5"
       style={{ background: 'var(--bg)', color: 'var(--ink)' }}
     >
-      <h1 className="text-4xl font-black tracking-tight">Free to plan your week.</h1>
+      <h1 className="text-[clamp(1.75rem,9vw,2.25rem)] font-black tracking-tight">Free to plan your week.</h1>
       <p className="mt-4 max-w-2xl text-lg font-extrabold leading-snug">
         No account, no card, no trial. Every part of the loop works on this device for nothing.
       </p>
@@ -73,12 +73,12 @@ export default async function PricingPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <section
-          className="flex flex-col rounded-xl border p-3 text-left sm:p-5"
-          style={{ borderColor: 'var(--accent)', background: 'var(--card)' }}
+          className="card card-anchor flex flex-col rounded-xl border p-3 text-left sm:p-5"
+          style={{ borderColor: 'var(--screen-accent)' }}
           aria-labelledby="plan-free"
         >
-          <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--accent)' }}>Free</p>
-          <h2 id="plan-free" className="mt-1 text-xl font-black tracking-tight sm:text-2xl">£0</h2>
+          <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--screen-accent)' }}>Free</p>
+          <h2 id="plan-free" className="numeral mt-1 text-[3.5rem] tracking-tight">£0</h2>
           <p className="mt-1 text-[0.9375rem] font-extrabold">Everything on this device</p>
           <ul className="mt-4 space-y-2 text-[0.8125rem] font-semibold sm:text-[0.9375rem]" style={{ color: 'var(--muted)' }}>
             {FREE.map((item) => (
@@ -91,8 +91,7 @@ export default async function PricingPage() {
           <div className="mt-auto pt-5">
             <Link
               href="/"
-              className="press inline-flex rounded-xl border px-5 py-3 text-sm font-black"
-              style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'var(--accent)' }}
+              className="press pill-btn inline-flex rounded-xl border px-5 py-3 text-sm"
             >
               Start free →
             </Link>
@@ -103,8 +102,7 @@ export default async function PricingPage() {
         </section>
 
         <section
-          className="flex flex-col rounded-xl border p-3 text-left sm:p-5"
-          style={{ borderColor: 'var(--line)', background: 'var(--card)' }}
+          className="card flex flex-col rounded-xl border p-3 text-left sm:p-5"
           aria-labelledby="plan-household"
         >
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>Forq Household</p>
@@ -123,8 +121,7 @@ export default async function PricingPage() {
               href={ISSUE_URL}
               target="_blank"
               rel="noreferrer"
-              className="press inline-flex rounded-xl border px-5 py-3 text-sm font-extrabold"
-              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+              className="press pill-btn pill-btn-soft inline-flex rounded-xl border px-5 py-3 text-sm"
             >
               Tell us what you would pay →
             </a>

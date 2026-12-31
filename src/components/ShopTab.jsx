@@ -213,15 +213,21 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
       {/* Rows both devices changed while apart need a person, not a last writer. */}
       <ListConflictCard app={app} />
       {/* Five views don't fit a 320px phone on one line, so this scrolls. Stores is a parked tool. */}
-      {!shoppingMode && <div className="hero-gradient pt-1 pb-3">
-        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade px-5">
+      {!shoppingMode && <div className="hero-gradient px-5 pt-1 pb-2">
+        <div className="segmented" role="group" aria-label="Shop views">
           {[['list', 'List', ShoppingCart], ['history', 'Shops', Receipt], ['prices', 'Prices', TrendingUp], ...((app.hasTool?.('live-prices') ?? false) ? [['stores', 'Stores', Building2]] : []), ['budget', 'Budget', Banknote]].map(([k, label, Icon]) => (
-            <Chip key={k} active={view === k} onClick={() => {
-              setView(k); onViewChange?.(k);
-              if (k === 'prices') recordProductEvent('price_comparison_opened', {}, undefined, app);
-            }}>
-              <span className="inline-flex items-center gap-1.5"><Icon size={13} /> {label}</span>
-            </Chip>
+            <button
+              key={k}
+              type="button"
+              aria-pressed={view === k}
+              onClick={() => {
+                setView(k); onViewChange?.(k);
+                if (k === 'prices') recordProductEvent('price_comparison_opened', {}, undefined, app);
+              }}
+              className="press segmented-btn"
+            >
+              <Icon size={14} /> {label}
+            </button>
           ))}
         </div>
       </div>}
@@ -283,113 +289,57 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
           )}
 
           <Section className="">
-            {/* Four across at normal text; the tracks are sized in rem, so large
-                text drops them to two rather than spilling the labels sideways.
-                The 45% cap keeps two tracks inside a 240px box at 320px + 200%. */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(4.5rem,45%),1fr))] gap-2.5 mb-3">
+            {/* The add row: one bright pill for the thing you do most, then
+                quiet tools. It sits above the list so adding never means
+                scrolling to the bottom. */}
+            <div className="flex flex-wrap items-center gap-2 grid-cols-[repeat(auto-fit,minmax(min(4.5rem,45%),1fr))]">
               <button
                 onClick={() => setAdding((v) => !v)}
-                className="press col-span-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={adding ? { borderColor: 'var(--line)' } : { borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                className={`press pill-btn !min-h-0 !px-4 !py-2.5 text-[0.8125rem] ${adding ? 'pill-btn-soft' : ''}`}
               >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
-                  {adding ? <><X size={13} /> Close</> : <><Plus size={14} /> Add an item</>}
-                </span>
+                {adding ? <><X size={14} /> Close</> : <><Plus size={15} /> Add an item</>}
               </button>
-              {/* In a shop only adding and reading the receipt stay: scanning,
-                  offers and imports are set-up work, and here they pushed the
-                  list off the first screen. */}
               {!shoppingMode && <>
-              <button
-                onClick={() => setSheet('scan')}
-                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: 'var(--line)' }}
-              >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><ScanLine size={14} /> Scan</span>
-              </button>
-              <button
-                onClick={() => setSheet('offers')}
-                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: app.offers.length ? 'var(--accent)' : 'var(--line)', color: app.offers.length ? 'var(--accent)' : 'var(--ink)' }}
-              >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Tag size={14} /> Offers{app.offers.length ? ` (${app.offers.length})` : ''}</span>
-              </button>
-              <button
-                onClick={voiceAdd}
-                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: 'var(--line)' }}
-              >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Mic size={14} /> Voice</span>
-              </button>
+                <button
+                  onClick={() => setSheet('scan')}
+                  className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+                >
+                  <ScanLine size={14} /> Scan
+                </button>
+                <button
+                  onClick={() => setSheet('offers')}
+                  className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+                  style={app.offers.length ? { borderColor: 'var(--screen-accent)', color: 'var(--screen-accent)' } : undefined}
+                >
+                  <Tag size={14} /> Offers{app.offers.length ? ` (${app.offers.length})` : ''}
+                </button>
+                <button
+                  onClick={voiceAdd}
+                  className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+                >
+                  <Mic size={14} /> Voice
+                </button>
               </>}
-              {/* Receipt capture is an optional tool — manual shop entry always
-                  works. It stays in a shop: the till is where the receipt is. */}
               {app.hasTool('receipt') && (
-              <button
-                onClick={() => setSheet('receipt')}
-                className="press col-span-2 rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: 'var(--line)' }}
-              >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><Receipt size={14} /> Read a receipt</span>
-              </button>
+                <button
+                  onClick={() => setSheet('receipt')}
+                  className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+                >
+                  <Receipt size={14} /> Read a receipt
+                </button>
               )}
               {!shoppingMode && (
-              <button
-                onClick={() => setSheet('csv')}
-                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: 'var(--line)' }}
-              >
-                <span className="inline-flex items-center gap-1.5"><FileUp size={14} /> Import receipts</span>
-              </button>
+                <button
+                  onClick={() => setSheet('csv')}
+                  className="press pill-btn pill-btn-soft !min-h-0 !px-4 !py-2.5 text-[0.8125rem]"
+                >
+                  <FileUp size={14} /> Import receipts
+                </button>
               )}
             </div>
-            {adding && <AddItem onAdd={(items) => app.addToList((Array.isArray(items) ? items : [items]).map((item) => ({ ...item, store })))} />}
+            {adding && <div className="mt-3"><AddItem onAdd={(items) => app.addToList((Array.isArray(items) ? items : [items]).map((item) => ({ ...item, store })))} /></div>}
             {voiceStatus && <p className="mt-2 text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>{voiceStatus}</p>}
           </Section>
-
-          {app.shops.length > 0 && (!shoppingMode || repeatedLastShop) && (
-            <Section className="">
-              <button
-                onClick={repeatLastShop}
-                className="press w-full rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
-                style={{ borderColor: repeatedLastShop ? 'var(--good)' : 'var(--line)', color: repeatedLastShop ? 'var(--good)' : 'var(--ink)' }}
-              >
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
-                  {repeatedLastShop ? <><Check size={14} /> Review shopping list</> : <><RotateCcw size={14} /> Repeat your last shop</>}
-                </span>
-              </button>
-            </Section>
-          )}
-
-          <ShopLater app={app} shoppingMode={shoppingMode} />
-          <ShopChecks app={app} />{/* soft pantry evidence, settled before the trip */}
-          {!shoppingMode && <RestockSection items={app.restock} store={store} />}
-
-          {!shoppingMode && (
-            <StaplesSection staples={staples} staplesDue={staplesDue} store={store} onAdd={app.addToList} />
-          )}
-
-          {app.favouriteShopping.length > 0 && !shoppingMode && (
-            <Section className="" title="Favourites">
-              <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade -mx-5 px-5">
-                {app.favouriteShopping.map((item) => (
-                  <Chip key={shoppingNameKey(item.name)} onClick={() => app.addToList({ ...item, store: store || item.store })}>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Star size={11} fill="currentColor" /> {item.name}
-                    </span>
-                  </Chip>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {!shoppingMode && <ShopPrices
-            app={app}
-            visibleList={visibleList}
-            observed={observed}
-            offlineMode={offlineMode}
-            isOnline={isOnline}
-          />}
 
           <Section className="" title={visibleList.length === 0 ? undefined : (shoppingMode ? `${visibleList.length - ticked} items to go` : 'Your list')}>
             <BulkListActions ticked={ticked} />
@@ -450,6 +400,47 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
               </>
             )}
           </Section>
+
+          {app.shops.length > 0 && (!shoppingMode || repeatedLastShop) && (
+            <Section className="">
+              <button
+                onClick={repeatLastShop}
+                className="press pill-btn pill-btn-soft w-full"
+              >
+                {repeatedLastShop ? <><Check size={15} /> Review shopping list</> : <><RotateCcw size={15} /> Repeat your last shop</>}
+              </button>
+            </Section>
+          )}
+
+          <ShopLater app={app} shoppingMode={shoppingMode} />
+          <ShopChecks app={app} />{/* soft pantry evidence, settled before the trip */}
+          {!shoppingMode && <RestockSection items={app.restock} store={store} />}
+
+          {!shoppingMode && (
+            <StaplesSection staples={staples} staplesDue={staplesDue} store={store} onAdd={app.addToList} />
+          )}
+
+          {app.favouriteShopping.length > 0 && !shoppingMode && (
+            <Section className="" title="Favourites">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-x-fade -mx-5 px-5">
+                {app.favouriteShopping.map((item) => (
+                  <Chip key={shoppingNameKey(item.name)} onClick={() => app.addToList({ ...item, store: store || item.store })}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Star size={11} fill="currentColor" /> {item.name}
+                    </span>
+                  </Chip>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          {!shoppingMode && <ShopPrices
+            app={app}
+            visibleList={visibleList}
+            observed={observed}
+            offlineMode={offlineMode}
+            isOnline={isOnline}
+          />}
         </>
       )}
 
