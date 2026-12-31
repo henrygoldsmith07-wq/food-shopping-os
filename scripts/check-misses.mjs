@@ -65,8 +65,10 @@ export function lightOnlyColours() {
       if (line.trimStart().startsWith('//') || line.trimStart().startsWith('*')) return;
       // var(--warn, #a55a12) is a token fallback, not a palette literal.
       const stripped = line.replace(/var\(--[a-z0-9-]+,\s*#[0-9a-fA-F]{3,8}\)/g, '');
-      // SVG fill/stroke on the egg object is a material, not a theme colour.
-      const styleOnly = stripped.replace(/\b(fill|stroke)=/g, '');
+      // SVG fill/stroke on the egg object is a material, not a theme colour:
+      // skip the whole attribute value, whether a string or an expression.
+      const svgAt = stripped.search(/\b(fill|stroke)=[{"']/);
+      const styleOnly = (svgAt >= 0 ? stripped.slice(0, svgAt) : stripped);
       const match = styleOnly.match(/#[0-9a-fA-F]{6}\b/);
       if (match) findings.push({ file: rel(file), line: index + 1, detail: `hex colour ${match[0]} outside a token` });
     });
