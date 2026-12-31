@@ -48,7 +48,7 @@ export default function CookTab({ openRecipe, goTab }) {
           <button
             type="button"
             onClick={() => goTab('plan')}
-            className="press mx-auto mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[0.9375rem] font-extrabold"
+            className="press mx-auto mt-4 flex w-full max-w-full flex-wrap items-center justify-center gap-2 rounded-xl px-2.5 py-3 text-center text-[0.9375rem] font-extrabold wrap-anywhere"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             <Plus size={16} /> Plan something
