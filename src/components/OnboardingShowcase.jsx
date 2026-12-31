@@ -91,7 +91,7 @@ export default function OnboardingShowcase({ compact = false }) {
               className="press grid h-8 w-8 place-items-center"
             >
               <span
-                className="block rounded-full transition-all"
+                className="block rounded-full transition-colors"
                 style={{
                   width: index === page ? 22 : 8,
                   height: 8,

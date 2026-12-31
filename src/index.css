@@ -1022,7 +1022,6 @@ body:has(.demo-walkthrough) .app-main {
   padding: 1.25rem 1.125rem 1.5rem;
   background: var(--card);
   box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 8%, transparent);
-  -webkit-mask-image: radial-gradient(circle at 8px 100%, transparent 7px, #000 7.5px);
   mask-image: radial-gradient(circle at 8px 100%, transparent 7px, #000 7.5px);
 }
 .receipt::before,
