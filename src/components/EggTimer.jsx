@@ -9,9 +9,11 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
  * opaque pale yellow for a hard egg at 9 — and the wobble dies down as the
  * yolk sets. The object shows the state; nothing else on the screen has to.
  *
- * The chime is two sine notes from the Web Audio API, so it needs no asset.
- * The live region says what is left once a minute so a screen reader follows
- * the same countdown the numeral does.
+ * The countdown is a deadline saved to localStorage, so switching tabs (which
+ * unmounts the Cook tab) or closing the panel does not lose a running egg; on
+ * the way back the remaining time is recomputed, and an egg that finished
+ * while away is announced ready. The chime is two sine notes from the Web
+ * Audio API, unlocked by the click that starts it.
  */
 export const EGG_PRESETS = [
   { id: 'soft', label: 'Soft', minutes: 6, note: 'Runny yolk, set white' },
@@ -19,12 +21,22 @@ export const EGG_PRESETS = [
   { id: 'hard', label: 'Hard', minutes: 9, note: 'Firm all the way through' },
 ];
 
+const KEY = 'forq.eggTimer.v1';
 const circle = 2 * Math.PI * 92;
 
 const clock = (seconds) => {
   const s = Math.max(0, Math.ceil(seconds));
   const m = Math.floor(s / 60);
   return m + ':' + String(s % 60).padStart(2, '0');
+};
+
+const loadSaved = () => {
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (!parsed || !EGG_PRESETS.some((p) => p.id === parsed.presetId)) return null;
+    return parsed;
+  } catch { return null; }
 };
 
 const yolkLook = (preset, set) => {
@@ -34,13 +46,13 @@ const yolkLook = (preset, set) => {
 };
 
 export default function EggTimer() {
-  const [presetId, setPresetId] = useState('jammy');
-  const [running, setRunning] = useState(false);
-  const [deadline, setDeadline] = useState(null);
-  const [left, setLeft] = useState(null);
-  const [done, setDone] = useState(false);
+  const [initial] = useState(() => loadSaved());
+  const [presetId, setPresetId] = useState(initial?.presetId || 'jammy');
+  const [running, setRunning] = useState(Boolean(initial?.running && initial?.deadline));
+  const [deadline, setDeadline] = useState(initial?.deadline ?? null);
+  const [left, setLeft] = useState(initial?.left ?? null);
+  const [done, setDone] = useState(Boolean(initial?.done));
   const audioRef = useRef(null);
-  const announcedRef = useRef(null);
 
   const preset = EGG_PRESETS.find((p) => p.id === presetId) || EGG_PRESETS[1];
   const total = preset.minutes * 60;
@@ -49,12 +61,20 @@ export default function EggTimer() {
   const minutesLeft = Math.ceil(remaining / 60);
   const look = yolkLook(presetId, set);
 
-  const chime = useCallback(() => {
+  const unlockAudio = useCallback(() => {
     try {
       const Ctor = window.AudioContext || window.webkitAudioContext;
-      if (!Ctor) return;
+      if (!Ctor) return null;
       if (!audioRef.current) audioRef.current = new Ctor();
-      const ctx = audioRef.current;
+      if (audioRef.current.state === 'suspended') audioRef.current.resume();
+      return audioRef.current;
+    } catch { return null; }
+  }, []);
+
+  const chime = useCallback(() => {
+    try {
+      const ctx = audioRef.current || unlockAudio();
+      if (!ctx) return;
       const now = ctx.currentTime;
       [659.25, 987.77].forEach((frequency, index) => {
         const osc = ctx.createOscillator();
@@ -71,7 +91,7 @@ export default function EggTimer() {
         osc.stop(at + 0.78);
       });
     } catch { /* no audio in this browser */ }
-  }, []);
+  }, [unlockAudio]);
 
   useEffect(() => {
     if (!running || deadline == null) return undefined;
@@ -91,8 +111,28 @@ export default function EggTimer() {
     return () => clearInterval(id);
   }, [running, deadline, chime]);
 
+  useEffect(() => {
+    if (!running || deadline == null) return;
+    if (deadline <= Date.now()) {
+      setLeft(0);
+      setRunning(false);
+      setDone(true);
+      chime();
+    }
+    // Mount only: an egg that finished while the Cook tab was closed.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      localStorage.setItem(KEY, JSON.stringify({ presetId, running, deadline, left, done }));
+    } catch { /* storage off */ }
+  }, [presetId, running, deadline, left, done]);
+
   const start = () => {
-    const from = left ?? total;
+    unlockAudio();
+    const from = done ? total : (left ?? total);
     setDeadline(Date.now() + from * 1000);
     setDone(false);
     setRunning(true);
@@ -124,11 +164,6 @@ export default function EggTimer() {
     if (left != null && left < total) return clock(left) + ' left, paused.';
     return 'Not started';
   }, [done, running, minutesLeft, left, total]);
-
-  useEffect(() => {
-    if (!running || done) return;
-    if (announcedRef.current !== minutesLeft) announcedRef.current = minutesLeft;
-  }, [running, done, minutesLeft]);
 
   return (
     <section className="egg-timer" aria-label="Egg timer">
@@ -169,7 +204,7 @@ export default function EggTimer() {
         <p className="numeral egg-clock" aria-hidden="true">{done ? '0:00' : clock(remaining)}</p>
       </div>
 
-      <p className="egg-status" aria-live="polite">{status}</p>
+      <p className="egg-status">{status}</p>
 
       <div className="mt-3 flex items-center justify-center gap-2">
         {done || !running ? (
