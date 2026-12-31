@@ -336,10 +336,10 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
               {!shoppingMode && (
               <button
                 onClick={() => setSheet('csv')}
-                className="press rounded-xl border py-2.5 text-[0.8125rem] font-extrabold"
+                className="press rounded-xl border px-2 py-2.5 text-[0.8125rem] font-extrabold wrap-anywhere"
                 style={{ borderColor: 'var(--line)' }}
               >
-                <span className="inline-flex items-center gap-1.5"><FileUp size={14} /> Import receipts</span>
+                <span className="inline-flex flex-wrap items-center justify-center gap-1.5"><FileUp size={14} /> Import receipts</span>
               </button>
               )}
             </div>
