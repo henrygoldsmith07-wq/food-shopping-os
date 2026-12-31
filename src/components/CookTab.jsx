@@ -5,6 +5,7 @@ import { MEAL_SLOTS } from '../data/plan.js';
 import { RECIPES } from '../data/recipes.js';
 import { formatCookTime, gbp } from '../lib/utils.js';
 import { RecipeGlyph } from './recipe-icons.jsx';
+import EggTimer from './EggTimer.jsx';
 import { Card } from './ui.jsx';
 
 /**
@@ -33,6 +34,8 @@ export default function CookTab({ openRecipe, goTab }) {
 
   return (
     <div className="px-5 pt-5 pb-6 space-y-3">
+      <EggTimer />
+
       {rows.length === 0 && (
         <Card className="!p-5 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: 'var(--card-2)', color: 'var(--faint)' }}>
