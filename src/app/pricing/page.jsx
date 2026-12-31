@@ -73,7 +73,7 @@ export default async function PricingPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <section
-          className="card card-anchor flex flex-col rounded-xl border p-3 text-left"
+          className="card card-anchor flex flex-col rounded-xl border p-3 text-left sm:p-5"
           style={{ borderColor: 'var(--screen-accent)' }}
           aria-labelledby="plan-free"
         >
@@ -102,7 +102,7 @@ export default async function PricingPage() {
         </section>
 
         <section
-          className="card flex flex-col rounded-xl border p-3 text-left"
+          className="card flex flex-col rounded-xl border p-3 text-left sm:p-5"
           aria-labelledby="plan-household"
         >
           <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--muted)' }}>Forq Household</p>
