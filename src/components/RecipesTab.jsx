@@ -285,7 +285,7 @@ export default function RecipesTab({ openRecipe }) {
       )}
 
       <Section className="mt-4">
-        <div className="mb-3 grid min-w-0 gap-2 sm:flex sm:items-center sm:justify-between">
+        <div className="mb-3 min-w-0">
           <p className="min-w-0 text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>
             {recipes.length} recipe{recipes.length === 1 ? '' : 's'}
             {/* Named, so this count and the Library tab's total read as the part and the whole. */}
@@ -295,7 +295,8 @@ export default function RecipesTab({ openRecipe }) {
             {filters.diets.length > 0 && ` · ${filters.diets.join(', ')}`}
             {blockedLine && <span style={{ color: 'var(--faint)' }}> · {blockedLine}</span>}
           </p>
-          <select value={tagFilter} onChange={(event) => setTagFilter(event.target.value)} aria-label="Filter recipe tags" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.75rem] font-bold sm:w-auto sm:max-w-[112px]" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
+          <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-2 sm:flex sm:items-center">
+          <select value={tagFilter} onChange={(event) => setTagFilter(event.target.value)} aria-label="Filter recipe tags" className="w-full min-w-0 rounded-xl border px-2 py-2 text-[0.75rem] font-bold sm:w-auto sm:max-w-[140px]" style={{ background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
             <option value="">All tags</option>
             {['high-protein', 'high-fibre', 'quick', 'budget', 'healthy', 'meal-prep', 'freezer', 'reheatable', 'vegan', 'vegetarian', 'one-pot', 'family', 'comfort'].map((tag) => <option key={tag} value={tag}>{tag.replace('-', ' ')}</option>)}
           </select>
@@ -309,6 +310,7 @@ export default function RecipesTab({ openRecipe }) {
             <option value="often">Cooked most</option>
             <option value="stale">Not made lately</option>
           </select>
+          </div>
         </div>
         {recipes.length === 0 ? (
           <Card className="text-center py-10">
