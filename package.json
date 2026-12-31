@@ -18,6 +18,7 @@
     "typecheck:strict": "tsc --noEmit -p tsconfig.strict.json",
     "check:scraper": "node scripts/check-scraper.mjs",
     "check:monid": "node scripts/check-monid.mjs",
+    "check:misses": "vitest run --maxWorkers=1 tests/invariants.test.js tests/typography.test.js tests/unslop-rules.test.js tests/check-misses.test.js && node scripts/check-misses.mjs",
     "refresh:typical-prices": "node scripts/refresh-typical-prices.mjs"
   },
   "dependencies": {
