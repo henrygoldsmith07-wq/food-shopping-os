@@ -78,14 +78,14 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
         <div className="min-w-0 flex-1 basis-32">
           {screen ? (
             <>
-              <h1 className="text-[1.75rem] font-extrabold tracking-tight leading-tight">{screen.title}</h1>
+              <h1 className="text-[1.75rem] font-extrabold tracking-tight leading-tight wrap-anywhere">{screen.title}</h1>
             </>
           ) : (
             <>
               <p className="text-[0.8125rem] font-semibold" style={{ color: 'var(--muted)' }}>{prettyDate()}</p>
               {/* A shade smaller than a screen title: it has a name in it,
                   and it has to clear the two buttons on the right. */}
-              <h1 className="text-[1.375rem] font-extrabold tracking-tight leading-tight">
+              <h1 className="text-[1.375rem] font-extrabold tracking-tight leading-tight wrap-anywhere">
                 {greeting()}, {app.name}
               </h1>
             </>
