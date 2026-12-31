@@ -124,8 +124,7 @@ export default function PlanTab({ openRecipe, goTab, focusDate, focusItem, tonig
             title={offset === 0 ? 'This week’s food' : `Food for the ${rangeLabel.charAt(0).toLowerCase()}${rangeLabel.slice(1)}`}
             openNights={openDinnerDates(app.plan, dates, app.day, new Set((app.calendarBusy || []).map((b) => b.date))).length}
             onBuild={() => setBuilding(true)} onAddToList={sendToList} addedToList={addedToList}
-            aheadNextWeek={aheadNextWeek} onNextWeek={() => setOffset(1)}
-            plan={app.plan} myRecipes={app.myRecipes}
+            aheadNextWeek={aheadNextWeek} onNextWeek={() => setOffset(1)} plan={app.plan} myRecipes={app.myRecipes}
           />
         </div>
       ) : (

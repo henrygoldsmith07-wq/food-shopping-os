@@ -337,12 +337,7 @@ function Shell({ initialTab = 'home', initialShopView = 'list' }) {
   }
 
   return (
-    <div
-      className="app-shell min-h-screen"
-      data-screen={activeTab}
-      data-accent-mode={app.accent === 'mono' ? 'food' : 'custom'}
-      style={{ background: 'var(--bg)' }}
-    >
+    <div className="app-shell min-h-screen" data-screen={activeTab} data-accent-mode={app.accent === 'mono' ? 'food' : 'custom'} style={{ background: 'var(--bg)' }}>
       {/* Banner and offline strip live inside the workspace: at desktop
           width .app-shell is a two-column grid (sidebar + workspace), so a
           direct child here would strand them in the sidebar column and
