@@ -112,18 +112,6 @@ export default function EggTimer() {
   }, [running, deadline, chime]);
 
   useEffect(() => {
-    if (!running || deadline == null) return;
-    if (deadline <= Date.now()) {
-      setLeft(0);
-      setRunning(false);
-      setDone(true);
-      chime();
-    }
-    // Mount only: an egg that finished while the Cook tab was closed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     try {
       if (typeof localStorage === 'undefined') return;
       localStorage.setItem(KEY, JSON.stringify({ presetId, running, deadline, left, done }));

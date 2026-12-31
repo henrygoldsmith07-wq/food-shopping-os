@@ -73,7 +73,7 @@ export default function WeekCostCard({
           {gbp(meals ? cost : 0, { always: true })}
         </p>
         <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-          {meals > 0 ? meals + ' meal' + (meals === 1 ? '' : 's') + ' planned · about ' + gbp(perServing, { always: true }) + ' a serving for ' + people : 'No meals planned'}
+          {meals > 0 ? meals + ' meal' + (meals === 1 ? '' : 's') + ' planned · about ' + gbp(cost, { always: true }) + ' for the week' : 'No meals planned'}
         </p>
         {aheadNextWeek > 0 && (
           <button type="button" onClick={onNextWeek} className="text-[0.75rem] font-bold underline" style={{ color: 'var(--screen-accent)' }}>
