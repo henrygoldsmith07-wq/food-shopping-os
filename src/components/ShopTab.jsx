@@ -292,7 +292,7 @@ export default function ShopTab({ quickAddKey = 0, onOpenPantry, initialView = '
             {/* The add row: one bright pill for the thing you do most, then
                 quiet tools. It sits above the list so adding never means
                 scrolling to the bottom. */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 grid-cols-[repeat(auto-fit,minmax(min(4.5rem,45%),1fr))]">
               <button
                 onClick={() => setAdding((v) => !v)}
                 className={`press pill-btn !min-h-0 !px-4 !py-2.5 text-[0.8125rem] ${adding ? 'pill-btn-soft' : ''}`}
