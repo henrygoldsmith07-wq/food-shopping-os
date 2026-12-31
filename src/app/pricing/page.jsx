@@ -91,7 +91,7 @@ export default async function PricingPage() {
           <div className="mt-auto pt-5">
             <Link
               href="/"
-              className="press pill-btn inline-flex rounded-xl border px-5 py-3 text-sm min-h-[2.25rem]"
+              className="press pill-btn inline-flex rounded-xl border px-5 py-3 text-sm"
             >
               Start free →
             </Link>
@@ -121,7 +121,7 @@ export default async function PricingPage() {
               href={ISSUE_URL}
               target="_blank"
               rel="noreferrer"
-              className="press pill-btn pill-btn-soft inline-flex rounded-xl border px-5 py-3 text-sm min-h-[2.25rem]"
+              className="press pill-btn pill-btn-soft inline-flex rounded-xl border px-5 py-3 text-sm"
             >
               Tell us what you would pay →
             </a>
