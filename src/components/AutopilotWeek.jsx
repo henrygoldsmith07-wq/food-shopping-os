@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Check, Lock, RefreshCw, Sparkles, UtensilsCrossed, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Lock, RefreshCw, Sparkles, UtensilsCrossed, X } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { byId } from '../data/recipes.js';
 import {
@@ -44,6 +44,7 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
   // generator already has (lib/planning-strategies.js).
   const [strategyId, setStrategyId] = useState('usual');
   const [status, setStatus] = useState('');
+  const [adjustOpen, setAdjustOpen] = useState(false);
 
   // Locks live in real state (lockedMeals), so they survive regeneration,
   // week recovery and a reload — a session-local set would lose them the
@@ -188,69 +189,96 @@ export default function AutopilotWeek({ onAccept, onOpenRecipe }) {
           </ul>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3 py-2.5" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
-          <div className="min-w-0">
-            <p className="text-[0.8125rem] font-extrabold">Cooking for {proposal.portions}</p>
-            <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
-              {peopleOverride ? 'Saved with your plan when accepted' : 'Follows your recorded cooks'}
-            </p>
-          </div>
-          <Stepper
-            label="portions per day"
-            value={proposal.portions}
-            min={1}
-            max={12}
-            onChange={(n) => setPeopleOverride(n)}
-          />
-        </div>
+        <div className="rounded-xl border" style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}>
+          <button
+            type="button"
+            aria-expanded={adjustOpen}
+            onClick={() => setAdjustOpen((open) => !open)}
+            className="press flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 text-left"
+          >
+            <span className="min-w-0">
+              <span className="block text-[0.8125rem] font-extrabold">
+                Cooking for {proposal.portions} · {strategy.label}
+              </span>
+              <span className="block text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                {adjustOpen ? 'Close' : 'Change portions or how the week leans'}
+              </span>
+            </span>
+            <ChevronDown
+              size={16}
+              className="shrink-0 transition-transform"
+              style={{ color: 'var(--muted)', transform: adjustOpen ? 'rotate(180deg)' : undefined }}
+            />
+          </button>
 
-        {/* One strategy at a time — each is one knob on the same generator,
-            and each names its trade-off up front. Choosing one rebuilds the
-            week and says, in sentences, what it gains and gives up. */}
-        <div>
-          <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
-            Optimise this week for
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {PLANNING_STRATEGIES.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={strategyId === option.id}
-                onClick={() => {
-                  const next = strategyId === option.id ? 'usual' : option.id;
-                  setStrategyId(next);
-                  const chosen = strategyFor(next);
-                  setStatus(next === 'usual'
-                    ? 'Back to your usual week.'
-                    : `The week now leans towards ${chosen.label.toLowerCase()}.`);
-                }}
-                className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
-                style={{
-                  borderColor: strategyId === option.id ? 'var(--accent)' : 'var(--line)',
-                  background: strategyId === option.id ? 'var(--accent-soft)' : 'transparent',
-                  color: strategyId === option.id ? 'var(--accent)' : 'var(--muted)',
-                }}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-          <p className="mt-1.5 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
-            {strategy.tradeOff}
-          </p>
-          {comparison?.lines.length > 0 && (
-            <div
-              role="note"
-              aria-label="What this week trades off"
-              className="mt-2 rounded-xl border px-3 py-2"
-              style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
-            >
-              {comparison.lines.map((line) => (
-                <p key={line} className="text-[0.75rem] font-bold leading-relaxed" style={{ color: 'var(--muted)' }}>
-                  {line}
+          {adjustOpen && (
+            <div className="space-y-3 border-t px-3 py-3" style={{ borderColor: 'var(--line)' }}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[0.8125rem] font-extrabold">Portions per day</p>
+                  <p className="text-[0.75rem] font-semibold" style={{ color: 'var(--muted)' }}>
+                    {peopleOverride ? 'Saved with your plan when accepted' : 'Follows your recorded cooks'}
+                  </p>
+                </div>
+                <Stepper
+                  label="portions per day"
+                  value={proposal.portions}
+                  min={1}
+                  max={12}
+                  onChange={(n) => setPeopleOverride(n)}
+                />
+              </div>
+
+              {/* One strategy at a time — each is one knob on the same generator,
+                  and each names its trade-off up front. Choosing one rebuilds the
+                  week and says, in sentences, what it gains and gives up. */}
+              <div>
+                <p className="text-[0.75rem] font-bold" style={{ color: 'var(--faint)' }}>
+                  Optimise this week for
                 </p>
-              ))}
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {PLANNING_STRATEGIES.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={strategyId === option.id}
+                      onClick={() => {
+                        const next = strategyId === option.id ? 'usual' : option.id;
+                        setStrategyId(next);
+                        const chosen = strategyFor(next);
+                        setStatus(next === 'usual'
+                          ? 'Back to your usual week.'
+                          : `The week now leans towards ${chosen.label.toLowerCase()}.`);
+                      }}
+                      className="press rounded-full border px-3 py-1.5 text-[0.75rem] font-extrabold"
+                      style={{
+                        borderColor: strategyId === option.id ? 'var(--accent)' : 'var(--line)',
+                        background: strategyId === option.id ? 'var(--accent-soft)' : 'transparent',
+                        color: strategyId === option.id ? 'var(--accent)' : 'var(--muted)',
+                      }}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[0.75rem] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  {strategy.tradeOff}
+                </p>
+                {comparison?.lines.length > 0 && (
+                  <div
+                    role="note"
+                    aria-label="What this week trades off"
+                    className="mt-2 rounded-xl border px-3 py-2"
+                    style={{ borderColor: 'var(--line)', background: 'var(--card-2)' }}
+                  >
+                    {comparison.lines.map((line) => (
+                      <p key={line} className="text-[0.75rem] font-bold leading-relaxed" style={{ color: 'var(--muted)' }}>
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
