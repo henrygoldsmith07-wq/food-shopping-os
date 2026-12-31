@@ -7,6 +7,13 @@ export const ENTRY_GOALS = [
   { id: 'budget', title: 'Spend less on my food shop', text: 'Set a weekly budget and see what the list costs.', Icon: Wallet },
 ];
 
+export const HOLDING_BACK = [
+  { id: 'waste', label: 'Food waste', payoff: 'Forq starts from what is already in your kitchen.' },
+  { id: 'time', label: 'No time', payoff: 'Quick dinners come first in your week.' },
+  { id: 'cost', label: 'Tight budget', payoff: 'Every list shows its cost before you shop.' },
+  { id: 'ideas', label: 'Same meals', payoff: 'New ideas that still fit your taste.' },
+];
+
 export const STEP_META = [
   { label: 'Your start', title: 'Welcome to Forq', note: 'Make this week yours from the first tap.' },
   { label: 'Your kitchen', title: 'A little context', note: 'Just enough to make the first list fit.' },

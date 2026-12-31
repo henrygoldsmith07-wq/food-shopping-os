@@ -145,7 +145,7 @@ export default function Onboarding() {
   const currentStep = STEP_META[step];
   const goalFinish = GOAL_FINISH[entryGoal] || GOAL_FINISH.plan;
   const stepNote = step === 0
-    ? 'Plan a few meals, use what is already in your kitchen, and get one clear list. You stay in control of every choice.'
+    ? ''
     : step === 1
       ? entryGoal === 'budget'
         ? 'Start with your weekly budget — Forq shows what the list costs against it. Skip anything you do not want to share.'
@@ -194,11 +194,10 @@ export default function Onboarding() {
             </div>
 
             <header className="mb-6">
-              <p className="text-[0.75rem] font-extrabold" style={{ color: 'var(--faint)' }}>{currentStep.note}</p>
               {/* h2: the page's one h1 is the product promise in the landing intro. */}
               <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-[clamp(1.125rem,9vw,1.75rem)] font-black leading-tight sm:text-[clamp(1.125rem,9vw,2.25rem)] lg:text-[clamp(1.125rem,5vw,2.25rem)]">{step === 2 ? goalFinish.title : currentStep.title}</h2>
               <p className="sr-only" role="status">{`Step ${step + 1} of 3`}</p>
-              <p className="mt-2 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>
+              {stepNote && <p className="mt-2 max-w-xl text-[0.9375rem] font-medium leading-relaxed" style={{ color: 'var(--muted)' }}>{stepNote}</p>}
             </header>
 
             <div className="space-y-4">
