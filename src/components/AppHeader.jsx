@@ -78,7 +78,6 @@ export default function AppHeader({ tab, onProfile, onGuidance }) {
         <div className="min-w-0 flex-1 basis-32">
           {screen ? (
             <>
-              <p className="text-[0.75rem] font-bold" style={{ color: 'var(--muted)' }}>{screen.eyebrow}</p>
               <h1 className="text-[1.75rem] font-extrabold tracking-tight leading-tight">{screen.title}</h1>
             </>
           ) : (
